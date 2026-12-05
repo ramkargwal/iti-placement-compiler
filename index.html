@@ -1306,6 +1306,9 @@
       }
 
       .pdf-trade-banner {
+        width: calc(100% - 2px) !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
         background-color: #fed7aa !important;
         background-image: none !important;
         text-shadow: none !important;
@@ -1323,8 +1326,11 @@
       }
 
       .pdf-table {
-        width: 100% !important;
+        width: calc(100% - 2px) !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
         border-collapse: collapse !important;
+        border: 1.5px solid #000000 !important;
         font-size: 8.5pt !important;
       }
 
@@ -1338,7 +1344,7 @@
         transition: none !important;
         color: #000000 !important;
         font-weight: 700 !important;
-        border: 1px solid #334155 !important;
+        border: 1px solid #000000 !important;
         border-top: 1.5px solid #000000 !important;
         border-bottom: 1.5px solid #000000 !important;
         padding: 4.5pt 5pt !important;
@@ -1352,13 +1358,31 @@
       }
 
       .pdf-table tbody td {
-        border: 1px solid #475569 !important;
+        border: 1px solid #000000 !important;
         padding: 3.5pt 5pt !important;
         color: #000000 !important;
       }
 
+      .pdf-table thead th:first-child,
+      .pdf-table tbody td:first-child {
+        border-left: 1.5px solid #000000 !important;
+      }
+
+      .pdf-table thead th:last-child,
+      .pdf-table tbody td:last-child {
+        border-right: 1.5px solid #000000 !important;
+      }
+
+      .pdf-table tbody tr:last-child td {
+        border-bottom: 1.5px solid #000000 !important;
+      }
+
+      .pdf-table tbody tr:nth-child(odd) td {
+        background-color: #ffffff !important;
+      }
+
       .pdf-table tbody tr:nth-child(even) td {
-        background-color: #f8fafc !important;
+        background-color: #fff3e6 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -1389,10 +1413,12 @@
 
       /* Standard 18-Column Summary & Combined Table Print Rules */
       .official-report-header {
+        width: calc(100% - 2px) !important;
+        margin: 0 auto 8pt !important;
+        box-sizing: border-box !important;
         border: 1.5px solid #000000 !important;
         border-radius: 0 !important;
         padding: 6pt 10pt !important;
-        margin-bottom: 8pt !important;
         page-break-inside: avoid;
       }
 
@@ -1404,8 +1430,11 @@
       }
 
       .report-table {
-        width: 100% !important;
+        width: calc(100% - 2px) !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
         border-collapse: collapse !important;
+        border: 1.5px solid #000000 !important;
         font-size: 8pt !important;
       }
 
@@ -1424,7 +1453,7 @@
         transition: none !important;
         color: #000000 !important;
         font-weight: 700 !important;
-        border: 1px solid #334155 !important;
+        border: 1px solid #000000 !important;
         border-top: 1.5px solid #000000 !important;
         border-bottom: 1.5px solid #000000 !important;
         padding: 4pt 4pt !important;
@@ -1435,14 +1464,34 @@
       .report-table tbody td,
       .report-table tfoot td {
         position: static !important;
-        border: 1px solid #475569 !important;
+        border: 1px solid #000000 !important;
         padding: 3.5pt 4pt !important;
         color: #000000 !important;
         white-space: normal !important;
       }
 
+      .report-table thead th:first-child,
+      .report-table tbody td:first-child,
+      .report-table tfoot td:first-child {
+        border-left: 1.5px solid #000000 !important;
+      }
+
+      .report-table thead th:last-child,
+      .report-table tbody td:last-child,
+      .report-table tfoot td:last-child {
+        border-right: 1.5px solid #000000 !important;
+      }
+
+      .report-table tbody tr:last-child td {
+        border-bottom: 1.5px solid #000000 !important;
+      }
+
+      .report-table tbody tr:nth-child(odd) td {
+        background-color: #ffffff !important;
+      }
+
       .report-table tbody tr:nth-child(even) td {
-        background-color: #f8fafc !important;
+        background-color: #fff3e6 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
