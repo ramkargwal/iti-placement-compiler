@@ -1529,18 +1529,15 @@
   </style>
 </head>
 <body>
-  <!-- Top Bar Contract: Zone 1 (Brand) | Zone 2 (4-5 Nav Links) | Zone 3 (1 Primary CTA) -->
   <header class="top-navbar no-print">
-    <a href="#top" class="brand-wordmark">ITI Placement Compiler</a>
-
     <nav class="top-nav-links" aria-label="Primary Navigation">
-      <button type="button" class="top-nav-link active" id="navPdfReportBtn" onclick="switchReportTab('pdf_student')">PDF Style Report (Trade Pages)</button>
-      <button type="button" class="top-nav-link" id="navTradeReportBtn" onclick="switchReportTab('trade')">Trade-wise Summary (18 Cols)</button>
-      <button type="button" class="top-nav-link" id="navStudentReportBtn" onclick="switchReportTab('student')">Combined Student List</button>
-      <button type="button" class="top-nav-link" id="navHeaderSettingsBtn" onclick="toggleHeaderSettings()">Header &amp; Print Settings</button>
+      <button type="button" class="top-nav-link active" id="navPdfReportBtn" onclick="switchReportTab('pdf_student')">Student-wise</button>
+      <button type="button" class="top-nav-link" id="navTradeReportBtn" onclick="switchReportTab('trade')">Trade Summary</button>
+      <button type="button" class="top-nav-link" id="navStudentReportBtn" onclick="switchReportTab('student')">Combined List</button>
+      <button type="button" class="top-nav-link" id="navHeaderSettingsBtn" onclick="toggleHeaderSettings()">Settings</button>
     </nav>
 
-    <button type="button" class="top-nav-cta" onclick="triggerPrintReport()">Print / Save PDF</button>
+    <button type="button" class="top-nav-cta" onclick="triggerPrintReport()">Print</button>
   </header>
 
   <main class="workspace-container" id="top">
