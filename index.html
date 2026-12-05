@@ -2413,7 +2413,7 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
       if (whichSample === 'erp_book1') {
         let csvText = '';
         try {
-          const resp = await fetch('/assets/aistudio/Book1_551534f5.csv');
+          const resp = await fetch('./assets/aistudio/Book1_551534f5.csv');
           if (resp.ok) csvText = await resp.text();
         } catch (_) {}
         if (!csvText || !csvText.includes('College Name')) {
@@ -2438,7 +2438,7 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
       // Default: Load the newly attached "Skill Development and Industrial Training Department, Haryana (3).csv" (378 students, 18 trades, Admission Year 2022)
       let csvText = '';
       try {
-        const resp = await fetch('/assets/aistudio/Skill_Development_and_Industrial_Training_Department__Haryana__3__d50f7611.csv');
+        const resp = await fetch('./assets/aistudio/Skill_Development_and_Industrial_Training_Department__Haryana__3__d50f7611.csv');
         if (resp.ok) {
           csvText = await resp.text();
         }

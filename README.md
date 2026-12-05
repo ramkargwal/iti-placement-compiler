@@ -1,38 +1,52 @@
 # ITI Placement Branch Compiler & Report System
 
-A production-ready web and Android application designed for **Government ITI Placement Branches** (Skill Development & Industrial Training Department, Haryana) to compile, analyze, filter, print, and export pass-out trainee placement records from **one or multiple Excel/CSV master files**.
+A production-ready web application built for **Government ITI Placement Branches** (Skill Development & Industrial Training Department, Haryana) to compile, analyze, filter, print, and export pass-out student placement data from **one or multiple Excel/CSV master files**.
 
 ---
 
-## Download the Android APK (GitHub Releases)
+## Key Features
 
-The latest compiled Android `.apk` is automatically built by GitHub Actions on every push to `main` / `master` and published directly to the **Releases** section:
+### 1. Multi-Session Excel & CSV Master Compiler
+- **Dual-Format Support:** Seamlessly parses both the **13-Column Haryana Skill Development Department Portal CSV/Excel format** (`S.No.`, `Academic Session`, `Name Of ITI`, `Name Of Trade`, `Passout Year`, `Name Of Student`, `Carrer Status`, `Stipend/Salary/Monthly Income`, `Name Of Establishment`, `Address Of Establishment`, `Contact No. Of Establishment`, `Trainee Contact No.`, `EmaiL Id/Website of Establishment`) and the **43-Column ERP Master Dump format**.
+- **Multi-File Drag-and-Drop:** Upload one or multiple `.xlsx`, `.xls`, or `.csv` files across multiple academic sessions at once, remove individual files, or merge additional files on the fly.
+- **Strict `PASS`-Only Filtering:** Automatically keeps only `PASS` trainees and completely ignores `FAIL` and `DROPOUT` rows from all counts, percentages, KPIs, and reports.
+- **Smart Admission Year Detection & Override:** Automatically extracts the 4-digit **Admission Year** from `Academic Session` (e.g., `2022-2023` -> `2022`) or 1-Year / 2-Year ITI trade rules, with inline per-file and global override inputs.
+- **Data Sanitization:** Automatically cleans `"null"` / `"N/A"` placeholders and formats floating-point contact numbers (e.g., `9812732160.0`) into clean 10-digit strings.
 
-1. Look at the **right-hand sidebar** of this GitHub repository under **Releases**.
-2. Click the latest release tag (e.g., `v1.0.x`).
-3. Under **Assets**, download **`ITI-Placement-Compiler-v1.0.x.apk`** (or `app-debug.apk`) and install it on your Android device.
+### 2. Three Official Report Views
+1. **PDF Style Report (Trade-wise Pages):**
+   - Groups trainees by `(Admission Year, Name Of Trade)` with the official dark-blue banner (`TRADE NAME | ADMISSION YR: YYYY | PASS YR: YYYY`).
+   - Displays the 6 official PDF columns by default (`S. No.`, `Name Of Student`, `Career Status`, `Monthly Income`, `Name Of Establishment`, `Address Of Establishment`).
+   - Supports 1-Page-Per-Trade print pagination (`page-break-after: always`) and `"1 of 1"` page footers matching the official department PDF report.
+2. **Trade-wise Placement Summary Report (18 Official Columns):**
+   - Aggregates trainee counts and exact percentages (`0.00%`) across all 7 standardized placement categories:
+     - `Apprentice`
+     - `Worker`
+     - `Self Employed (With loan)`
+     - `Self Employed (Without Loan)`
+     - `Higher Education`
+     - `Another Course in ITI`
+     - `Unemployed`
+   - Includes a pinned **Grand Total** footer row and optional executive analytics columns (`Total Engaged`, `Engaged%`, `Job + Apprentice`, `Avg / Min / Max Salary`).
+3. **Combined Student-wise Placement & Follow-up Table:**
+   - Unified, sortable, and searchable table across all trades and sessions.
 
----
+### 3. 100% Flexible Column Selector (`+ Add / Select Columns ✓`)
+- Interactive searchable dropdown menu allowing you to toggle any of the **13 Haryana Department Portal columns** or **43 ERP columns** (`Trainee Contact No.`, `Contact No. Of Establishment`, `EmaiL Id/Website of Establishment`, `Academic Session`, `Registration No`, `Enrollment No`, `Designation`, `District`, `Self Employment Description`, etc.) on or off in real time.
+- One-click column presets:
+  - **Exact PDF Format (6 Cols)**
+  - **+ Trainee & Estab. Contact (9 Cols)**
+  - **All 13 Dept. Portal Columns**
+  - **Unemployed Calling Sheet**
 
-## Core Features
+### 4. Multi-Session Filters, KPIs & Live Search
+- Real-time KPI summary strip displaying `Total Pass-outs`, `Total Engaged`, `Job + Apprentice`, `Self Employed`, `Higher Edu / Another ITI`, and `Unemployed Trainees` with live percentages.
+- Filter simultaneously by **Admission Year / Session**, **Pass-out Year**, **Name Of Trade**, **Career Status**, **Establishment Address / District**, and instant **Live Search**.
 
-1. **Multi-Session Excel & CSV Compiler:**
-   - Supports both the **13-Column Haryana Skill Development Department Portal CSV/Excel format** (`S.No.`, `Academic Session`, `Name Of ITI`, `Name Of Trade`, `Passout Year`, `Name Of Student`, `Carrer Status`, `Stipend/Salary/Monthly Income`, `Name Of Establishment`, `Address Of Establishment`, `Contact No. Of Establishment`, `Trainee Contact No.`, `EmaiL Id/Website of Establishment`) and the **43-Column ERP Master Dump format**.
-   - Upload 1 or multiple `.xlsx`, `.xls`, or `.csv` files at once via Drag-and-Drop or File Picker.
-   - Automatically filters for **`PASS`** trainees and ignores `FAIL` and `DROPOUT` rows.
-   - Automatically extracts the 4-digit **Admission Year** from `Academic Session` (e.g., `2022-2023` -> `2022`) or 1-Year / 2-Year trade duration rules, with per-file and global override support.
-
-2. **Three Official Report Views:**
-   - **1. PDF Style Report (Trade-wise Pages):** Generates per-trade sheets with the official dark-blue banner (`TRADE NAME | ADMISSION YR: YYYY | PASS YR: YYYY`), 6 default PDF columns, and 1-page-per-trade print formatting.
-   - **2. Trade-wise Summary (18 Official Columns):** Calculates exact trainee counts and percentages (`0.00%`) across all 7 career status categories (`Apprentice`, `Worker`, `Self Employed (With loan)`, `Self Employed (Without Loan)`, `Higher Education`, `Another Course in ITI`, `Unemployed`, and `Total`) with a pinned Grand Total row.
-   - **3. Combined Student Table:** Unified sortable and searchable table across all trades and sessions.
-
-3. **100% Flexible Column Selector (`+ Add / Select Columns ✓`):**
-   - Add or remove any of the **13 Haryana Dept. Portal columns** or **43 ERP columns** (`Trainee Contact No.`, `Contact No. Of Establishment`, `EmaiL Id/Website of Establishment`, `Academic Session`, `Registration No`, `Enrollment No`, etc.) in any report view and print/export them directly.
-
-4. **One-Click Print / PDF & Multi-Sheet Excel (`.xlsx`) Export:**
-   - Print in A4 Portrait (PDF Style 1-Page-Per-Trade) or A4 Landscape (18-Column Summary).
-   - Export the current view or a complete 3-sheet `.xlsx` workbook.
+### 5. Customizable Official Header, Print / PDF & Multi-Sheet Excel Export
+- Customize Department Name, Name of ITI, Report Title, Report Date, Branch Name, and Prepared By / Principal signature lines.
+- Print in **A4 Portrait** (PDF Style Trade Pages) or **A4 Landscape** (Wide 18-Column Summary).
+- Export the active report view to `.xlsx` or export all 3 sheets together as a formatted multi-sheet Excel workbook.
 
 ---
 
@@ -40,20 +54,22 @@ The latest compiled Android `.apk` is automatically built by GitHub Actions on e
 
 ```bash
 # Install dependencies
-npm install
+npm install --legacy-peer-deps
 
 # Start local development server on port 3000
 npm run dev
 
-# Build production web bundle
+# Build production bundle into ./dist
 npm run build
 ```
 
 ---
 
-## Repository Structure
+## Deploying to GitHub Pages
 
-- `/index.html` — Complete Single-File HTML5 + CSS3 + Vanilla JavaScript application.
-- `/capacitor.config.json` — Capacitor Android packaging configuration (`gov.iti.hansi.placementcompiler`).
-- `/.github/workflows/build-and-release.yml` — Automated GitHub Actions CI/CD pipeline that builds the web app, syncs Capacitor Android, compiles the APK with Gradle (`./gradlew assembleDebug`), and publishes it to GitHub Releases.
-- `/.gitignore` — Excludes `node_modules/`, `dist/`, `build/`, `.gradle/`, local Android build outputs, and `.env` secrets while preserving Gradle wrapper files.
+This project is pre-configured for automated GitHub Pages deployment via `.github/workflows/deploy.yml` and `base: './'` in `vite.config.ts`:
+
+1. Push this repository to GitHub (`main` or `master` branch).
+2. In your GitHub repository, navigate to **Settings** -> **Pages**.
+3. Under **Build and deployment** -> **Source**, select **GitHub Actions**.
+4. The **`Deploy Vite App to GitHub Pages`** workflow will run automatically and publish your live site URL.
