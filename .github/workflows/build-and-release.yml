@@ -1,0 +1,81 @@
+name: Build Android APK & Publish GitHub Release
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Compile Android APK & Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: 3. Set up Java JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Install Dependencies & Capacitor Android Platform
+        run: |
+          npm install
+          if ! npm list @capacitor/android >/dev/null 2>&1; then
+            npm install --no-save @capacitor/core@^6.2.0 @capacitor/cli@^6.2.0 @capacitor/android@^6.2.0
+          fi
+
+      - name: 5. Build Web Application (Vite)
+        run: npm run build
+
+      - name: 6. Initialize / Sync Capacitor Android Project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: 7. Set up Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: 8. Grant Execute Permission & Build Android APK
+        working-directory: ./android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 9. Prepare APK Artifact for Release
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk ./ITI-Placement-Compiler-v1.0.${{ github.run_number }}.apk
+
+      - name: 10. Create GitHub Release & Upload APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: "ITI Placement Branch Compiler v1.0.${{ github.run_number }}"
+          body: |
+            ### Automated Android APK Release (`v1.0.${{ github.run_number }}`)
+            - **Commit:** `${{ github.sha }}`
+            - **Branch:** `${{ github.ref_name }}`
+            - **Download:** Click **`ITI-Placement-Compiler-v1.0.${{ github.run_number }}.apk`** or **`app-debug.apk`** below under **Assets** to install on any Android device.
+          files: |
+            ITI-Placement-Compiler-v1.0.${{ github.run_number }}.apk
+            android/app/build/outputs/apk/debug/app-debug.apk
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

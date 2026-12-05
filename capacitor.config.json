@@ -1,0 +1,15 @@
+{
+  "appId": "gov.iti.hansi.placementcompiler",
+  "appName": "ITI Placement Compiler",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}

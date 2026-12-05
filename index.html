@@ -1,0 +1,3650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITI Placement Branch Compiler &amp; Report System</title>
+  <meta name="description" content="Single-file web application for Government ITI Placement Branches to compile multi-session ERP master Excel files and generate official PDF-style Trade-wise Student Sheets and 18-column Summary Reports." />
+  <meta property="og:title" content="ITI Placement Branch Compiler &amp; Report System" />
+  <meta property="og:description" content="Single-file web application for Government ITI Placement Branches to compile multi-session ERP master Excel files and generate official PDF-style Trade-wise Student Sheets and 18-column Summary Reports." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI/Display) & JetBrains Mono (Tabular Numerals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- SheetJS (xlsx 0.20.3) for Excel/CSV parsing and multi-sheet .xlsx export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-navy: #0f172a;
+      --bg-navy-accent: #1e3a8a;
+      --pdf-banner-navy: #1f4e79;
+      --pdf-header-blue: #2e75b6;
+      --pdf-row-alt: #edf2f8;
+      --pdf-border: #c5d3e8;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-crisp: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent-primary: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --semantic-green: #15803d;
+      --semantic-red: #b91c1c;
+      --semantic-red-bg: #fef2f2;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Bar Contract: 1-row, 3-zone header */
+    .top-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--bg-navy);
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-wordmark {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .top-nav-link {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .top-nav-link:hover,
+    .top-nav-link.active {
+      color: #ffffff;
+      border-bottom-color: #60a5fa;
+    }
+
+    .top-nav-cta {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+      padding: 0.45rem 0.95rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease;
+    }
+
+    .top-nav-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Main Workspace Container */
+    .workspace-container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Status / Toast Notification Bar */
+    .status-toast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    .status-toast.hidden {
+      display: none;
+    }
+
+    .status-toast-close {
+      background: none;
+      border: none;
+      color: #1e3a8a;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 0.25rem;
+      line-height: 1;
+    }
+
+    /* Section Panels */
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .panel-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* File Upload & Session Compiler Bar */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 6px;
+      background-color: var(--bg-canvas);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+      min-height: 128px;
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-soft);
+    }
+
+    .dropzone-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .dropzone-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-crisp);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background-color: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background-color: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+
+    .btn-danger-outline {
+      color: var(--semantic-red);
+      border-color: #fecaca;
+      background-color: #fff;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--semantic-red-bg);
+      border-color: #f87171;
+      color: #991b1b;
+    }
+
+    .btn-sm {
+      padding: 0.28rem 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    /* Uploaded Files List Table */
+    .files-table-wrap {
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      overflow-x: auto;
+      background-color: var(--bg-surface);
+    }
+
+    .files-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .files-table th {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border-crisp);
+      white-space: nowrap;
+    }
+
+    .files-table td {
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .files-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .inline-year-input {
+      width: 96px;
+      padding: 0.22rem 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      border: 1px solid var(--border-crisp);
+      border-radius: 4px;
+      color: var(--text-primary);
+      background-color: #ffffff;
+    }
+
+    .inline-year-input:focus {
+      outline: 2px solid var(--accent-primary);
+      border-color: transparent;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: 1px solid var(--border-crisp);
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    @media (max-width: 1200px) {
+      .kpi-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-cell {
+      padding: 0.85rem 1rem;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .kpi-pct {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr)) 1.5fr auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    @media (max-width: 1280px) {
+      .filter-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .form-select,
+    .form-input {
+      width: 100%;
+      padding: 0.42rem 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-crisp);
+      border-radius: 6px;
+      height: 34px;
+    }
+
+    .form-select:focus,
+    .form-input:focus {
+      outline: 2px solid var(--accent-primary);
+      border-color: transparent;
+    }
+
+    /* Header Settings Collapsible Panel */
+    .header-settings-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .header-settings-panel.hidden {
+      display: none;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 1024px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toggles-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-crisp);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Report Controls & Toolbar */
+    .report-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 1rem;
+    }
+
+    .segmented-tabs {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      padding: 0.22rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-crisp);
+      flex-wrap: wrap;
+    }
+
+    .seg-tab {
+      background: none;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .seg-tab.active {
+      background-color: var(--pdf-banner-navy);
+      color: #ffffff;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--bg-subtle);
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .preset-label {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 0.25rem;
+      white-space: nowrap;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-crisp);
+      border-radius: 4px;
+      padding: 0.22rem 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* 100% Flexible Column Selector Dropdown */
+    .col-dropdown-wrapper {
+      position: relative;
+    }
+
+    .col-dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 370px;
+      max-height: 490px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: 0 12px 28px -5px rgba(15, 23, 42, 0.22);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .col-dropdown-menu.hidden {
+      display: none;
+    }
+
+    .col-dropdown-top {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .col-dropdown-quick-btns {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .col-dropdown-list {
+      padding: 0.5rem 0.75rem;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .col-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--pdf-banner-navy);
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border-crisp);
+      margin-bottom: 0.35rem;
+    }
+
+    .col-check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.24rem 0.3rem;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .col-check-item:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    /* Official Top Header Block */
+    .official-report-header {
+      border: 1.5px solid #1e293b;
+      border-radius: 6px;
+      padding: 0.95rem 1.25rem;
+      margin-bottom: 1rem;
+      background-color: #ffffff;
+    }
+
+    .official-dept-name {
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      margin-bottom: 0.15rem;
+    }
+
+    .official-iti-name {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .official-report-title {
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--bg-navy-accent);
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-crisp);
+    }
+
+    .official-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .official-meta-item strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       EXACT PDF STYLE TRADE-WISE STUDENT REPORT BLOCKS (script_cf0fcbbe.pdf)
+       ===================================================================== */
+    .pdf-sheets-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .pdf-trade-sheet {
+      background-color: #ffffff;
+      border: 1px solid var(--pdf-border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      overflow-x: auto;
+    }
+
+    .pdf-trade-banner {
+      background-color: var(--pdf-banner-navy);
+      color: #ffffff;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid #163a5c;
+      text-transform: uppercase;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background-color: #ffffff;
+    }
+
+    .pdf-table thead th {
+      background-color: var(--pdf-header-blue);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #4886c2;
+      line-height: 1.25;
+      vertical-align: middle;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pdf-table tbody td {
+      padding: 0.42rem 0.65rem;
+      border: 1px solid var(--pdf-border);
+      color: #1e293b;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+
+    .pdf-table tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+
+    .pdf-table tbody tr:nth-child(even) {
+      background-color: var(--pdf-row-alt);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pdf-table td.pdf-col-sno {
+      text-align: center;
+      width: 54px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-table td.pdf-col-name {
+      text-align: left;
+      min-width: 155px;
+    }
+
+    .pdf-table td.pdf-col-status {
+      text-align: center;
+      width: 140px;
+    }
+
+    .pdf-table td.pdf-col-income {
+      text-align: left;
+      width: 115px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-table td.pdf-col-estab {
+      text-align: left;
+      min-width: 170px;
+    }
+
+    .pdf-table td.pdf-col-addr {
+      text-align: left;
+      min-width: 185px;
+    }
+
+    .pdf-page-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: #334155;
+      padding: 0.55rem 0 0.35rem;
+      background-color: #ffffff;
+    }
+
+    /* Standard Data Table Wrapper (Used for 18-Column Summary & Combined Table) */
+    .table-scroll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 70vh;
+      overflow-y: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .report-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--pdf-banner-navy);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid #334155;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 120ms ease;
+    }
+
+    .report-table thead th:hover {
+      background-color: var(--pdf-header-blue);
+    }
+
+    .report-table thead th.num-col {
+      text-align: right;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 0.28rem;
+      font-size: 0.7rem;
+      color: #93c5fd;
+    }
+
+    .report-table tbody td {
+      padding: 0.48rem 0.65rem;
+      border: 1px solid var(--border-crisp);
+      color: var(--text-primary);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .report-table tbody tr:nth-child(even) {
+      background-color: var(--pdf-row-alt);
+    }
+
+    .report-table tbody tr:hover {
+      background-color: #dbeafe;
+    }
+
+    .report-table td.num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .report-table td.wrap-col {
+      white-space: normal;
+      min-width: 170px;
+      max-width: 300px;
+    }
+
+    .report-table tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 9;
+      background-color: #e2e8f0;
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid #0f172a;
+      white-space: nowrap;
+    }
+
+    .report-table tfoot td.num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Official Print Signature Footer */
+    .official-signature-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 2.25rem;
+      padding: 1.25rem 2rem 0.5rem;
+      border-top: 1px dashed var(--border-crisp);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .official-signature-footer.hidden {
+      display: none;
+    }
+
+    .sig-box {
+      text-align: center;
+      min-width: 220px;
+    }
+
+    .sig-line {
+      border-top: 1px solid #0f172a;
+      padding-top: 0.35rem;
+      margin-top: 2rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .empty-state p {
+      font-size: 0.84rem;
+      max-width: 520px;
+      margin: 0 auto 1rem;
+    }
+
+    /* =====================================================================
+       PRINT MEDIA STYLES (MATCHES ATTACHED PDF FORMAT)
+       ===================================================================== */
+    @media print {
+      @page {
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 9.5pt;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      .top-navbar,
+      .status-toast,
+      .upload-panel,
+      .kpi-strip,
+      .filter-panel,
+      .header-settings-panel,
+      .report-toolbar {
+        display: none !important;
+      }
+
+      .workspace-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .panel {
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+
+      .hide-on-print {
+        display: none !important;
+      }
+
+      /* PDF Style Per-Trade Sheets Print Rules */
+      .pdf-sheets-container {
+        gap: 0 !important;
+      }
+
+      .pdf-trade-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        margin-bottom: 14pt;
+      }
+
+      .pdf-trade-sheet.page-break-sheet {
+        page-break-after: always !important;
+        break-after: page !important;
+        margin-bottom: 0 !important;
+      }
+
+      .pdf-trade-sheet.page-break-sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .pdf-trade-banner {
+        background-color: #1f4e79 !important;
+        color: #ffffff !important;
+        font-size: 11.5pt !important;
+        padding: 6pt 8pt !important;
+        border: 1px solid #1f4e79 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .pdf-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8.5pt !important;
+      }
+
+      .pdf-table thead {
+        display: table-header-group !important;
+      }
+
+      .pdf-table thead th {
+        background-color: #2e75b6 !important;
+        color: #ffffff !important;
+        border: 1px solid #4886c2 !important;
+        padding: 4.5pt 5pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .pdf-table tbody tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .pdf-table tbody td {
+        border: 1px solid #c5d3e8 !important;
+        padding: 3.5pt 5pt !important;
+        color: #000000 !important;
+      }
+
+      .pdf-table tbody tr:nth-child(even) td {
+        background-color: #edf2f8 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Standard 18-Column Summary & Combined Table Print Rules */
+      .official-report-header {
+        border: 1.5px solid #000000 !important;
+        border-radius: 0 !important;
+        padding: 6pt 10pt !important;
+        margin-bottom: 8pt !important;
+        page-break-inside: avoid;
+      }
+
+      .table-scroll-wrapper {
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+      }
+
+      .report-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8pt !important;
+      }
+
+      .report-table thead {
+        display: table-header-group !important;
+      }
+
+      .report-table tfoot {
+        display: table-footer-group !important;
+      }
+
+      .report-table thead th {
+        position: static !important;
+        background-color: #1f4e79 !important;
+        color: #ffffff !important;
+        border: 1px solid #163a5c !important;
+        padding: 4pt 4pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .report-table tbody td,
+      .report-table tfoot td {
+        position: static !important;
+        border: 1px solid #94a3b8 !important;
+        padding: 3.5pt 4pt !important;
+        color: #000000 !important;
+        white-space: normal !important;
+      }
+
+      .report-table tfoot td {
+        background-color: #e2e8f0 !important;
+        font-weight: 700 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .sort-indicator {
+        display: none !important;
+      }
+
+      .official-signature-footer {
+        border-top: none !important;
+        margin-top: 18pt !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+  <!-- Dynamic Print Page Orientation Style -->
+  <style id="dynamicPrintOrientationStyle">
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar Contract: Zone 1 (Brand) | Zone 2 (4-5 Nav Links) | Zone 3 (1 Primary CTA) -->
+  <header class="top-navbar no-print">
+    <a href="#top" class="brand-wordmark">ITI Placement Compiler</a>
+
+    <nav class="top-nav-links" aria-label="Primary Navigation">
+      <button type="button" class="top-nav-link active" id="navPdfReportBtn" onclick="switchReportTab('pdf_student')">PDF Style Report (Trade Pages)</button>
+      <button type="button" class="top-nav-link" id="navTradeReportBtn" onclick="switchReportTab('trade')">Trade-wise Summary (18 Cols)</button>
+      <button type="button" class="top-nav-link" id="navStudentReportBtn" onclick="switchReportTab('student')">Combined Student List</button>
+      <button type="button" class="top-nav-link" id="navHeaderSettingsBtn" onclick="toggleHeaderSettings()">Header &amp; Print Settings</button>
+      <button type="button" class="top-nav-link" onclick="downloadStandaloneHtml()">Save App (.html)</button>
+    </nav>
+
+    <button type="button" class="top-nav-cta" onclick="triggerPrintReport()">Print / Save PDF</button>
+  </header>
+
+  <main class="workspace-container" id="top">
+    <!-- Status Toast Notification -->
+    <div id="statusToast" class="status-toast hidden no-print" role="status">
+      <span id="statusToastText"></span>
+      <button type="button" class="status-toast-close" onclick="hideToast()" aria-label="Dismiss message">&times;</button>
+    </div>
+
+    <!-- 1. Multi-Session Excel / CSV Master Compiler Panel -->
+    <section class="panel upload-panel no-print" aria-label="Master Data File Compiler">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h1 class="panel-title">01. Skill Development &amp; ITI Placement Excel / CSV Compiler</h1>
+          <span class="panel-meta">Supports 13-Column Haryana Dept. Portal CSV/Excel &amp; 43-Column ERP Dump · Auto Admission Year from Academic Session · Ignores FAIL/DROPOUT</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('fileInput').click()">+ Upload Excel / CSV File(s)</button>
+          <button type="button" class="btn btn-sm" onclick="loadSampleDataset('haryana_dept')">Load Haryana Dept. CSV (378 Students)</button>
+          <button type="button" class="btn btn-sm" onclick="loadSampleDataset('erp_book1')">+ Add Book1 ERP CSV</button>
+          <button type="button" class="btn btn-sm btn-danger-outline" onclick="clearAllFiles()">Reset / Clear All</button>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <!-- Drag and Drop / File Picker -->
+        <div
+          id="dropzone"
+          class="dropzone"
+          onclick="document.getElementById('fileInput').click()"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event)"
+        >
+          <input
+            type="file"
+            id="fileInput"
+            multiple
+            accept=".xlsx,.xls,.csv"
+            style="display: none;"
+            onchange="handleFileSelect(event)"
+          />
+          <div class="dropzone-title">Drop 1 or Multiple Dept. / ERP Excel or CSV Files Here</div>
+          <div class="dropzone-sub">Supports Haryana Dept. Portal (13 Cols) &amp; ERP Dump (43 Cols) across multiple sessions</div>
+          <span class="btn btn-primary btn-sm">Browse Excel / CSV Files</span>
+        </div>
+
+        <!-- Uploaded Files List with Per-File Editable Single 4-Digit Admission Year -->
+        <div class="files-table-wrap">
+          <table class="files-table">
+            <thead>
+              <tr>
+                <th>Uploaded File Name</th>
+                <th>PASS Records Kept</th>
+                <th>Academic Session / Adm. Yr</th>
+                <th>Pass-out Year(s)</th>
+                <th>Admission Year Override (4-Digit)</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="uploadedFilesTbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Compact KPI Summary Strip -->
+    <section class="kpi-strip no-print" aria-label="Placement KPI Summary">
+      <div class="kpi-cell">
+        <span class="kpi-label">Total Pass-outs (PASS Only)</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value tabular-nums" id="kpiTotalPass">0</span>
+          <span class="kpi-pct tabular-nums">100%</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Total Engaged (All 6 Placed/Edu)</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value tabular-nums" id="kpiTotalEngaged" style="color: var(--semantic-green);">0</span>
+          <span class="kpi-pct tabular-nums" id="kpiTotalEngagedPct">0.00%</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Job + Apprentice (Worker + Appr.)</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value tabular-nums" id="kpiJobApprentice">0</span>
+          <span class="kpi-pct tabular-nums" id="kpiJobApprenticePct">0.00%</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Self Employed (With &amp; Without Loan)</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value tabular-nums" id="kpiSelfEmployed">0</span>
+          <span class="kpi-pct tabular-nums" id="kpiSelfEmployedPct">0.00%</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Higher Edu / Another ITI Course</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value tabular-nums" id="kpiHigherEdu">0</span>
+          <span class="kpi-pct tabular-nums" id="kpiHigherEduPct">0.00%</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Unemployed Trainees</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value tabular-nums" id="kpiUnemployed" style="color: var(--semantic-red);">0</span>
+          <span class="kpi-pct tabular-nums" id="kpiUnemployedPct">0.00%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Multi-Session Filters & Live Search -->
+    <section class="panel filter-panel no-print" aria-label="Report Filters and Search">
+      <div class="filter-bar">
+        <div class="form-field">
+          <label class="form-label" for="filterAdmissionYear">Admission Year / Session</label>
+          <select id="filterAdmissionYear" class="form-select" onchange="applyFiltersAndRender()">
+            <option value="ALL">All Admission Years</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="filterPassOutYear">Pass-out Year</label>
+          <select id="filterPassOutYear" class="form-select" onchange="applyFiltersAndRender()">
+            <option value="ALL">All Pass-out Years</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="filterTrade">Name Of Trade</label>
+          <select id="filterTrade" class="form-select" onchange="applyFiltersAndRender()">
+            <option value="ALL">All Trades</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="filterStatus">Career Status</label>
+          <select id="filterStatus" class="form-select" onchange="applyFiltersAndRender()">
+            <option value="ALL">All Statuses (7 Categories)</option>
+            <option value="ENGAGED_ONLY">All Engaged (Excl. Unemployed)</option>
+            <option value="JOB_APPRENTICE_ONLY">Job + Apprentice Only</option>
+            <option value="SELF_EMPLOYED_ONLY">Self Employed (Both) Only</option>
+            <option value="Apprentice">Apprentice</option>
+            <option value="Worker">Worker</option>
+            <option value="Self Employed (With loan)">Self Employed (With loan)</option>
+            <option value="Self Employed (Without Loan)">Self Employed (Without Loan)</option>
+            <option value="Higher Education">Higher Education</option>
+            <option value="Another Course in ITI">Another Course in ITI</option>
+            <option value="Unemployed">Unemployed</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="filterLocation">Establishment Address / District</label>
+          <select id="filterLocation" class="form-select" onchange="applyFiltersAndRender()">
+            <option value="ALL">All Locations</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="searchInput">Live Search (Student, Trade, Establishment, Contact, Email, Session)</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="form-input"
+            placeholder="Search Student, Trade, Establishment, Phone, Email..."
+            oninput="applyFiltersAndRender()"
+          />
+        </div>
+
+        <div class="form-field">
+          <button type="button" class="btn" style="height: 34px;" onclick="resetFilters()">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Expandable Official Header & Print Layout Settings Panel -->
+    <section id="headerSettingsPanel" class="header-settings-panel hidden no-print" aria-label="Official Header Settings">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <h2 class="panel-title">Official Top Header, PDF Print Layout &amp; Signature Settings</h2>
+        <button type="button" class="btn btn-sm" onclick="toggleHeaderSettings()">Close Settings</button>
+      </div>
+
+      <div class="settings-grid">
+        <div class="form-field">
+          <label class="form-label" for="hdrDeptInput">Department Name</label>
+          <input
+            type="text"
+            id="hdrDeptInput"
+            class="form-input"
+            value="SKILL DEVELOPMENT & INDUSTRIAL TRAINING DEPARTMENT, HARYANA"
+            oninput="renderOfficialHeader()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrItiInput">Name of ITI (Auto-filled from Name Of ITI)</label>
+          <input
+            type="text"
+            id="hdrItiInput"
+            class="form-input"
+            value="GOVT. ITI HANSI"
+            oninput="userEditedItiName = true; renderOfficialHeader()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrTitleInput">Report Title</label>
+          <input
+            type="text"
+            id="hdrTitleInput"
+            class="form-input"
+            value="TRADE-WISE STUDENT PLACEMENT REPORT"
+            oninput="userEditedReportTitle = true; renderOfficialHeader()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrAdmYearOverride">Admission Year Override (Single 4-Digit Year, leave blank for Auto)</label>
+          <input
+            type="text"
+            id="hdrAdmYearOverride"
+            class="form-input"
+            placeholder="Auto (from Academic Session / Trade)"
+            oninput="applyFiltersAndRender()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrPassYearOverride">Pass-out Year Override (Leave blank for Auto)</label>
+          <input
+            type="text"
+            id="hdrPassYearOverride"
+            class="form-input"
+            placeholder="Auto (from Passout Year)"
+            oninput="applyFiltersAndRender()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrDateInput">Report Date</label>
+          <input
+            type="date"
+            id="hdrDateInput"
+            class="form-input"
+            onchange="renderOfficialHeader()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrBranchInput">Branch Name</label>
+          <input
+            type="text"
+            id="hdrBranchInput"
+            class="form-input"
+            value="Placement Branch"
+            oninput="renderOfficialHeader()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrSigLeftInput">Left Signature Line Label</label>
+          <input
+            type="text"
+            id="hdrSigLeftInput"
+            class="form-input"
+            value="Prepared By / Placement Officer"
+            oninput="renderOfficialHeader()"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="hdrSigRightInput">Right Signature Line Label</label>
+          <input
+            type="text"
+            id="hdrSigRightInput"
+            class="form-input"
+            value="Principal, Govt. ITI Hansi"
+            oninput="renderOfficialHeader()"
+          />
+        </div>
+      </div>
+
+      <div class="toggles-row">
+        <strong>PDF &amp; Print Layout Options:</strong>
+        <label class="checkbox-label">
+          <input type="checkbox" id="togOnePagePerTrade" checked onchange="renderMainTable()" />
+          1 Page Per Trade on Print (Exact PDF Style)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="togShowPage1Of1" checked onchange="renderMainTable()" />
+          Show "1 of 1" Footer Below Each Trade Sheet
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="togShowTopHeaderInPdfMode" onchange="renderOfficialHeader()" />
+          Include Department Top Header Block Above PDF Sheets
+        </label>
+        <label class="checkbox-label"><input type="checkbox" id="togSigFooter" onchange="renderOfficialHeader()" /> Signature Footer at Bottom</label>
+      </div>
+
+      <div class="toggles-row">
+        <strong>Top Header Block Fields:</strong>
+        <label class="checkbox-label"><input type="checkbox" id="togDept" checked onchange="renderOfficialHeader()" /> Department Name</label>
+        <label class="checkbox-label"><input type="checkbox" id="togIti" checked onchange="renderOfficialHeader()" /> Name of ITI</label>
+        <label class="checkbox-label"><input type="checkbox" id="togTitle" checked onchange="renderOfficialHeader()" /> Report Title</label>
+        <label class="checkbox-label"><input type="checkbox" id="togAdmYear" checked onchange="renderOfficialHeader()" /> Admission Year</label>
+        <label class="checkbox-label"><input type="checkbox" id="togPassYear" checked onchange="renderOfficialHeader()" /> Pass-out Year</label>
+        <label class="checkbox-label"><input type="checkbox" id="togDate" checked onchange="renderOfficialHeader()" /> Report Date</label>
+        <label class="checkbox-label"><input type="checkbox" id="togBranch" checked onchange="renderOfficialHeader()" /> Branch</label>
+        <label class="checkbox-label"><input type="checkbox" id="togFilters" checked onchange="renderOfficialHeader()" /> Applied Filters</label>
+        <label class="checkbox-label"><input type="checkbox" id="togTotalShown" checked onchange="renderOfficialHeader()" /> Total Pass-outs Shown</label>
+      </div>
+    </section>
+
+    <!-- 5. Main Report Workspace -->
+    <section class="panel" aria-label="Official Placement Report">
+      <!-- Report Switcher & Action Toolbar -->
+      <div class="report-toolbar no-print">
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <div class="segmented-tabs" role="tablist">
+            <button
+              type="button"
+              id="tabPdfStudentBtn"
+              class="seg-tab active"
+              role="tab"
+              aria-selected="true"
+              onclick="switchReportTab('pdf_student')"
+            >
+              1. PDF Style Report (Trade-wise Pages)
+            </button>
+            <button
+              type="button"
+              id="tabTradeBtn"
+              class="seg-tab"
+              role="tab"
+              aria-selected="false"
+              onclick="switchReportTab('trade')"
+            >
+              2. Trade-wise Summary (18 Columns)
+            </button>
+            <button
+              type="button"
+              id="tabStudentBtn"
+              class="seg-tab"
+              role="tab"
+              aria-selected="false"
+              onclick="switchReportTab('student')"
+            >
+              3. Combined Student Table
+            </button>
+          </div>
+
+          <!-- Quick Column Presets for Student / PDF Style Report -->
+          <div id="studentPresetsGroup" class="preset-group">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-btn active" id="presetStudentPdf6" onclick="applyStudentPreset('pdf6')">Exact PDF Format (6 Cols)</button>
+            <button type="button" class="preset-btn" id="presetStudentContact9" onclick="applyStudentPreset('contact9')">+ Trainee &amp; Estab. Contact (9 Cols)</button>
+            <button type="button" class="preset-btn" id="presetStudentPortal13" onclick="applyStudentPreset('portal13')">All 13 Dept. Portal Columns</button>
+            <button type="button" class="preset-btn" id="presetStudentCalling" onclick="applyStudentPreset('calling')">Unemployed Calling Sheet</button>
+          </div>
+
+          <!-- Quick Column Presets for Trade-wise Summary -->
+          <div id="tradePresetsGroup" class="preset-group" style="display: none;">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-btn active" id="presetTradeOfficial" onclick="applyTradePreset('official18')">All 18 Official</button>
+            <button type="button" class="preset-btn" id="presetTradeCounts" onclick="applyTradePreset('counts')">Counts Only</button>
+            <button type="button" class="preset-btn" id="presetTradePcts" onclick="applyTradePreset('percentages')">Percentages Only</button>
+            <button type="button" class="preset-btn" id="presetTradeExec" onclick="applyTradePreset('executive')">+ Engaged &amp; Salary</button>
+          </div>
+        </div>
+
+        <!-- Column Selector (All 43+ ERP Columns) & Export / Print Buttons -->
+        <div class="toolbar-actions">
+          <!-- 100% Flexible Column Selector Dropdown -->
+          <div class="col-dropdown-wrapper" id="colDropdownWrapper">
+            <button type="button" class="btn btn-primary" id="colDropdownBtn" onclick="toggleColumnDropdown(event)">
+              + Add / Select Columns &#10003; (<span id="colCountBadge">6/47</span>) &#9662;
+            </button>
+
+            <div id="colDropdownMenu" class="col-dropdown-menu hidden" onclick="event.stopPropagation()">
+              <div class="col-dropdown-top">
+                <input
+                  type="search"
+                  id="colSearchInput"
+                  class="form-input"
+                  placeholder="Search all 43+ data columns..."
+                  oninput="renderColumnDropdownList()"
+                />
+                <div class="col-dropdown-quick-btns">
+                  <button type="button" class="btn btn-sm" style="flex: 1;" onclick="selectAllColumns()">Select All</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1;" onclick="resetDefaultColumns()">Reset PDF Default</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1;" onclick="clearAllColumns()">Clear All</button>
+                </div>
+              </div>
+              <div id="colDropdownList" class="col-dropdown-list">
+                <!-- Populated dynamically with all 43 ERP columns + computed columns -->
+              </div>
+            </div>
+          </div>
+
+          <select
+            id="printOrientationSelect"
+            class="form-select"
+            style="width: auto; font-weight: 600;"
+            onchange="updatePrintOrientation(this.value)"
+            title="Select Print Page Orientation"
+          >
+            <option value="portrait">Print: A4 Portrait (PDF Style)</option>
+            <option value="landscape">Print: A4 Landscape (Wide Tables)</option>
+          </select>
+
+          <button type="button" class="btn btn-primary" onclick="triggerPrintReport()">
+            Print / Save as PDF
+          </button>
+          <button type="button" class="btn btn-success" onclick="exportCurrentViewExcel()">
+            Export Current View (.xlsx)
+          </button>
+          <button type="button" class="btn" onclick="exportCombinedWorkbookExcel()">
+            Export All Sheets (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- OFFICIAL TOP HEADER BLOCK (Shown in Trade Summary & Combined Table, or optionally in PDF Mode) -->
+      <div class="official-report-header" id="officialHeaderBlock">
+        <div class="official-dept-name" id="dispDeptName">SKILL DEVELOPMENT &amp; INDUSTRIAL TRAINING DEPARTMENT, HARYANA</div>
+        <div class="official-iti-name" id="dispItiName">GOVT. ITI HANSI</div>
+        <div class="official-report-title" id="dispReportTitle">TRADE-WISE STUDENT PLACEMENT REPORT</div>
+
+        <div class="official-meta-row">
+          <span class="official-meta-item" id="dispMetaAdmYear"><strong>Admission Year:</strong> <span class="tabular-nums" id="valAdmYear">-</span></span>
+          <span class="official-meta-item" id="dispMetaPassYear"><strong>Pass-out Year:</strong> <span class="tabular-nums" id="valPassYear">-</span></span>
+          <span class="official-meta-item" id="dispMetaDate"><strong>Report Date:</strong> <span class="tabular-nums" id="valReportDate">-</span></span>
+          <span class="official-meta-item" id="dispMetaBranch"><strong>Branch:</strong> <span id="valBranch">Placement Branch</span></span>
+          <span class="official-meta-item" id="dispMetaFilters"><strong>Applied Filters:</strong> <span id="valFilters">All Records</span></span>
+          <span class="official-meta-item" id="dispMetaTotalShown"><strong>Total Pass-outs Shown:</strong> <span class="tabular-nums" id="valTotalShown">0</span></span>
+        </div>
+      </div>
+
+      <!-- VIEW 1: EXACT PDF STYLE TRADE-WISE STUDENT REPORT (script_cf0fcbbe.pdf) -->
+      <div id="pdfStyleReportContainer" class="pdf-sheets-container">
+        <!-- Populated dynamically: 1 styled blue-header table block per (Trade Name | ADMISSION YR | PASS YR) -->
+      </div>
+
+      <!-- VIEW 2 & 3: Standard Data Table Container (18-Column Summary & Combined Table) -->
+      <div class="table-scroll-wrapper" id="tableWrapper" style="display: none;">
+        <table class="report-table" id="mainReportTable">
+          <thead id="reportThead"></thead>
+          <tbody id="reportTbody"></tbody>
+          <tfoot id="reportTfoot"></tfoot>
+        </table>
+      </div>
+
+      <!-- Empty State when 0 PASS records are loaded -->
+      <div id="emptyStateBlock" class="empty-state" style="display: none;">
+        <h3>No PASS Records Loaded or Matching Filter</h3>
+        <p>Upload one or more ERP Master Excel/CSV files above, or click "Reload Attached Sample Data" to inspect the Government ITI Hansi placement dataset.</p>
+        <div style="display: flex; justify-content: center; gap: 0.75rem;">
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Upload Excel / CSV Files</button>
+          <button type="button" class="btn" onclick="loadSampleDataset()">Load Sample Dataset</button>
+        </div>
+      </div>
+
+      <!-- Official Print / Report Signature Footer -->
+      <div class="official-signature-footer hidden" id="officialSignatureFooter">
+        <div class="sig-box">
+          <div class="sig-line" id="dispSigLeft">Prepared By / Placement Officer</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line" id="dispSigRight">Principal, Govt. ITI Hansi</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Embedded Fallback Sample CSV (Exact attached Book1_551534f5.csv data) -->
+  <script id="embeddedSampleCsv" type="text/plain">College Name,Enrollment No,ITI Passing year,Training From,Training To,Student Name,Trade Name,Registration No,Student Status,Position Offered,salary_offered,self_employment_proof,reason_non_available_doc,bank_proof_status,reason_non_bank_loan_doc,country,State,District,another_institute_name,contact_registration_number,self_employed_date,self_employment_description,funding_scheme_detail,buisness_location,event_mode,establishment_type,establishment_othertype_mention,company_name,company_address,company_number,company_email,designation,admission_number,venue,hrex_registration_date,higher_education_type,trade_higher_education,iti_other_specify,other_trade_mention,institute_location,other_event_box,student_skill_participation_state_above,candidate_contact_number
+GOVT. ITI HANSI,HSGHNS25/SH/N720,2026,,,ANJU,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25213021292350,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,839695509
+GOVT. ITI HANSI,HSGHNS25/WX/N012,2026,,,VINOD,WELDER DUAL MODE,ICA25232305615946,PASS,Worker,18000,no,N/A,,,INDIA,MADHYA PRADESH,INDORE,,,2026-09-03,,,,other_event,,,GSF Pvt. Ltd.,Indore ,https://docs.google.com/document/d/1SLizE6IvYpDnIfxTG_NCFHsY3PLpEP3vntGlqyzZD8c/edit?usp=drive_linkN/A,Loan Recovery Agent,,,,,,,,,,,,7015053249
+GOVT. ITI HANSI,HSGHNS25/WP/N025,2026,,,SAMEER KUMAR,WELDER (PIPE),ICA25253025258354,PASS,Higher Education,,no,N/A,,,,,,,,2026-08-17,,,,,,,,,,,,,,diploma_under_graduate,Computer,,,,HARTON Hansi,,,7015556446
+GOVT. ITI HANSI,HSGHNS25/MD/N842,2026,,,RISHI,MECHANIC DIESEL,ICA25211021259494,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7015657671
+GOVT. ITI HANSI,HSGHNS25/CO/N848,2026,,,KANTA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA25243024103563,PASS,Higher Education,,no,STUDENT NOT PROVIDE ,,,,,,,,2026-08-07,,,,,,,,,,,,,,diploma_post_graduate,GRADUATION,,,,HISAR,,,7015710620
+GOVT. ITI HANSI,HSGHNS25/CS/N147,2026,,,POOJA RANI,SEWING TECHNOLOGY,ICA25211021240419,PASS,Self Employed(without bank loan),6000,no,N/A,,,INDIA,HARYANA,HISAR,,,2026-08-12,stitching,N/A,,,,,,,,,,,,,,,,,,,,7015861836
+GOVT. ITI HANSI,HSGHNS25/MD/N014,2026,,,ROHTASH,MECHANIC DIESEL,ICA25231023147957,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7015889924
+GOVT. ITI HANSI,HSGHNS25/SH/N030,2026,,,SONKI,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25213021309839,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7027400399
+GOVT. ITI HANSI,HSGHNS25/SH/N003,2026,,,AMRITA,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25253025109592,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7027519976
+GOVT. ITI HANSI,HSGHNS25/CO/N010,2026,,,NEHA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA251530171264462,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7027641098
+GOVT. ITI HANSI,HSGHNS25/MD/N862,2026,,,IKRAM,MECHANIC DIESEL,ICO25250001250547297,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7055915624
+GOVT. ITI HANSI,HSGHNS25/CO/N850,2026,,,ANKUSH,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA25211021147512,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7056156291
+GOVT. ITI HANSI,HSGHNS25/PL/N006,2026,,,HARSHIT,PLUMBER,ICA25233023110788,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7056220170
+GOVT. ITI HANSI,HSGHNS25/CO/N002,2026,,,BHUMIKA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA25243024092195,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7082431405
+GOVT. ITI HANSI,HSGHNS25/SE/N850,2026,,,JAISHANT,STENOGRAPHER & SECRETARIAL ASSISTANT (ENGLISH),ICA25253025024390,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7082650133
+GOVT. ITI HANSI,HSGHNS25/WP/N006,2026,,,RAKESH,WELDER (PIPE),ICA25231023149624,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7206649034
+GOVT. ITI HANSI,HSGHNS25/MD/N847,2026,,,ROHIT,MECHANIC DIESEL,ICA25251025215372,PASS,Worker,11000,no,N/A,,,INDIA,HARYANA,HISAR,,,2026-08-25,,,,other_event,,,Paras Trucks ,Mayyar Toll Hisar,edphisar.parastrucks@gmail.com,Trainee,,,,,,,,,,,,7355805710
+GOVT. ITI HANSI,HSGHNS25/SH/N047,2026,,,NISHU,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25253025101550,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7404105748
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+College Name,Enrollment No,ITI Passing year,Training From,Training To,Student Name,Trade Name,Registration No,Student Status,Position Offered,salary_offered,self_employment_proof,reason_non_available_doc,bank_proof_status,reason_non_bank_loan_doc,country,State,District,another_institute_name,contact_registration_number,self_employed_date,self_employment_description,funding_scheme_detail,buisness_location,event_mode,establishment_type,establishment_othertype_mention,company_name,company_address,company_number,company_email,designation,admission_number,venue,hrex_registration_date,higher_education_type,trade_higher_education,iti_other_specify,other_trade_mention,institute_location,other_event_box,student_skill_participation_state_above,candidate_contact_number
+GOVT. ITI HANSI,HNS/HS/24/N/WE/139808,,,,NAMAN,WELDER (PIPE),HNS/HS/24/N/WE/139808,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/126099,,,,AJAY,WELDER (PIPE),HNS/HS/24/N/WE/126099,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/126329,,,,SORABH,WELDER (PIPE),HNS/HS/24/N/WE/126329,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/120938,,,,AMAN,WELDER (PIPE),HNS/HS/24/N/WE/120938,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/123646,,,,PARDEEP KUMA,WELDER (PIPE),HNS/HS/24/N/WE/123646,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/125996,,,,VISHANT,WELDER (PIPE),HNS/HS/24/N/WE/125996,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/150017,,,,AMRIT,WELDER (PIPE),HNS/HS/24/N/WE/150017,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/126519,,,,MUKUL,WELDER (PIPE),HNS/HS/24/N/WE/126519,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/149916,,,,DINESH,WELDER (PIPE),HNS/HS/24/N/WE/149916,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/118561,,,,AASU,WELDER (PIPE),HNS/HS/24/N/WE/118561,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/33554,2025,,,ANUJ KUMAR,WELDER (PIPE),HNS/HS/24/N/WE/33554,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9992048623
+GOVT. ITI HANSI,HNS/HS/24/N/WE/60691,2025,,,GORAV,WELDER (PIPE),HNS/HS/24/N/WE/60691,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9053072429
+GOVT. ITI HANSI,HNS/HS/24/N/WE/139762,2025,,,AMAN,WELDER (PIPE),HNS/HS/24/N/WE/139762,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9992458094
+GOVT. ITI HANSI,HNS/HS/24/N/WE/33629,2025,,,VIKAS,WELDER (PIPE),HNS/HS/24/N/WE/33629,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,8059170923
+GOVT. ITI HANSI,HNS/HS/24/N/WE/145606,2025,,,ARUN,WELDER (PIPE),HNS/HS/24/N/WE/145606,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,8168417976
+GOVT. ITI HANSI,HNS/HS/24/N/WE/148210,2025,,,PRINCE,WELDER (PIPE),HNS/HS/24/N/WE/148210,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7497891385
+GOVT. ITI HANSI,HNS/HS/24/N/WE/124191,2025,,,AADITYA,WELDER (PIPE),HNS/HS/24/N/WE/124191,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9992458094
+GOVT. ITI HANSI,HNS/HS/24/N/WE/125970,2025,,,SACHIN,WELDER (PIPE),HNS/HS/24/N/WE/125970,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,8053488108
+GOVT. ITI HANSI,HNS/HS/24/N/WE/149941,,,,ROHIT,WELDER (PIPE),HNS/HS/24/N/WE/149941,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,HNS/HS/24/N/WE/32748,2025,,,PAWAN,WELDER (PIPE),HNS/HS/24/N/WE/32748,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9991344218
+GOVT. ITI HANSI,HNS/HS/24/N/ST/8197,2025,2025-11-10,2025-11-19,MAMTA,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),HNS/HS/24/N/ST/8197,PASS,Apprentice,96000,,,,,INDIA,HARYANA,HISAR,,AP1025257958,2025-11-18,,,,Campus Placement,State Dept,,GITI Hansi,GITI Hansi,hansi.giti@hry.gov.in ,,,Hansi,,,,,,,,,,8930345308
+GOVT. ITI HANSI,HNS/HS/24/N/ST/87066,2025,2025-11-02,2025-11-06,NIRANJAN KUM,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),HNS/HS/24/N/ST/87066,PASS,Apprentice,96000,,,,,INDIA,HARYANA,HISAR,,A092538320,2025-11-05,,,,other_event,State Dept,,Home Guard Hisar,Home Guard Hisar,homeguardshisar@gmail.com,,,,,,,,,,,Self Interview,,6377895322
+GOVT. ITI HANSI,HNS/HS/24/N/ST/10148,2025,2025-10-20,2025-10-27,SONIA,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),HNS/HS/24/N/ST/10148,PASS,Apprentice,96000,,,,,INDIA,HARYANA,HISAR,,A092569976,2025-10-24,,,,Campus Placement,State Dept,,GITI(W) Hansi,GITI(W) Hansi,hansi.gitiw@gmail.com,,,Hansi,,,,,,,,,,9306227598
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+College Name,Enrollment No,ITI Passing year,Training From,Training To,Student Name,Trade Name,Registration No,Student Status,Position Offered,salary_offered,self_employment_proof,reason_non_available_doc,bank_proof_status,reason_non_bank_loan_doc,country,State,District,another_institute_name,contact_registration_number,self_employed_date,self_employment_description,funding_scheme_detail,buisness_location,event_mode,establishment_type,establishment_othertype_mention,company_name,company_address,company_number,company_email,designation,admission_number,venue,hrex_registration_date,higher_education_type,trade_higher_education,iti_other_specify,other_trade_mention,institute_location,other_event_box,student_skill_participation_state_above,candidate_contact_number
+GOVT. ITI HANSI,ICA23141406411195,,,,MEENU SHARMA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA23141406411195,FAIL,,0,yes,,yes,,,,,,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA23211021252486,,,,priyanka,SEWING TECHNOLOGY,ICA23211021252486,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA23192019701625,,,,RENU,SEWING TECHNOLOGY,ICA23192019701625,FAIL,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA23223022100849,,,,KIRAN,SEWING TECHNOLOGY,ICA23223022100849,FAIL,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA23203020196184,,,,RITU DEVI,SEWING TECHNOLOGY,ICA23203020196184,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA23203020196171,,,,SONU,SEWING TECHNOLOGY,ICA23203020196171,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA23223022096205,,,,DEEPIKA,SEWING TECHNOLOGY,ICA23223022096205,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA23211021252593,,,,KHUSHI,SEWING TECHNOLOGY,ICA23211021252593,FAIL,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA2399355408,,,,Asha rani,SEWING TECHNOLOGY,ICA2399355408,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
+GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,</script>
+
+  <script>
+    /*************************************************************************
+     * ITI PLACEMENT BRANCH COMPILER & OFFICIAL REPORTING ENGINE
+     * Supports:
+     * 1. Exact PDF-Style Trade-wise Student Sheets (1 Page Per Trade + Session)
+     * 2. 18-Column Official Trade-wise Placement Summary Report
+     * 3. Combined Student-wise Report with ALL 43+ ERP Columns in Dropdown
+     *************************************************************************/
+
+    // Standard 2-Year ITI Trades (Admission Year = Pass-out Year - 2, matching script_cf0fcbbe.pdf)
+    const TWO_YEAR_ITI_TRADES = [
+      'DRAUGHTSMAN (MECHANICAL)',
+      'DRAUGHTSMAN (CIVIL)',
+      'ELECTRICIAN',
+      'ELECTRICIAN DUAL MODE',
+      'FITTER',
+      'FITTER DUAL MODE',
+      'MACHINIST',
+      'MACHINIST (GRINDER)',
+      'MECHANIC (REFRIGERATION AND AIR-CONDITIONING)',
+      'REFRIGERATION AND AIR CONDITIONING TECHNICIAN',
+      'MECHANIC CONSUMER ELECTRONICS APPLIANCES',
+      'TECHNICIAN POWER ELECTRONIC SYSTEM',
+      'TECHNICIAN POWER ELECTRONICS SYSTEM',
+      'TURNER',
+      'TURNER DUAL MODE',
+      'ELECTRONICS MECHANIC',
+      'MECHANIC MOTOR VEHICLE',
+      'WIREMAN',
+      'INSTRUMENT MECHANIC',
+      'INFORMATION COMMUNICATION TECHNOLOGY SYSTEM MAINTENANCE',
+      'SURVEYOR',
+      'TOOL & DIE MAKER'
+    ];
+
+    // Report 1 & 3: Complete Student-wise Columns
+    // Group 1 & 2 cover ALL 13 Columns from "Skill Development and Industrial Training Department, Haryana" CSV/Excel
+    // Groups 3–6 cover ALL 43 Columns from the ERP Master Dump + Smart Computed Columns
+    const BASE_STUDENT_COLUMNS = [
+      // Group 1: PDF Official Default 6 Columns (Checked by Default to match script_cf0fcbbe.pdf 100%)
+      { id: 'sr_no', label: 'S. No.', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, pdfClass: 'pdf-col-sno' },
+      { id: 'student_name', label: 'Name Of Student', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, pdfClass: 'pdf-col-name' },
+      { id: 'pdf_career_status', label: 'Career Status', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, pdfClass: 'pdf-col-status' },
+      { id: 'monthly_income_plain', label: 'Monthly Income', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, pdfClass: 'pdf-col-income' },
+      { id: 'company_name', label: 'Name Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, wrap: true, pdfClass: 'pdf-col-estab' },
+      { id: 'company_address', label: 'Address Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, wrap: true, pdfClass: 'pdf-col-addr' },
+
+      // Group 2: Remaining 7 Columns from Haryana Department Portal File (13-Column Format)
+      { id: 'contact_no', label: 'Trainee Contact No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
+      { id: 'company_number', label: 'Contact No. Of Establishment', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
+      { id: 'company_email', label: 'EmaiL Id/Website of Establishment', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
+      { id: 'academic_session', label: 'Academic Session (e.g. 2022-2023)', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
+      { id: 'admission_year', label: 'Admission Year (4-Digit)', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
+      { id: 'pass_out_year', label: 'Passout Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
+      { id: 'trade_name', label: 'Name Of Trade', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
+      { id: 'college_name', label: 'Name Of ITI', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
+      { id: 'raw_sno', label: 'Original File S.No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
+
+      // Group 3: Additional Student & Session Columns (43-Column ERP Master Format)
+      { id: 'registration_no', label: 'Registration No', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
+      { id: 'enrollment_no', label: 'Enrollment No', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
+      { id: 'training_from', label: 'Training From', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
+      { id: 'training_to', label: 'Training To', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
+      { id: 'admission_number', label: 'Admission Number (admission_number)', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
+
+      // Group 4: Additional Job, Establishment & Event Details (ERP 43-Col)
+      { id: 'smart_detail', label: 'Company / Work / Institute (Smart Combined)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, wrap: true },
+      { id: 'salary_formatted', label: 'Salary (₹ with Indian Commas)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: true },
+      { id: 'designation', label: 'Designation (designation)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'establishment_type', label: 'Establishment Type (establishment_type)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'establishment_othertype_mention', label: 'Establishment Other Type', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'event_mode', label: 'Event Mode (event_mode)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'venue', label: 'Venue (venue)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'other_event_box', label: 'Other Event Box (other_event_box)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'contract_reg_no', label: 'Contract Reg. No. (contact_registration_number)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'district', label: 'District', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'state', label: 'State', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'country', label: 'Country (country)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+
+      // Group 5: Self Employment & Bank Loan Proof Columns (ERP 43-Col)
+      { id: 'self_employment_description', label: 'Self Employment Description', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'self_employed_date', label: 'Self Employed Date', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'buisness_location', label: 'Business Location', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'self_employment_proof', label: 'Self Employment Proof', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'reason_non_available_doc', label: 'Reason Non-Available Doc', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'bank_proof_status', label: 'Bank Proof Status', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'reason_non_bank_loan_doc', label: 'Reason Non-Bank Loan Doc', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'funding_scheme_detail', label: 'Funding Scheme Detail', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+
+      // Group 6: Higher Education, Another ITI & Extra ERP Columns
+      { id: 'higher_education_type', label: 'Higher Education Type', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'trade_higher_education', label: 'Trade Higher Education', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'another_institute_name', label: 'Another Institute Name', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'institute_location', label: 'Institute Location', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'iti_other_specify', label: 'ITI Other Specify', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'other_trade_mention', label: 'Other Trade Mention', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'hrex_registration_date', label: 'HREX Registration Date', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'student_skill_participation_state_above', label: 'Skill Participation State & Above', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'raw_position_offered', label: 'Raw Career / Position Status', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
+      { id: 'source_file', label: 'Source Excel/CSV File Name', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false }
+    ];
+
+    // Dynamic Student Columns (includes BASE_STUDENT_COLUMNS + any custom columns discovered in uploaded Excel files)
+    let STUDENT_COLUMNS = [...BASE_STUDENT_COLUMNS];
+
+    // Report 2: Trade-wise Summary Columns (18 Official Default Columns + 10 Optional Columns)
+    const TRADE_COLUMNS = [
+      { id: 'sr_no', label: 'Sr. no.', group: 'Official 18 Columns', defaultChecked: true, isNumeric: true },
+      { id: 'trade_name', label: 'Trade Name', group: 'Official 18 Columns', defaultChecked: true, isNumeric: false },
+      { id: 'apprentice', label: 'Apprentice', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'worker', label: 'Worker', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'self_with_loan', label: 'Self Employed (With loan)', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'self_without_loan', label: 'Self Employed (Without Loan)', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'higher_edu', label: 'Higher Education', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'another_iti', label: 'Another Course in ITI', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'unemployed', label: 'Unemployed', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'total', label: 'Total', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
+      { id: 'apprentice_pct', label: 'Apprentice%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'worker_pct', label: 'Worker%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'self_with_loan_pct', label: 'Self Employed (With loan)%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'self_without_loan_pct', label: 'Self Employed (Without Loan)%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'higher_edu_pct', label: 'Higher Education%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'another_iti_pct', label: 'Another Course in ITI%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'unemployed_pct', label: 'Unemployed%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'total_pct', label: 'Total%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
+      { id: 'total_engaged', label: 'Total Engaged', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'engaged_pct', label: 'Engaged%', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'job_apprentice', label: 'Job + Apprentice', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'job_apprentice_pct', label: 'Job + Apprentice%', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'avg_salary', label: 'Avg Salary (₹)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'min_salary', label: 'Min Salary (₹)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'max_salary', label: 'Max Salary (₹)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'salary_count', label: 'Salary Count', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
+      { id: 'pass_out_years', label: 'Pass-out Year(s)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: false },
+      { id: 'admission_years', label: 'Admission Year(s)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: false }
+    ];
+
+    // Application State
+    let uploadedFiles = [];
+    let activeTab = 'pdf_student'; // 'pdf_student' | 'trade' | 'student'
+    let selectedTradeCols = new Set(TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
+    let selectedStudentCols = new Set(STUDENT_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
+
+    let tradeSort = { colId: 'trade_name', dir: 'asc' };
+    let studentSort = { colId: 'sr_no', dir: 'asc' };
+
+    let userEditedItiName = false;
+    let userEditedReportTitle = false;
+
+    let currentFilteredStudents = [];
+    let currentTradeSummaryRows = [];
+    let currentTradeGrandTotal = null;
+
+    // Initialize Date & Load Attached Haryana Department CSV on Startup
+    window.addEventListener('DOMContentLoaded', () => {
+      const todayIso = new Date().toISOString().split('T')[0];
+      document.getElementById('hdrDateInput').value = todayIso;
+
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('colDropdownWrapper');
+        const menu = document.getElementById('colDropdownMenu');
+        if (wrapper && menu && !wrapper.contains(e.target)) {
+          menu.classList.add('hidden');
+        }
+      });
+
+      loadSampleDataset('haryana_dept');
+    });
+
+    function updatePrintOrientation(orientation) {
+      const styleEl = document.getElementById('dynamicPrintOrientationStyle');
+      if (orientation === 'landscape') {
+        styleEl.textContent = `@media print { @page { size: A4 landscape; margin: 8mm; } }`;
+      } else {
+        styleEl.textContent = `@media print { @page { size: A4 portrait; margin: 10mm; } }`;
+      }
+    }
+
+    function triggerPrintReport() {
+      const orientSel = document.getElementById('printOrientationSelect');
+      if (activeTab === 'trade' && orientSel.value === 'portrait' && selectedTradeCols.size > 10) {
+        updatePrintOrientation('landscape');
+        orientSel.value = 'landscape';
+      }
+      window.print();
+    }
+
+    /*************************************************************************
+     * DATA CLEANING, ACADEMIC SESSION ADMISSION YEAR & STATUS NORMALIZATION
+     *************************************************************************/
+    function cleanCellValue(rawVal) {
+      if (rawVal === null || rawVal === undefined) return '';
+      const str = String(rawVal).trim();
+      const lower = str.toLowerCase();
+      if (!str || lower === 'null' || lower === 'undefined' || lower === 'n/a' || lower === 'na' || str === '0000-00-00') {
+        return '';
+      }
+      return str;
+    }
+
+    function cleanPhoneNumber(rawVal) {
+      const str0 = cleanCellValue(rawVal);
+      if (!str0 || str0 === '0') return '';
+      let str = str0.replace(/\.0+$/, '');
+      if (/^\d+\.\d+e\+\d+$/i.test(str)) {
+        const num = Number(str);
+        if (!isNaN(num)) str = Math.round(num).toString();
+      }
+      const digitsOnly = str.replace(/\D/g, '');
+      if (digitsOnly.length === 12 && digitsOnly.startsWith('91')) {
+        return digitsOnly.slice(2);
+      }
+      if (digitsOnly.length === 11 && digitsOnly.startsWith('0')) {
+        return digitsOnly.slice(1);
+      }
+      if (digitsOnly.length >= 9 && digitsOnly.length <= 12) {
+        return digitsOnly;
+      }
+      return str;
+    }
+
+    function normalizePlacementStatus(rawPosition, bankProofStatus) {
+      const pos = cleanCellValue(rawPosition).toLowerCase();
+      if (!pos || pos.includes('unemployed')) {
+        return 'Unemployed';
+      }
+      if (pos.includes('apprentice')) {
+        return 'Apprentice';
+      }
+      if (pos.includes('worker')) {
+        return 'Worker';
+      }
+      if (pos.includes('self employed') || pos.includes('self-employed') || pos.includes('self_employed')) {
+        if (pos.includes('without')) {
+          return 'Self Employed (Without Loan)';
+        }
+        if (pos.includes('with')) {
+          return 'Self Employed (With loan)';
+        }
+        const bp = cleanCellValue(bankProofStatus).toLowerCase();
+        if (bp === 'yes' || bp === 'with loan') {
+          return 'Self Employed (With loan)';
+        }
+        return 'Self Employed (Without Loan)';
+      }
+      if (pos.includes('higher education')) {
+        return 'Higher Education';
+      }
+      if (pos.includes('another') && pos.includes('iti')) {
+        return 'Another Course in ITI';
+      }
+      return 'Unemployed';
+    }
+
+    // Exact Career Status string as printed in script_cf0fcbbe.pdf
+    function formatPdfCareerStatus(normalizedStatus) {
+      if (normalizedStatus === 'Another Course in ITI') {
+        return 'Another ITI Course';
+      }
+      return normalizedStatus;
+    }
+
+    function isTwoYearItiTrade(tradeName) {
+      const upper = String(tradeName || '').trim().toUpperCase();
+      if (!upper) return false;
+      return TWO_YEAR_ITI_TRADES.some(t => upper === t || upper.startsWith(t));
+    }
+
+    // Extract single 4-digit Admission Year:
+    // 1) Directly from Academic Session (e.g., "2022-2023" -> "2022") if present in the file
+    // 2) Otherwise from 1-Year / 2-Year trade duration and Enrollment / Registration / Pass-out Year
+    function detectSingleAdmissionYear(academicSession, tradeName, enrollmentNo, registrationNo, passOutYear) {
+      const sess = cleanCellValue(academicSession);
+      if (sess) {
+        const mSess = sess.match(/\b(20\d{2})\b/);
+        if (mSess) return mSess[1];
+      }
+
+      const passYrNum = parseInt(String(passOutYear || '').trim(), 10);
+      const is2Yr = isTwoYearItiTrade(tradeName);
+
+      if (!isNaN(passYrNum) && passYrNum >= 2000 && passYrNum <= 2100 && is2Yr) {
+        return String(passYrNum - 2);
+      }
+
+      const enrol = String(enrollmentNo || '').trim();
+      const reg = String(registrationNo || '').trim();
+
+      const m1 = enrol.match(/^[A-Z]{3,10}(2\d)\//i);
+      if (m1) return '20' + m1[1];
+
+      const m2 = enrol.match(/\/(1\d|2\d)\//);
+      if (m2) return '20' + m2[1];
+
+      const m3 = reg.match(/^(?:ICA|ICO|NCVT|SCVT|R|N)(1\d|2\d)\d{5,}/i);
+      if (m3) return '20' + m3[1];
+
+      const m4 = reg.match(/\/(1\d|2\d)\//);
+      if (m4) return '20' + m4[1];
+
+      if (!isNaN(passYrNum) && passYrNum >= 2000 && passYrNum <= 2100) {
+        return String(passYrNum - (is2Yr ? 2 : 1));
+      }
+      return '';
+    }
+
+    function parseAndFormatSalary(rawSalary) {
+      const cleaned0 = cleanCellValue(rawSalary);
+      if (!cleaned0) {
+        return { num: 0, plain: '', formatted: '-' };
+      }
+      const cleaned = cleaned0.replace(/,/g, '').trim();
+      if (!cleaned) return { num: 0, plain: '', formatted: '-' };
+      const num = parseFloat(cleaned);
+      if (isNaN(num) || num <= 0) return { num: 0, plain: '', formatted: '-' };
+      const rounded = Math.round(num);
+      return {
+        num: rounded,
+        plain: String(rounded),
+        formatted: rounded.toLocaleString('en-IN')
+      };
+    }
+
+    function buildSmartWorkInstituteDetail(status, rowObj) {
+      if (status === 'Worker' || status === 'Apprentice') {
+        const comp = rowObj.company_name;
+        const addr = rowObj.company_address;
+        const desig = rowObj.designation;
+        if (comp && addr && comp.toLowerCase() !== addr.toLowerCase()) {
+          return `${comp} (${addr})`;
+        }
+        return comp || addr || desig || '';
+      }
+      if (status === 'Self Employed (With loan)' || status === 'Self Employed (Without Loan)') {
+        const desc = rowObj.self_employment_description || rowObj.company_name;
+        const loc = rowObj.buisness_location || rowObj.company_address || rowObj.district;
+        if (desc && loc && desc.toLowerCase() !== loc.toLowerCase()) {
+          return `${desc} (${loc})`;
+        }
+        return desc || loc || '';
+      }
+      if (status === 'Higher Education') {
+        const instLoc = rowObj.institute_location || rowObj.company_name || rowObj.company_address;
+        const eduType = rowObj.higher_education_type;
+        const eduTrade = rowObj.trade_higher_education;
+        const parts = [];
+        if (instLoc) parts.push(instLoc);
+        if (eduTrade) parts.push(eduTrade);
+        else if (eduType) parts.push(eduType.replace(/_/g, ' '));
+        return parts.join(' · ');
+      }
+      if (status === 'Another Course in ITI') {
+        return rowObj.another_institute_name || rowObj.company_name || rowObj.institute_location || rowObj.company_address || '';
+      }
+      return '';
+    }
+
+    /*************************************************************************
+     * UNIVERSAL EXCEL / CSV WORKBOOK PARSER
+     * Supports BOTH:
+     * (A) 13-Column Haryana Skill Development Dept. Portal CSV/Excel Format:
+     *     S.No., Academic Session, Name Of ITI, Name Of Trade, Passout Year,
+     *     Name Of Student, Carrer Status, Stipend/Salary/Monthly Income,
+     *     Name Of Establishment, Address Of Establishment, Contact No. Of Establishment,
+     *     Trainee Contact No., EmaiL Id/Website of Establishment
+     * (B) 43-Column ERP Master Dump Format
+     *************************************************************************/
+    function parseWorkbookToFileEntry(workbook, fileName) {
+      const targetSheetNames = workbook.SheetNames.includes('Worksheet')
+        ? ['Worksheet']
+        : [workbook.SheetNames[0]];
+
+      const passRecords = [];
+      let ignoredFailDropoutCount = 0;
+
+      const CANONICAL_ERP_COLS = [
+        'College Name', 'Enrollment No', 'ITI Passing year', 'Training From', 'Training To',
+        'Student Name', 'Trade Name', 'Registration No', 'Student Status', 'Position Offered',
+        'salary_offered', 'self_employment_proof', 'reason_non_available_doc', 'bank_proof_status',
+        'reason_non_bank_loan_doc', 'country', 'State', 'District', 'another_institute_name',
+        'contact_registration_number', 'self_employed_date', 'self_employment_description',
+        'funding_scheme_detail', 'buisness_location', 'event_mode', 'establishment_type',
+        'establishment_othertype_mention', 'company_name', 'company_address', 'company_number',
+        'company_email', 'designation', 'admission_number', 'venue', 'hrex_registration_date',
+        'higher_education_type', 'trade_higher_education', 'iti_other_specify',
+        'other_trade_mention', 'institute_location', 'other_event_box',
+        'student_skill_participation_state_above', 'candidate_contact_number'
+      ];
+
+      const KNOWN_HEADERS_LOWER = new Set([
+        ...CANONICAL_ERP_COLS.map(c => c.toLowerCase()),
+        's.no.', 's.no', 'sr. no.', 'sr. no', 'academic session', 'name of iti', 'name of trade',
+        'passout year', 'pass out year', 'name of student', 'carrer status', 'career status',
+        'stipend/salary/monthly income', 'monthly income', 'name of establishment',
+        'address of establishment', 'contact no. of establishment', 'trainee contact no.',
+        'email id/website of establishment'
+      ]);
+
+      targetSheetNames.forEach(sheetName => {
+        const sheet = workbook.Sheets[sheetName];
+        if (!sheet) return;
+
+        const rows2D = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+        if (!rows2D || rows2D.length === 0) return;
+
+        let colIndexMap = {};
+        let hasStudentStatusCol = false;
+        CANONICAL_ERP_COLS.forEach((colName, idx) => {
+          colIndexMap[colName.toLowerCase()] = idx;
+        });
+
+        for (let r = 0; r < rows2D.length; r++) {
+          const rowArr = rows2D[r];
+          if (!Array.isArray(rowArr)) continue;
+
+          const nonEmptyCells = rowArr.map(cell => String(cell ?? '').trim()).filter(Boolean);
+          if (nonEmptyCells.length === 0) continue;
+
+          // Skip single-cell Department title banner row (e.g. "Skill Development and Industrial Training Department, Haryana")
+          if (nonEmptyCells.length === 1 && /skill development|industrial training|department/i.test(nonEmptyCells[0])) {
+            continue;
+          }
+
+          const rowLower = rowArr.map(c => String(c ?? '').trim().toLowerCase());
+          const isDeptHeader =
+            (rowLower.includes('academic session') || rowLower.includes('name of trade')) &&
+            (rowLower.includes('name of student') || rowLower.includes('carrer status') || rowLower.includes('career status'));
+          const isErpHeader =
+            rowLower[0] === 'college name' || rowLower.includes('student status') || rowLower.includes('position offered');
+
+          if (isDeptHeader || isErpHeader) {
+            colIndexMap = {};
+            hasStudentStatusCol = rowLower.includes('student status');
+            rowArr.forEach((cellVal, cIdx) => {
+              const rawName = String(cellVal ?? '').trim();
+              const key = rawName.toLowerCase();
+              if (key) {
+                colIndexMap[key] = cIdx;
+                if (!KNOWN_HEADERS_LOWER.has(key)) {
+                  const customColId = 'custom_' + key.replace(/[^a-z0-9_]/g, '_');
+                  if (!STUDENT_COLUMNS.some(sc => sc.id === customColId)) {
+                    STUDENT_COLUMNS.push({
+                      id: customColId,
+                      label: `${rawName} (Extra Col)`,
+                      group: '7. Extra Columns in Uploaded File',
+                      defaultChecked: false,
+                      isNumeric: false,
+                      rawHeaderKey: key
+                    });
+                  }
+                }
+              }
+            });
+            continue;
+          }
+
+          const getFirstCell = (...colNames) => {
+            for (const name of colNames) {
+              const idx = colIndexMap[name.toLowerCase()];
+              if (idx !== undefined && idx < rowArr.length) {
+                const cleaned = cleanCellValue(rowArr[idx]);
+                if (cleaned !== '') return cleaned;
+              }
+            }
+            return '';
+          };
+
+          const studentStatusRaw = getFirstCell('Student Status').toUpperCase();
+          const studentName = getFirstCell('Name Of Student', 'Student Name');
+          const tradeName = getFirstCell('Name Of Trade', 'Trade Name');
+
+          if (!studentName && !tradeName) continue;
+
+          // STRICT RULE 1: If the file has a "Student Status" column (43-col ERP format), keep ONLY 'PASS' rows.
+          // If the file is the 13-col Haryana Dept Portal format (no Student Status column), keep all valid student rows
+          // unless explicitly marked FAIL or DROPOUT.
+          if (hasStudentStatusCol) {
+            if (studentStatusRaw !== 'PASS') {
+              ignoredFailDropoutCount++;
+              continue;
+            }
+          } else if (studentStatusRaw === 'FAIL' || studentStatusRaw === 'DROPOUT') {
+            ignoredFailDropoutCount++;
+            continue;
+          }
+
+          const rawSno = getFirstCell('S.No.', 'S.No', 'Sr. No.', 'Sr. No');
+          const academicSession = getFirstCell('Academic Session');
+          const collegeName = getFirstCell('Name Of ITI', 'College Name') || 'GOVT. ITI HANSI';
+          const passOutYear = getFirstCell('Passout Year', 'Pass out year', 'ITI Passing year');
+          const enrollmentNo = getFirstCell('Enrollment No');
+          const registrationNo = getFirstCell('Registration No');
+          const rawPosition = getFirstCell('Carrer Status', 'Career Status', 'Position Offered');
+          const bankProofStatus = getFirstCell('bank_proof_status');
+          const rawSalary = getFirstCell('Stipend/Salary/Monthly Income', 'Monthly Income', 'salary_offered');
+
+          let companyName = getFirstCell('Name Of Establishment', 'company_name');
+          let companyAddress = getFirstCell('Address Of Establishment', 'company_address');
+          const rawCompanyNum = getFirstCell('Contact No. Of Establishment', 'company_number');
+          let companyNumber = cleanPhoneNumber(rawCompanyNum) || rawCompanyNum;
+          let companyEmail = getFirstCell('EmaiL Id/Website of Establishment', 'company_email');
+          let designation = getFirstCell('designation');
+          let skillAbove = getFirstCell('student_skill_participation_state_above');
+          let rawContact = getFirstCell('Trainee Contact No.', 'candidate_contact_number');
+
+          // Recover shifted columns in legacy 43-column CSV dumps
+          if (!rawContact && skillAbove && /^\d{9,12}(\.0+)?$/.test(skillAbove.replace(/\s+/g, ''))) {
+            rawContact = skillAbove;
+            skillAbove = '';
+          }
+          if (companyNumber && (companyNumber.includes('@') || companyNumber.startsWith('http'))) {
+            if (!designation && companyEmail && !companyEmail.includes('@')) {
+              designation = companyEmail;
+              companyEmail = '';
+            }
+            if (companyNumber.includes('@') && !companyEmail) {
+              companyEmail = companyNumber;
+              companyNumber = '';
+            }
+          }
+
+          const normalizedStatus = normalizePlacementStatus(rawPosition, bankProofStatus);
+          const autoAdmissionYear = detectSingleAdmissionYear(
+            academicSession,
+            tradeName,
+            enrollmentNo,
+            registrationNo,
+            passOutYear
+          );
+          const salaryInfo = parseAndFormatSalary(rawSalary);
+          const cleanContact = cleanPhoneNumber(rawContact);
+
+          const record = {
+            raw_sno: rawSno,
+            academic_session: academicSession || (autoAdmissionYear ? `${autoAdmissionYear}-${ Number(autoAdmissionYear) + 1 }` : ''),
+            college_name: collegeName,
+            enrollment_no: enrollmentNo,
+            pass_out_year: passOutYear,
+            auto_admission_year: autoAdmissionYear,
+            admission_year: autoAdmissionYear,
+            training_from: getFirstCell('Training From'),
+            training_to: getFirstCell('Training To'),
+            student_name: studentName,
+            trade_name: tradeName || 'UNSPECIFIED TRADE',
+            registration_no: registrationNo,
+            status: normalizedStatus,
+            pdf_career_status: formatPdfCareerStatus(normalizedStatus),
+            raw_position_offered: rawPosition,
+            salary_num: salaryInfo.num,
+            monthly_income_plain: salaryInfo.plain,
+            salary_formatted: salaryInfo.formatted,
+            self_employment_proof: getFirstCell('self_employment_proof'),
+            reason_non_available_doc: getFirstCell('reason_non_available_doc'),
+            bank_proof_status: bankProofStatus,
+            reason_non_bank_loan_doc: getFirstCell('reason_non_bank_loan_doc'),
+            country: getFirstCell('country'),
+            state: getFirstCell('State'),
+            district: getFirstCell('District'),
+            another_institute_name: getFirstCell('another_institute_name'),
+            contract_reg_no: getFirstCell('contact_registration_number'),
+            self_employed_date: getFirstCell('self_employed_date'),
+            self_employment_description: getFirstCell('self_employment_description'),
+            funding_scheme_detail: getFirstCell('funding_scheme_detail'),
+            buisness_location: getFirstCell('buisness_location'),
+            event_mode: getFirstCell('event_mode'),
+            establishment_type: getFirstCell('establishment_type'),
+            establishment_othertype_mention: getFirstCell('establishment_othertype_mention'),
+            company_name: companyName,
+            company_address: companyAddress,
+            company_number: companyNumber,
+            company_email: companyEmail,
+            designation: designation,
+            admission_number: getFirstCell('admission_number'),
+            venue: getFirstCell('venue'),
+            hrex_registration_date: getFirstCell('hrex_registration_date'),
+            higher_education_type: getFirstCell('higher_education_type'),
+            trade_higher_education: getFirstCell('trade_higher_education'),
+            iti_other_specify: getFirstCell('iti_other_specify'),
+            other_trade_mention: getFirstCell('other_trade_mention'),
+            institute_location: getFirstCell('institute_location'),
+            other_event_box: getFirstCell('other_event_box'),
+            student_skill_participation_state_above: skillAbove,
+            contact_no: cleanContact,
+            source_file: fileName
+          };
+
+          STUDENT_COLUMNS.forEach(sc => {
+            if (sc.rawHeaderKey) {
+              record[sc.id] = getFirstCell(sc.rawHeaderKey);
+            }
+          });
+
+          record.smart_detail = buildSmartWorkInstituteDetail(normalizedStatus, record);
+          record._searchHaystack = buildSearchHaystack(record);
+          passRecords.push(record);
+        }
+      });
+
+      const detectedPassYears = Array.from(new Set(passRecords.map(r => r.pass_out_year).filter(Boolean))).sort();
+      const detectedAdmYears = Array.from(new Set(passRecords.map(r => r.auto_admission_year).filter(Boolean))).sort();
+      const detectedSessions = Array.from(new Set(passRecords.map(r => r.academic_session).filter(Boolean))).sort();
+
+      return {
+        id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        name: fileName,
+        passRecords,
+        ignoredCount: ignoredFailDropoutCount,
+        admissionYearOverride: '',
+        detectedPassYears,
+        detectedAdmYears,
+        detectedSessions
+      };
+    }
+
+    /*************************************************************************
+     * FILE UPLOAD, SAMPLE DATA LOADER & PER-FILE ADMISSION YEAR EDITING
+     *************************************************************************/
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('dropzone').classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('dropzone').classList.remove('drag-over');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('dropzone').classList.remove('drag-over');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processUploadedFiles(e.dataTransfer.files);
+      }
+    }
+
+    function handleFileSelect(e) {
+      if (e.target.files && e.target.files.length > 0) {
+        processUploadedFiles(e.target.files);
+        e.target.value = '';
+      }
+    }
+
+    async function processUploadedFiles(fileList) {
+      const filesArr = Array.from(fileList);
+      let totalPassLoaded = 0;
+      let totalIgnored = 0;
+      const loadedNames = [];
+
+      for (const file of filesArr) {
+        try {
+          const buffer = await file.arrayBuffer();
+          const workbook = XLSX.read(buffer, { type: 'array', raw: false });
+          const entry = parseWorkbookToFileEntry(workbook, file.name);
+          uploadedFiles.push(entry);
+          totalPassLoaded += entry.passRecords.length;
+          totalIgnored += entry.ignoredCount;
+          loadedNames.push(file.name);
+        } catch (err) {
+          showToast(`Could not parse "${file.name}". Please ensure it is a valid Excel (.xlsx/.xls) or CSV file.`);
+        }
+      }
+
+      if (loadedNames.length > 0) {
+        const label = loadedNames.length === 1 ? loadedNames[0] : `${loadedNames.length} files (${loadedNames.join(', ')})`;
+        showToast(`Loaded ${totalPassLoaded} PASS records from ${label}${totalIgnored > 0 ? ` (ignored ${totalIgnored} FAIL/DROPOUT rows)` : ''}.`);
+        syncAutoCollegeName();
+        rebuildFilterOptions();
+        renderUploadedFilesTable();
+        applyFiltersAndRender();
+      }
+    }
+
+    async function loadSampleDataset(whichSample = 'haryana_dept') {
+      if (whichSample === 'erp_book1') {
+        let csvText = '';
+        try {
+          const resp = await fetch('/assets/aistudio/Book1_551534f5.csv');
+          if (resp.ok) csvText = await resp.text();
+        } catch (_) {}
+        if (!csvText || !csvText.includes('College Name')) {
+          const embeddedEl = document.getElementById('embeddedSampleCsv');
+          csvText = embeddedEl ? embeddedEl.textContent : '';
+        }
+        if (!csvText) return;
+
+        const workbook = XLSX.read(csvText, { type: 'string', raw: false });
+        const sampleEntry = parseWorkbookToFileEntry(workbook, 'Book1.csv (ERP Master Dump 2025-26)');
+        uploadedFiles = uploadedFiles.filter(f => !f.name.startsWith('Book1.csv'));
+        uploadedFiles.push(sampleEntry);
+
+        showToast(`Added ${sampleEntry.passRecords.length} PASS records from Book1.csv (ignored ${sampleEntry.ignoredCount} FAIL/DROPOUT rows).`);
+        syncAutoCollegeName();
+        rebuildFilterOptions();
+        renderUploadedFilesTable();
+        applyFiltersAndRender();
+        return;
+      }
+
+      // Default: Load the newly attached "Skill Development and Industrial Training Department, Haryana (3).csv" (378 students, 18 trades, Admission Year 2022)
+      let csvText = '';
+      try {
+        const resp = await fetch('/assets/aistudio/Skill_Development_and_Industrial_Training_Department__Haryana__3__d50f7611.csv');
+        if (resp.ok) {
+          csvText = await resp.text();
+        }
+      } catch (_) {}
+
+      if (!csvText || !csvText.includes('Academic Session')) {
+        // Fallback to embedded ERP CSV if fetch fails offline
+        const embeddedEl = document.getElementById('embeddedSampleCsv');
+        csvText = embeddedEl ? embeddedEl.textContent : '';
+      }
+      if (!csvText) return;
+
+      const workbook = XLSX.read(csvText, { type: 'string', raw: false });
+      const sampleEntry = parseWorkbookToFileEntry(
+        workbook,
+        'Skill Development and Industrial Training Department, Haryana (3).csv'
+      );
+
+      uploadedFiles = uploadedFiles.filter(
+        f => !f.name.startsWith('Skill Development and Industrial Training Department')
+      );
+      uploadedFiles.unshift(sampleEntry);
+
+      showToast(
+        `Loaded ${sampleEntry.passRecords.length} PASS students across 18 trades from "Skill Development and Industrial Training Department, Haryana (3).csv" (Academic Session 2022-2023, Admission Year 2022).`
+      );
+      syncAutoCollegeName();
+      rebuildFilterOptions();
+      renderUploadedFilesTable();
+      applyFiltersAndRender();
+    }
+
+    function removeUploadedFile(fileId) {
+      const target = uploadedFiles.find(f => f.id === fileId);
+      uploadedFiles = uploadedFiles.filter(f => f.id !== fileId);
+      if (target) {
+        showToast(`Removed "${target.name}" from compiled dataset.`);
+      }
+      rebuildFilterOptions();
+      renderUploadedFilesTable();
+      applyFiltersAndRender();
+    }
+
+    function clearAllFiles() {
+      uploadedFiles = [];
+      showToast('Cleared all uploaded master files.');
+      rebuildFilterOptions();
+      renderUploadedFilesTable();
+      applyFiltersAndRender();
+    }
+
+    function buildSearchHaystack(rec) {
+      return [
+        rec.student_name,
+        rec.academic_session,
+        rec.admission_year,
+        rec.pass_out_year,
+        rec.registration_no,
+        rec.enrollment_no,
+        rec.contact_no,
+        rec.company_name,
+        rec.company_address,
+        rec.company_number,
+        rec.company_email,
+        rec.trade_name,
+        rec.smart_detail,
+        rec.status,
+        rec.district
+      ].join(' ').toLowerCase();
+    }
+
+    function updateFileAdmissionYear(fileId, newYearValue) {
+      const fileEntry = uploadedFiles.find(f => f.id === fileId);
+      if (!fileEntry) return;
+      let cleaned = String(newYearValue || '').trim();
+      if (/^(20\d{2})\s*-\s*\d{2,4}$/.test(cleaned)) {
+        cleaned = cleaned.split('-')[0].trim();
+      }
+      fileEntry.admissionYearOverride = cleaned;
+      fileEntry.passRecords.forEach(rec => {
+        rec.admission_year = cleaned || rec.auto_admission_year;
+        rec._searchHaystack = buildSearchHaystack(rec);
+      });
+      rebuildFilterOptions();
+      applyFiltersAndRender();
+    }
+
+    function renderUploadedFilesTable() {
+      const tbody = document.getElementById('uploadedFilesTbody');
+      if (uploadedFiles.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.25rem;">
+              No master files currently loaded. Drop Excel/CSV files on the left or click "Load Haryana Dept. CSV (378 Students)".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = uploadedFiles.map(file => {
+        const passYearsStr = file.detectedPassYears.length > 0 ? file.detectedPassYears.join(', ') : '-';
+        const sessionOrAdmStr =
+          (file.detectedSessions && file.detectedSessions.length > 0)
+            ? `${file.detectedSessions.join(', ')} (Adm Yr: ${file.detectedAdmYears.join(', ')})`
+            : (file.detectedAdmYears.length > 0 ? `Adm Yr: ${file.detectedAdmYears.join(', ')}` : '-');
+        const autoAdmPlaceholder = file.detectedAdmYears.length > 0 ? 'Auto: ' + file.detectedAdmYears.join(', ') : 'Auto';
+        return `
+          <tr>
+            <td style="font-weight: 600; color: var(--text-primary);">${escapeHtml(file.name)}</td>
+            <td class="tabular-nums" style="color: var(--semantic-green); font-weight: 600;">${file.passRecords.length} Students</td>
+            <td class="tabular-nums">${escapeHtml(sessionOrAdmStr)}</td>
+            <td class="tabular-nums">${escapeHtml(passYearsStr)}</td>
+            <td>
+              <input
+                type="text"
+                class="inline-year-input"
+                maxlength="4"
+                value="${escapeHtml(file.admissionYearOverride)}"
+                placeholder="${escapeHtml(autoAdmPlaceholder)}"
+                title="Leave blank for automatic Admission Year from Academic Session, or enter a 4-digit year to override"
+                oninput="updateFileAdmissionYear('${file.id}', this.value)"
+              />
+            </td>
+            <td style="text-align: right;">
+              <button type="button" class="btn btn-sm btn-danger-outline" onclick="removeUploadedFile('${file.id}')">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function getAllCompiledPassRecords() {
+      const all = [];
+      uploadedFiles.forEach(f => {
+        f.passRecords.forEach(r => all.push(r));
+      });
+      return all;
+    }
+
+    function syncAutoCollegeName() {
+      if (userEditedItiName) return;
+      const all = getAllCompiledPassRecords();
+      const firstCollege = all.find(r => r.college_name)?.college_name;
+      if (firstCollege) {
+        document.getElementById('hdrItiInput').value = firstCollege;
+      }
+    }
+
+    /*************************************************************************
+     * FILTER DROPDOWN POPULATION & FILTERING ENGINE
+     *************************************************************************/
+    function rebuildFilterOptions() {
+      const all = getAllCompiledPassRecords();
+
+      const passOutYears = Array.from(new Set(all.map(r => r.pass_out_year).filter(Boolean))).sort().reverse();
+      const admissionYears = Array.from(new Set(all.map(r => r.admission_year).filter(Boolean))).sort().reverse();
+      const trades = Array.from(new Set(all.map(r => r.trade_name).filter(Boolean))).sort();
+      const locations = Array.from(
+        new Set(
+          all.map(r => {
+            if (r.district && r.state) return `${r.district} (${r.state})`;
+            return r.district || r.state || r.company_address || '';
+          }).filter(Boolean)
+        )
+      ).sort();
+
+      populateSelectPreservingValue('filterPassOutYear', 'All Pass-out Years', passOutYears);
+      populateSelectPreservingValue('filterAdmissionYear', 'All Admission Years', admissionYears);
+      populateSelectPreservingValue('filterTrade', 'All Trades', trades);
+      populateSelectPreservingValue('filterLocation', 'All Locations', locations);
+    }
+
+    function populateSelectPreservingValue(selectId, defaultLabel, optionsArr) {
+      const sel = document.getElementById(selectId);
+      const prevVal = sel.value;
+      sel.innerHTML = `<option value="ALL">${escapeHtml(defaultLabel)}</option>` +
+        optionsArr.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('');
+      if (optionsArr.includes(prevVal)) {
+        sel.value = prevVal;
+      } else {
+        sel.value = 'ALL';
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('filterPassOutYear').value = 'ALL';
+      document.getElementById('filterAdmissionYear').value = 'ALL';
+      document.getElementById('filterTrade').value = 'ALL';
+      document.getElementById('filterStatus').value = 'ALL';
+      document.getElementById('filterLocation').value = 'ALL';
+      document.getElementById('searchInput').value = '';
+      applyFiltersAndRender();
+    }
+
+    function applyFiltersAndRender() {
+      const all = getAllCompiledPassRecords();
+      const passYearFilter = document.getElementById('filterPassOutYear').value;
+      const admYearFilter = document.getElementById('filterAdmissionYear').value;
+      const tradeFilter = document.getElementById('filterTrade').value;
+      const statusFilter = document.getElementById('filterStatus').value;
+      const locationFilter = document.getElementById('filterLocation').value;
+      const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      currentFilteredStudents = all.filter(rec => {
+        if (passYearFilter !== 'ALL' && rec.pass_out_year !== passYearFilter) return false;
+        if (admYearFilter !== 'ALL' && rec.admission_year !== admYearFilter) return false;
+        if (tradeFilter !== 'ALL' && rec.trade_name !== tradeFilter) return false;
+
+        if (statusFilter !== 'ALL') {
+          if (statusFilter === 'ENGAGED_ONLY') {
+            if (rec.status === 'Unemployed') return false;
+          } else if (statusFilter === 'JOB_APPRENTICE_ONLY') {
+            if (rec.status !== 'Worker' && rec.status !== 'Apprentice') return false;
+          } else if (statusFilter === 'SELF_EMPLOYED_ONLY') {
+            if (rec.status !== 'Self Employed (With loan)' && rec.status !== 'Self Employed (Without Loan)') return false;
+          } else if (rec.status !== statusFilter) {
+            return false;
+          }
+        }
+
+        if (locationFilter !== 'ALL') {
+          const recLoc = (rec.district && rec.state)
+            ? `${rec.district} (${rec.state})`
+            : (rec.district || rec.state || rec.company_address || '');
+          if (recLoc !== locationFilter) return false;
+        }
+
+        if (searchQuery && !(rec._searchHaystack || '').includes(searchQuery)) {
+          return false;
+        }
+
+        return true;
+      });
+
+      computeTradeWiseSummary(currentFilteredStudents);
+      updateKpiStrip();
+      renderOfficialHeader();
+      renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    /*************************************************************************
+     * TRADE-WISE SUMMARY AGGREGATION (18 OFFICIAL COLUMNS) & SINGLE-PASS KPIs
+     *************************************************************************/
+    function computeTradeWiseSummary(records) {
+      const tradeMap = new Map();
+      const gt = {
+        sr_no: '',
+        trade_name: 'Total',
+        apprentice: 0,
+        worker: 0,
+        self_with_loan: 0,
+        self_without_loan: 0,
+        higher_edu: 0,
+        another_iti: 0,
+        unemployed: 0,
+        total: 0
+      };
+      const allSalaries = [];
+      const allPassYears = new Set();
+      const allAdmYears = new Set();
+
+      records.forEach(rec => {
+        const tName = rec.trade_name || 'UNSPECIFIED TRADE';
+        let g = tradeMap.get(tName);
+        if (!g) {
+          g = {
+            trade_name: tName,
+            apprentice: 0,
+            worker: 0,
+            self_with_loan: 0,
+            self_without_loan: 0,
+            higher_edu: 0,
+            another_iti: 0,
+            unemployed: 0,
+            total: 0,
+            salaries: [],
+            passOutYearsSet: new Set(),
+            admissionYearsSet: new Set()
+          };
+          tradeMap.set(tName, g);
+        }
+
+        g.total++;
+        gt.total++;
+        if (rec.status === 'Apprentice') { g.apprentice++; gt.apprentice++; }
+        else if (rec.status === 'Worker') { g.worker++; gt.worker++; }
+        else if (rec.status === 'Self Employed (With loan)') { g.self_with_loan++; gt.self_with_loan++; }
+        else if (rec.status === 'Self Employed (Without Loan)') { g.self_without_loan++; gt.self_without_loan++; }
+        else if (rec.status === 'Higher Education') { g.higher_edu++; gt.higher_edu++; }
+        else if (rec.status === 'Another Course in ITI') { g.another_iti++; gt.another_iti++; }
+        else { g.unemployed++; gt.unemployed++; }
+
+        if (rec.salary_num > 0) {
+          g.salaries.push(rec.salary_num);
+          allSalaries.push(rec.salary_num);
+        }
+        if (rec.pass_out_year) {
+          g.passOutYearsSet.add(rec.pass_out_year);
+          allPassYears.add(rec.pass_out_year);
+        }
+        if (rec.admission_year) {
+          g.admissionYearsSet.add(rec.admission_year);
+          allAdmYears.add(rec.admission_year);
+        }
+      });
+
+      const pct = (part, tot) => (tot > 0 ? ((part / tot) * 100).toFixed(2) : '0.00');
+
+      const rows = Array.from(tradeMap.values()).map(g => {
+        const totalEngaged = g.apprentice + g.worker + g.self_with_loan + g.self_without_loan + g.higher_edu + g.another_iti;
+        const jobApprentice = g.apprentice + g.worker;
+        const salCount = g.salaries.length;
+        const avgSal = salCount > 0 ? Math.round(g.salaries.reduce((a, b) => a + b, 0) / salCount) : 0;
+        const minSal = salCount > 0 ? Math.min(...g.salaries) : 0;
+        const maxSal = salCount > 0 ? Math.max(...g.salaries) : 0;
+
+        return {
+          trade_name: g.trade_name,
+          apprentice: g.apprentice,
+          worker: g.worker,
+          self_with_loan: g.self_with_loan,
+          self_without_loan: g.self_without_loan,
+          higher_edu: g.higher_edu,
+          another_iti: g.another_iti,
+          unemployed: g.unemployed,
+          total: g.total,
+          apprentice_pct: pct(g.apprentice, g.total),
+          worker_pct: pct(g.worker, g.total),
+          self_with_loan_pct: pct(g.self_with_loan, g.total),
+          self_without_loan_pct: pct(g.self_without_loan, g.total),
+          higher_edu_pct: pct(g.higher_edu, g.total),
+          another_iti_pct: pct(g.another_iti, g.total),
+          unemployed_pct: pct(g.unemployed, g.total),
+          total_pct: g.total > 0 ? '100' : '0',
+          total_engaged: totalEngaged,
+          engaged_pct: pct(totalEngaged, g.total),
+          job_apprentice: jobApprentice,
+          job_apprentice_pct: pct(jobApprentice, g.total),
+          avg_salary_num: avgSal,
+          avg_salary: avgSal > 0 ? avgSal.toLocaleString('en-IN') : '-',
+          min_salary_num: minSal,
+          min_salary: minSal > 0 ? minSal.toLocaleString('en-IN') : '-',
+          max_salary_num: maxSal,
+          max_salary: maxSal > 0 ? maxSal.toLocaleString('en-IN') : '-',
+          salary_count: salCount,
+          pass_out_years: Array.from(g.passOutYearsSet).sort().join(', ') || '-',
+          admission_years: Array.from(g.admissionYearsSet).sort().join(', ') || '-'
+        };
+      });
+
+      rows.sort((a, b) => compareValues(a, b, tradeSort.colId, tradeSort.dir));
+      rows.forEach((row, idx) => {
+        row.sr_no = idx + 1;
+      });
+
+      currentTradeSummaryRows = rows;
+
+      const gtEngaged = gt.apprentice + gt.worker + gt.self_with_loan + gt.self_without_loan + gt.higher_edu + gt.another_iti;
+      const gtJobAppr = gt.apprentice + gt.worker;
+      const gtSalCount = allSalaries.length;
+      const gtAvgSal = gtSalCount > 0 ? Math.round(allSalaries.reduce((a, b) => a + b, 0) / gtSalCount) : 0;
+      const gtMinSal = gtSalCount > 0 ? Math.min(...allSalaries) : 0;
+      const gtMaxSal = gtSalCount > 0 ? Math.max(...allSalaries) : 0;
+
+      gt.apprentice_pct = pct(gt.apprentice, gt.total);
+      gt.worker_pct = pct(gt.worker, gt.total);
+      gt.self_with_loan_pct = pct(gt.self_with_loan, gt.total);
+      gt.self_without_loan_pct = pct(gt.self_without_loan, gt.total);
+      gt.higher_edu_pct = pct(gt.higher_edu, gt.total);
+      gt.another_iti_pct = pct(gt.another_iti, gt.total);
+      gt.unemployed_pct = pct(gt.unemployed, gt.total);
+      gt.total_pct = gt.total > 0 ? '100' : '0';
+      gt.total_engaged = gtEngaged;
+      gt.engaged_pct = pct(gtEngaged, gt.total);
+      gt.job_apprentice = gtJobAppr;
+      gt.job_apprentice_pct = pct(gtJobAppr, gt.total);
+      gt.avg_salary = gtAvgSal > 0 ? gtAvgSal.toLocaleString('en-IN') : '-';
+      gt.min_salary = gtMinSal > 0 ? gtMinSal.toLocaleString('en-IN') : '-';
+      gt.max_salary = gtMaxSal > 0 ? gtMaxSal.toLocaleString('en-IN') : '-';
+      gt.salary_count = gtSalCount;
+      gt.pass_out_years = Array.from(allPassYears).sort().join(', ') || '-';
+      gt.admission_years = Array.from(allAdmYears).sort().join(', ') || '-';
+
+      currentTradeGrandTotal = gt;
+    }
+
+    function updateKpiStrip() {
+      const gt = currentTradeGrandTotal || {
+        total: 0, total_engaged: 0, job_apprentice: 0,
+        self_with_loan: 0, self_without_loan: 0, higher_edu: 0, another_iti: 0, unemployed: 0
+      };
+      const total = gt.total;
+      const engaged = gt.total_engaged || 0;
+      const jobAppr = gt.job_apprentice || 0;
+      const selfTot = (gt.self_with_loan || 0) + (gt.self_without_loan || 0);
+      const eduTot = (gt.higher_edu || 0) + (gt.another_iti || 0);
+      const unemp = gt.unemployed || 0;
+      const pct = (n) => (total > 0 ? ((n / total) * 100).toFixed(2) + '%' : '0.00%');
+
+      document.getElementById('kpiTotalPass').textContent = total.toLocaleString('en-IN');
+      document.getElementById('kpiTotalEngaged').textContent = engaged.toLocaleString('en-IN');
+      document.getElementById('kpiTotalEngagedPct').textContent = pct(engaged);
+      document.getElementById('kpiJobApprentice').textContent = jobAppr.toLocaleString('en-IN');
+      document.getElementById('kpiJobApprenticePct').textContent = pct(jobAppr);
+      document.getElementById('kpiSelfEmployed').textContent = selfTot.toLocaleString('en-IN');
+      document.getElementById('kpiSelfEmployedPct').textContent = pct(selfTot);
+      document.getElementById('kpiHigherEdu').textContent = eduTot.toLocaleString('en-IN');
+      document.getElementById('kpiHigherEduPct').textContent = pct(eduTot);
+      document.getElementById('kpiUnemployed').textContent = unemp.toLocaleString('en-IN');
+      document.getElementById('kpiUnemployedPct').textContent = pct(unemp);
+    }
+
+    /*************************************************************************
+     * OFFICIAL TOP HEADER BLOCK RENDERER
+     *************************************************************************/
+    function getComputedHeaderValues() {
+      const dept = document.getElementById('hdrDeptInput').value.trim();
+      const iti = document.getElementById('hdrItiInput').value.trim();
+      const title = document.getElementById('hdrTitleInput').value.trim();
+      const branch = document.getElementById('hdrBranchInput').value.trim();
+      const rawDate = document.getElementById('hdrDateInput').value;
+
+      let formattedDate = rawDate;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+        const [y, m, d] = rawDate.split('-');
+        formattedDate = `${d}-${m}-${y}`;
+      }
+
+      const admOverride = document.getElementById('hdrAdmYearOverride').value.trim();
+      const uniqueAdmYears = Array.from(new Set(currentFilteredStudents.map(r => r.admission_year).filter(Boolean))).sort();
+      const admYearStr = admOverride || (uniqueAdmYears.length > 0 ? uniqueAdmYears.join(', ') : '-');
+
+      const passOverride = document.getElementById('hdrPassYearOverride').value.trim();
+      const uniquePassYears = Array.from(new Set(currentFilteredStudents.map(r => r.pass_out_year).filter(Boolean))).sort();
+      const passYearStr = passOverride || (uniquePassYears.length > 0 ? uniquePassYears.join(', ') : '-');
+
+      const activeFilters = [];
+      const fPass = document.getElementById('filterPassOutYear').value;
+      const fAdm = document.getElementById('filterAdmissionYear').value;
+      const fTrade = document.getElementById('filterTrade').value;
+      const fStatus = document.getElementById('filterStatus').value;
+      const fLoc = document.getElementById('filterLocation').value;
+      const fSearch = document.getElementById('searchInput').value.trim();
+
+      if (fPass !== 'ALL') activeFilters.push(`Pass-out: ${fPass}`);
+      if (fAdm !== 'ALL') activeFilters.push(`Admission: ${fAdm}`);
+      if (fTrade !== 'ALL') activeFilters.push(`Trade: ${fTrade}`);
+      if (fStatus !== 'ALL') activeFilters.push(`Status: ${fStatus}`);
+      if (fLoc !== 'ALL') activeFilters.push(`Location: ${fLoc}`);
+      if (fSearch) activeFilters.push(`Search: "${fSearch}"`);
+
+      const filtersStr = activeFilters.length > 0 ? activeFilters.join(' | ') : 'All Compiled PASS Records';
+      const totalShownStr = String(currentFilteredStudents.length);
+
+      return {
+        dept,
+        iti,
+        title,
+        admYearOverride: admOverride,
+        passYearOverride: passOverride,
+        admYearStr,
+        passYearStr,
+        formattedDate,
+        branch,
+        filtersStr,
+        totalShownStr,
+        sigLeft: document.getElementById('hdrSigLeftInput').value.trim(),
+        sigRight: document.getElementById('hdrSigRightInput').value.trim(),
+        showDept: document.getElementById('togDept').checked,
+        showIti: document.getElementById('togIti').checked,
+        showTitle: document.getElementById('togTitle').checked,
+        showAdmYear: document.getElementById('togAdmYear').checked,
+        showPassYear: document.getElementById('togPassYear').checked,
+        showDate: document.getElementById('togDate').checked,
+        showBranch: document.getElementById('togBranch').checked,
+        showFilters: document.getElementById('togFilters').checked,
+        showTotalShown: document.getElementById('togTotalShown').checked,
+        showSigFooter: document.getElementById('togSigFooter').checked,
+        showTopHeaderInPdfMode: document.getElementById('togShowTopHeaderInPdfMode').checked
+      };
+    }
+
+    function renderOfficialHeader() {
+      const h = getComputedHeaderValues();
+      const headerBlock = document.getElementById('officialHeaderBlock');
+
+      // In PDF Style Mode, the top header block is optional (off by default on print so printed PDF matches script_cf0fcbbe.pdf 100%)
+      if (activeTab === 'pdf_student' && !h.showTopHeaderInPdfMode) {
+        headerBlock.classList.add('hide-on-print');
+        headerBlock.style.display = 'none';
+      } else {
+        headerBlock.classList.remove('hide-on-print');
+        headerBlock.style.display = '';
+      }
+
+      const setVis = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = show ? '' : 'none';
+      };
+
+      document.getElementById('dispDeptName').textContent = h.dept;
+      document.getElementById('dispItiName').textContent = h.iti;
+      document.getElementById('dispReportTitle').textContent = h.title;
+      document.getElementById('valAdmYear').textContent = h.admYearStr;
+      document.getElementById('valPassYear').textContent = h.passYearStr;
+      document.getElementById('valReportDate').textContent = h.formattedDate;
+      document.getElementById('valBranch').textContent = h.branch;
+      document.getElementById('valFilters').textContent = h.filtersStr;
+      document.getElementById('valTotalShown').textContent = h.totalShownStr;
+
+      document.getElementById('dispSigLeft').textContent = h.sigLeft;
+      document.getElementById('dispSigRight').textContent = h.sigRight;
+
+      setVis('dispDeptName', h.showDept);
+      setVis('dispItiName', h.showIti);
+      setVis('dispReportTitle', h.showTitle);
+      setVis('dispMetaAdmYear', h.showAdmYear);
+      setVis('dispMetaPassYear', h.showPassYear);
+      setVis('dispMetaDate', h.showDate);
+      setVis('dispMetaBranch', h.showBranch);
+      setVis('dispMetaFilters', h.showFilters);
+      setVis('dispMetaTotalShown', h.showTotalShown);
+
+      const sigFooter = document.getElementById('officialSignatureFooter');
+      if (h.showSigFooter) {
+        sigFooter.classList.remove('hidden');
+      } else {
+        sigFooter.classList.add('hidden');
+      }
+    }
+
+    function toggleHeaderSettings() {
+      const panel = document.getElementById('headerSettingsPanel');
+      panel.classList.toggle('hidden');
+      const navBtn = document.getElementById('navHeaderSettingsBtn');
+      if (!panel.classList.contains('hidden')) {
+        navBtn.classList.add('active');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        navBtn.classList.remove('active');
+      }
+    }
+
+    /*************************************************************************
+     * TAB SWITCHING & RENDERING (PDF STYLE SHEETS vs 18-COL SUMMARY vs COMBINED)
+     *************************************************************************/
+    function switchReportTab(tabName) {
+      activeTab = tabName;
+
+      document.getElementById('tabPdfStudentBtn').classList.toggle('active', tabName === 'pdf_student');
+      document.getElementById('tabPdfStudentBtn').setAttribute('aria-selected', String(tabName === 'pdf_student'));
+      document.getElementById('tabTradeBtn').classList.toggle('active', tabName === 'trade');
+      document.getElementById('tabTradeBtn').setAttribute('aria-selected', String(tabName === 'trade'));
+      document.getElementById('tabStudentBtn').classList.toggle('active', tabName === 'student');
+      document.getElementById('tabStudentBtn').setAttribute('aria-selected', String(tabName === 'student'));
+
+      document.getElementById('navPdfReportBtn').classList.toggle('active', tabName === 'pdf_student');
+      document.getElementById('navTradeReportBtn').classList.toggle('active', tabName === 'trade');
+      document.getElementById('navStudentReportBtn').classList.toggle('active', tabName === 'student');
+
+      // Show relevant presets
+      document.getElementById('tradePresetsGroup').style.display = tabName === 'trade' ? 'inline-flex' : 'none';
+      document.getElementById('studentPresetsGroup').style.display = tabName !== 'trade' ? 'inline-flex' : 'none';
+
+      // Auto-adjust Print Orientation selector
+      const orientSel = document.getElementById('printOrientationSelect');
+      if (tabName === 'pdf_student') {
+        orientSel.value = 'portrait';
+        updatePrintOrientation('portrait');
+      } else if (tabName === 'trade') {
+        orientSel.value = 'landscape';
+        updatePrintOrientation('landscape');
+      }
+
+      if (!userEditedReportTitle) {
+        document.getElementById('hdrTitleInput').value =
+          tabName === 'trade'
+            ? 'TRADE-WISE PLACEMENT SUMMARY REPORT'
+            : 'STUDENT-WISE PLACEMENT & FOLLOW-UP REPORT';
+      }
+
+      renderOfficialHeader();
+      renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    // Group filtered records into (Admission Year, Trade Name) batches matching Pages 1–68 of script_cf0fcbbe.pdf
+    // and compute the banner's PASS YR as the mode (most frequent) Passout Year of that trade group
+    function groupStudentsByTradeAndSession(records) {
+      const h = getComputedHeaderValues();
+      const groupMap = new Map();
+
+      records.forEach(rec => {
+        const trade = (rec.trade_name || 'UNSPECIFIED TRADE').toUpperCase();
+        const admYr = h.admYearOverride || rec.admission_year || '-';
+        const key = `${admYr}__${trade}`;
+
+        if (!groupMap.has(key)) {
+          groupMap.set(key, {
+            trade_name: trade,
+            admission_year: admYr,
+            pass_year_counts: new Map(),
+            pass_out_year: '-',
+            students: []
+          });
+        }
+        const g = groupMap.get(key);
+        g.students.push(rec);
+
+        const recPassYr = h.passYearOverride || rec.pass_out_year || '';
+        if (recPassYr) {
+          g.pass_year_counts.set(recPassYr, (g.pass_year_counts.get(recPassYr) || 0) + 1);
+        }
+      });
+
+      const groups = Array.from(groupMap.values());
+      groups.forEach(g => {
+        if (h.passYearOverride) {
+          g.pass_out_year = h.passYearOverride;
+        } else if (g.pass_year_counts.size > 0) {
+          // Pick the mode (most frequent) Passout Year in this trade group (matching script_cf0fcbbe.pdf 100%)
+          let bestYr = '-';
+          let bestCount = -1;
+          g.pass_year_counts.forEach((cnt, yr) => {
+            if (cnt > bestCount) {
+              bestCount = cnt;
+              bestYr = yr;
+            }
+          });
+          g.pass_out_year = bestYr;
+        } else if (g.admission_year && /^\d{4}$/.test(g.admission_year)) {
+          const admNum = parseInt(g.admission_year, 10);
+          g.pass_out_year = String(admNum + (isTwoYearItiTrade(g.trade_name) ? 2 : 1));
+        }
+      });
+
+      // Sort groups: Admission Year ascending/order, then Trade Name A-Z (matching PDF trade sequence)
+      groups.sort((a, b) => {
+        if (a.admission_year !== b.admission_year) {
+          return String(a.admission_year).localeCompare(String(b.admission_year), undefined, { numeric: true });
+        }
+        return a.trade_name.localeCompare(b.trade_name);
+      });
+
+      return groups;
+    }
+
+    function compareValues(a, b, colId, dir) {
+      let valA = a[colId];
+      let valB = b[colId];
+
+      if (colId === 'salary_formatted' || colId === 'monthly_income_plain') {
+        valA = a.salary_num || 0;
+        valB = b.salary_num || 0;
+      } else if (colId === 'avg_salary') {
+        valA = a.avg_salary_num || 0;
+        valB = b.avg_salary_num || 0;
+      } else if (colId === 'min_salary') {
+        valA = a.min_salary_num || 0;
+        valB = b.min_salary_num || 0;
+      } else if (colId === 'max_salary') {
+        valA = a.max_salary_num || 0;
+        valB = b.max_salary_num || 0;
+      }
+
+      const numA = typeof valA === 'number' ? valA : parseFloat(String(valA ?? '').replace(/,/g, ''));
+      const numB = typeof valB === 'number' ? valB : parseFloat(String(valB ?? '').replace(/,/g, ''));
+
+      let cmp = 0;
+      if (!isNaN(numA) && !isNaN(numB) && String(valA).trim() !== '' && String(valB).trim() !== '' && !/^[A-Za-z]/.test(String(valA))) {
+        cmp = numA - numB;
+      } else {
+        cmp = String(valA ?? '').localeCompare(String(valB ?? ''), undefined, { numeric: true, sensitivity: 'base' });
+      }
+      return dir === 'asc' ? cmp : -cmp;
+    }
+
+    function handleColumnSort(colId) {
+      if (activeTab === 'trade') {
+        if (tradeSort.colId === colId) {
+          tradeSort.dir = tradeSort.dir === 'asc' ? 'desc' : 'asc';
+        } else {
+          tradeSort.colId = colId;
+          tradeSort.dir = 'asc';
+        }
+        computeTradeWiseSummary(currentFilteredStudents);
+      } else {
+        if (studentSort.colId === colId) {
+          studentSort.dir = studentSort.dir === 'asc' ? 'desc' : 'asc';
+        } else {
+          studentSort.colId = colId;
+          studentSort.dir = 'asc';
+        }
+      }
+      renderMainTable();
+    }
+
+    function renderMainTable() {
+      const pdfContainer = document.getElementById('pdfStyleReportContainer');
+      const tableWrapper = document.getElementById('tableWrapper');
+      const emptyBlock = document.getElementById('emptyStateBlock');
+      const thead = document.getElementById('reportThead');
+      const tbody = document.getElementById('reportTbody');
+      const tfoot = document.getElementById('reportTfoot');
+
+      if (currentFilteredStudents.length === 0) {
+        pdfContainer.style.display = 'none';
+        tableWrapper.style.display = 'none';
+        emptyBlock.style.display = 'block';
+        return;
+      }
+      emptyBlock.style.display = 'none';
+
+      // ===================================================================
+      // VIEW 1: EXACT PDF STYLE TRADE-WISE STUDENT SHEETS (script_cf0fcbbe.pdf)
+      // ===================================================================
+      if (activeTab === 'pdf_student') {
+        pdfContainer.style.display = 'flex';
+        tableWrapper.style.display = 'none';
+
+        const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
+        const groups = groupStudentsByTradeAndSession(currentFilteredStudents);
+        const onePagePerTrade = document.getElementById('togOnePagePerTrade').checked;
+        const showPage1Of1 = document.getElementById('togShowPage1Of1').checked;
+
+        pdfContainer.innerHTML = groups.map(group => {
+          const bannerText = `${escapeHtml(group.trade_name)} &nbsp; | &nbsp; ADMISSION YR: ${escapeHtml(group.admission_year)} &nbsp; | &nbsp; PASS YR: ${escapeHtml(group.pass_out_year)}`;
+
+          // Sort students inside this trade sheet if user clicked a column header
+          const sheetStudents = group.students.map((s, idx) => ({ ...s, sr_no: idx + 1 }));
+          if (studentSort.colId !== 'sr_no') {
+            sheetStudents.sort((a, b) => compareValues(a, b, studentSort.colId, studentSort.dir));
+            sheetStudents.forEach((s, idx) => { s.sr_no = idx + 1; });
+          } else if (studentSort.dir === 'desc') {
+            sheetStudents.reverse();
+          }
+
+          const theadHtml = `<tr>${activeCols.map(col => {
+            const isSorted = studentSort.colId === col.id;
+            const arrow = isSorted ? (studentSort.dir === 'asc' ? ' &#9650;' : ' &#9660;') : '';
+            // Format header labels onto 2 clean lines for Establishment columns just like the PDF
+            let labelHtml = escapeHtml(col.label);
+            if (col.id === 'company_name') labelHtml = 'Name Of<br/>Establishment';
+            else if (col.id === 'company_address') labelHtml = 'Address Of<br/>Establishment';
+            else if (col.id === 'company_number') labelHtml = 'Contact No. Of<br/>Establishment';
+            else if (col.id === 'company_email') labelHtml = 'EmaiL Id/Website<br/>of Establishment';
+            else if (col.id === 'contact_no') labelHtml = 'Trainee<br/>Contact No.';
+            return `<th onclick="handleColumnSort('${col.id}')" style="cursor: pointer;" title="Click to sort by ${escapeHtml(col.label)}">${labelHtml}<span class="sort-indicator">${arrow}</span></th>`;
+          }).join('')}</tr>`;
+
+          const tbodyHtml = sheetStudents.map((student, rIdx) => {
+            return `<tr>${activeCols.map(col => {
+              let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
+              let valStr = String(cellVal ?? '').trim();
+              // In PDF mode, leave blank cells completely empty (not "-" or "N/A" or "null") just like script_cf0fcbbe.pdf
+              if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
+                valStr = '';
+              }
+
+              // Format Self Employed (Without Loan) onto 2 lines inside Career Status cell like the PDF
+              if (col.id === 'pdf_career_status' && valStr.startsWith('Self Employed (')) {
+                const parts = valStr.split(' (');
+                return `<td class="${col.pdfClass || ''}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
+              }
+
+              return `<td class="${col.pdfClass || ''}">${escapeHtml(valStr)}</td>`;
+            }).join('')}</tr>`;
+          }).join('');
+
+          const footerHtml = showPage1Of1 ? `<div class="pdf-page-footer">1 of 1</div>` : '';
+          const breakClass = onePagePerTrade ? 'page-break-sheet' : '';
+
+          return `
+            <article class="pdf-trade-sheet ${breakClass}">
+              <div class="pdf-trade-banner">${bannerText}</div>
+              <table class="pdf-table">
+                <thead>${theadHtml}</thead>
+                <tbody>${tbodyHtml}</tbody>
+              </table>
+              ${footerHtml}
+            </article>
+          `;
+        }).join('');
+
+        return;
+      }
+
+      // ===================================================================
+      // VIEW 2 & 3: 18-COLUMN TRADE-WISE SUMMARY OR COMBINED STUDENT TABLE
+      // ===================================================================
+      pdfContainer.style.display = 'none';
+      tableWrapper.style.display = 'block';
+
+      if (activeTab === 'trade') {
+        const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
+
+        thead.innerHTML = `<tr>${activeCols.map(col => {
+          const isSorted = tradeSort.colId === col.id;
+          const arrow = isSorted ? (tradeSort.dir === 'asc' ? '&#9650;' : '&#9660;') : '';
+          return `<th class="${col.isNumeric ? 'num-col' : ''}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
+            ${escapeHtml(col.label)}<span class="sort-indicator">${arrow}</span>
+          </th>`;
+        }).join('')}</tr>`;
+
+        tbody.innerHTML = currentTradeSummaryRows.map((row, rIdx) => {
+          return `<tr>${activeCols.map(col => {
+            const val = col.id === 'sr_no' ? (rIdx + 1) : (row[col.id] ?? '-');
+            const boldStyle = (col.id === 'trade_name' || col.id === 'total' || col.id === 'total_pct' || col.id === 'total_engaged')
+              ? 'font-weight: 600;'
+              : '';
+            return `<td class="${col.isNumeric ? 'num-col' : ''}" style="${boldStyle}">${escapeHtml(String(val))}</td>`;
+          }).join('')}</tr>`;
+        }).join('');
+
+        if (currentTradeGrandTotal) {
+          tfoot.innerHTML = `<tr>${activeCols.map(col => {
+            const val = currentTradeGrandTotal[col.id] ?? '';
+            return `<td class="${col.isNumeric ? 'num-col' : ''}">${escapeHtml(String(val))}</td>`;
+          }).join('')}</tr>`;
+        } else {
+          tfoot.innerHTML = '';
+        }
+      } else {
+        // Combined Student Table (View 3)
+        const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
+
+        const sortedStudents = currentFilteredStudents.map((s, idx) => ({ ...s, sr_no: idx + 1 }));
+        if (studentSort.colId !== 'sr_no') {
+          sortedStudents.sort((a, b) => compareValues(a, b, studentSort.colId, studentSort.dir));
+          sortedStudents.forEach((s, idx) => { s.sr_no = idx + 1; });
+        } else if (studentSort.dir === 'desc') {
+          sortedStudents.reverse();
+        }
+
+        thead.innerHTML = `<tr>${activeCols.map(col => {
+          const isSorted = studentSort.colId === col.id;
+          const arrow = isSorted ? (studentSort.dir === 'asc' ? '&#9650;' : '&#9660;') : '';
+          return `<th class="${col.isNumeric ? 'num-col' : ''}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
+            ${escapeHtml(col.label)}<span class="sort-indicator">${arrow}</span>
+          </th>`;
+        }).join('')}</tr>`;
+
+        tbody.innerHTML = sortedStudents.map(student => {
+          return `<tr>${activeCols.map(col => {
+            const rawVal = student[col.id];
+            const valStr = (rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== '') ? String(rawVal) : '';
+            const classes = [];
+            if (col.isNumeric) classes.push('num-col');
+            if (col.wrap) classes.push('wrap-col');
+            const boldName = col.id === 'student_name' ? 'font-weight: 600;' : '';
+
+            return `<td class="${classes.join(' ')}" style="${boldName}">${escapeHtml(valStr)}</td>`;
+          }).join('')}</tr>`;
+        }).join('');
+
+        tfoot.innerHTML = '';
+      }
+    }
+
+    /*************************************************************************
+     * 100% FLEXIBLE COLUMN SELECTOR DROPDOWN (ALL 13 PORTAL + 43 ERP COLUMNS)
+     *************************************************************************/
+    function toggleColumnDropdown(e) {
+      e.stopPropagation();
+      const menu = document.getElementById('colDropdownMenu');
+      menu.classList.toggle('hidden');
+      if (!menu.classList.contains('hidden')) {
+        document.getElementById('colSearchInput').focus();
+      }
+    }
+
+    function renderColumnDropdownList() {
+      const isTradeTab = activeTab === 'trade';
+      const schema = isTradeTab ? TRADE_COLUMNS : STUDENT_COLUMNS;
+      const selectedSet = isTradeTab ? selectedTradeCols : selectedStudentCols;
+      const searchQ = (document.getElementById('colSearchInput')?.value || '').trim().toLowerCase();
+
+      document.getElementById('colCountBadge').textContent = `${selectedSet.size}/${schema.length}`;
+
+      const groupsMap = new Map();
+      schema.forEach(col => {
+        if (searchQ && !col.label.toLowerCase().includes(searchQ) && !col.group.toLowerCase().includes(searchQ)) {
+          return;
+        }
+        if (!groupsMap.has(col.group)) {
+          groupsMap.set(col.group, []);
+        }
+        groupsMap.get(col.group).push(col);
+      });
+
+      const listContainer = document.getElementById('colDropdownList');
+      if (groupsMap.size === 0) {
+        listContainer.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 1rem;">No matching columns found.</div>`;
+        return;
+      }
+
+      let html = '';
+      groupsMap.forEach((cols, groupTitle) => {
+        html += `<div>
+          <div class="col-group-title">${escapeHtml(groupTitle)}</div>
+          ${cols.map(col => {
+            const isChecked = selectedSet.has(col.id) ? 'checked' : '';
+            return `<label class="col-check-item">
+              <input type="checkbox" ${isChecked} onchange="toggleSingleColumn('${col.id}', this.checked)" />
+              <span>${escapeHtml(col.label)}</span>
+            </label>`;
+          }).join('')}
+        </div>`;
+      });
+
+      listContainer.innerHTML = html;
+    }
+
+    function toggleSingleColumn(colId, checked) {
+      const selectedSet = activeTab === 'trade' ? selectedTradeCols : selectedStudentCols;
+      if (checked) {
+        selectedSet.add(colId);
+      } else {
+        selectedSet.delete(colId);
+      }
+      renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    function selectAllColumns() {
+      if (activeTab === 'trade') {
+        selectedTradeCols = new Set(TRADE_COLUMNS.map(c => c.id));
+      } else {
+        selectedStudentCols = new Set(STUDENT_COLUMNS.map(c => c.id));
+      }
+      clearActivePresetHighlights();
+      renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    function resetDefaultColumns() {
+      if (activeTab === 'trade') {
+        applyTradePreset('official18');
+      } else {
+        applyStudentPreset('pdf6');
+      }
+    }
+
+    function clearAllColumns() {
+      if (activeTab === 'trade') {
+        selectedTradeCols = new Set();
+      } else {
+        selectedStudentCols = new Set();
+      }
+      clearActivePresetHighlights();
+      renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    function clearActivePresetHighlights() {
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+    }
+
+    function applyTradePreset(presetName) {
+      clearActivePresetHighlights();
+      if (presetName === 'official18') {
+        selectedTradeCols = new Set(TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
+        document.getElementById('presetTradeOfficial').classList.add('active');
+      } else if (presetName === 'counts') {
+        selectedTradeCols = new Set([
+          'sr_no', 'trade_name', 'apprentice', 'worker', 'self_with_loan',
+          'self_without_loan', 'higher_edu', 'another_iti', 'unemployed', 'total'
+        ]);
+        document.getElementById('presetTradeCounts').classList.add('active');
+      } else if (presetName === 'percentages') {
+        selectedTradeCols = new Set([
+          'sr_no', 'trade_name', 'apprentice_pct', 'worker_pct', 'self_with_loan_pct',
+          'self_without_loan_pct', 'higher_edu_pct', 'another_iti_pct', 'unemployed_pct', 'total_pct'
+        ]);
+        document.getElementById('presetTradePcts').classList.add('active');
+      } else if (presetName === 'executive') {
+        selectedTradeCols = new Set([
+          ...TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id),
+          'total_engaged', 'engaged_pct', 'job_apprentice', 'job_apprentice_pct', 'avg_salary', 'max_salary'
+        ]);
+        document.getElementById('presetTradeExec').classList.add('active');
+      }
+      renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    function applyStudentPreset(presetName) {
+      clearActivePresetHighlights();
+      if (presetName === 'pdf6') {
+        // Exact 6 columns from script_cf0fcbbe.pdf
+        selectedStudentCols = new Set([
+          'sr_no', 'student_name', 'pdf_career_status', 'monthly_income_plain', 'company_name', 'company_address'
+        ]);
+        document.getElementById('presetStudentPdf6')?.classList.add('active');
+      } else if (presetName === 'contact9') {
+        // 6 PDF columns + Trainee Contact No. + Establishment Contact No. + Establishment Email/Website
+        selectedStudentCols = new Set([
+          'sr_no', 'student_name', 'pdf_career_status', 'monthly_income_plain',
+          'company_name', 'company_address', 'company_number', 'contact_no', 'company_email'
+        ]);
+        document.getElementById('presetStudentContact9')?.classList.add('active');
+      } else if (presetName === 'portal13') {
+        // All 13 Columns from "Skill Development and Industrial Training Department, Haryana" CSV
+        selectedStudentCols = new Set([
+          'sr_no', 'academic_session', 'college_name', 'trade_name', 'pass_out_year',
+          'student_name', 'pdf_career_status', 'monthly_income_plain',
+          'company_name', 'company_address', 'company_number', 'contact_no', 'company_email'
+        ]);
+        document.getElementById('presetStudentPortal13')?.classList.add('active');
+      } else if (presetName === 'calling') {
+        selectedStudentCols = new Set([
+          'sr_no', 'student_name', 'trade_name', 'academic_session', 'pass_out_year', 'pdf_career_status', 'contact_no'
+        ]);
+        document.getElementById('filterStatus').value = 'Unemployed';
+        document.getElementById('presetStudentCalling')?.classList.add('active');
+        showToast('Applied "Unemployed Calling Sheet" preset (filtered to Unemployed trainees with Trainee Contact No.).');
+        applyFiltersAndRender();
+        return;
+      }
+      renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    /*************************************************************************
+     * EXCEL (.XLSX) EXPORT ENGINE
+     *************************************************************************/
+    function buildSheetRowsWithOfficialHeader(reportType) {
+      const h = getComputedHeaderValues();
+      const aoa = [];
+
+      if (reportType === 'pdf_student') {
+        const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
+        const groups = groupStudentsByTradeAndSession(currentFilteredStudents);
+
+        groups.forEach((group, gIdx) => {
+          if (gIdx > 0) aoa.push([]);
+          aoa.push([`${group.trade_name}   |   ADMISSION YR: ${group.admission_year}   |   PASS YR: ${group.pass_out_year}`]);
+          aoa.push(activeCols.map(c => c.label));
+
+          group.students.forEach((student, rIdx) => {
+            aoa.push(activeCols.map(col => {
+              if (col.id === 'sr_no') return rIdx + 1;
+              const val = student[col.id];
+              const strVal = (val !== undefined && val !== null) ? String(val).trim() : '';
+              return (strVal === '-' || strVal.toUpperCase() === 'N/A') ? '' : strVal;
+            }));
+          });
+        });
+
+        return { aoa, colCount: activeCols.length };
+      }
+
+      if (h.showDept && h.dept) aoa.push([h.dept]);
+      if (h.showIti && h.iti) aoa.push([h.iti]);
+
+      const sheetTitle = reportType === 'trade'
+        ? 'TRADE-WISE PLACEMENT SUMMARY REPORT'
+        : 'STUDENT-WISE PLACEMENT & FOLLOW-UP REPORT';
+      if (h.showTitle && sheetTitle) aoa.push([sheetTitle]);
+
+      const metaParts = [];
+      if (h.showAdmYear) metaParts.push(`Admission Year: ${h.admYearStr}`);
+      if (h.showPassYear) metaParts.push(`Pass-out Year: ${h.passYearStr}`);
+      if (h.showDate) metaParts.push(`Report Date: ${h.formattedDate}`);
+      if (h.showBranch) metaParts.push(`Branch: ${h.branch}`);
+      if (metaParts.length > 0) aoa.push([metaParts.join('   |   ')]);
+
+      const filterParts = [];
+      if (h.showFilters) filterParts.push(`Applied Filters: ${h.filtersStr}`);
+      if (h.showTotalShown) filterParts.push(`Total Pass-outs Shown: ${h.totalShownStr}`);
+      if (filterParts.length > 0) aoa.push([filterParts.join('   |   ')]);
+
+      aoa.push([]);
+
+      if (reportType === 'trade') {
+        const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
+        aoa.push(activeCols.map(c => c.label));
+
+        currentTradeSummaryRows.forEach((row, rIdx) => {
+          aoa.push(activeCols.map(col => {
+            if (col.id === 'sr_no') return rIdx + 1;
+            const val = row[col.id];
+            return val !== undefined && val !== null ? val : '-';
+          }));
+        });
+
+        if (currentTradeGrandTotal) {
+          aoa.push(activeCols.map(col => {
+            const val = currentTradeGrandTotal[col.id];
+            return val !== undefined && val !== null ? val : '';
+          }));
+        }
+
+        return { aoa, colCount: activeCols.length };
+      } else {
+        const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
+        aoa.push(activeCols.map(c => c.label));
+
+        const sortedStudents = currentFilteredStudents.map((s, idx) => ({ ...s, sr_no: idx + 1 }));
+        if (studentSort.colId !== 'sr_no') {
+          sortedStudents.sort((a, b) => compareValues(a, b, studentSort.colId, studentSort.dir));
+          sortedStudents.forEach((s, idx) => { s.sr_no = idx + 1; });
+        }
+
+        sortedStudents.forEach(student => {
+          aoa.push(activeCols.map(col => {
+            const val = student[col.id];
+            return (val !== undefined && val !== null && String(val).trim() !== '') ? val : '';
+          }));
+        });
+
+        return { aoa, colCount: activeCols.length };
+      }
+    }
+
+    function createFormattedWorksheet(aoa) {
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      const colWidths = [];
+      aoa.forEach(row => {
+        if (row.length <= 1) return;
+        row.forEach((cell, cIdx) => {
+          const len = String(cell ?? '').length;
+          colWidths[cIdx] = Math.max(colWidths[cIdx] || 10, Math.min(len + 4, 45));
+        });
+      });
+      ws['!cols'] = colWidths.map(w => ({ wch: w }));
+      return ws;
+    }
+
+    function exportCurrentViewExcel() {
+      if (currentFilteredStudents.length === 0) {
+        showToast('No records to export. Please upload or load master data first.');
+        return;
+      }
+
+      const { aoa } = buildSheetRowsWithOfficialHeader(activeTab);
+      const ws = createFormattedWorksheet(aoa);
+      const wb = XLSX.utils.book_new();
+      const sheetName = activeTab === 'trade'
+        ? 'Trade-wise Summary'
+        : (activeTab === 'pdf_student' ? 'Trade-wise Student Sheets' : 'Student-wise List');
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+
+      const dateSuffix = document.getElementById('hdrDateInput').value || 'Report';
+      const fileName = `ITI_Placement_${sheetName.replace(/\s+/g, '_')}_${dateSuffix}.xlsx`;
+
+      XLSX.writeFile(wb, fileName);
+      showToast(`Exported current view to "${fileName}".`);
+    }
+
+    function exportCombinedWorkbookExcel() {
+      if (currentFilteredStudents.length === 0) {
+        showToast('No records to export. Please upload or load master data first.');
+        return;
+      }
+
+      const pdfStudentData = buildSheetRowsWithOfficialHeader('pdf_student');
+      const tradeData = buildSheetRowsWithOfficialHeader('trade');
+      const studentData = buildSheetRowsWithOfficialHeader('student');
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(pdfStudentData.aoa), 'PDF Style Trade Sheets');
+      XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(tradeData.aoa), 'Trade-wise Summary (18 Col)');
+      XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(studentData.aoa), 'Combined Student List');
+
+      const dateSuffix = document.getElementById('hdrDateInput').value || 'Report';
+      const fileName = `ITI_Complete_Placement_Workbook_${dateSuffix}.xlsx`;
+      XLSX.writeFile(wb, fileName);
+      showToast(`Exported 3-sheet workbook "${fileName}".`);
+    }
+
+    function downloadStandaloneHtml() {
+      const fullHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ITI_Placement_Branch_Compiler.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded standalone single-file web application ("ITI_Placement_Branch_Compiler.html").');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('statusToast');
+      const text = document.getElementById('statusToastText');
+      text.textContent = message;
+      toast.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      document.getElementById('statusToast').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
