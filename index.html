@@ -1289,6 +1289,9 @@
         box-shadow: none !important;
         overflow: visible !important;
         margin-bottom: 14pt;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        zoom: var(--sheet-print-zoom, 1);
       }
 
       .pdf-trade-sheet.page-break-sheet {
@@ -1355,6 +1358,30 @@
         background-color: #f4f7fb !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+
+      /* Auto-Fit Full Page Compact Mode (when a page auto-fits extra rows so they don't spill onto a new page) */
+      .pdf-trade-sheet.auto-fit-compact .pdf-trade-banner {
+        padding: 4pt 7pt !important;
+      }
+
+      .pdf-trade-sheet.auto-fit-compact .pdf-table {
+        font-size: 7.9pt !important;
+      }
+
+      .pdf-trade-sheet.auto-fit-compact .pdf-table thead th {
+        padding: 3.2pt 4pt !important;
+        line-height: 1.15 !important;
+      }
+
+      .pdf-trade-sheet.auto-fit-compact .pdf-table tbody td {
+        padding: 2.1pt 4pt !important;
+        line-height: 1.18 !important;
+      }
+
+      .pdf-trade-sheet.auto-fit-compact .pdf-page-footer {
+        padding: 3pt 0 1pt !important;
+        font-size: 7.5pt !important;
       }
 
       /* Standard 18-Column Summary & Combined Table Print Rules */
@@ -3855,8 +3882,12 @@
 
     // Dynamically split a trade's student list into physical print pages based on selected Print Layout
     // ('portrait' = A4 Portrait, 'landscape' = A4 Landscape, 'legal_portrait' = Legal Portrait, 'legal_landscape' = Legal Landscape)
+    // Includes Auto-Fit Full Page compact scaling so slightly overflowing sheets (e.g. 1-8 extra rows) fit on a single page
+    // and guarantees no sheet ever splits mid-page in Chrome / Edge Print Preview.
     function paginateTradeStudentsForPrintLayout(sheetStudents, activeCols, orientation, tradeName, hasTopHeaderOnFirstPage) {
-      if (!sheetStudents || sheetStudents.length === 0) return [[]];
+      if (!sheetStudents || sheetStudents.length === 0) {
+        return [{ students: [], autoFitCompact: false, printZoom: 1 }];
+      }
 
       // Printable content dimensions in points (1mm = 2.83465pt) matching @page rules in updatePrintOrientation
       const LAYOUT_SPECS = {
@@ -3887,19 +3918,9 @@
         return Math.max(15, Math.round(22 * colScale));
       });
 
-      // Fixed vertical height per printed sheet: single-line trade banner (~26pt) + table header (~28pt) + footer (~18pt) + bottom safety buffer (~16pt) = 88pt
-      const baseChromePt = 88;
-      const fullPageRowBudgetPt = Math.max(200, spec.heightPt - baseChromePt);
-      const firstPageRowBudgetPt = hasTopHeaderOnFirstPage
-        ? Math.max(160, fullPageRowBudgetPt - 84)
-        : fullPageRowBudgetPt;
-
-      const pages = [];
-      let currentChunk = [];
-      let usedHeightPt = 0;
-      let currentBudgetPt = firstPageRowBudgetPt;
-
-      sheetStudents.forEach((student, rIdx) => {
+      // Pre-compute each row's normal print height (18.8pt base + 12.2pt per extra wrapped line)
+      // and compact auto-fit print height (14.4pt base + 9.6pt per extra wrapped line)
+      const rowMetrics = sheetStudents.map((student, rIdx) => {
         let maxLinesInRow = 1;
 
         activeCols.forEach((col, cIdx) => {
@@ -3927,25 +3948,124 @@
           }
         });
 
-        // Calibrated print row height in pt: 16.2pt for a 1-line row + 9.5pt for each additional wrapped line
-        const rowHeightPt = 16.2 + ((maxLinesInRow - 1) * 9.5);
-
-        if (currentChunk.length > 0 && (usedHeightPt + rowHeightPt) > currentBudgetPt) {
-          pages.push(currentChunk);
-          currentChunk = [student];
-          usedHeightPt = rowHeightPt;
-          currentBudgetPt = fullPageRowBudgetPt;
-        } else {
-          currentChunk.push(student);
-          usedHeightPt += rowHeightPt;
-        }
+        return {
+          student,
+          normalPt: 18.8 + ((maxLinesInRow - 1) * 12.2),
+          compactPt: 14.4 + ((maxLinesInRow - 1) * 9.6)
+        };
       });
 
-      if (currentChunk.length > 0) {
-        pages.push(currentChunk);
+      // Chrome-calibrated fixed vertical chrome height: banner (28pt) + thead (32pt) + footer (22pt) + safety margin (28pt) = 110pt
+      const normalChromePt = 110;
+      const compactChromePt = 84;
+      const topHeaderExtraPt = 86;
+
+      const fullPageNormalBudgetPt = Math.max(180, spec.heightPt - normalChromePt);
+      const firstPageNormalBudgetPt = hasTopHeaderOnFirstPage
+        ? Math.max(140, fullPageNormalBudgetPt - topHeaderExtraPt)
+        : fullPageNormalBudgetPt;
+
+      // Maximum compact height allowed when Auto-Fitting remaining rows onto the current page (up to zoom ~0.88)
+      const getMaxAutoFitCompactRowBudget = (isFirstPageWithHeader) => {
+        const usablePagePt = (spec.heightPt - 22) - (isFirstPageWithHeader ? topHeaderExtraPt : 0);
+        return (usablePagePt / 0.88) - compactChromePt;
+      };
+
+      const rawPages = [];
+      let idx = 0;
+
+      while (idx < rowMetrics.length) {
+        const isFirstPageOfSheet = rawPages.length === 0;
+        const isFirstPageWithHeader = isFirstPageOfSheet && hasTopHeaderOnFirstPage;
+        const normalBudgetPt = isFirstPageWithHeader ? firstPageNormalBudgetPt : fullPageNormalBudgetPt;
+        const maxCompactBudgetPt = getMaxAutoFitCompactRowBudget(isFirstPageWithHeader);
+
+        // Check if ALL remaining rows from idx..end can fit on this single page:
+        let remainingNormalSum = 0;
+        let remainingCompactSum = 0;
+        for (let j = idx; j < rowMetrics.length; j++) {
+          remainingNormalSum += rowMetrics[j].normalPt;
+          remainingCompactSum += rowMetrics[j].compactPt;
+        }
+
+        if (remainingNormalSum <= normalBudgetPt) {
+          // Fits comfortably at 100% normal row height
+          const chunkItems = rowMetrics.slice(idx);
+          rawPages.push({
+            items: chunkItems,
+            normalSum: remainingNormalSum,
+            compactSum: remainingCompactSum,
+            isFirstPageWithHeader,
+            autoFitCompact: false
+          });
+          break;
+        }
+
+        if (remainingCompactSum <= maxCompactBudgetPt) {
+          // Auto-Fit Full Page: remaining rows overflow normal height slightly (e.g. 34-44 rows in A4 Portrait),
+          // so compact + slight zoom fits all of them cleanly onto this 1 single page without creating an extra page!
+          const chunkItems = rowMetrics.slice(idx);
+          rawPages.push({
+            items: chunkItems,
+            normalSum: remainingNormalSum,
+            compactSum: remainingCompactSum,
+            isFirstPageWithHeader,
+            autoFitCompact: true
+          });
+          break;
+        }
+
+        // Otherwise, this trade genuinely requires multiple pages: fill the current page up to normalBudgetPt
+        const chunkItems = [];
+        let curNormalSum = 0;
+        let curCompactSum = 0;
+
+        while (idx < rowMetrics.length) {
+          const item = rowMetrics[idx];
+          if (chunkItems.length > 0 && (curNormalSum + item.normalPt) > normalBudgetPt) {
+            break;
+          }
+          chunkItems.push(item);
+          curNormalSum += item.normalPt;
+          curCompactSum += item.compactPt;
+          idx++;
+        }
+
+        rawPages.push({
+          items: chunkItems,
+          normalSum: curNormalSum,
+          compactSum: curCompactSum,
+          isFirstPageWithHeader,
+          autoFitCompact: false
+        });
       }
 
-      return pages.length > 0 ? pages : [[]];
+      // Compute exact safety printZoom for every page chunk so Chrome Print Preview NEVER spills 1-3 rows onto an unnumbered page
+      return rawPages.map(page => {
+        const usablePagePt = (spec.heightPt - 24) - (page.isFirstPageWithHeader ? topHeaderExtraPt : 0);
+        let printZoom = 1;
+
+        if (page.autoFitCompact) {
+          const totalCompactHeightPt = page.compactSum + compactChromePt;
+          if (totalCompactHeightPt > usablePagePt) {
+            printZoom = Math.max(0.84, Math.floor((usablePagePt / totalCompactHeightPt) * 100) / 100);
+          } else if (totalCompactHeightPt > usablePagePt * 0.94) {
+            printZoom = 0.96;
+          }
+        } else {
+          const totalNormalHeightPt = page.normalSum + normalChromePt;
+          if (totalNormalHeightPt > usablePagePt * 0.93) {
+            // Precautionary slight zoom (0.95-0.97) when a normal page is >93% full so browser font differences never overflow
+            printZoom = Math.max(0.92, Math.min(0.97, Math.floor(((usablePagePt * 0.95) / totalNormalHeightPt) * 100) / 100));
+          }
+        }
+
+        return {
+          students: page.items.map(x => x.student),
+          autoFitCompact: page.autoFitCompact,
+          printZoom
+        };
+      });
     }
 
     // Compute adaptive single-line banner HTML & style variables ONLY when a trade name is too long to fit at default 11pt
@@ -4058,7 +4178,8 @@
           );
           const totalPages = pageChunks.length;
 
-          return pageChunks.map((pageStudents, pageIdx) => {
+          return pageChunks.map((pageObj, pageIdx) => {
+            const pageStudents = pageObj.students;
             const tbodyHtml = pageStudents.map((student, rIdx) => {
               return `<tr>${activeCols.map(col => {
                 let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
@@ -4082,10 +4203,13 @@
 
             const footerHtml = showPage1Of1 ? `<div class="pdf-page-footer">${pageIdx + 1} of ${totalPages}</div>` : '';
             const shouldBreakAfter = onePagePerTrade || (pageIdx < totalPages - 1);
-            const breakClass = shouldBreakAfter ? 'page-break-sheet' : '';
+            const sheetClasses = ['pdf-trade-sheet'];
+            if (shouldBreakAfter) sheetClasses.push('page-break-sheet');
+            if (pageObj.autoFitCompact) sheetClasses.push('auto-fit-compact');
+            const sheetStyleAttr = pageObj.printZoom < 1 ? ` style="--sheet-print-zoom: ${pageObj.printZoom};"` : '';
 
             return `
-              <article class="pdf-trade-sheet ${breakClass}">
+              <article class="${sheetClasses.join(' ')}"${sheetStyleAttr}>
                 <div class="pdf-trade-banner"${bannerMeta.styleAttr}>${bannerMeta.bannerHtml}</div>
                 <table class="pdf-table">
                   <thead>${theadHtml}</thead>
