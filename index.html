@@ -71,10 +71,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 2rem;
-      padding: 0.75rem 1.5rem;
-      background-color: var(--bg-navy);
-      color: #ffffff;
-      border-bottom: 1px solid #1e293b;
+      padding: 0.7rem 1.5rem;
+      background-color: #7dd3fc;
+      color: #0f172a;
+      border-bottom: 0.75px solid #111827;
       position: sticky;
       top: 0;
       z-index: 40;
@@ -82,9 +82,9 @@
 
     .brand-wordmark {
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.01em;
-      color: #ffffff;
+      color: #0f172a;
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
@@ -93,38 +93,44 @@
     .top-nav-links {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: 0.65rem;
     }
 
     .top-nav-link {
-      background: none;
-      border: none;
-      color: #cbd5e1;
+      background: transparent;
+      border: 0.75px solid transparent;
+      color: #0f172a;
       font-family: var(--font-sans);
       font-size: 0.84rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      padding: 0.25rem 0;
-      border-bottom: 2px solid transparent;
-      transition: color 150ms ease, border-color 150ms ease;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
-    .top-nav-link:hover,
+    .top-nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.55);
+      color: #0f172a;
+    }
+
     .top-nav-link.active {
-      color: #ffffff;
-      border-bottom-color: #60a5fa;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      border-color: #111827;
     }
 
     .top-nav-cta {
-      background-color: var(--accent-primary);
+      background-color: #1d4ed8;
       color: #ffffff;
-      border: 1px solid #3b82f6;
+      border: 0.75px solid #111827;
       padding: 0.45rem 0.95rem;
       font-family: var(--font-sans);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
@@ -133,7 +139,7 @@
     }
 
     .top-nav-cta:hover {
-      background-color: var(--accent-hover);
+      background-color: #1e40af;
     }
 
     /* Main Workspace Container */
@@ -144,35 +150,6 @@
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
-    }
-
-    /* Status / Toast Notification Bar */
-    .status-toast {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.65rem 1rem;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      border: 1px solid #bfdbfe;
-      background-color: #eff6ff;
-      color: #1e3a8a;
-    }
-
-    .status-toast.hidden {
-      display: none;
-    }
-
-    .status-toast-close {
-      background: none;
-      border: none;
-      color: #1e3a8a;
-      font-size: 1rem;
-      cursor: pointer;
-      padding: 0 0.25rem;
-      line-height: 1;
     }
 
     /* Section Panels */
@@ -392,24 +369,16 @@
 
     .kpi-cell {
       padding: 0.85rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-crisp);
-      border-top-width: 3.5px;
+      border-radius: 6px;
+      border: 0.75px solid #111827;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.3rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      transition: transform 150ms ease, box-shadow 150ms ease;
-    }
-
-    .kpi-cell:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.09);
     }
 
     .kpi-label {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 700;
       line-height: 1.25;
     }
@@ -428,71 +397,69 @@
     }
 
     .kpi-pct {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 0.12rem 0.42rem;
-      border-radius: 4px;
     }
 
-    /* 1. Royal Blue — Total Pass-outs */
+    /* 1. Bright Sky Blue — Total Pass-outs */
     .kpi-cell.kpi-blue {
-      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-      border-color: #bfdbfe;
-      border-top-color: #1d4ed8;
+      background-color: #93c5fd;
     }
-    .kpi-cell.kpi-blue .kpi-label { color: #1e40af; }
-    .kpi-cell.kpi-blue .kpi-value { color: #1e3a8a; }
-    .kpi-cell.kpi-blue .kpi-pct { color: #1d4ed8; background-color: rgba(255, 255, 255, 0.75); }
+    .kpi-cell.kpi-blue .kpi-label,
+    .kpi-cell.kpi-blue .kpi-value,
+    .kpi-cell.kpi-blue .kpi-pct {
+      color: #0f172a;
+    }
 
-    /* 2. Emerald Green — Total Engaged */
+    /* 2. Bright Emerald Green — Total Engaged */
     .kpi-cell.kpi-emerald {
-      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-      border-color: #a7f3d0;
-      border-top-color: #059669;
+      background-color: #6ee7b7;
     }
-    .kpi-cell.kpi-emerald .kpi-label { color: #065f46; }
-    .kpi-cell.kpi-emerald .kpi-value { color: #047857; }
-    .kpi-cell.kpi-emerald .kpi-pct { color: #065f46; background-color: rgba(255, 255, 255, 0.75); }
+    .kpi-cell.kpi-emerald .kpi-label,
+    .kpi-cell.kpi-emerald .kpi-value,
+    .kpi-cell.kpi-emerald .kpi-pct {
+      color: #064e3b;
+    }
 
-    /* 3. Indigo Violet — Job + Apprentice */
+    /* 3. Bright Violet — Job + Apprentice */
     .kpi-cell.kpi-indigo {
-      background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
-      border-color: #c7d2fe;
-      border-top-color: #4f46e5;
+      background-color: #c4b5fd;
     }
-    .kpi-cell.kpi-indigo .kpi-label { color: #3730a3; }
-    .kpi-cell.kpi-indigo .kpi-value { color: #312e81; }
-    .kpi-cell.kpi-indigo .kpi-pct { color: #4338ca; background-color: rgba(255, 255, 255, 0.75); }
+    .kpi-cell.kpi-indigo .kpi-label,
+    .kpi-cell.kpi-indigo .kpi-value,
+    .kpi-cell.kpi-indigo .kpi-pct {
+      color: #1e1b4b;
+    }
 
-    /* 4. Amber Gold — Self Employed */
+    /* 4. Bright Warm Amber — Self Employed */
     .kpi-cell.kpi-amber {
-      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
-      border-color: #fde68a;
-      border-top-color: #d97706;
+      background-color: #fcd34d;
     }
-    .kpi-cell.kpi-amber .kpi-label { color: #92400e; }
-    .kpi-cell.kpi-amber .kpi-value { color: #78350f; }
-    .kpi-cell.kpi-amber .kpi-pct { color: #b45309; background-color: rgba(255, 255, 255, 0.75); }
+    .kpi-cell.kpi-amber .kpi-label,
+    .kpi-cell.kpi-amber .kpi-value,
+    .kpi-cell.kpi-amber .kpi-pct {
+      color: #451a03;
+    }
 
-    /* 5. Teal Cyan — Higher Edu / Another ITI */
+    /* 5. Bright Aqua Cyan — Higher Edu / Another ITI */
     .kpi-cell.kpi-cyan {
-      background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
-      border-color: #a5f3fc;
-      border-top-color: #0891b2;
+      background-color: #67e8f9;
     }
-    .kpi-cell.kpi-cyan .kpi-label { color: #155e75; }
-    .kpi-cell.kpi-cyan .kpi-value { color: #164e63; }
-    .kpi-cell.kpi-cyan .kpi-pct { color: #0e7490; background-color: rgba(255, 255, 255, 0.75); }
+    .kpi-cell.kpi-cyan .kpi-label,
+    .kpi-cell.kpi-cyan .kpi-value,
+    .kpi-cell.kpi-cyan .kpi-pct {
+      color: #083344;
+    }
 
-    /* 6. Rose Crimson — Unemployed Trainees */
+    /* 6. Bright Coral Rose — Unemployed Trainees */
     .kpi-cell.kpi-rose {
-      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
-      border-color: #fecdd3;
-      border-top-color: #e11d48;
+      background-color: #fda4af;
     }
-    .kpi-cell.kpi-rose .kpi-label { color: #9f1239; }
-    .kpi-cell.kpi-rose .kpi-value { color: #be123c; }
-    .kpi-cell.kpi-rose .kpi-pct { color: #be123c; background-color: rgba(255, 255, 255, 0.75); }
+    .kpi-cell.kpi-rose .kpi-label,
+    .kpi-cell.kpi-rose .kpi-value,
+    .kpi-cell.kpi-rose .kpi-pct {
+      color: #4c0519;
+    }
 
     /* Filter Bar */
     .filter-bar {
@@ -1263,12 +1230,6 @@
   </header>
 
   <main class="workspace-container" id="top">
-    <!-- Status Toast Notification -->
-    <div id="statusToast" class="status-toast hidden no-print" role="status">
-      <span id="statusToastText"></span>
-      <button type="button" class="status-toast-close" onclick="hideToast()" aria-label="Dismiss message">&times;</button>
-    </div>
-
     <!-- 1. Multi-Session Excel / CSV Master Compiler Panel -->
     <section class="panel upload-panel no-print" aria-label="Master Data File Compiler">
       <div class="upload-grid">
@@ -2356,13 +2317,11 @@
           totalIgnored += entry.ignoredCount;
           loadedNames.push(file.name);
         } catch (err) {
-          showToast(`Could not parse "${file.name}". Please ensure it is a valid Excel (.xlsx/.xls) or CSV file.`);
+          console.error('Error parsing file:', file.name, err);
         }
       }
 
       if (loadedNames.length > 0) {
-        const label = loadedNames.length === 1 ? loadedNames[0] : `${loadedNames.length} files (${loadedNames.join(', ')})`;
-        showToast(`Loaded ${totalPassLoaded} PASS records from ${label}${totalIgnored > 0 ? ` (ignored ${totalIgnored} FAIL/DROPOUT rows)` : ''}.`);
         syncAutoCollegeName();
         rebuildFilterOptions();
         renderUploadedFilesTable();
@@ -2370,13 +2329,8 @@
       }
     }
 
-
     function removeUploadedFile(fileId) {
-      const target = uploadedFiles.find(f => f.id === fileId);
       uploadedFiles = uploadedFiles.filter(f => f.id !== fileId);
-      if (target) {
-        showToast(`Removed "${target.name}" from compiled dataset.`);
-      }
       rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
@@ -2384,7 +2338,6 @@
 
     function clearAllFiles() {
       uploadedFiles = [];
-      showToast('Cleared all uploaded master files.');
       rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
@@ -3412,7 +3365,6 @@
         ]);
         document.getElementById('filterStatus').value = 'Unemployed';
         document.getElementById('presetStudentCalling')?.classList.add('active');
-        showToast('Applied "Unemployed Calling Sheet" preset (filtered to Unemployed trainees with Trainee Contact No.).');
         applyFiltersAndRender();
         return;
       }
@@ -3528,7 +3480,6 @@
 
     function exportCurrentViewExcel() {
       if (currentFilteredStudents.length === 0) {
-        showToast('No records to export. Please upload or load master data first.');
         return;
       }
 
@@ -3544,12 +3495,10 @@
       const fileName = `ITI_Placement_${sheetName.replace(/\s+/g, '_')}_${dateSuffix}.xlsx`;
 
       XLSX.writeFile(wb, fileName);
-      showToast(`Exported current view to "${fileName}".`);
     }
 
     function exportCombinedWorkbookExcel() {
       if (currentFilteredStudents.length === 0) {
-        showToast('No records to export. Please upload or load master data first.');
         return;
       }
 
@@ -3565,32 +3514,6 @@
       const dateSuffix = document.getElementById('hdrDateInput').value || 'Report';
       const fileName = `ITI_Complete_Placement_Workbook_${dateSuffix}.xlsx`;
       XLSX.writeFile(wb, fileName);
-      showToast(`Exported 3-sheet workbook "${fileName}".`);
-    }
-
-    function downloadStandaloneHtml() {
-      const fullHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'ITI_Placement_Branch_Compiler.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Downloaded standalone single-file web application ("ITI_Placement_Branch_Compiler.html").');
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('statusToast');
-      const text = document.getElementById('statusToastText');
-      text.textContent = message;
-      toast.classList.remove('hidden');
-    }
-
-    function hideToast() {
-      document.getElementById('statusToast').classList.add('hidden');
     }
 
     function escapeHtml(str) {
