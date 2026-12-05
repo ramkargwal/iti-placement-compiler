@@ -71,12 +71,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 2rem;
-      padding: 0.7rem 1.5rem;
+      max-width: calc(1560px - 3rem);
+      margin: 0.85rem auto 0;
+      padding: 0.7rem 1.25rem;
       background-color: #7dd3fc;
       color: #0f172a;
-      border-bottom: 0.75px solid #111827;
+      border: 0.75px solid #111827;
+      border-radius: 6px;
       position: sticky;
-      top: 0;
+      top: 0.5rem;
       z-index: 40;
     }
 
@@ -559,52 +562,48 @@
       white-space: nowrap;
     }
 
-    /* Report Controls & Toolbar */
+    /* Report Controls & Toolbar — Single-Line Uniform Layout */
     .report-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      padding-bottom: 0.85rem;
+      gap: 0.55rem;
+      flex-wrap: nowrap;
+      padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-light);
       margin-bottom: 1rem;
     }
 
-    .segmented-tabs {
-      display: inline-flex;
-      background-color: var(--bg-subtle);
-      padding: 0.22rem;
-      border-radius: 7px;
-      border: 1px solid var(--border-crisp);
-      flex-wrap: wrap;
-    }
-
-    .seg-tab {
-      background: none;
-      border: none;
-      padding: 0.42rem 0.9rem;
-      font-family: var(--font-sans);
-      font-size: 0.81rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      border-radius: 5px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-
-    .seg-tab.active {
-      background-color: var(--pdf-banner-navy);
-      color: #ffffff;
+    @media (max-width: 1100px) {
+      .report-toolbar {
+        flex-wrap: wrap;
+      }
     }
 
     .toolbar-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      gap: 0.45rem;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toolbar-ctrl {
+      height: 32px;
+      width: 142px;
+      padding: 0 0.55rem !important;
+      font-size: 0.76rem !important;
+      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    select.toolbar-ctrl {
+      text-align: left;
+      padding-right: 1.4rem !important;
     }
 
     .preset-group {
@@ -612,17 +611,18 @@
       align-items: center;
       gap: 0.35rem;
       background-color: var(--bg-subtle);
-      padding: 0.2rem 0.4rem;
+      padding: 0.18rem 0.4rem;
       border-radius: 6px;
       border: 1px solid var(--border-light);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
 
     .preset-label {
       font-size: 0.73rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 0 0.25rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 0.2rem;
       white-space: nowrap;
     }
 
@@ -630,14 +630,21 @@
       background: #ffffff;
       border: 1px solid var(--border-crisp);
       border-radius: 4px;
-      padding: 0.22rem 0.55rem;
+      height: 26px;
+      width: 116px;
+      padding: 0 0.4rem;
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
     }
 
     .preset-btn:hover,
@@ -1529,34 +1536,14 @@
 
     <!-- 5. Main Report Workspace -->
     <section class="panel" aria-label="Official Placement Report">
-      <!-- Report Switcher & Action Toolbar -->
+      <!-- Report Switcher & Action Toolbar (Single Line: Actions Left, Presets Right) -->
       <div class="report-toolbar no-print">
-        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-          <!-- Quick Column Presets for Student / PDF Style Report -->
-          <div id="studentPresetsGroup" class="preset-group">
-            <span class="preset-label">Presets:</span>
-            <button type="button" class="preset-btn active" id="presetStudentPdf6" onclick="applyStudentPreset('pdf6')">Exact PDF Format (6 Cols)</button>
-            <button type="button" class="preset-btn" id="presetStudentContact9" onclick="applyStudentPreset('contact9')">+ Trainee &amp; Estab. Contact (9 Cols)</button>
-            <button type="button" class="preset-btn" id="presetStudentPortal13" onclick="applyStudentPreset('portal13')">All 13 Dept. Portal Columns</button>
-            <button type="button" class="preset-btn" id="presetStudentCalling" onclick="applyStudentPreset('calling')">Unemployed Calling Sheet</button>
-          </div>
-
-          <!-- Quick Column Presets for Trade-wise Summary -->
-          <div id="tradePresetsGroup" class="preset-group" style="display: none;">
-            <span class="preset-label">Presets:</span>
-            <button type="button" class="preset-btn active" id="presetTradeOfficial" onclick="applyTradePreset('official18')">All 18 Official</button>
-            <button type="button" class="preset-btn" id="presetTradeCounts" onclick="applyTradePreset('counts')">Counts Only</button>
-            <button type="button" class="preset-btn" id="presetTradePcts" onclick="applyTradePreset('percentages')">Percentages Only</button>
-            <button type="button" class="preset-btn" id="presetTradeExec" onclick="applyTradePreset('executive')">+ Engaged &amp; Salary</button>
-          </div>
-        </div>
-
-        <!-- Column Selector (All 43+ ERP Columns) & Export / Print Buttons -->
+        <!-- 1. Column Selector & Export / Print Orientation Controls -->
         <div class="toolbar-actions">
           <!-- 100% Flexible Column Selector Dropdown -->
           <div class="col-dropdown-wrapper" id="colDropdownWrapper">
-            <button type="button" class="btn btn-primary" id="colDropdownBtn" onclick="toggleColumnDropdown(event)">
-              + Add / Select Columns &#10003; (<span id="colCountBadge">6/47</span>) &#9662;
+            <button type="button" class="btn btn-primary toolbar-ctrl" id="colDropdownBtn" onclick="toggleColumnDropdown(event)">
+              Columns (<span id="colCountBadge">6/47</span>) &#9662;
             </button>
 
             <div id="colDropdownMenu" class="col-dropdown-menu hidden" onclick="event.stopPropagation()">
@@ -1582,21 +1569,41 @@
 
           <select
             id="printOrientationSelect"
-            class="form-select"
-            style="width: auto; font-weight: 600;"
+            class="form-select toolbar-ctrl"
             onchange="updatePrintOrientation(this.value)"
             title="Select Print Page Orientation"
           >
-            <option value="portrait">Print: A4 Portrait (PDF Style)</option>
-            <option value="landscape">Print: A4 Landscape (Wide Tables)</option>
+            <option value="portrait">Print: A4 Portrait</option>
+            <option value="landscape">Print: A4 Landscape</option>
           </select>
 
-          <button type="button" class="btn btn-success" onclick="exportCurrentViewExcel()">
-            Export Current View (.xlsx)
+          <button type="button" class="btn btn-success toolbar-ctrl" onclick="exportCurrentViewExcel()">
+            Export View (.xlsx)
           </button>
-          <button type="button" class="btn" onclick="exportCombinedWorkbookExcel()">
-            Export All Sheets (.xlsx)
+          <button type="button" class="btn toolbar-ctrl" onclick="exportCombinedWorkbookExcel()">
+            Export All (.xlsx)
           </button>
+        </div>
+
+        <!-- 2. Quick Column Presets (Placed After Actions on the Same Single Line) -->
+        <div style="display: flex; align-items: center; flex-shrink: 0;">
+          <!-- Quick Column Presets for Student / PDF Style Report -->
+          <div id="studentPresetsGroup" class="preset-group">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-btn active" id="presetStudentPdf6" onclick="applyStudentPreset('pdf6')">PDF (6 Cols)</button>
+            <button type="button" class="preset-btn" id="presetStudentContact9" onclick="applyStudentPreset('contact9')">+ Contact (9 Cols)</button>
+            <button type="button" class="preset-btn" id="presetStudentPortal13" onclick="applyStudentPreset('portal13')">Portal (13 Cols)</button>
+            <button type="button" class="preset-btn" id="presetStudentCalling" onclick="applyStudentPreset('calling')">Calling Sheet</button>
+          </div>
+
+          <!-- Quick Column Presets for Trade-wise Summary -->
+          <div id="tradePresetsGroup" class="preset-group" style="display: none;">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-btn active" id="presetTradeOfficial" onclick="applyTradePreset('official18')">18 Official</button>
+            <button type="button" class="preset-btn" id="presetTradeCounts" onclick="applyTradePreset('counts')">Counts Only</button>
+            <button type="button" class="preset-btn" id="presetTradePcts" onclick="applyTradePreset('percentages')">Percent (%)</button>
+            <button type="button" class="preset-btn" id="presetTradeExec" onclick="applyTradePreset('executive')">+ Salary Info</button>
+          </div>
         </div>
       </div>
 
