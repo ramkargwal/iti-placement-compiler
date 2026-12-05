@@ -627,9 +627,10 @@
 
     .col-dropdown-menu {
       position: absolute;
-      right: 0;
+      left: 0;
+      right: auto;
       top: calc(100% + 6px);
-      width: 370px;
+      width: min(370px, calc(100vw - 24px));
       max-height: 490px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -1883,6 +1884,7 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
     let userEditedItiName = false;
     let userEditedReportTitle = false;
 
+    let currentBaseStrengthStudents = [];
     let currentFilteredStudents = [];
     let currentTradeSummaryRows = [];
     let currentTradeGrandTotal = null;
@@ -1898,6 +1900,10 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
         if (wrapper && menu && !wrapper.contains(e.target)) {
           menu.classList.add('hidden');
         }
+      });
+
+      window.addEventListener('resize', () => {
+        positionColumnDropdownMenu();
       });
 
       loadSampleDataset('haryana_dept');
@@ -2643,22 +2649,12 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
       const locationFilter = document.getElementById('filterLocation').value;
       const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
 
-      currentFilteredStudents = all.filter(rec => {
+      // 1. Base Pass-out Strength Cohort: Applies Session, Pass-out Year, Trade, Location, and Search,
+      //    but DOES NOT filter out records by Career Status so Total Pass-out Strength never changes when a Career Status is selected.
+      currentBaseStrengthStudents = all.filter(rec => {
         if (passYearFilter !== 'ALL' && rec.pass_out_year !== passYearFilter) return false;
         if (admYearFilter !== 'ALL' && rec.admission_year !== admYearFilter) return false;
         if (tradeFilter !== 'ALL' && rec.trade_name !== tradeFilter) return false;
-
-        if (statusFilter !== 'ALL') {
-          if (statusFilter === 'ENGAGED_ONLY') {
-            if (rec.status === 'Unemployed') return false;
-          } else if (statusFilter === 'JOB_APPRENTICE_ONLY') {
-            if (rec.status !== 'Worker' && rec.status !== 'Apprentice') return false;
-          } else if (statusFilter === 'SELF_EMPLOYED_ONLY') {
-            if (rec.status !== 'Self Employed (With loan)' && rec.status !== 'Self Employed (Without Loan)') return false;
-          } else if (rec.status !== statusFilter) {
-            return false;
-          }
-        }
 
         if (locationFilter !== 'ALL') {
           const recLoc = (rec.district && rec.state)
@@ -2674,8 +2670,29 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
         return true;
       });
 
-      computeTradeWiseSummary(currentFilteredStudents);
-      updateKpiStrip();
+      // 2. Status-Filtered Student Records: Applies the Career Status filter on top of currentBaseStrengthStudents
+      //    for the student-level tables (PDF Style Trade Pages & Combined Student List).
+      if (statusFilter === 'ALL') {
+        currentFilteredStudents = currentBaseStrengthStudents;
+      } else {
+        currentFilteredStudents = currentBaseStrengthStudents.filter(rec => {
+          if (statusFilter === 'ENGAGED_ONLY') {
+            return rec.status !== 'Unemployed';
+          }
+          if (statusFilter === 'JOB_APPRENTICE_ONLY') {
+            return rec.status === 'Worker' || rec.status === 'Apprentice';
+          }
+          if (statusFilter === 'SELF_EMPLOYED_ONLY') {
+            return rec.status === 'Self Employed (With loan)' || rec.status === 'Self Employed (Without Loan)';
+          }
+          return rec.status === statusFilter;
+        });
+      }
+
+      // Compute Trade-wise Summary and KPI totals using the full pass-out strength cohort (currentBaseStrengthStudents)
+      // so Total Pass-outs (e.g. 1,393) and category percentages (e.g. 282 / 1,393 = 20.24%) remain 100% accurate.
+      computeTradeWiseSummary(currentBaseStrengthStudents);
+      updateKpiStrip(statusFilter);
       renderOfficialHeader();
       renderColumnDropdownList();
       renderMainTable();
@@ -2870,11 +2887,11 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
       }
 
       const admOverride = document.getElementById('hdrAdmYearOverride').value.trim();
-      const uniqueAdmYears = Array.from(new Set(currentFilteredStudents.map(r => r.admission_year).filter(Boolean))).sort();
+      const uniqueAdmYears = Array.from(new Set(currentBaseStrengthStudents.map(r => r.admission_year).filter(Boolean))).sort();
       const admYearStr = admOverride || (uniqueAdmYears.length > 0 ? uniqueAdmYears.join(', ') : '-');
 
       const passOverride = document.getElementById('hdrPassYearOverride').value.trim();
-      const uniquePassYears = Array.from(new Set(currentFilteredStudents.map(r => r.pass_out_year).filter(Boolean))).sort();
+      const uniquePassYears = Array.from(new Set(currentBaseStrengthStudents.map(r => r.pass_out_year).filter(Boolean))).sort();
       const passYearStr = passOverride || (uniquePassYears.length > 0 ? uniquePassYears.join(', ') : '-');
 
       const activeFilters = [];
@@ -2893,7 +2910,11 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
       if (fSearch) activeFilters.push(`Search: "${fSearch}"`);
 
       const filtersStr = activeFilters.length > 0 ? activeFilters.join(' | ') : 'All Compiled PASS Records';
-      const totalShownStr = String(currentFilteredStudents.length);
+      const totalStrengthCount = currentBaseStrengthStudents.length;
+      const shownCount = currentFilteredStudents.length;
+      const totalShownStr = (fStatus !== 'ALL' && shownCount !== totalStrengthCount)
+        ? `${totalStrengthCount.toLocaleString('en-IN')} (Selected Status: ${shownCount.toLocaleString('en-IN')})`
+        : totalStrengthCount.toLocaleString('en-IN');
 
       return {
         dept,
@@ -3303,11 +3324,36 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
     /*************************************************************************
      * 100% FLEXIBLE COLUMN SELECTOR DROPDOWN (ALL 13 PORTAL + 43 ERP COLUMNS)
      *************************************************************************/
+    function positionColumnDropdownMenu() {
+      const wrapper = document.getElementById('colDropdownWrapper');
+      const menu = document.getElementById('colDropdownMenu');
+      if (!wrapper || !menu || menu.classList.contains('hidden')) return;
+
+      // Default to left-aligned with the button
+      menu.style.left = '0px';
+      menu.style.right = 'auto';
+
+      const wrapperRect = wrapper.getBoundingClientRect();
+      const menuWidth = menu.offsetWidth || 370;
+      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+      const margin = 12;
+
+      // Clamp horizontally so the dropdown never overflows the right edge OR the left edge of the screen
+      if (wrapperRect.left + menuWidth > viewportWidth - margin) {
+        const desiredLeftInViewport = Math.max(margin, viewportWidth - margin - menuWidth);
+        const offsetLeft = desiredLeftInViewport - wrapperRect.left;
+        menu.style.left = `${Math.round(offsetLeft)}px`;
+      } else if (wrapperRect.left < margin) {
+        menu.style.left = `${Math.round(margin - wrapperRect.left)}px`;
+      }
+    }
+
     function toggleColumnDropdown(e) {
       e.stopPropagation();
       const menu = document.getElementById('colDropdownMenu');
       menu.classList.toggle('hidden');
       if (!menu.classList.contains('hidden')) {
+        positionColumnDropdownMenu();
         document.getElementById('colSearchInput').focus();
       }
     }
