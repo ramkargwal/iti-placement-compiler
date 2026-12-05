@@ -1217,8 +1217,6 @@
         </div>
         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('fileInput').click()">+ Upload Excel / CSV File(s)</button>
-          <button type="button" class="btn btn-sm" onclick="loadSampleDataset('haryana_dept')">Load Haryana Dept. CSV (378 Students)</button>
-          <button type="button" class="btn btn-sm" onclick="loadSampleDataset('erp_book1')">+ Add Book1 ERP CSV</button>
           <button type="button" class="btn btn-sm btn-danger-outline" onclick="clearAllFiles()">Reset / Clear All</button>
         </div>
       </div>
@@ -1657,11 +1655,10 @@
 
       <!-- Empty State when 0 PASS records are loaded -->
       <div id="emptyStateBlock" class="empty-state" style="display: none;">
-        <h3>No PASS Records Loaded or Matching Filter</h3>
-        <p>Upload one or more ERP Master Excel/CSV files above, or click "Reload Attached Sample Data" to inspect the Government ITI Hansi placement dataset.</p>
+        <h3>No Master Data Loaded Yet</h3>
+        <p>Upload one or more ITI Placement Excel or CSV master files above to compile and generate official trade-wise and student-wise reports.</p>
         <div style="display: flex; justify-content: center; gap: 0.75rem;">
-          <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Upload Excel / CSV Files</button>
-          <button type="button" class="btn" onclick="loadSampleDataset()">Load Sample Dataset</button>
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click()">+ Upload Excel / CSV Files</button>
         </div>
       </div>
 
@@ -1677,63 +1674,6 @@
     </section>
   </main>
 
-  <!-- Embedded Fallback Sample CSV (Exact attached Book1_551534f5.csv data) -->
-  <script id="embeddedSampleCsv" type="text/plain">College Name,Enrollment No,ITI Passing year,Training From,Training To,Student Name,Trade Name,Registration No,Student Status,Position Offered,salary_offered,self_employment_proof,reason_non_available_doc,bank_proof_status,reason_non_bank_loan_doc,country,State,District,another_institute_name,contact_registration_number,self_employed_date,self_employment_description,funding_scheme_detail,buisness_location,event_mode,establishment_type,establishment_othertype_mention,company_name,company_address,company_number,company_email,designation,admission_number,venue,hrex_registration_date,higher_education_type,trade_higher_education,iti_other_specify,other_trade_mention,institute_location,other_event_box,student_skill_participation_state_above,candidate_contact_number
-GOVT. ITI HANSI,HSGHNS25/SH/N720,2026,,,ANJU,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25213021292350,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,839695509
-GOVT. ITI HANSI,HSGHNS25/WX/N012,2026,,,VINOD,WELDER DUAL MODE,ICA25232305615946,PASS,Worker,18000,no,N/A,,,INDIA,MADHYA PRADESH,INDORE,,,2026-09-03,,,,other_event,,,GSF Pvt. Ltd.,Indore ,https://docs.google.com/document/d/1SLizE6IvYpDnIfxTG_NCFHsY3PLpEP3vntGlqyzZD8c/edit?usp=drive_linkN/A,Loan Recovery Agent,,,,,,,,,,,,7015053249
-GOVT. ITI HANSI,HSGHNS25/WP/N025,2026,,,SAMEER KUMAR,WELDER (PIPE),ICA25253025258354,PASS,Higher Education,,no,N/A,,,,,,,,2026-08-17,,,,,,,,,,,,,,diploma_under_graduate,Computer,,,,HARTON Hansi,,,7015556446
-GOVT. ITI HANSI,HSGHNS25/MD/N842,2026,,,RISHI,MECHANIC DIESEL,ICA25211021259494,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7015657671
-GOVT. ITI HANSI,HSGHNS25/CO/N848,2026,,,KANTA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA25243024103563,PASS,Higher Education,,no,STUDENT NOT PROVIDE ,,,,,,,,2026-08-07,,,,,,,,,,,,,,diploma_post_graduate,GRADUATION,,,,HISAR,,,7015710620
-GOVT. ITI HANSI,HSGHNS25/CS/N147,2026,,,POOJA RANI,SEWING TECHNOLOGY,ICA25211021240419,PASS,Self Employed(without bank loan),6000,no,N/A,,,INDIA,HARYANA,HISAR,,,2026-08-12,stitching,N/A,,,,,,,,,,,,,,,,,,,,7015861836
-GOVT. ITI HANSI,HSGHNS25/MD/N014,2026,,,ROHTASH,MECHANIC DIESEL,ICA25231023147957,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7015889924
-GOVT. ITI HANSI,HSGHNS25/SH/N030,2026,,,SONKI,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25213021309839,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7027400399
-GOVT. ITI HANSI,HSGHNS25/SH/N003,2026,,,AMRITA,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25253025109592,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7027519976
-GOVT. ITI HANSI,HSGHNS25/CO/N010,2026,,,NEHA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA251530171264462,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7027641098
-GOVT. ITI HANSI,HSGHNS25/MD/N862,2026,,,IKRAM,MECHANIC DIESEL,ICO25250001250547297,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7055915624
-GOVT. ITI HANSI,HSGHNS25/CO/N850,2026,,,ANKUSH,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA25211021147512,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7056156291
-GOVT. ITI HANSI,HSGHNS25/PL/N006,2026,,,HARSHIT,PLUMBER,ICA25233023110788,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7056220170
-GOVT. ITI HANSI,HSGHNS25/CO/N002,2026,,,BHUMIKA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA25243024092195,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7082431405
-GOVT. ITI HANSI,HSGHNS25/SE/N850,2026,,,JAISHANT,STENOGRAPHER & SECRETARIAL ASSISTANT (ENGLISH),ICA25253025024390,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7082650133
-GOVT. ITI HANSI,HSGHNS25/WP/N006,2026,,,RAKESH,WELDER (PIPE),ICA25231023149624,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7206649034
-GOVT. ITI HANSI,HSGHNS25/MD/N847,2026,,,ROHIT,MECHANIC DIESEL,ICA25251025215372,PASS,Worker,11000,no,N/A,,,INDIA,HARYANA,HISAR,,,2026-08-25,,,,other_event,,,Paras Trucks ,Mayyar Toll Hisar,edphisar.parastrucks@gmail.com,Trainee,,,,,,,,,,,,7355805710
-GOVT. ITI HANSI,HSGHNS25/SH/N047,2026,,,NISHU,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),ICA25253025101550,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7404105748
-,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-College Name,Enrollment No,ITI Passing year,Training From,Training To,Student Name,Trade Name,Registration No,Student Status,Position Offered,salary_offered,self_employment_proof,reason_non_available_doc,bank_proof_status,reason_non_bank_loan_doc,country,State,District,another_institute_name,contact_registration_number,self_employed_date,self_employment_description,funding_scheme_detail,buisness_location,event_mode,establishment_type,establishment_othertype_mention,company_name,company_address,company_number,company_email,designation,admission_number,venue,hrex_registration_date,higher_education_type,trade_higher_education,iti_other_specify,other_trade_mention,institute_location,other_event_box,student_skill_participation_state_above,candidate_contact_number
-GOVT. ITI HANSI,HNS/HS/24/N/WE/139808,,,,NAMAN,WELDER (PIPE),HNS/HS/24/N/WE/139808,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/126099,,,,AJAY,WELDER (PIPE),HNS/HS/24/N/WE/126099,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/126329,,,,SORABH,WELDER (PIPE),HNS/HS/24/N/WE/126329,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/120938,,,,AMAN,WELDER (PIPE),HNS/HS/24/N/WE/120938,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/123646,,,,PARDEEP KUMA,WELDER (PIPE),HNS/HS/24/N/WE/123646,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/125996,,,,VISHANT,WELDER (PIPE),HNS/HS/24/N/WE/125996,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/150017,,,,AMRIT,WELDER (PIPE),HNS/HS/24/N/WE/150017,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/126519,,,,MUKUL,WELDER (PIPE),HNS/HS/24/N/WE/126519,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/149916,,,,DINESH,WELDER (PIPE),HNS/HS/24/N/WE/149916,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/118561,,,,AASU,WELDER (PIPE),HNS/HS/24/N/WE/118561,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/33554,2025,,,ANUJ KUMAR,WELDER (PIPE),HNS/HS/24/N/WE/33554,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9992048623
-GOVT. ITI HANSI,HNS/HS/24/N/WE/60691,2025,,,GORAV,WELDER (PIPE),HNS/HS/24/N/WE/60691,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9053072429
-GOVT. ITI HANSI,HNS/HS/24/N/WE/139762,2025,,,AMAN,WELDER (PIPE),HNS/HS/24/N/WE/139762,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9992458094
-GOVT. ITI HANSI,HNS/HS/24/N/WE/33629,2025,,,VIKAS,WELDER (PIPE),HNS/HS/24/N/WE/33629,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,8059170923
-GOVT. ITI HANSI,HNS/HS/24/N/WE/145606,2025,,,ARUN,WELDER (PIPE),HNS/HS/24/N/WE/145606,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,8168417976
-GOVT. ITI HANSI,HNS/HS/24/N/WE/148210,2025,,,PRINCE,WELDER (PIPE),HNS/HS/24/N/WE/148210,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7497891385
-GOVT. ITI HANSI,HNS/HS/24/N/WE/124191,2025,,,AADITYA,WELDER (PIPE),HNS/HS/24/N/WE/124191,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9992458094
-GOVT. ITI HANSI,HNS/HS/24/N/WE/125970,2025,,,SACHIN,WELDER (PIPE),HNS/HS/24/N/WE/125970,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,8053488108
-GOVT. ITI HANSI,HNS/HS/24/N/WE/149941,,,,ROHIT,WELDER (PIPE),HNS/HS/24/N/WE/149941,DROPOUT,,,yes,,yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,HNS/HS/24/N/WE/32748,2025,,,PAWAN,WELDER (PIPE),HNS/HS/24/N/WE/32748,PASS,Unemployed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9991344218
-GOVT. ITI HANSI,HNS/HS/24/N/ST/8197,2025,2025-11-10,2025-11-19,MAMTA,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),HNS/HS/24/N/ST/8197,PASS,Apprentice,96000,,,,,INDIA,HARYANA,HISAR,,AP1025257958,2025-11-18,,,,Campus Placement,State Dept,,GITI Hansi,GITI Hansi,hansi.giti@hry.gov.in ,,,Hansi,,,,,,,,,,8930345308
-GOVT. ITI HANSI,HNS/HS/24/N/ST/87066,2025,2025-11-02,2025-11-06,NIRANJAN KUM,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),HNS/HS/24/N/ST/87066,PASS,Apprentice,96000,,,,,INDIA,HARYANA,HISAR,,A092538320,2025-11-05,,,,other_event,State Dept,,Home Guard Hisar,Home Guard Hisar,homeguardshisar@gmail.com,,,,,,,,,,,Self Interview,,6377895322
-GOVT. ITI HANSI,HNS/HS/24/N/ST/10148,2025,2025-10-20,2025-10-27,SONIA,STENOGRAPHER & SECRETARIAL ASSISTANT (HINDI),HNS/HS/24/N/ST/10148,PASS,Apprentice,96000,,,,,INDIA,HARYANA,HISAR,,A092569976,2025-10-24,,,,Campus Placement,State Dept,,GITI(W) Hansi,GITI(W) Hansi,hansi.gitiw@gmail.com,,,Hansi,,,,,,,,,,9306227598
-,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-College Name,Enrollment No,ITI Passing year,Training From,Training To,Student Name,Trade Name,Registration No,Student Status,Position Offered,salary_offered,self_employment_proof,reason_non_available_doc,bank_proof_status,reason_non_bank_loan_doc,country,State,District,another_institute_name,contact_registration_number,self_employed_date,self_employment_description,funding_scheme_detail,buisness_location,event_mode,establishment_type,establishment_othertype_mention,company_name,company_address,company_number,company_email,designation,admission_number,venue,hrex_registration_date,higher_education_type,trade_higher_education,iti_other_specify,other_trade_mention,institute_location,other_event_box,student_skill_participation_state_above,candidate_contact_number
-GOVT. ITI HANSI,ICA23141406411195,,,,MEENU SHARMA,COMPUTER OPERATOR AND PROGRAMMING ASSISTANT,ICA23141406411195,FAIL,,0,yes,,yes,,,,,,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA23211021252486,,,,priyanka,SEWING TECHNOLOGY,ICA23211021252486,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA23192019701625,,,,RENU,SEWING TECHNOLOGY,ICA23192019701625,FAIL,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA23223022100849,,,,KIRAN,SEWING TECHNOLOGY,ICA23223022100849,FAIL,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA23203020196184,,,,RITU DEVI,SEWING TECHNOLOGY,ICA23203020196184,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA23203020196171,,,,SONU,SEWING TECHNOLOGY,ICA23203020196171,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA23223022096205,,,,DEEPIKA,SEWING TECHNOLOGY,ICA23223022096205,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA23211021252593,,,,KHUSHI,SEWING TECHNOLOGY,ICA23211021252593,FAIL,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA2399355408,,,,Asha rani,SEWING TECHNOLOGY,ICA2399355408,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,
-GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPOUT,,0,yes,,yes,,,,,GOVT. ITI Jamba,,0000-00-00,,,,,,,,,,,,,,,,,,,,,,</script>
 
   <script>
     /*************************************************************************
@@ -1889,7 +1829,7 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
     let currentTradeSummaryRows = [];
     let currentTradeGrandTotal = null;
 
-    // Initialize Date & Load Attached Haryana Department CSV on Startup
+    // Initialize Date & Start Clean (Zero Data Loaded by Default)
     window.addEventListener('DOMContentLoaded', () => {
       const todayIso = new Date().toISOString().split('T')[0];
       document.getElementById('hdrDateInput').value = todayIso;
@@ -1906,7 +1846,9 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
         positionColumnDropdownMenu();
       });
 
-      loadSampleDataset('haryana_dept');
+      rebuildFilterOptions();
+      renderUploadedFilesTable();
+      applyFiltersAndRender();
     });
 
     function updatePrintOrientation(orientation) {
@@ -2415,67 +2357,6 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
       }
     }
 
-    async function loadSampleDataset(whichSample = 'haryana_dept') {
-      if (whichSample === 'erp_book1') {
-        let csvText = '';
-        try {
-          const resp = await fetch('./assets/aistudio/Book1_551534f5.csv');
-          if (resp.ok) csvText = await resp.text();
-        } catch (_) {}
-        if (!csvText || !csvText.includes('College Name')) {
-          const embeddedEl = document.getElementById('embeddedSampleCsv');
-          csvText = embeddedEl ? embeddedEl.textContent : '';
-        }
-        if (!csvText) return;
-
-        const workbook = XLSX.read(csvText, { type: 'string', raw: false });
-        const sampleEntry = parseWorkbookToFileEntry(workbook, 'Book1.csv (ERP Master Dump 2025-26)');
-        uploadedFiles = uploadedFiles.filter(f => !f.name.startsWith('Book1.csv'));
-        uploadedFiles.push(sampleEntry);
-
-        showToast(`Added ${sampleEntry.passRecords.length} PASS records from Book1.csv (ignored ${sampleEntry.ignoredCount} FAIL/DROPOUT rows).`);
-        syncAutoCollegeName();
-        rebuildFilterOptions();
-        renderUploadedFilesTable();
-        applyFiltersAndRender();
-        return;
-      }
-
-      // Default: Load the newly attached "Skill Development and Industrial Training Department, Haryana (3).csv" (378 students, 18 trades, Admission Year 2022)
-      let csvText = '';
-      try {
-        const resp = await fetch('./assets/aistudio/Skill_Development_and_Industrial_Training_Department__Haryana__3__d50f7611.csv');
-        if (resp.ok) {
-          csvText = await resp.text();
-        }
-      } catch (_) {}
-
-      if (!csvText || !csvText.includes('Academic Session')) {
-        // Fallback to embedded ERP CSV if fetch fails offline
-        const embeddedEl = document.getElementById('embeddedSampleCsv');
-        csvText = embeddedEl ? embeddedEl.textContent : '';
-      }
-      if (!csvText) return;
-
-      const workbook = XLSX.read(csvText, { type: 'string', raw: false });
-      const sampleEntry = parseWorkbookToFileEntry(
-        workbook,
-        'Skill Development and Industrial Training Department, Haryana (3).csv'
-      );
-
-      uploadedFiles = uploadedFiles.filter(
-        f => !f.name.startsWith('Skill Development and Industrial Training Department')
-      );
-      uploadedFiles.unshift(sampleEntry);
-
-      showToast(
-        `Loaded ${sampleEntry.passRecords.length} PASS students across 18 trades from "Skill Development and Industrial Training Department, Haryana (3).csv" (Academic Session 2022-2023, Admission Year 2022).`
-      );
-      syncAutoCollegeName();
-      rebuildFilterOptions();
-      renderUploadedFilesTable();
-      applyFiltersAndRender();
-    }
 
     function removeUploadedFile(fileId) {
       const target = uploadedFiles.find(f => f.id === fileId);
@@ -2538,7 +2419,7 @@ GOVT. ITI HANSI,ICA2395013150,,,,Renu rani,SEWING TECHNOLOGY,ICA2395013150,DROPO
         tbody.innerHTML = `
           <tr>
             <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.25rem;">
-              No master files currently loaded. Drop Excel/CSV files on the left or click "Load Haryana Dept. CSV (378 Students)".
+              No master files currently loaded. Drop or browse your Excel/CSV files on the left to start.
             </td>
           </tr>
         `;
