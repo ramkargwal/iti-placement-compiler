@@ -1845,11 +1845,7 @@
           1 Page Per Trade on Print (Exact PDF Style)
         </label>
         <label class="checkbox-label">
-          <input type="checkbox" id="togShowPage1Of1" checked onchange="renderMainTable()" />
-          Show Page Number Footer ("1 of N") Below Each Trade Sheet
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" id="togShowTopHeaderInPdfMode" onchange="renderOfficialHeader(); renderMainTable();" />
+          <input type="checkbox" id="togShowTopHeaderInPdfMode" onchange="renderOfficialHeader()" />
           Include Department Top Header Block Above PDF Sheets
         </label>
         <label class="checkbox-label"><input type="checkbox" id="togSigFooter" onchange="renderOfficialHeader()" /> Signature Footer at Bottom</label>
@@ -2266,7 +2262,7 @@
       applyFiltersAndRender();
     });
 
-    function updatePrintOrientation(orientation, skipRender = false) {
+    function updatePrintOrientation(orientation) {
       const styleEl = document.getElementById('dynamicPrintOrientationStyle');
       if (orientation === 'landscape') {
         styleEl.textContent = `@media print { @page { size: A4 landscape; margin: 8mm; } }`;
@@ -2277,20 +2273,17 @@
       } else {
         styleEl.textContent = `@media print { @page { size: A4 portrait; margin: 10mm; } }`;
       }
-      if (!skipRender && typeof renderMainTable === 'function' && currentFilteredStudents.length > 0) {
-        renderMainTable();
-      }
     }
 
     function triggerPrintReport() {
       const orientSel = document.getElementById('printOrientationSelect');
       if (activeTab === 'trade' && selectedTradeCols.size > 10) {
         if (orientSel.value === 'portrait') {
-          orientSel.value = 'landscape';
           updatePrintOrientation('landscape');
+          orientSel.value = 'landscape';
         } else if (orientSel.value === 'legal_portrait') {
-          orientSel.value = 'legal_landscape';
           updatePrintOrientation('legal_landscape');
+          orientSel.value = 'legal_landscape';
         }
       }
       window.print();
@@ -3619,10 +3612,10 @@
       const orientSel = document.getElementById('printOrientationSelect');
       if (tabName === 'pdf_student') {
         orientSel.value = 'portrait';
-        updatePrintOrientation('portrait', true);
+        updatePrintOrientation('portrait');
       } else if (tabName === 'trade') {
         orientSel.value = 'landscape';
-        updatePrintOrientation('landscape', true);
+        updatePrintOrientation('landscape');
       }
 
       if (!userEditedReportTitle) {
@@ -3829,105 +3822,6 @@
       return escapeHtml(cleanLabel);
     }
 
-    function getColumnWidthWeight(colId) {
-      if (colId === 'sr_no' || colId === 'raw_sno') return 0.55;
-      if (colId === 'admission_year' || colId === 'pass_out_year' || colId === 'monthly_income_plain' || colId === 'salary_formatted' || colId === 'training_from' || colId === 'training_to') return 0.95;
-      if (colId === 'contact_no' || colId === 'company_number' || colId === 'registration_no' || colId === 'enrollment_no' || colId === 'admission_number') return 1.2;
-      if (colId === 'pdf_career_status' || colId === 'raw_position_offered') return 1.35;
-      if (colId === 'student_name') return 1.65;
-      if (colId === 'trade_name' || colId === 'college_name' || colId === 'designation' || colId === 'company_email') return 1.85;
-      if (colId === 'company_name' || colId === 'company_address' || colId === 'smart_detail' || colId === 'self_employment_description' || colId === 'buisness_location' || colId === 'another_institute_name') return 2.35;
-      return 1.35;
-    }
-
-    // Dynamically split a trade's student list into physical print pages based on selected Print Layout
-    // ('portrait' = A4 Portrait, 'landscape' = A4 Landscape, 'legal_portrait' = Legal Portrait, 'legal_landscape' = Legal Landscape)
-    function paginateTradeStudentsForPrintLayout(sheetStudents, activeCols, orientation, tradeName, hasTopHeaderOnFirstPage) {
-      if (!sheetStudents || sheetStudents.length === 0) return [[]];
-
-      // Printable content dimensions in points (1mm = 2.83465pt) matching @page rules in updatePrintOrientation
-      const LAYOUT_SPECS = {
-        portrait:        { widthPt: 538.6, heightPt: 785.2 }, // A4 Portrait (210x297mm, 10mm margin)
-        landscape:       { widthPt: 796.5, heightPt: 549.9 }, // A4 Landscape (297x210mm, 8mm margin)
-        legal_portrait:  { widthPt: 555.3, heightPt: 951.3 }, // Legal Portrait (216x356mm, 10mm margin)
-        legal_landscape: { widthPt: 962.6, heightPt: 566.6 }  // Legal Landscape (356x216mm, 8mm margin)
-      };
-
-      const spec = LAYOUT_SPECS[orientation] || LAYOUT_SPECS.portrait;
-
-      // Calculate character capacity per line for each active column at 8.5pt font size (~4.75pt avg char width)
-      const totalColPaddingPt = activeCols.length * 10;
-      const usableTextWidthPt = Math.max(200, spec.widthPt - totalColPaddingPt);
-      const weights = activeCols.map(c => getColumnWidthWeight(c.id));
-      const totalWeight = weights.reduce((sum, w) => sum + w, 0) || 1;
-
-      const colCharCapacities = activeCols.map((col, idx) => {
-        const colTextWidthPt = usableTextWidthPt * (weights[idx] / totalWeight);
-        return Math.max(5, Math.floor(colTextWidthPt / 4.75));
-      });
-
-      // Fixed vertical height per printed sheet: trade banner (~28pt or ~40pt if wrapped) + table header (~32pt) + footer (~22pt) + safety buffer (~26pt)
-      const bannerWraps = (orientation === 'portrait' || orientation === 'legal_portrait') && String(tradeName || '').length > 42;
-      const baseChromePt = (bannerWraps ? 40 : 28) + 32 + 22 + 26;
-      const fullPageRowBudgetPt = Math.max(180, spec.heightPt - baseChromePt);
-      const firstPageRowBudgetPt = hasTopHeaderOnFirstPage
-        ? Math.max(140, fullPageRowBudgetPt - 88)
-        : fullPageRowBudgetPt;
-
-      const pages = [];
-      let currentChunk = [];
-      let usedHeightPt = 0;
-      let currentBudgetPt = firstPageRowBudgetPt;
-
-      sheetStudents.forEach((student, rIdx) => {
-        let maxLinesInRow = 1;
-
-        activeCols.forEach((col, cIdx) => {
-          let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
-          let valStr = String(cellVal ?? '').trim();
-          if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
-            valStr = '';
-          }
-          if (!valStr) return;
-
-          const cap = colCharCapacities[cIdx];
-          let cellLines = 1;
-
-          if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
-            const parts = valStr.split(' (');
-            const line1 = Math.max(1, Math.ceil((parts[0] || '').length / cap));
-            const line2 = Math.max(1, Math.ceil(((parts[1] ? '(' + parts[1] : '')).length / cap));
-            cellLines = line1 + line2;
-          } else {
-            cellLines = Math.max(1, Math.ceil(valStr.length / cap));
-          }
-
-          if (cellLines > maxLinesInRow) {
-            maxLinesInRow = cellLines;
-          }
-        });
-
-        // Print row height in pt: each line at 8.5pt * 1.3 line-height (~11.2pt) + 8.5pt top/bottom cell padding & border
-        const rowHeightPt = (maxLinesInRow * 11.2) + 8.5;
-
-        if (currentChunk.length > 0 && (usedHeightPt + rowHeightPt) > currentBudgetPt) {
-          pages.push(currentChunk);
-          currentChunk = [student];
-          usedHeightPt = rowHeightPt;
-          currentBudgetPt = fullPageRowBudgetPt;
-        } else {
-          currentChunk.push(student);
-          usedHeightPt += rowHeightPt;
-        }
-      });
-
-      if (currentChunk.length > 0) {
-        pages.push(currentChunk);
-      }
-
-      return pages.length > 0 ? pages : [[]];
-    }
-
     function renderMainTable() {
       const pdfContainer = document.getElementById('pdfStyleReportContainer');
       const tableWrapper = document.getElementById('tableWrapper');
@@ -3954,12 +3848,8 @@
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
         const groups = groupStudentsByTradeAndSession(currentFilteredStudents);
         const onePagePerTrade = document.getElementById('togOnePagePerTrade').checked;
-        const showPage1Of1 = document.getElementById('togShowPage1Of1').checked;
-        const orientSel = document.getElementById('printOrientationSelect');
-        const currentOrientation = orientSel ? orientSel.value : 'portrait';
-        const showTopHeaderInPdfMode = document.getElementById('togShowTopHeaderInPdfMode').checked;
 
-        pdfContainer.innerHTML = groups.map((group, groupIdx) => {
+        pdfContainer.innerHTML = groups.map(group => {
           const bannerText = `${escapeHtml(group.trade_name)} &nbsp; | &nbsp; ADMISSION YR: ${escapeHtml(group.admission_year)} &nbsp; | &nbsp; PASS YR: ${escapeHtml(group.pass_out_year)}`;
 
           // Sort students inside this trade sheet if user clicked a column header
@@ -3978,53 +3868,38 @@
             return `<th onclick="handleColumnSort('${col.id}')" style="cursor: pointer;" title="Click to sort by ${escapeHtml(col.label)}">${labelHtml}<span class="sort-indicator">${arrow}</span></th>`;
           }).join('')}</tr>`;
 
-          const hasTopHeaderOnFirstPage = showTopHeaderInPdfMode && groupIdx === 0;
-          const pageChunks = paginateTradeStudentsForPrintLayout(
-            sheetStudents,
-            activeCols,
-            currentOrientation,
-            group.trade_name,
-            hasTopHeaderOnFirstPage
-          );
-          const totalPages = pageChunks.length;
+          const tbodyHtml = sheetStudents.map((student, rIdx) => {
+            return `<tr>${activeCols.map(col => {
+              let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
+              let valStr = String(cellVal ?? '').trim();
+              if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
+                valStr = '';
+              }
 
-          return pageChunks.map((pageStudents, pageIdx) => {
-            const tbodyHtml = pageStudents.map((student, rIdx) => {
-              return `<tr>${activeCols.map(col => {
-                let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
-                let valStr = String(cellVal ?? '').trim();
-                if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
-                  valStr = '';
-                }
+              const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
+              if (col.pdfClass) classes.push(col.pdfClass);
+              if (col.isNumeric) classes.push('tabular-nums');
 
-                const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
-                if (col.pdfClass) classes.push(col.pdfClass);
-                if (col.isNumeric) classes.push('tabular-nums');
+              if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
+                const parts = valStr.split(' (');
+                return `<td class="${classes.join(' ')}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
+              }
 
-                if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
-                  const parts = valStr.split(' (');
-                  return `<td class="${classes.join(' ')}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
-                }
-
-                return `<td class="${classes.join(' ')}">${escapeHtml(valStr)}</td>`;
-              }).join('')}</tr>`;
-            }).join('');
-
-            const footerHtml = showPage1Of1 ? `<div class="pdf-page-footer">${pageIdx + 1} of ${totalPages}</div>` : '';
-            const shouldBreakAfter = onePagePerTrade || (pageIdx < totalPages - 1);
-            const breakClass = shouldBreakAfter ? 'page-break-sheet' : '';
-
-            return `
-              <article class="pdf-trade-sheet ${breakClass}">
-                <div class="pdf-trade-banner">${bannerText}</div>
-                <table class="pdf-table">
-                  <thead>${theadHtml}</thead>
-                  <tbody>${tbodyHtml}</tbody>
-                </table>
-                ${footerHtml}
-              </article>
-            `;
+              return `<td class="${classes.join(' ')}">${escapeHtml(valStr)}</td>`;
+            }).join('')}</tr>`;
           }).join('');
+
+          const breakClass = onePagePerTrade ? 'page-break-sheet' : '';
+
+          return `
+            <article class="pdf-trade-sheet ${breakClass}">
+              <div class="pdf-trade-banner">${bannerText}</div>
+              <table class="pdf-table">
+                <thead>${theadHtml}</thead>
+                <tbody>${tbodyHtml}</tbody>
+              </table>
+            </article>
+          `;
         }).join('');
 
         return;
