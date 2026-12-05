@@ -324,10 +324,14 @@
       background-color: var(--bg-subtle);
       color: var(--text-secondary);
       font-weight: 600;
-      text-align: left;
+      text-align: center;
       padding: 0.45rem 0.65rem;
       border-bottom: 1px solid var(--border-crisp);
       white-space: nowrap;
+    }
+
+    .files-table th:first-child {
+      text-align: left;
     }
 
     .files-table td {
@@ -336,6 +340,11 @@
       color: var(--text-secondary);
       vertical-align: middle;
       white-space: nowrap;
+      text-align: center;
+    }
+
+    .files-table td:first-child {
+      text-align: left;
     }
 
     .files-table tr:last-child td {
@@ -347,6 +356,7 @@
       padding: 0.22rem 0.45rem;
       font-family: var(--font-mono);
       font-size: 0.78rem;
+      text-align: center;
       border: 1px solid var(--border-crisp);
       border-radius: 4px;
       color: var(--text-primary);
@@ -882,34 +892,29 @@
 
     .pdf-table td.pdf-col-sno {
       text-align: center;
-      width: 54px;
+      width: 42px;
       font-variant-numeric: tabular-nums;
     }
 
     .pdf-table td.pdf-col-name {
       text-align: left;
-      min-width: 155px;
     }
 
     .pdf-table td.pdf-col-status {
       text-align: center;
-      width: 140px;
     }
 
     .pdf-table td.pdf-col-income {
-      text-align: left;
-      width: 115px;
+      text-align: center;
       font-variant-numeric: tabular-nums;
     }
 
     .pdf-table td.pdf-col-estab {
       text-align: left;
-      min-width: 170px;
     }
 
     .pdf-table td.pdf-col-addr {
       text-align: left;
-      min-width: 185px;
     }
 
     .pdf-page-footer {
@@ -944,11 +949,11 @@
       background-color: var(--pdf-banner-navy);
       color: #ffffff;
       font-weight: 600;
-      padding: 0.48rem 0.5rem;
+      padding: 0.42rem 0.48rem;
       border: 1px solid #334155;
-      text-align: left;
+      text-align: center;
       white-space: nowrap;
-      line-height: 1.25;
+      line-height: 1.22;
       vertical-align: middle;
       cursor: pointer;
       user-select: none;
@@ -965,13 +970,13 @@
 
     .sort-indicator {
       display: inline-block;
-      margin-left: 0.28rem;
-      font-size: 0.7rem;
+      margin-left: 0.22rem;
+      font-size: 0.68rem;
       color: #93c5fd;
     }
 
     .report-table tbody td {
-      padding: 0.48rem 0.65rem;
+      padding: 0.42rem 0.52rem;
       border: 1px solid var(--border-crisp);
       color: var(--text-primary);
       vertical-align: middle;
@@ -986,16 +991,23 @@
       background-color: #dbeafe;
     }
 
+    .cell-center {
+      text-align: center !important;
+    }
+
+    .cell-left {
+      text-align: left !important;
+    }
+
     .report-table td.num-col {
-      text-align: right;
+      text-align: center;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
 
     .report-table td.wrap-col {
       white-space: normal;
-      min-width: 170px;
-      max-width: 300px;
+      max-width: 240px;
     }
 
     .report-table tfoot td {
@@ -1012,7 +1024,7 @@
     }
 
     .report-table tfoot td.num-col {
-      text-align: right;
+      text-align: center;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
@@ -1301,12 +1313,11 @@
           <table class="files-table">
             <thead>
               <tr>
-                <th>Uploaded File Name</th>
-                <th>PASS Records Kept</th>
-                <th>Academic Session / Adm. Yr</th>
-                <th>Pass-out Year(s)</th>
-                <th>Admission Year Override (4-Digit)</th>
-                <th style="text-align: right;">Action</th>
+                <th>File Name</th>
+                <th>PASS Records</th>
+                <th>Admission Year</th>
+                <th>Pass-out Year</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody id="uploadedFilesTbody">
@@ -1402,7 +1413,14 @@
     <section class="panel filter-panel no-print" aria-label="Report Filters and Search">
       <div class="filter-bar">
         <div class="form-field">
-          <label class="form-label" for="filterAdmissionYear">Admission Year / Session</label>
+          <label class="form-label" for="filterTrade">Name Of Trade</label>
+          <select id="filterTrade" class="form-select" onchange="applyFiltersAndRender()">
+            <option value="ALL">All Trades</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="filterAdmissionYear">Admission Year</label>
           <select id="filterAdmissionYear" class="form-select" onchange="applyFiltersAndRender()">
             <option value="ALL">All Admission Years</option>
           </select>
@@ -1412,13 +1430,6 @@
           <label class="form-label" for="filterPassOutYear">Pass-out Year</label>
           <select id="filterPassOutYear" class="form-select" onchange="applyFiltersAndRender()">
             <option value="ALL">All Pass-out Years</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="filterTrade">Name Of Trade</label>
-          <select id="filterTrade" class="form-select" onchange="applyFiltersAndRender()">
-            <option value="ALL">All Trades</option>
           </select>
         </div>
 
@@ -1511,7 +1522,7 @@
             type="text"
             id="hdrAdmYearOverride"
             class="form-input"
-            placeholder="Auto (from Academic Session / Trade)"
+            placeholder="Auto (Admission Year)"
             oninput="applyFiltersAndRender()"
           />
         </div>
@@ -1639,10 +1650,12 @@
             id="printOrientationSelect"
             class="form-select toolbar-ctrl"
             onchange="updatePrintOrientation(this.value)"
-            title="Select Print Page Orientation"
+            title="Select Print Page Size &amp; Orientation"
           >
             <option value="portrait">Print: A4 Portrait</option>
             <option value="landscape">Print: A4 Landscape</option>
+            <option value="legal_portrait">Print: Legal Portrait</option>
+            <option value="legal_landscape">Print: Legal Landscape</option>
           </select>
 
           <button type="button" class="btn btn-success toolbar-ctrl" onclick="exportCurrentViewExcel()">
@@ -1760,105 +1773,108 @@
     ];
 
     // Report 1 & 3: Complete Student-wise Columns
-    // Group 1 & 2 cover ALL 13 Columns from "Skill Development and Industrial Training Department, Haryana" CSV/Excel
-    // Groups 3–6 cover ALL 43 Columns from the ERP Master Dump + Smart Computed Columns
+    // Ordered strictly in official left-to-right table display order:
+    // S. No. -> Name Of ITI -> Name Of Trade -> Admission Year -> Passout Year -> Student IDs ->
+    // Name Of Student -> Career Status -> Monthly Income / Salary -> Establishment Details -> Trainee Contact No.
     const BASE_STUDENT_COLUMNS = [
-      // Group 1: PDF Official Default 6 Columns (Checked by Default to match script_cf0fcbbe.pdf 100%)
-      { id: 'sr_no', label: 'S. No.', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, pdfClass: 'pdf-col-sno' },
-      { id: 'student_name', label: 'Name Of Student', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, pdfClass: 'pdf-col-name' },
-      { id: 'pdf_career_status', label: 'Career Status', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, pdfClass: 'pdf-col-status' },
-      { id: 'monthly_income_plain', label: 'Monthly Income', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, pdfClass: 'pdf-col-income' },
-      { id: 'company_name', label: 'Name Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, wrap: true, pdfClass: 'pdf-col-estab' },
-      { id: 'company_address', label: 'Address Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, wrap: true, pdfClass: 'pdf-col-addr' },
+      // 1. Serial & Trade / Admission / Passout Cohort Columns (Always at the start of the table)
+      { id: 'sr_no', label: 'S. No.', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, align: 'center', pdfClass: 'pdf-col-sno' },
+      { id: 'raw_sno', label: 'File S.No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'college_name', label: 'Name Of ITI', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'trade_name', label: 'Name Of Trade', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'admission_year', label: 'Admission Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'pass_out_year', label: 'Passout Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
 
-      // Group 2: Remaining 7 Columns from Haryana Department Portal File (13-Column Format)
-      { id: 'contact_no', label: 'Trainee Contact No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
-      { id: 'company_number', label: 'Contact No. Of Establishment', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
-      { id: 'company_email', label: 'EmaiL Id/Website of Establishment', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
-      { id: 'academic_session', label: 'Academic Session (e.g. 2022-2023)', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
-      { id: 'admission_year', label: 'Admission Year (4-Digit)', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
-      { id: 'pass_out_year', label: 'Passout Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
-      { id: 'trade_name', label: 'Name Of Trade', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
-      { id: 'college_name', label: 'Name Of ITI', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false },
-      { id: 'raw_sno', label: 'Original File S.No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true },
+      // 2. Enrollment & Training Period Identifiers (ERP 43-Col)
+      { id: 'registration_no', label: 'Registration No.', group: '3. Student & Admission Info (ERP 43-Col)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'enrollment_no', label: 'Enrollment No.', group: '3. Student & Admission Info (ERP 43-Col)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'admission_number', label: 'Admission No.', group: '3. Student & Admission Info (ERP 43-Col)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'training_from', label: 'Training From', group: '3. Student & Admission Info (ERP 43-Col)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'training_to', label: 'Training To', group: '3. Student & Admission Info (ERP 43-Col)', defaultChecked: false, isNumeric: false, align: 'center' },
 
-      // Group 3: Additional Student & Session Columns (43-Column ERP Master Format)
-      { id: 'registration_no', label: 'Registration No', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
-      { id: 'enrollment_no', label: 'Enrollment No', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
-      { id: 'training_from', label: 'Training From', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
-      { id: 'training_to', label: 'Training To', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
-      { id: 'admission_number', label: 'Admission Number (admission_number)', group: '3. Student & Session Info (ERP 43-Col)', defaultChecked: false, isNumeric: false },
+      // 3. Student Name, Career Status & Monthly Income / Salary
+      { id: 'student_name', label: 'Name Of Student', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'left', pdfClass: 'pdf-col-name' },
+      { id: 'pdf_career_status', label: 'Career Status', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'center', pdfClass: 'pdf-col-status' },
+      { id: 'raw_position_offered', label: 'Position Status', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'monthly_income_plain', label: 'Monthly Income', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, align: 'center', pdfClass: 'pdf-col-income' },
+      { id: 'salary_formatted', label: 'Salary (₹)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'designation', label: 'Designation', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
 
-      // Group 4: Additional Job, Establishment & Event Details (ERP 43-Col)
-      { id: 'smart_detail', label: 'Company / Work / Institute (Smart Combined)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, wrap: true },
-      { id: 'salary_formatted', label: 'Salary (₹ with Indian Commas)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: true },
-      { id: 'designation', label: 'Designation (designation)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'establishment_type', label: 'Establishment Type (establishment_type)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'establishment_othertype_mention', label: 'Establishment Other Type', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'event_mode', label: 'Event Mode (event_mode)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'venue', label: 'Venue (venue)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'other_event_box', label: 'Other Event Box (other_event_box)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'contract_reg_no', label: 'Contract Reg. No. (contact_registration_number)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'district', label: 'District', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'state', label: 'State', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'country', label: 'Country (country)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false },
+      // 4. Establishment Name, Address, Contact & Job/Event Details
+      { id: 'company_name', label: 'Name Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'left', wrap: true, pdfClass: 'pdf-col-estab' },
+      { id: 'smart_detail', label: 'Company / Institute', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'left', wrap: true },
+      { id: 'company_address', label: 'Address Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'left', wrap: true, pdfClass: 'pdf-col-addr' },
+      { id: 'district', label: 'District', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'state', label: 'State', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'country', label: 'Country', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'company_number', label: 'Contact No. Of Establishment', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'company_email', label: 'Email / Website Of Establishment', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'establishment_type', label: 'Establishment Type', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'establishment_othertype_mention', label: 'Other Estab. Type', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'event_mode', label: 'Event Mode', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'venue', label: 'Venue', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'other_event_box', label: 'Other Event', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'contract_reg_no', label: 'Contract Reg. No.', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
 
-      // Group 5: Self Employment & Bank Loan Proof Columns (ERP 43-Col)
-      { id: 'self_employment_description', label: 'Self Employment Description', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'self_employed_date', label: 'Self Employed Date', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'buisness_location', label: 'Business Location', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'self_employment_proof', label: 'Self Employment Proof', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'reason_non_available_doc', label: 'Reason Non-Available Doc', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'bank_proof_status', label: 'Bank Proof Status', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'reason_non_bank_loan_doc', label: 'Reason Non-Bank Loan Doc', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'funding_scheme_detail', label: 'Funding Scheme Detail', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false },
+      // 5. Self Employment & Bank Loan Proof Columns (ERP 43-Col)
+      { id: 'self_employment_description', label: 'Self Emp. Work', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'self_employed_date', label: 'Self Emp. Date', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'buisness_location', label: 'Business Location', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'self_employment_proof', label: 'Self Emp. Proof', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'reason_non_available_doc', label: 'Non-Available Doc Reason', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'bank_proof_status', label: 'Bank Proof Status', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'reason_non_bank_loan_doc', label: 'Non-Bank Loan Doc Reason', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'funding_scheme_detail', label: 'Funding Scheme', group: '5. Self Employment & Loan Proof (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
 
-      // Group 6: Higher Education, Another ITI & Extra ERP Columns
-      { id: 'higher_education_type', label: 'Higher Education Type', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'trade_higher_education', label: 'Trade Higher Education', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'another_institute_name', label: 'Another Institute Name', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'institute_location', label: 'Institute Location', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'iti_other_specify', label: 'ITI Other Specify', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'other_trade_mention', label: 'Other Trade Mention', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'hrex_registration_date', label: 'HREX Registration Date', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'student_skill_participation_state_above', label: 'Skill Participation State & Above', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'raw_position_offered', label: 'Raw Career / Position Status', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false },
-      { id: 'source_file', label: 'Source Excel/CSV File Name', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false }
+      // 6. Higher Education, Another ITI & Extra ERP Columns
+      { id: 'higher_education_type', label: 'Higher Edu Type', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'trade_higher_education', label: 'Higher Edu Trade', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'another_institute_name', label: 'Another Institute', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'institute_location', label: 'Institute Location', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'iti_other_specify', label: 'Other ITI Specify', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'other_trade_mention', label: 'Other Trade', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
+      { id: 'hrex_registration_date', label: 'HREX Reg. Date', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+      { id: 'student_skill_participation_state_above', label: 'Skill Participation', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
+
+      // 7. Trainee Contact Number & Source File (At the end of the table)
+      { id: 'contact_no', label: 'Trainee Contact No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'source_file', label: 'Source File', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' }
     ];
 
     // Dynamic Student Columns (includes BASE_STUDENT_COLUMNS + any custom columns discovered in uploaded Excel files)
     let STUDENT_COLUMNS = [...BASE_STUDENT_COLUMNS];
 
     // Report 2: Trade-wise Summary Columns (18 Official Default Columns + 10 Optional Columns)
+    // Ordered so Trade Name comes first, followed by Admission Year & Pass-out Year (when enabled), then Counts, Percentages & Salary
     const TRADE_COLUMNS = [
-      { id: 'sr_no', label: 'Sr. no.', group: 'Official 18 Columns', defaultChecked: true, isNumeric: true },
-      { id: 'trade_name', label: 'Trade Name', group: 'Official 18 Columns', defaultChecked: true, isNumeric: false },
-      { id: 'apprentice', label: 'Apprentice', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'worker', label: 'Worker', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'self_with_loan', label: 'Self Employed (With loan)', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'self_without_loan', label: 'Self Employed (Without Loan)', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'higher_edu', label: 'Higher Education', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'another_iti', label: 'Another Course in ITI', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'unemployed', label: 'Unemployed', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'total', label: 'Total', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true },
-      { id: 'apprentice_pct', label: 'Apprentice%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'worker_pct', label: 'Worker%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'self_with_loan_pct', label: 'Self Employed (With loan)%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'self_without_loan_pct', label: 'Self Employed (Without Loan)%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'higher_edu_pct', label: 'Higher Education%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'another_iti_pct', label: 'Another Course in ITI%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'unemployed_pct', label: 'Unemployed%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'total_pct', label: 'Total%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true },
-      { id: 'total_engaged', label: 'Total Engaged', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'engaged_pct', label: 'Engaged%', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'job_apprentice', label: 'Job + Apprentice', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'job_apprentice_pct', label: 'Job + Apprentice%', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'avg_salary', label: 'Avg Salary (₹)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'min_salary', label: 'Min Salary (₹)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'max_salary', label: 'Max Salary (₹)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'salary_count', label: 'Salary Count', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true },
-      { id: 'pass_out_years', label: 'Pass-out Year(s)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: false },
-      { id: 'admission_years', label: 'Admission Year(s)', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: false }
+      { id: 'sr_no', label: 'Sr. no.', group: 'Official 18 Columns', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'trade_name', label: 'Trade Name', group: 'Official 18 Columns', defaultChecked: true, isNumeric: false, align: 'left' },
+      { id: 'admission_years', label: 'Admission Year', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'pass_out_years', label: 'Pass-out Year', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'apprentice', label: 'Apprentice', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'worker', label: 'Worker', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'self_with_loan', label: 'Self Employed (With loan)', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'self_without_loan', label: 'Self Employed (Without Loan)', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'higher_edu', label: 'Higher Education', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'another_iti', label: 'Another Course in ITI', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'unemployed', label: 'Unemployed', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'total', label: 'Total', group: 'Official 18 Columns (Counts)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'apprentice_pct', label: 'Apprentice%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'worker_pct', label: 'Worker%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'self_with_loan_pct', label: 'Self Employed (With loan)%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'self_without_loan_pct', label: 'Self Employed (Without Loan)%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'higher_edu_pct', label: 'Higher Education%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'another_iti_pct', label: 'Another Course in ITI%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'unemployed_pct', label: 'Unemployed%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'total_pct', label: 'Total%', group: 'Official 18 Columns (Percentages)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'total_engaged', label: 'Total Engaged', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'engaged_pct', label: 'Engaged%', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'job_apprentice', label: 'Job + Apprentice', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'job_apprentice_pct', label: 'Job + Apprentice%', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'avg_salary', label: 'Avg Salary', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'min_salary', label: 'Min Salary', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'max_salary', label: 'Max Salary', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'salary_count', label: 'Salary Count', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' }
     ];
 
     // Application State
@@ -1904,6 +1920,10 @@
       const styleEl = document.getElementById('dynamicPrintOrientationStyle');
       if (orientation === 'landscape') {
         styleEl.textContent = `@media print { @page { size: A4 landscape; margin: 8mm; } }`;
+      } else if (orientation === 'legal_portrait') {
+        styleEl.textContent = `@media print { @page { size: legal portrait; margin: 10mm; } }`;
+      } else if (orientation === 'legal_landscape') {
+        styleEl.textContent = `@media print { @page { size: legal landscape; margin: 8mm; } }`;
       } else {
         styleEl.textContent = `@media print { @page { size: A4 portrait; margin: 10mm; } }`;
       }
@@ -1911,9 +1931,14 @@
 
     function triggerPrintReport() {
       const orientSel = document.getElementById('printOrientationSelect');
-      if (activeTab === 'trade' && orientSel.value === 'portrait' && selectedTradeCols.size > 10) {
-        updatePrintOrientation('landscape');
-        orientSel.value = 'landscape';
+      if (activeTab === 'trade' && selectedTradeCols.size > 10) {
+        if (orientSel.value === 'portrait') {
+          updatePrintOrientation('landscape');
+          orientSel.value = 'landscape';
+        } else if (orientSel.value === 'legal_portrait') {
+          updatePrintOrientation('legal_landscape');
+          orientSel.value = 'legal_landscape';
+        }
       }
       window.print();
     }
@@ -1999,14 +2024,12 @@
       return TWO_YEAR_ITI_TRADES.some(t => upper === t || upper.startsWith(t));
     }
 
-    // Extract single 4-digit Admission Year:
-    // 1) Directly from Academic Session (e.g., "2022-2023" -> "2022") if present in the file
-    // 2) Otherwise from 1-Year / 2-Year trade duration and Enrollment / Registration / Pass-out Year
-    function detectSingleAdmissionYear(academicSession, tradeName, enrollmentNo, registrationNo, passOutYear) {
-      const sess = cleanCellValue(academicSession);
-      if (sess) {
-        const mSess = sess.match(/\b(20\d{2})\b/);
-        if (mSess) return mSess[1];
+    // Extract single 4-digit Admission Year (first year if a range like "2022-2023" is present in the source file):
+    function detectSingleAdmissionYear(rawAdmissionYearOrRange, tradeName, enrollmentNo, registrationNo, passOutYear) {
+      const rawYr = cleanCellValue(rawAdmissionYearOrRange);
+      if (rawYr) {
+        const mYr = rawYr.match(/\b((?:19|20)\d{2})\b/);
+        if (mYr) return mYr[1];
       }
 
       const passYrNum = parseInt(String(passOutYear || '').trim(), 10);
@@ -2122,7 +2145,7 @@
 
       const KNOWN_HEADERS_LOWER = new Set([
         ...CANONICAL_ERP_COLS.map(c => c.toLowerCase()),
-        's.no.', 's.no', 'sr. no.', 'sr. no', 'academic session', 'name of iti', 'name of trade',
+        's.no.', 's.no', 'sr. no.', 'sr. no', 'admission year', 'academic session', 'name of iti', 'name of trade',
         'passout year', 'pass out year', 'name of student', 'carrer status', 'career status',
         'stipend/salary/monthly income', 'monthly income', 'name of establishment',
         'address of establishment', 'contact no. of establishment', 'trainee contact no.',
@@ -2156,7 +2179,7 @@
 
           const rowLower = rowArr.map(c => String(c ?? '').trim().toLowerCase());
           const isDeptHeader =
-            (rowLower.includes('academic session') || rowLower.includes('name of trade')) &&
+            (rowLower.includes('admission year') || rowLower.includes('academic session') || rowLower.includes('name of trade')) &&
             (rowLower.includes('name of student') || rowLower.includes('carrer status') || rowLower.includes('career status'));
           const isErpHeader =
             rowLower[0] === 'college name' || rowLower.includes('student status') || rowLower.includes('position offered');
@@ -2218,7 +2241,7 @@
           }
 
           const rawSno = getFirstCell('S.No.', 'S.No', 'Sr. No.', 'Sr. No');
-          const academicSession = getFirstCell('Academic Session');
+          const rawAdmYrCell = getFirstCell('Admission Year', 'Academic Session');
           const collegeName = getFirstCell('Name Of ITI', 'College Name') || 'GOVT. ITI HANSI';
           const passOutYear = getFirstCell('Passout Year', 'Pass out year', 'ITI Passing year');
           const enrollmentNo = getFirstCell('Enrollment No');
@@ -2254,7 +2277,7 @@
 
           const normalizedStatus = normalizePlacementStatus(rawPosition, bankProofStatus);
           const autoAdmissionYear = detectSingleAdmissionYear(
-            academicSession,
+            rawAdmYrCell,
             tradeName,
             enrollmentNo,
             registrationNo,
@@ -2265,7 +2288,6 @@
 
           const record = {
             raw_sno: rawSno,
-            academic_session: academicSession || (autoAdmissionYear ? `${autoAdmissionYear}-${ Number(autoAdmissionYear) + 1 }` : ''),
             college_name: collegeName,
             enrollment_no: enrollmentNo,
             pass_out_year: passOutYear,
@@ -2331,7 +2353,6 @@
 
       const detectedPassYears = Array.from(new Set(passRecords.map(r => r.pass_out_year).filter(Boolean))).sort();
       const detectedAdmYears = Array.from(new Set(passRecords.map(r => r.auto_admission_year).filter(Boolean))).sort();
-      const detectedSessions = Array.from(new Set(passRecords.map(r => r.academic_session).filter(Boolean))).sort();
 
       return {
         id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
@@ -2340,8 +2361,7 @@
         ignoredCount: ignoredFailDropoutCount,
         admissionYearOverride: '',
         detectedPassYears,
-        detectedAdmYears,
-        detectedSessions
+        detectedAdmYears
       };
     }
 
@@ -2421,7 +2441,6 @@
     function buildSearchHaystack(rec) {
       return [
         rec.student_name,
-        rec.academic_session,
         rec.admission_year,
         rec.pass_out_year,
         rec.registration_no,
@@ -2459,7 +2478,7 @@
       if (uploadedFiles.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.25rem;">
+            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.25rem;">
               No master files currently loaded. Drop or browse your Excel/CSV files on the left to start.
             </td>
           </tr>
@@ -2469,17 +2488,11 @@
 
       tbody.innerHTML = uploadedFiles.map(file => {
         const passYearsStr = file.detectedPassYears.length > 0 ? file.detectedPassYears.join(', ') : '-';
-        const sessionOrAdmStr =
-          (file.detectedSessions && file.detectedSessions.length > 0)
-            ? `${file.detectedSessions.join(', ')} (Adm Yr: ${file.detectedAdmYears.join(', ')})`
-            : (file.detectedAdmYears.length > 0 ? `Adm Yr: ${file.detectedAdmYears.join(', ')}` : '-');
-        const autoAdmPlaceholder = file.detectedAdmYears.length > 0 ? 'Auto: ' + file.detectedAdmYears.join(', ') : 'Auto';
+        const autoAdmPlaceholder = file.detectedAdmYears.length > 0 ? file.detectedAdmYears.join(', ') : 'Auto';
         return `
           <tr>
             <td style="font-weight: 600; color: var(--text-primary);">${escapeHtml(file.name)}</td>
             <td class="tabular-nums" style="color: var(--semantic-green); font-weight: 600;">${file.passRecords.length} Students</td>
-            <td class="tabular-nums">${escapeHtml(sessionOrAdmStr)}</td>
-            <td class="tabular-nums">${escapeHtml(passYearsStr)}</td>
             <td>
               <input
                 type="text"
@@ -2487,11 +2500,12 @@
                 maxlength="4"
                 value="${escapeHtml(file.admissionYearOverride)}"
                 placeholder="${escapeHtml(autoAdmPlaceholder)}"
-                title="Leave blank for automatic Admission Year from Academic Session, or enter a 4-digit year to override"
+                title="Leave blank for automatic Admission Year, or enter a 4-digit year to override"
                 oninput="updateFileAdmissionYear('${file.id}', this.value)"
               />
             </td>
-            <td style="text-align: right;">
+            <td class="tabular-nums">${escapeHtml(passYearsStr)}</td>
+            <td style="text-align: center;">
               <button type="button" class="btn btn-sm btn-danger-outline" onclick="removeUploadedFile('${file.id}')">Remove</button>
             </td>
           </tr>
@@ -3106,6 +3120,87 @@
       renderMainTable();
     }
 
+    // Format any multi-word column header onto 2 compact stacked lines so column width fits data tightly
+    const COMPACT_HEADER_HTML_MAP = {
+      sr_no: 'S. No.',
+      student_name: 'Name Of<br/>Student',
+      pdf_career_status: 'Career<br/>Status',
+      monthly_income_plain: 'Monthly<br/>Income',
+      company_name: 'Name Of<br/>Establishment',
+      company_address: 'Address Of<br/>Establishment',
+      contact_no: 'Trainee<br/>Contact No.',
+      company_number: 'Contact No. Of<br/>Establishment',
+      company_email: 'Email / Website<br/>Of Establishment',
+      admission_year: 'Admission<br/>Year',
+      pass_out_year: 'Passout<br/>Year',
+      trade_name: 'Name Of<br/>Trade',
+      college_name: 'Name Of<br/>ITI',
+      raw_sno: 'File<br/>S.No.',
+      registration_no: 'Registration<br/>No.',
+      enrollment_no: 'Enrollment<br/>No.',
+      training_from: 'Training<br/>From',
+      training_to: 'Training<br/>To',
+      admission_number: 'Admission<br/>No.',
+      smart_detail: 'Company /<br/>Institute',
+      salary_formatted: 'Salary<br/>(₹)',
+      establishment_type: 'Establishment<br/>Type',
+      establishment_othertype_mention: 'Other Estab.<br/>Type',
+      event_mode: 'Event<br/>Mode',
+      other_event_box: 'Other<br/>Event',
+      contract_reg_no: 'Contract<br/>Reg. No.',
+      self_employment_description: 'Self Emp.<br/>Work',
+      self_employed_date: 'Self Emp.<br/>Date',
+      buisness_location: 'Business<br/>Location',
+      self_employment_proof: 'Self Emp.<br/>Proof',
+      reason_non_available_doc: 'Non-Available<br/>Doc Reason',
+      bank_proof_status: 'Bank Proof<br/>Status',
+      reason_non_bank_loan_doc: 'Non-Bank Loan<br/>Doc Reason',
+      funding_scheme_detail: 'Funding<br/>Scheme',
+      higher_education_type: 'Higher Edu<br/>Type',
+      trade_higher_education: 'Higher Edu<br/>Trade',
+      another_institute_name: 'Another<br/>Institute',
+      institute_location: 'Institute<br/>Location',
+      iti_other_specify: 'Other ITI<br/>Specify',
+      other_trade_mention: 'Other<br/>Trade',
+      hrex_registration_date: 'HREX Reg.<br/>Date',
+      student_skill_participation_state_above: 'Skill<br/>Participation',
+      raw_position_offered: 'Position<br/>Status',
+      source_file: 'Source<br/>File',
+      self_with_loan: 'Self Employed<br/>(With loan)',
+      self_without_loan: 'Self Employed<br/>(Without Loan)',
+      self_with_loan_pct: 'Self Employed<br/>(With loan)%',
+      self_without_loan_pct: 'Self Employed<br/>(Without Loan)%',
+      higher_edu: 'Higher<br/>Education',
+      another_iti: 'Another Course<br/>in ITI',
+      higher_edu_pct: 'Higher<br/>Education%',
+      another_iti_pct: 'Another Course<br/>in ITI%',
+      total_engaged: 'Total<br/>Engaged',
+      job_apprentice: 'Job +<br/>Apprentice',
+      job_apprentice_pct: 'Job +<br/>Apprentice%',
+      avg_salary: 'Avg<br/>Salary',
+      min_salary: 'Min<br/>Salary',
+      max_salary: 'Max<br/>Salary',
+      salary_count: 'Salary<br/>Count',
+      pass_out_years: 'Pass-out<br/>Year',
+      admission_years: 'Admission<br/>Year'
+    };
+
+    function formatTableColumnHeaderHtml(col, isTradeReport = false) {
+      if (isTradeReport && col.id === 'trade_name') {
+        return 'Trade Name';
+      }
+      if (COMPACT_HEADER_HTML_MAP[col.id]) {
+        return COMPACT_HEADER_HTML_MAP[col.id];
+      }
+      const cleanLabel = String(col.label || '').replace(/\s*\([^)]*\)\s*/g, '').trim() || String(col.label || '');
+      const words = cleanLabel.split(/\s+/);
+      if (words.length >= 2 && cleanLabel.length > 10) {
+        const mid = Math.ceil(words.length / 2);
+        return `${escapeHtml(words.slice(0, mid).join(' '))}<br/>${escapeHtml(words.slice(mid).join(' '))}`;
+      }
+      return escapeHtml(cleanLabel);
+    }
+
     function renderMainTable() {
       const pdfContainer = document.getElementById('pdfStyleReportContainer');
       const tableWrapper = document.getElementById('tableWrapper');
@@ -3149,13 +3244,7 @@
           const theadHtml = `<tr>${activeCols.map(col => {
             const isSorted = studentSort.colId === col.id;
             const arrow = isSorted ? (studentSort.dir === 'asc' ? ' &#9650;' : ' &#9660;') : '';
-            // Format header labels onto 2 clean lines for Establishment columns just like the PDF
-            let labelHtml = escapeHtml(col.label);
-            if (col.id === 'company_name') labelHtml = 'Name Of<br/>Establishment';
-            else if (col.id === 'company_address') labelHtml = 'Address Of<br/>Establishment';
-            else if (col.id === 'company_number') labelHtml = 'Contact No. Of<br/>Establishment';
-            else if (col.id === 'company_email') labelHtml = 'EmaiL Id/Website<br/>of Establishment';
-            else if (col.id === 'contact_no') labelHtml = 'Trainee<br/>Contact No.';
+            const labelHtml = formatTableColumnHeaderHtml(col, false);
             return `<th onclick="handleColumnSort('${col.id}')" style="cursor: pointer;" title="Click to sort by ${escapeHtml(col.label)}">${labelHtml}<span class="sort-indicator">${arrow}</span></th>`;
           }).join('')}</tr>`;
 
@@ -3163,18 +3252,20 @@
             return `<tr>${activeCols.map(col => {
               let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
               let valStr = String(cellVal ?? '').trim();
-              // In PDF mode, leave blank cells completely empty (not "-" or "N/A" or "null") just like script_cf0fcbbe.pdf
               if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
                 valStr = '';
               }
 
-              // Format Self Employed (Without Loan) onto 2 lines inside Career Status cell like the PDF
-              if (col.id === 'pdf_career_status' && valStr.startsWith('Self Employed (')) {
+              const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
+              if (col.pdfClass) classes.push(col.pdfClass);
+              if (col.isNumeric) classes.push('tabular-nums');
+
+              if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
                 const parts = valStr.split(' (');
-                return `<td class="${col.pdfClass || ''}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
+                return `<td class="${classes.join(' ')}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
               }
 
-              return `<td class="${col.pdfClass || ''}">${escapeHtml(valStr)}</td>`;
+              return `<td class="${classes.join(' ')}">${escapeHtml(valStr)}</td>`;
             }).join('')}</tr>`;
           }).join('');
 
@@ -3208,18 +3299,7 @@
         thead.innerHTML = `<tr>${activeCols.map(col => {
           const isSorted = tradeSort.colId === col.id;
           const arrow = isSorted ? (tradeSort.dir === 'asc' ? '&#9650;' : '&#9660;') : '';
-          let labelHtml = escapeHtml(col.label);
-          if (col.id === 'self_with_loan') labelHtml = 'Self Employed<br/>(With loan)';
-          else if (col.id === 'self_without_loan') labelHtml = 'Self Employed<br/>(Without Loan)';
-          else if (col.id === 'self_with_loan_pct') labelHtml = 'Self Employed<br/>(With loan)%';
-          else if (col.id === 'self_without_loan_pct') labelHtml = 'Self Employed<br/>(Without Loan)%';
-          else if (col.id === 'higher_edu') labelHtml = 'Higher<br/>Education';
-          else if (col.id === 'another_iti') labelHtml = 'Another Course<br/>in ITI';
-          else if (col.id === 'higher_edu_pct') labelHtml = 'Higher<br/>Education%';
-          else if (col.id === 'another_iti_pct') labelHtml = 'Another Course<br/>in ITI%';
-          else if (col.id === 'total_engaged') labelHtml = 'Total<br/>Engaged';
-          else if (col.id === 'job_apprentice') labelHtml = 'Job +<br/>Apprentice';
-          else if (col.id === 'job_apprentice_pct') labelHtml = 'Job +<br/>Apprentice%';
+          const labelHtml = formatTableColumnHeaderHtml(col, true);
           return `<th class="${col.isNumeric ? 'num-col' : ''}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
             ${labelHtml}<span class="sort-indicator">${arrow}</span>
           </th>`;
@@ -3228,17 +3308,21 @@
         tbody.innerHTML = currentTradeSummaryRows.map((row, rIdx) => {
           return `<tr>${activeCols.map(col => {
             const val = col.id === 'sr_no' ? (rIdx + 1) : (row[col.id] ?? '-');
+            const alignClass = col.align === 'left' ? 'cell-left' : 'cell-center';
+            const numClass = col.isNumeric ? 'num-col' : '';
             const boldStyle = (col.id === 'trade_name' || col.id === 'total' || col.id === 'total_pct' || col.id === 'total_engaged')
               ? 'font-weight: 600;'
               : '';
-            return `<td class="${col.isNumeric ? 'num-col' : ''}" style="${boldStyle}">${escapeHtml(String(val))}</td>`;
+            return `<td class="${alignClass} ${numClass}" style="${boldStyle}">${escapeHtml(String(val))}</td>`;
           }).join('')}</tr>`;
         }).join('');
 
         if (currentTradeGrandTotal) {
           tfoot.innerHTML = `<tr>${activeCols.map(col => {
             const val = currentTradeGrandTotal[col.id] ?? '';
-            return `<td class="${col.isNumeric ? 'num-col' : ''}">${escapeHtml(String(val))}</td>`;
+            const alignClass = col.align === 'left' ? 'cell-left' : 'cell-center';
+            const numClass = col.isNumeric ? 'num-col' : '';
+            return `<td class="${alignClass} ${numClass}">${escapeHtml(String(val))}</td>`;
           }).join('')}</tr>`;
         } else {
           tfoot.innerHTML = '';
@@ -3258,12 +3342,7 @@
         thead.innerHTML = `<tr>${activeCols.map(col => {
           const isSorted = studentSort.colId === col.id;
           const arrow = isSorted ? (studentSort.dir === 'asc' ? '&#9650;' : '&#9660;') : '';
-          let labelHtml = escapeHtml(col.label);
-          if (col.id === 'company_name') labelHtml = 'Name Of<br/>Establishment';
-          else if (col.id === 'company_address') labelHtml = 'Address Of<br/>Establishment';
-          else if (col.id === 'company_number') labelHtml = 'Contact No. Of<br/>Establishment';
-          else if (col.id === 'company_email') labelHtml = 'EmaiL Id/Website<br/>of Establishment';
-          else if (col.id === 'contact_no') labelHtml = 'Trainee<br/>Contact No.';
+          const labelHtml = formatTableColumnHeaderHtml(col, false);
           return `<th class="${col.isNumeric ? 'num-col' : ''}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
             ${labelHtml}<span class="sort-indicator">${arrow}</span>
           </th>`;
@@ -3273,7 +3352,7 @@
           return `<tr>${activeCols.map(col => {
             const rawVal = student[col.id];
             const valStr = (rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== '') ? String(rawVal) : '';
-            const classes = [];
+            const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
             if (col.isNumeric) classes.push('num-col');
             if (col.wrap) classes.push('wrap-col');
             const boldName = col.id === 'student_name' ? 'font-weight: 600;' : '';
@@ -3353,8 +3432,12 @@
         return;
       }
 
+      const sortedGroupEntries = Array.from(groupsMap.entries()).sort((a, b) =>
+        a[0].localeCompare(b[0], undefined, { numeric: true })
+      );
+
       let html = '';
-      groupsMap.forEach((cols, groupTitle) => {
+      sortedGroupEntries.forEach(([groupTitle, cols]) => {
         html += `<div>
           <div class="col-group-title">${escapeHtml(groupTitle)}</div>
           ${cols.map(col => {
@@ -3459,16 +3542,16 @@
         ]);
         document.getElementById('presetStudentContact9')?.classList.add('active');
       } else if (presetName === 'portal13') {
-        // All 13 Columns from "Skill Development and Industrial Training Department, Haryana" CSV
+        // All 13 Columns from "Skill Development and Industrial Training Department, Haryana" CSV (using single 4-digit Admission Year)
         selectedStudentCols = new Set([
-          'sr_no', 'academic_session', 'college_name', 'trade_name', 'pass_out_year',
+          'sr_no', 'admission_year', 'college_name', 'trade_name', 'pass_out_year',
           'student_name', 'pdf_career_status', 'monthly_income_plain',
           'company_name', 'company_address', 'company_number', 'contact_no', 'company_email'
         ]);
         document.getElementById('presetStudentPortal13')?.classList.add('active');
       } else if (presetName === 'calling') {
         selectedStudentCols = new Set([
-          'sr_no', 'student_name', 'trade_name', 'academic_session', 'pass_out_year', 'pdf_career_status', 'contact_no'
+          'sr_no', 'student_name', 'trade_name', 'admission_year', 'pass_out_year', 'pdf_career_status', 'contact_no'
         ]);
         document.getElementById('filterStatus').value = 'Unemployed';
         document.getElementById('presetStudentCalling')?.classList.add('active');
