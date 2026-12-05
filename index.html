@@ -213,7 +213,7 @@
     /* File Upload & Session Compiler Bar */
     .upload-grid {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 350px 1fr;
       gap: 1.15rem;
       align-items: stretch;
     }
@@ -236,7 +236,7 @@
       text-align: center;
       cursor: pointer;
       transition: border-color 150ms ease, background-color 150ms ease;
-      min-height: 128px;
+      min-height: 112px;
     }
 
     .dropzone:hover,
@@ -249,13 +249,8 @@
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 0.25rem;
-    }
-
-    .dropzone-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
       margin-bottom: 0.65rem;
+      white-space: nowrap;
     }
 
     /* Buttons */
@@ -376,14 +371,11 @@
       border-color: transparent;
     }
 
-    /* KPI Summary Strip */
+    /* KPI Summary Strip - 6 Distinct Professional Color Cards */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      border: 1px solid var(--border-crisp);
-      border-radius: 8px;
-      background-color: var(--bg-surface);
-      overflow: hidden;
+      gap: 0.65rem;
     }
 
     @media (max-width: 1200px) {
@@ -400,39 +392,107 @@
 
     .kpi-cell {
       padding: 0.85rem 1rem;
-      border-right: 1px solid var(--border-light);
+      border-radius: 8px;
+      border: 1px solid var(--border-crisp);
+      border-top-width: 3.5px;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      justify-content: space-between;
+      gap: 0.3rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: transform 150ms ease, box-shadow 150ms ease;
     }
 
-    .kpi-cell:last-child {
-      border-right: none;
+    .kpi-cell:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.09);
     }
 
     .kpi-label {
       font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      line-height: 1.25;
     }
 
     .kpi-value-row {
       display: flex;
       align-items: baseline;
+      justify-content: space-between;
       gap: 0.5rem;
     }
 
     .kpi-value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .kpi-pct {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
     }
+
+    /* 1. Royal Blue — Total Pass-outs */
+    .kpi-cell.kpi-blue {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #bfdbfe;
+      border-top-color: #1d4ed8;
+    }
+    .kpi-cell.kpi-blue .kpi-label { color: #1e40af; }
+    .kpi-cell.kpi-blue .kpi-value { color: #1e3a8a; }
+    .kpi-cell.kpi-blue .kpi-pct { color: #1d4ed8; background-color: rgba(255, 255, 255, 0.75); }
+
+    /* 2. Emerald Green — Total Engaged */
+    .kpi-cell.kpi-emerald {
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #a7f3d0;
+      border-top-color: #059669;
+    }
+    .kpi-cell.kpi-emerald .kpi-label { color: #065f46; }
+    .kpi-cell.kpi-emerald .kpi-value { color: #047857; }
+    .kpi-cell.kpi-emerald .kpi-pct { color: #065f46; background-color: rgba(255, 255, 255, 0.75); }
+
+    /* 3. Indigo Violet — Job + Apprentice */
+    .kpi-cell.kpi-indigo {
+      background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+      border-color: #c7d2fe;
+      border-top-color: #4f46e5;
+    }
+    .kpi-cell.kpi-indigo .kpi-label { color: #3730a3; }
+    .kpi-cell.kpi-indigo .kpi-value { color: #312e81; }
+    .kpi-cell.kpi-indigo .kpi-pct { color: #4338ca; background-color: rgba(255, 255, 255, 0.75); }
+
+    /* 4. Amber Gold — Self Employed */
+    .kpi-cell.kpi-amber {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fde68a;
+      border-top-color: #d97706;
+    }
+    .kpi-cell.kpi-amber .kpi-label { color: #92400e; }
+    .kpi-cell.kpi-amber .kpi-value { color: #78350f; }
+    .kpi-cell.kpi-amber .kpi-pct { color: #b45309; background-color: rgba(255, 255, 255, 0.75); }
+
+    /* 5. Teal Cyan — Higher Edu / Another ITI */
+    .kpi-cell.kpi-cyan {
+      background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+      border-color: #a5f3fc;
+      border-top-color: #0891b2;
+    }
+    .kpi-cell.kpi-cyan .kpi-label { color: #155e75; }
+    .kpi-cell.kpi-cyan .kpi-value { color: #164e63; }
+    .kpi-cell.kpi-cyan .kpi-pct { color: #0e7490; background-color: rgba(255, 255, 255, 0.75); }
+
+    /* 6. Rose Crimson — Unemployed Trainees */
+    .kpi-cell.kpi-rose {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      border-color: #fecdd3;
+      border-top-color: #e11d48;
+    }
+    .kpi-cell.kpi-rose .kpi-label { color: #9f1239; }
+    .kpi-cell.kpi-rose .kpi-value { color: #be123c; }
+    .kpi-cell.kpi-rose .kpi-pct { color: #be123c; background-color: rgba(255, 255, 255, 0.75); }
 
     /* Filter Bar */
     .filter-bar {
@@ -878,10 +938,12 @@
       background-color: var(--pdf-banner-navy);
       color: #ffffff;
       font-weight: 600;
-      padding: 0.55rem 0.65rem;
+      padding: 0.48rem 0.5rem;
       border: 1px solid #334155;
       text-align: left;
       white-space: nowrap;
+      line-height: 1.25;
+      vertical-align: middle;
       cursor: pointer;
       user-select: none;
       transition: background-color 120ms ease;
@@ -892,7 +954,7 @@
     }
 
     .report-table thead th.num-col {
-      text-align: right;
+      text-align: center;
     }
 
     .sort-indicator {
@@ -1195,7 +1257,6 @@
       <button type="button" class="top-nav-link" id="navTradeReportBtn" onclick="switchReportTab('trade')">Trade-wise Summary (18 Cols)</button>
       <button type="button" class="top-nav-link" id="navStudentReportBtn" onclick="switchReportTab('student')">Combined Student List</button>
       <button type="button" class="top-nav-link" id="navHeaderSettingsBtn" onclick="toggleHeaderSettings()">Header &amp; Print Settings</button>
-      <button type="button" class="top-nav-link" onclick="downloadStandaloneHtml()">Save App (.html)</button>
     </nav>
 
     <button type="button" class="top-nav-cta" onclick="triggerPrintReport()">Print / Save PDF</button>
@@ -1210,17 +1271,6 @@
 
     <!-- 1. Multi-Session Excel / CSV Master Compiler Panel -->
     <section class="panel upload-panel no-print" aria-label="Master Data File Compiler">
-      <div class="panel-header">
-        <div class="panel-title-group">
-          <h1 class="panel-title">01. Skill Development &amp; ITI Placement Excel / CSV Compiler</h1>
-          <span class="panel-meta">Supports 13-Column Haryana Dept. Portal CSV/Excel &amp; 43-Column ERP Dump · Auto Admission Year from Academic Session · Ignores FAIL/DROPOUT</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-          <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('fileInput').click()">+ Upload Excel / CSV File(s)</button>
-          <button type="button" class="btn btn-sm btn-danger-outline" onclick="clearAllFiles()">Reset / Clear All</button>
-        </div>
-      </div>
-
       <div class="upload-grid">
         <!-- Drag and Drop / File Picker -->
         <div
@@ -1239,9 +1289,11 @@
             style="display: none;"
             onchange="handleFileSelect(event)"
           />
-          <div class="dropzone-title">Drop 1 or Multiple Dept. / ERP Excel or CSV Files Here</div>
-          <div class="dropzone-sub">Supports Haryana Dept. Portal (13 Cols) &amp; ERP Dump (43 Cols) across multiple sessions</div>
-          <span class="btn btn-primary btn-sm">Browse Excel / CSV Files</span>
+          <div class="dropzone-title">Drop 1 or Multiple Excel / CSV Files</div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">Browse Excel / CSV Files</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="event.stopPropagation(); clearAllFiles()">Reset / Clear All</button>
+          </div>
         </div>
 
         <!-- Uploaded Files List with Per-File Editable Single 4-Digit Admission Year -->
@@ -1267,45 +1319,45 @@
 
     <!-- 2. Compact KPI Summary Strip -->
     <section class="kpi-strip no-print" aria-label="Placement KPI Summary">
-      <div class="kpi-cell">
+      <div class="kpi-cell kpi-blue">
         <span class="kpi-label">Total Pass-outs (PASS Only)</span>
         <div class="kpi-value-row">
           <span class="kpi-value tabular-nums" id="kpiTotalPass">0</span>
           <span class="kpi-pct tabular-nums">100%</span>
         </div>
       </div>
-      <div class="kpi-cell">
+      <div class="kpi-cell kpi-emerald">
         <span class="kpi-label">Total Engaged (All 6 Placed/Edu)</span>
         <div class="kpi-value-row">
-          <span class="kpi-value tabular-nums" id="kpiTotalEngaged" style="color: var(--semantic-green);">0</span>
+          <span class="kpi-value tabular-nums" id="kpiTotalEngaged">0</span>
           <span class="kpi-pct tabular-nums" id="kpiTotalEngagedPct">0.00%</span>
         </div>
       </div>
-      <div class="kpi-cell">
+      <div class="kpi-cell kpi-indigo">
         <span class="kpi-label">Job + Apprentice (Worker + Appr.)</span>
         <div class="kpi-value-row">
           <span class="kpi-value tabular-nums" id="kpiJobApprentice">0</span>
           <span class="kpi-pct tabular-nums" id="kpiJobApprenticePct">0.00%</span>
         </div>
       </div>
-      <div class="kpi-cell">
+      <div class="kpi-cell kpi-amber">
         <span class="kpi-label">Self Employed (With &amp; Without Loan)</span>
         <div class="kpi-value-row">
           <span class="kpi-value tabular-nums" id="kpiSelfEmployed">0</span>
           <span class="kpi-pct tabular-nums" id="kpiSelfEmployedPct">0.00%</span>
         </div>
       </div>
-      <div class="kpi-cell">
+      <div class="kpi-cell kpi-cyan">
         <span class="kpi-label">Higher Edu / Another ITI Course</span>
         <div class="kpi-value-row">
           <span class="kpi-value tabular-nums" id="kpiHigherEdu">0</span>
           <span class="kpi-pct tabular-nums" id="kpiHigherEduPct">0.00%</span>
         </div>
       </div>
-      <div class="kpi-cell">
+      <div class="kpi-cell kpi-rose">
         <span class="kpi-label">Unemployed Trainees</span>
         <div class="kpi-value-row">
-          <span class="kpi-value tabular-nums" id="kpiUnemployed" style="color: var(--semantic-red);">0</span>
+          <span class="kpi-value tabular-nums" id="kpiUnemployed">0</span>
           <span class="kpi-pct tabular-nums" id="kpiUnemployedPct">0.00%</span>
         </div>
       </div>
@@ -1360,7 +1412,7 @@
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="searchInput">Live Search (Student, Trade, Establishment, Contact, Email, Session)</label>
+          <label class="form-label" for="searchInput">Live Search</label>
           <input
             type="search"
             id="searchInput"
@@ -1519,39 +1571,6 @@
       <!-- Report Switcher & Action Toolbar -->
       <div class="report-toolbar no-print">
         <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-          <div class="segmented-tabs" role="tablist">
-            <button
-              type="button"
-              id="tabPdfStudentBtn"
-              class="seg-tab active"
-              role="tab"
-              aria-selected="true"
-              onclick="switchReportTab('pdf_student')"
-            >
-              1. PDF Style Report (Trade-wise Pages)
-            </button>
-            <button
-              type="button"
-              id="tabTradeBtn"
-              class="seg-tab"
-              role="tab"
-              aria-selected="false"
-              onclick="switchReportTab('trade')"
-            >
-              2. Trade-wise Summary (18 Columns)
-            </button>
-            <button
-              type="button"
-              id="tabStudentBtn"
-              class="seg-tab"
-              role="tab"
-              aria-selected="false"
-              onclick="switchReportTab('student')"
-            >
-              3. Combined Student Table
-            </button>
-          </div>
-
           <!-- Quick Column Presets for Student / PDF Style Report -->
           <div id="studentPresetsGroup" class="preset-group">
             <span class="preset-label">Presets:</span>
@@ -1611,9 +1630,6 @@
             <option value="landscape">Print: A4 Landscape (Wide Tables)</option>
           </select>
 
-          <button type="button" class="btn btn-primary" onclick="triggerPrintReport()">
-            Print / Save as PDF
-          </button>
           <button type="button" class="btn btn-success" onclick="exportCurrentViewExcel()">
             Export Current View (.xlsx)
           </button>
@@ -1656,10 +1672,7 @@
       <!-- Empty State when 0 PASS records are loaded -->
       <div id="emptyStateBlock" class="empty-state" style="display: none;">
         <h3>No Master Data Loaded Yet</h3>
-        <p>Upload one or more ITI Placement Excel or CSV master files above to compile and generate official trade-wise and student-wise reports.</p>
-        <div style="display: flex; justify-content: center; gap: 0.75rem;">
-          <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click()">+ Upload Excel / CSV Files</button>
-        </div>
+        <p>Upload one or more Excel or CSV files in the box above to view and print reports.</p>
       </div>
 
       <!-- Official Print / Report Signature Footer -->
@@ -2892,13 +2905,6 @@
     function switchReportTab(tabName) {
       activeTab = tabName;
 
-      document.getElementById('tabPdfStudentBtn').classList.toggle('active', tabName === 'pdf_student');
-      document.getElementById('tabPdfStudentBtn').setAttribute('aria-selected', String(tabName === 'pdf_student'));
-      document.getElementById('tabTradeBtn').classList.toggle('active', tabName === 'trade');
-      document.getElementById('tabTradeBtn').setAttribute('aria-selected', String(tabName === 'trade'));
-      document.getElementById('tabStudentBtn').classList.toggle('active', tabName === 'student');
-      document.getElementById('tabStudentBtn').setAttribute('aria-selected', String(tabName === 'student'));
-
       document.getElementById('navPdfReportBtn').classList.toggle('active', tabName === 'pdf_student');
       document.getElementById('navTradeReportBtn').classList.toggle('active', tabName === 'trade');
       document.getElementById('navStudentReportBtn').classList.toggle('active', tabName === 'student');
@@ -3142,8 +3148,20 @@
         thead.innerHTML = `<tr>${activeCols.map(col => {
           const isSorted = tradeSort.colId === col.id;
           const arrow = isSorted ? (tradeSort.dir === 'asc' ? '&#9650;' : '&#9660;') : '';
+          let labelHtml = escapeHtml(col.label);
+          if (col.id === 'self_with_loan') labelHtml = 'Self Employed<br/>(With loan)';
+          else if (col.id === 'self_without_loan') labelHtml = 'Self Employed<br/>(Without Loan)';
+          else if (col.id === 'self_with_loan_pct') labelHtml = 'Self Employed<br/>(With loan)%';
+          else if (col.id === 'self_without_loan_pct') labelHtml = 'Self Employed<br/>(Without Loan)%';
+          else if (col.id === 'higher_edu') labelHtml = 'Higher<br/>Education';
+          else if (col.id === 'another_iti') labelHtml = 'Another Course<br/>in ITI';
+          else if (col.id === 'higher_edu_pct') labelHtml = 'Higher<br/>Education%';
+          else if (col.id === 'another_iti_pct') labelHtml = 'Another Course<br/>in ITI%';
+          else if (col.id === 'total_engaged') labelHtml = 'Total<br/>Engaged';
+          else if (col.id === 'job_apprentice') labelHtml = 'Job +<br/>Apprentice';
+          else if (col.id === 'job_apprentice_pct') labelHtml = 'Job +<br/>Apprentice%';
           return `<th class="${col.isNumeric ? 'num-col' : ''}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
-            ${escapeHtml(col.label)}<span class="sort-indicator">${arrow}</span>
+            ${labelHtml}<span class="sort-indicator">${arrow}</span>
           </th>`;
         }).join('')}</tr>`;
 
@@ -3180,8 +3198,14 @@
         thead.innerHTML = `<tr>${activeCols.map(col => {
           const isSorted = studentSort.colId === col.id;
           const arrow = isSorted ? (studentSort.dir === 'asc' ? '&#9650;' : '&#9660;') : '';
+          let labelHtml = escapeHtml(col.label);
+          if (col.id === 'company_name') labelHtml = 'Name Of<br/>Establishment';
+          else if (col.id === 'company_address') labelHtml = 'Address Of<br/>Establishment';
+          else if (col.id === 'company_number') labelHtml = 'Contact No. Of<br/>Establishment';
+          else if (col.id === 'company_email') labelHtml = 'EmaiL Id/Website<br/>of Establishment';
+          else if (col.id === 'contact_no') labelHtml = 'Trainee<br/>Contact No.';
           return `<th class="${col.isNumeric ? 'num-col' : ''}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
-            ${escapeHtml(col.label)}<span class="sort-indicator">${arrow}</span>
+            ${labelHtml}<span class="sort-indicator">${arrow}</span>
           </th>`;
         }).join('')}</tr>`;
 
@@ -3193,6 +3217,11 @@
             if (col.isNumeric) classes.push('num-col');
             if (col.wrap) classes.push('wrap-col');
             const boldName = col.id === 'student_name' ? 'font-weight: 600;' : '';
+
+            if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
+              const parts = valStr.split(' (');
+              return `<td class="${classes.join(' ')}" style="${boldName}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
+            }
 
             return `<td class="${classes.join(' ')}" style="${boldName}">${escapeHtml(valStr)}</td>`;
           }).join('')}</tr>`;
