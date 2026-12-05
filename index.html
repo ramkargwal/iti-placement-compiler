@@ -321,12 +321,12 @@
     }
 
     .files-table th {
-      background-color: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-weight: 600;
+      background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%);
+      color: #0f172a;
+      font-weight: 700;
       text-align: center;
-      padding: 0.45rem 0.65rem;
-      border-bottom: 1px solid var(--border-crisp);
+      padding: 0.48rem 0.65rem;
+      border-bottom: 1.5px solid #1e3a8a;
       white-space: nowrap;
     }
 
@@ -556,6 +556,140 @@
     .form-input:focus {
       outline: 2px solid var(--accent-primary);
       border-color: transparent;
+    }
+
+    /* Multi-Select Checkbox Filter Dropdowns */
+    .ms-dropdown-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .ms-select-btn {
+      width: 100%;
+      height: 34px;
+      padding: 0 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-crisp);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .ms-select-btn:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-canvas);
+    }
+
+    .ms-select-btn.has-selection {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .ms-select-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .ms-select-arrow {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .ms-select-btn.has-selection .ms-select-arrow {
+      color: var(--accent-primary);
+    }
+
+    .ms-dropdown-menu {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 5px);
+      width: min(330px, calc(100vw - 24px));
+      max-height: 380px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: 0 12px 28px -5px rgba(15, 23, 42, 0.24);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ms-dropdown-menu.hidden {
+      display: none;
+    }
+
+    .ms-dropdown-top {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .ms-dropdown-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .ms-dropdown-list {
+      padding: 0.4rem 0.55rem;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .ms-check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.4rem;
+      font-size: 0.79rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      border-radius: 5px;
+      user-select: none;
+      line-height: 1.25;
+    }
+
+    .ms-check-item:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .ms-check-item.ms-all-option {
+      font-weight: 700;
+      color: var(--pdf-banner-navy);
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 0.2rem;
+      padding-bottom: 0.38rem;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .ms-check-item input[type="checkbox"] {
+      width: 14.5px;
+      height: 14.5px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Header Settings Collapsible Panel */
@@ -823,7 +957,7 @@
     }
 
     /* =====================================================================
-       EXACT PDF STYLE TRADE-WISE STUDENT REPORT BLOCKS (script_cf0fcbbe.pdf)
+       UNIFIED DASHBOARD & DUAL-PRINTER (COLOR + B&W) TABLE THEME
        ===================================================================== */
     .pdf-sheets-container {
       display: flex;
@@ -833,21 +967,23 @@
 
     .pdf-trade-sheet {
       background-color: #ffffff;
-      border: 1px solid var(--pdf-border);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
       overflow-x: auto;
     }
 
     .pdf-trade-banner {
-      background-color: var(--pdf-banner-navy);
+      background: linear-gradient(90deg, #115e59 0%, #0369a1 32%, #1d4ed8 65%, #3730a3 100%);
       color: #ffffff;
       text-align: center;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 0.65rem 1rem;
-      border-bottom: 1px solid #163a5c;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      padding: 0.62rem 1rem;
+      border-bottom: 1.5px solid #0f172a;
       text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -860,22 +996,28 @@
     }
 
     .pdf-table thead th {
-      background-color: var(--pdf-header-blue);
-      color: #ffffff;
+      background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%);
+      color: #0f172a;
       font-weight: 700;
       text-align: center;
-      padding: 0.5rem 0.65rem;
-      border: 1px solid #4886c2;
+      padding: 0.52rem 0.65rem;
+      border: 1px solid #64748b;
+      border-bottom: 1.5px solid #1e3a8a;
       line-height: 1.25;
       vertical-align: middle;
+      transition: background 120ms ease;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
+    .pdf-table thead th:hover {
+      background: #bfdbfe;
+    }
+
     .pdf-table tbody td {
       padding: 0.42rem 0.65rem;
-      border: 1px solid var(--pdf-border);
-      color: #1e293b;
+      border: 1px solid #94a3b8;
+      color: #0f172a;
       vertical-align: middle;
       line-height: 1.3;
     }
@@ -885,9 +1027,13 @@
     }
 
     .pdf-table tbody tr:nth-child(even) {
-      background-color: var(--pdf-row-alt);
+      background-color: #f4f7fb;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
+    }
+
+    .pdf-table tbody tr:hover {
+      background-color: #e0f2fe;
     }
 
     .pdf-table td.pdf-col-sno {
@@ -920,8 +1066,9 @@
     .pdf-page-footer {
       text-align: center;
       font-size: 0.76rem;
+      font-weight: 600;
       color: #334155;
-      padding: 0.55rem 0 0.35rem;
+      padding: 0.5rem 0 0.35rem;
       background-color: #ffffff;
     }
 
@@ -931,9 +1078,10 @@
       overflow-x: auto;
       max-height: 70vh;
       overflow-y: auto;
-      border: 1px solid var(--border-strong);
+      border: 1px solid #64748b;
       border-radius: 6px;
       background-color: var(--bg-surface);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
     .report-table {
@@ -946,22 +1094,26 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background-color: var(--pdf-banner-navy);
-      color: #ffffff;
-      font-weight: 600;
-      padding: 0.42rem 0.48rem;
-      border: 1px solid #334155;
+      background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.48rem 0.52rem;
+      border: 1px solid #64748b;
+      border-top: 2px solid #1d4ed8;
+      border-bottom: 1.5px solid #1e3a8a;
       text-align: center;
       white-space: nowrap;
       line-height: 1.22;
       vertical-align: middle;
       cursor: pointer;
       user-select: none;
-      transition: background-color 120ms ease;
+      transition: background 120ms ease;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .report-table thead th:hover {
-      background-color: var(--pdf-header-blue);
+      background: #bfdbfe;
     }
 
     .report-table thead th.num-col {
@@ -972,23 +1124,26 @@
       display: inline-block;
       margin-left: 0.22rem;
       font-size: 0.68rem;
-      color: #93c5fd;
+      color: #1d4ed8;
+      font-weight: 800;
     }
 
     .report-table tbody td {
       padding: 0.42rem 0.52rem;
-      border: 1px solid var(--border-crisp);
-      color: var(--text-primary);
+      border: 1px solid #94a3b8;
+      color: #0f172a;
       vertical-align: middle;
       white-space: nowrap;
     }
 
     .report-table tbody tr:nth-child(even) {
-      background-color: var(--pdf-row-alt);
+      background-color: #f4f7fb;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .report-table tbody tr:hover {
-      background-color: #dbeafe;
+      background-color: #e0f2fe;
     }
 
     .cell-center {
@@ -1014,13 +1169,15 @@
       position: sticky;
       bottom: 0;
       z-index: 9;
-      background-color: #e2e8f0;
-      color: var(--text-primary);
+      background: linear-gradient(180deg, #e2e8f0 0%, #dbeafe 100%);
+      color: #0f172a;
       font-weight: 700;
       padding: 0.55rem 0.65rem;
-      border: 1px solid var(--border-strong);
+      border: 1px solid #64748b;
       border-top: 2px solid #0f172a;
       white-space: nowrap;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .report-table tfoot td.num-col {
@@ -1144,11 +1301,11 @@
       }
 
       .pdf-trade-banner {
-        background-color: #1f4e79 !important;
+        background: linear-gradient(90deg, #115e59 0%, #0369a1 32%, #1d4ed8 65%, #3730a3 100%) !important;
         color: #ffffff !important;
-        font-size: 11.5pt !important;
-        padding: 6pt 8pt !important;
-        border: 1px solid #1f4e79 !important;
+        font-size: 11pt !important;
+        padding: 5.5pt 8pt !important;
+        border: 1px solid #0f172a !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -1164,9 +1321,11 @@
       }
 
       .pdf-table thead th {
-        background-color: #2e75b6 !important;
-        color: #ffffff !important;
-        border: 1px solid #4886c2 !important;
+        background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%) !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
+        border: 1px solid #475569 !important;
+        border-bottom: 1.5px solid #0f172a !important;
         padding: 4.5pt 5pt !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -1178,13 +1337,13 @@
       }
 
       .pdf-table tbody td {
-        border: 1px solid #c5d3e8 !important;
+        border: 1px solid #64748b !important;
         padding: 3.5pt 5pt !important;
         color: #000000 !important;
       }
 
       .pdf-table tbody tr:nth-child(even) td {
-        background-color: #edf2f8 !important;
+        background-color: #f4f7fb !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -1202,6 +1361,7 @@
         max-height: none !important;
         overflow: visible !important;
         border: none !important;
+        box-shadow: none !important;
       }
 
       .report-table {
@@ -1220,9 +1380,12 @@
 
       .report-table thead th {
         position: static !important;
-        background-color: #1f4e79 !important;
-        color: #ffffff !important;
-        border: 1px solid #163a5c !important;
+        background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%) !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
+        border: 1px solid #475569 !important;
+        border-top: 1.5px solid #0f172a !important;
+        border-bottom: 1.5px solid #0f172a !important;
         padding: 4pt 4pt !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -1231,15 +1394,16 @@
       .report-table tbody td,
       .report-table tfoot td {
         position: static !important;
-        border: 1px solid #94a3b8 !important;
+        border: 1px solid #64748b !important;
         padding: 3.5pt 4pt !important;
         color: #000000 !important;
         white-space: normal !important;
       }
 
       .report-table tfoot td {
-        background-color: #e2e8f0 !important;
+        background: linear-gradient(180deg, #e2e8f0 0%, #dbeafe 100%) !important;
         font-weight: 700 !important;
+        border-top: 1.5px solid #0f172a !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -1409,53 +1573,145 @@
       </div>
     </section>
 
-    <!-- 3. Multi-Session Filters & Live Search -->
+    <!-- 3. Multi-Session Filters & Live Search (Multi-Select Checkbox Dropdowns) -->
     <section class="panel filter-panel no-print" aria-label="Report Filters and Search">
       <div class="filter-bar">
+        <!-- 1. Name Of Trade Multi-Select -->
         <div class="form-field">
-          <label class="form-label" for="filterTrade">Name Of Trade</label>
-          <select id="filterTrade" class="form-select" onchange="applyFiltersAndRender()">
-            <option value="ALL">All Trades</option>
-          </select>
+          <label class="form-label" for="msBtn_trade">Name Of Trade</label>
+          <div class="ms-dropdown-wrapper" id="msWrapper_trade">
+            <button type="button" class="ms-select-btn" id="msBtn_trade" onclick="toggleMultiSelectMenu('trade', event)">
+              <span class="ms-select-label" id="msLabel_trade">All Trades</span>
+              <span class="ms-select-arrow">&#9662;</span>
+            </button>
+            <div class="ms-dropdown-menu hidden" id="msMenu_trade" onclick="event.stopPropagation()">
+              <div class="ms-dropdown-top">
+                <input
+                  type="search"
+                  id="msSearch_trade"
+                  class="form-input"
+                  style="height: 29px; font-size: 0.76rem;"
+                  placeholder="Search trade..."
+                  oninput="renderMultiSelectList('trade')"
+                />
+                <div class="ms-dropdown-actions">
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="clearMultiSelectFilter('trade')">Show All (Reset)</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="selectAllMultiSelectFilter('trade')">Select All</button>
+                </div>
+              </div>
+              <div class="ms-dropdown-list" id="msList_trade"></div>
+            </div>
+          </div>
         </div>
 
+        <!-- 2. Admission Year Multi-Select -->
         <div class="form-field">
-          <label class="form-label" for="filterAdmissionYear">Admission Year</label>
-          <select id="filterAdmissionYear" class="form-select" onchange="applyFiltersAndRender()">
-            <option value="ALL">All Admission Years</option>
-          </select>
+          <label class="form-label" for="msBtn_admissionYear">Admission Year</label>
+          <div class="ms-dropdown-wrapper" id="msWrapper_admissionYear">
+            <button type="button" class="ms-select-btn" id="msBtn_admissionYear" onclick="toggleMultiSelectMenu('admissionYear', event)">
+              <span class="ms-select-label" id="msLabel_admissionYear">All Admission Years</span>
+              <span class="ms-select-arrow">&#9662;</span>
+            </button>
+            <div class="ms-dropdown-menu hidden" id="msMenu_admissionYear" onclick="event.stopPropagation()">
+              <div class="ms-dropdown-top">
+                <input
+                  type="search"
+                  id="msSearch_admissionYear"
+                  class="form-input"
+                  style="height: 29px; font-size: 0.76rem;"
+                  placeholder="Search admission year..."
+                  oninput="renderMultiSelectList('admissionYear')"
+                />
+                <div class="ms-dropdown-actions">
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="clearMultiSelectFilter('admissionYear')">Show All (Reset)</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="selectAllMultiSelectFilter('admissionYear')">Select All</button>
+                </div>
+              </div>
+              <div class="ms-dropdown-list" id="msList_admissionYear"></div>
+            </div>
+          </div>
         </div>
 
+        <!-- 3. Pass-out Year Multi-Select -->
         <div class="form-field">
-          <label class="form-label" for="filterPassOutYear">Pass-out Year</label>
-          <select id="filterPassOutYear" class="form-select" onchange="applyFiltersAndRender()">
-            <option value="ALL">All Pass-out Years</option>
-          </select>
+          <label class="form-label" for="msBtn_passOutYear">Pass-out Year</label>
+          <div class="ms-dropdown-wrapper" id="msWrapper_passOutYear">
+            <button type="button" class="ms-select-btn" id="msBtn_passOutYear" onclick="toggleMultiSelectMenu('passOutYear', event)">
+              <span class="ms-select-label" id="msLabel_passOutYear">All Pass-out Years</span>
+              <span class="ms-select-arrow">&#9662;</span>
+            </button>
+            <div class="ms-dropdown-menu hidden" id="msMenu_passOutYear" onclick="event.stopPropagation()">
+              <div class="ms-dropdown-top">
+                <input
+                  type="search"
+                  id="msSearch_passOutYear"
+                  class="form-input"
+                  style="height: 29px; font-size: 0.76rem;"
+                  placeholder="Search pass-out year..."
+                  oninput="renderMultiSelectList('passOutYear')"
+                />
+                <div class="ms-dropdown-actions">
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="clearMultiSelectFilter('passOutYear')">Show All (Reset)</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="selectAllMultiSelectFilter('passOutYear')">Select All</button>
+                </div>
+              </div>
+              <div class="ms-dropdown-list" id="msList_passOutYear"></div>
+            </div>
+          </div>
         </div>
 
+        <!-- 4. Career Status Multi-Select -->
         <div class="form-field">
-          <label class="form-label" for="filterStatus">Career Status</label>
-          <select id="filterStatus" class="form-select" onchange="applyFiltersAndRender()">
-            <option value="ALL">All Statuses (7 Categories)</option>
-            <option value="ENGAGED_ONLY">All Engaged (Excl. Unemployed)</option>
-            <option value="JOB_APPRENTICE_ONLY">Job + Apprentice Only</option>
-            <option value="SELF_EMPLOYED_ONLY">Self Employed (Both) Only</option>
-            <option value="HIGHER_EDU_ITI_ONLY">Higher Edu + Another ITI Only</option>
-            <option value="Apprentice">Apprentice</option>
-            <option value="Worker">Worker</option>
-            <option value="Self Employed (With loan)">Self Employed (With loan)</option>
-            <option value="Self Employed (Without Loan)">Self Employed (Without Loan)</option>
-            <option value="Higher Education">Higher Education</option>
-            <option value="Another Course in ITI">Another Course in ITI</option>
-            <option value="Unemployed">Unemployed</option>
-          </select>
+          <label class="form-label" for="msBtn_status">Career Status</label>
+          <div class="ms-dropdown-wrapper" id="msWrapper_status">
+            <button type="button" class="ms-select-btn" id="msBtn_status" onclick="toggleMultiSelectMenu('status', event)">
+              <span class="ms-select-label" id="msLabel_status">All Statuses (7 Categories)</span>
+              <span class="ms-select-arrow">&#9662;</span>
+            </button>
+            <div class="ms-dropdown-menu hidden" id="msMenu_status" onclick="event.stopPropagation()">
+              <div class="ms-dropdown-top">
+                <div class="ms-dropdown-actions">
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.4rem;" onclick="clearMultiSelectFilter('status')">Show All</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.4rem;" onclick="applyStatusQuickGroup('ENGAGED_ONLY')">Engaged (6)</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.4rem;" onclick="applyStatusQuickGroup('JOB_APPRENTICE_ONLY')">Job+Appr</button>
+                </div>
+                <div class="ms-dropdown-actions">
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.4rem;" onclick="applyStatusQuickGroup('SELF_EMPLOYED_ONLY')">Self Emp</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.4rem;" onclick="applyStatusQuickGroup('HIGHER_EDU_ITI_ONLY')">Higher Edu/ITI</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.4rem;" onclick="applyStatusQuickGroup('Unemployed')">Unemployed</button>
+                </div>
+              </div>
+              <div class="ms-dropdown-list" id="msList_status"></div>
+            </div>
+          </div>
         </div>
 
+        <!-- 5. Establishment Address / District Multi-Select -->
         <div class="form-field">
-          <label class="form-label" for="filterLocation">Establishment Address / District</label>
-          <select id="filterLocation" class="form-select" onchange="applyFiltersAndRender()">
-            <option value="ALL">All Locations</option>
-          </select>
+          <label class="form-label" for="msBtn_location">Establishment Address / District</label>
+          <div class="ms-dropdown-wrapper" id="msWrapper_location">
+            <button type="button" class="ms-select-btn" id="msBtn_location" onclick="toggleMultiSelectMenu('location', event)">
+              <span class="ms-select-label" id="msLabel_location">All Locations</span>
+              <span class="ms-select-arrow">&#9662;</span>
+            </button>
+            <div class="ms-dropdown-menu hidden" id="msMenu_location" onclick="event.stopPropagation()">
+              <div class="ms-dropdown-top">
+                <input
+                  type="search"
+                  id="msSearch_location"
+                  class="form-input"
+                  style="height: 29px; font-size: 0.76rem;"
+                  placeholder="Search district or address..."
+                  oninput="renderMultiSelectList('location')"
+                />
+                <div class="ms-dropdown-actions">
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="clearMultiSelectFilter('location')">Show All (Reset)</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.45rem;" onclick="selectAllMultiSelectFilter('location')">Select All</button>
+                </div>
+              </div>
+              <div class="ms-dropdown-list" id="msList_location"></div>
+            </div>
+          </div>
         </div>
 
         <div class="form-field">
@@ -1590,10 +1846,10 @@
         </label>
         <label class="checkbox-label">
           <input type="checkbox" id="togShowPage1Of1" checked onchange="renderMainTable()" />
-          Show "1 of 1" Footer Below Each Trade Sheet
+          Show Page Number Footer ("1 of N") Below Each Trade Sheet
         </label>
         <label class="checkbox-label">
-          <input type="checkbox" id="togShowTopHeaderInPdfMode" onchange="renderOfficialHeader()" />
+          <input type="checkbox" id="togShowTopHeaderInPdfMode" onchange="renderOfficialHeader(); renderMainTable();" />
           Include Department Top Header Block Above PDF Sheets
         </label>
         <label class="checkbox-label"><input type="checkbox" id="togSigFooter" onchange="renderOfficialHeader()" /> Signature Footer at Bottom</label>
@@ -1877,6 +2133,91 @@
       { id: 'salary_count', label: 'Salary Count', group: 'Optional Analytics & Salary', defaultChecked: false, isNumeric: true, align: 'center' }
     ];
 
+    // Canonical 7 Career Status Categories
+    const CANONICAL_CAREER_STATUSES = [
+      'Apprentice',
+      'Worker',
+      'Self Employed (With loan)',
+      'Self Employed (Without Loan)',
+      'Higher Education',
+      'Another Course in ITI',
+      'Unemployed'
+    ];
+
+    const FILTER_CONFIG = {
+      trade: {
+        key: 'trade',
+        wrapperId: 'msWrapper_trade',
+        btnId: 'msBtn_trade',
+        labelId: 'msLabel_trade',
+        menuId: 'msMenu_trade',
+        listId: 'msList_trade',
+        searchId: 'msSearch_trade',
+        defaultLabel: 'All Trades',
+        unitLabel: 'Trades'
+      },
+      admissionYear: {
+        key: 'admissionYear',
+        wrapperId: 'msWrapper_admissionYear',
+        btnId: 'msBtn_admissionYear',
+        labelId: 'msLabel_admissionYear',
+        menuId: 'msMenu_admissionYear',
+        listId: 'msList_admissionYear',
+        searchId: 'msSearch_admissionYear',
+        defaultLabel: 'All Admission Years',
+        unitLabel: 'Adm. Years'
+      },
+      passOutYear: {
+        key: 'passOutYear',
+        wrapperId: 'msWrapper_passOutYear',
+        btnId: 'msBtn_passOutYear',
+        labelId: 'msLabel_passOutYear',
+        menuId: 'msMenu_passOutYear',
+        listId: 'msList_passOutYear',
+        searchId: 'msSearch_passOutYear',
+        defaultLabel: 'All Pass-out Years',
+        unitLabel: 'Pass Years'
+      },
+      status: {
+        key: 'status',
+        wrapperId: 'msWrapper_status',
+        btnId: 'msBtn_status',
+        labelId: 'msLabel_status',
+        menuId: 'msMenu_status',
+        listId: 'msList_status',
+        searchId: null,
+        defaultLabel: 'All Statuses (7 Categories)',
+        unitLabel: 'Statuses'
+      },
+      location: {
+        key: 'location',
+        wrapperId: 'msWrapper_location',
+        btnId: 'msBtn_location',
+        labelId: 'msLabel_location',
+        menuId: 'msMenu_location',
+        listId: 'msList_location',
+        searchId: 'msSearch_location',
+        defaultLabel: 'All Locations',
+        unitLabel: 'Locations'
+      }
+    };
+
+    const selectedFilterSets = {
+      trade: new Set(),
+      admissionYear: new Set(),
+      passOutYear: new Set(),
+      status: new Set(),
+      location: new Set()
+    };
+
+    const availableFilterOptions = {
+      trade: [],
+      admissionYear: [],
+      passOutYear: [],
+      status: [...CANONICAL_CAREER_STATUSES],
+      location: []
+    };
+
     // Application State
     let uploadedFiles = [];
     let activeTab = 'pdf_student'; // 'pdf_student' | 'trade' | 'student'
@@ -1905,10 +2246,19 @@
         if (wrapper && menu && !wrapper.contains(e.target)) {
           menu.classList.add('hidden');
         }
+
+        Object.values(FILTER_CONFIG).forEach(cfg => {
+          const msWrap = document.getElementById(cfg.wrapperId);
+          const msMenu = document.getElementById(cfg.menuId);
+          if (msWrap && msMenu && !msWrap.contains(e.target)) {
+            msMenu.classList.add('hidden');
+          }
+        });
       });
 
       window.addEventListener('resize', () => {
         positionColumnDropdownMenu();
+        Object.keys(FILTER_CONFIG).forEach(key => positionMultiSelectMenu(key));
       });
 
       rebuildFilterOptions();
@@ -1916,7 +2266,7 @@
       applyFiltersAndRender();
     });
 
-    function updatePrintOrientation(orientation) {
+    function updatePrintOrientation(orientation, skipRender = false) {
       const styleEl = document.getElementById('dynamicPrintOrientationStyle');
       if (orientation === 'landscape') {
         styleEl.textContent = `@media print { @page { size: A4 landscape; margin: 8mm; } }`;
@@ -1927,17 +2277,20 @@
       } else {
         styleEl.textContent = `@media print { @page { size: A4 portrait; margin: 10mm; } }`;
       }
+      if (!skipRender && typeof renderMainTable === 'function' && currentFilteredStudents.length > 0) {
+        renderMainTable();
+      }
     }
 
     function triggerPrintReport() {
       const orientSel = document.getElementById('printOrientationSelect');
       if (activeTab === 'trade' && selectedTradeCols.size > 10) {
         if (orientSel.value === 'portrait') {
-          updatePrintOrientation('landscape');
           orientSel.value = 'landscape';
+          updatePrintOrientation('landscape');
         } else if (orientSel.value === 'legal_portrait') {
-          updatePrintOrientation('legal_landscape');
           orientSel.value = 'legal_landscape';
+          updatePrintOrientation('legal_landscape');
         }
       }
       window.print();
@@ -2531,72 +2884,321 @@
     }
 
     /*************************************************************************
-     * FILTER DROPDOWN POPULATION & FILTERING ENGINE
+     * MULTI-SELECT CHECKBOX FILTER DROPDOWNS & FILTERING ENGINE
      *************************************************************************/
-    function rebuildFilterOptions() {
-      const all = getAllCompiledPassRecords();
+    function positionMultiSelectMenu(filterKey) {
+      const cfg = FILTER_CONFIG[filterKey];
+      if (!cfg) return;
+      const wrapper = document.getElementById(cfg.wrapperId);
+      const menu = document.getElementById(cfg.menuId);
+      if (!wrapper || !menu || menu.classList.contains('hidden')) return;
 
-      const passOutYears = Array.from(new Set(all.map(r => r.pass_out_year).filter(Boolean))).sort().reverse();
-      const admissionYears = Array.from(new Set(all.map(r => r.admission_year).filter(Boolean))).sort().reverse();
-      const trades = Array.from(new Set(all.map(r => r.trade_name).filter(Boolean))).sort();
-      const locations = Array.from(
-        new Set(
-          all.map(r => {
-            if (r.district && r.state) return `${r.district} (${r.state})`;
-            return r.district || r.state || r.company_address || '';
-          }).filter(Boolean)
-        )
-      ).sort();
+      menu.style.left = '0px';
+      menu.style.right = 'auto';
 
-      populateSelectPreservingValue('filterPassOutYear', 'All Pass-out Years', passOutYears);
-      populateSelectPreservingValue('filterAdmissionYear', 'All Admission Years', admissionYears);
-      populateSelectPreservingValue('filterTrade', 'All Trades', trades);
-      populateSelectPreservingValue('filterLocation', 'All Locations', locations);
-    }
+      const wrapperRect = wrapper.getBoundingClientRect();
+      const menuWidth = menu.offsetWidth || 320;
+      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+      const margin = 12;
 
-    function populateSelectPreservingValue(selectId, defaultLabel, optionsArr) {
-      const sel = document.getElementById(selectId);
-      const prevVal = sel.value;
-      sel.innerHTML = `<option value="ALL">${escapeHtml(defaultLabel)}</option>` +
-        optionsArr.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('');
-      if (optionsArr.includes(prevVal)) {
-        sel.value = prevVal;
-      } else {
-        sel.value = 'ALL';
+      if (wrapperRect.left + menuWidth > viewportWidth - margin) {
+        const desiredLeftInViewport = Math.max(margin, viewportWidth - margin - menuWidth);
+        const offsetLeft = desiredLeftInViewport - wrapperRect.left;
+        menu.style.left = `${Math.round(offsetLeft)}px`;
+      } else if (wrapperRect.left < margin) {
+        menu.style.left = `${Math.round(margin - wrapperRect.left)}px`;
       }
     }
 
+    function toggleMultiSelectMenu(filterKey, e) {
+      if (e) e.stopPropagation();
+      const cfg = FILTER_CONFIG[filterKey];
+      if (!cfg) return;
+
+      // Close column dropdown and all other filter dropdowns
+      document.getElementById('colDropdownMenu')?.classList.add('hidden');
+      Object.values(FILTER_CONFIG).forEach(other => {
+        if (other.key !== filterKey) {
+          document.getElementById(other.menuId)?.classList.add('hidden');
+        }
+      });
+
+      const menu = document.getElementById(cfg.menuId);
+      if (!menu) return;
+      menu.classList.toggle('hidden');
+
+      if (!menu.classList.contains('hidden')) {
+        renderMultiSelectList(filterKey);
+        positionMultiSelectMenu(filterKey);
+        if (cfg.searchId) {
+          document.getElementById(cfg.searchId)?.focus();
+        }
+      }
+    }
+
+    function updateMultiSelectButtonLabel(filterKey) {
+      const cfg = FILTER_CONFIG[filterKey];
+      if (!cfg) return;
+      const btn = document.getElementById(cfg.btnId);
+      const labelEl = document.getElementById(cfg.labelId);
+      if (!btn || !labelEl) return;
+
+      const selectedSet = selectedFilterSets[filterKey];
+      const allOpts = availableFilterOptions[filterKey] || [];
+
+      if (selectedSet.size === 0 || (allOpts.length > 0 && selectedSet.size === allOpts.length && filterKey === 'status')) {
+        labelEl.textContent = cfg.defaultLabel;
+        btn.classList.remove('has-selection');
+        btn.title = cfg.defaultLabel;
+        return;
+      }
+
+      const arr = Array.from(selectedSet);
+      btn.classList.add('has-selection');
+      btn.title = arr.join(', ');
+
+      if (arr.length === 1) {
+        labelEl.textContent = arr[0];
+      } else {
+        labelEl.textContent = `${arr.length} Selected (${arr.join(', ')})`;
+      }
+    }
+
+    function renderMultiSelectList(filterKey) {
+      const cfg = FILTER_CONFIG[filterKey];
+      if (!cfg) return;
+      const listEl = document.getElementById(cfg.listId);
+      if (!listEl) return;
+
+      const optionsArr = availableFilterOptions[filterKey] || [];
+      const selectedSet = selectedFilterSets[filterKey];
+      const searchQ = cfg.searchId
+        ? (document.getElementById(cfg.searchId)?.value || '').trim().toLowerCase()
+        : '';
+
+      const filteredOpts = searchQ
+        ? optionsArr.filter(opt => String(opt).toLowerCase().includes(searchQ))
+        : optionsArr;
+
+      if (optionsArr.length === 0) {
+        listEl.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 0.75rem; font-size: 0.78rem;">Upload files to populate options</div>`;
+        updateMultiSelectButtonLabel(filterKey);
+        return;
+      }
+
+      if (filteredOpts.length === 0) {
+        listEl.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 0.75rem; font-size: 0.78rem;">No matching options</div>`;
+        updateMultiSelectButtonLabel(filterKey);
+        return;
+      }
+
+      const isAllActive = selectedSet.size === 0;
+      let html = `
+        <label class="ms-check-item ms-all-option">
+          <input
+            type="checkbox"
+            ${isAllActive ? 'checked' : ''}
+            onchange="clearMultiSelectFilter('${filterKey}')"
+          />
+          <span>${escapeHtml(cfg.defaultLabel)} (Show All)</span>
+        </label>
+      `;
+
+      html += filteredOpts.map((opt, idx) => {
+        const isChecked = selectedSet.has(opt) ? 'checked' : '';
+        const encodedOpt = encodeURIComponent(opt);
+        return `
+          <label class="ms-check-item">
+            <input
+              type="checkbox"
+              ${isChecked}
+              onchange="toggleMultiSelectOption('${filterKey}', decodeURIComponent('${encodedOpt}'), this.checked)"
+            />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `;
+      }).join('');
+
+      listEl.innerHTML = html;
+      updateMultiSelectButtonLabel(filterKey);
+    }
+
+    function updateMultiSelectFilterUI(filterKey) {
+      renderMultiSelectList(filterKey);
+      updateMultiSelectButtonLabel(filterKey);
+    }
+
+    function toggleMultiSelectOption(filterKey, optionValue, isChecked) {
+      const selectedSet = selectedFilterSets[filterKey];
+      if (!selectedSet) return;
+      if (isChecked) {
+        selectedSet.add(optionValue);
+      } else {
+        selectedSet.delete(optionValue);
+      }
+      updateMultiSelectFilterUI(filterKey);
+      applyFiltersAndRender();
+    }
+
+    function clearMultiSelectFilter(filterKey) {
+      const selectedSet = selectedFilterSets[filterKey];
+      if (!selectedSet) return;
+      selectedSet.clear();
+      updateMultiSelectFilterUI(filterKey);
+      applyFiltersAndRender();
+    }
+
+    function selectAllMultiSelectFilter(filterKey) {
+      const selectedSet = selectedFilterSets[filterKey];
+      const optionsArr = availableFilterOptions[filterKey] || [];
+      if (!selectedSet) return;
+      selectedSet.clear();
+      optionsArr.forEach(opt => selectedSet.add(opt));
+      updateMultiSelectFilterUI(filterKey);
+      applyFiltersAndRender();
+    }
+
+    function applyStatusQuickGroup(groupCode) {
+      const statusSet = selectedFilterSets.status;
+      statusSet.clear();
+      if (groupCode === 'ENGAGED_ONLY') {
+        ['Apprentice', 'Worker', 'Self Employed (With loan)', 'Self Employed (Without Loan)', 'Higher Education', 'Another Course in ITI'].forEach(s => statusSet.add(s));
+      } else if (groupCode === 'JOB_APPRENTICE_ONLY') {
+        ['Apprentice', 'Worker'].forEach(s => statusSet.add(s));
+      } else if (groupCode === 'SELF_EMPLOYED_ONLY') {
+        ['Self Employed (With loan)', 'Self Employed (Without Loan)'].forEach(s => statusSet.add(s));
+      } else if (groupCode === 'HIGHER_EDU_ITI_ONLY') {
+        ['Higher Education', 'Another Course in ITI'].forEach(s => statusSet.add(s));
+      } else if (groupCode === 'Unemployed') {
+        statusSet.add('Unemployed');
+      }
+      updateMultiSelectFilterUI('status');
+      applyFiltersAndRender();
+    }
+
+    function getRecordLocationValue(rec) {
+      if (rec.district && rec.state) return `${rec.district} (${rec.state})`;
+      return rec.district || rec.state || rec.company_address || '';
+    }
+
+    function doesRecordMatchOtherFilters(rec, excludeKey, searchQuery = '') {
+      if (excludeKey !== 'trade' && selectedFilterSets.trade.size > 0) {
+        if (!selectedFilterSets.trade.has(rec.trade_name)) return false;
+      }
+      if (excludeKey !== 'admissionYear' && selectedFilterSets.admissionYear.size > 0) {
+        if (!selectedFilterSets.admissionYear.has(rec.admission_year)) return false;
+      }
+      if (excludeKey !== 'passOutYear' && selectedFilterSets.passOutYear.size > 0) {
+        if (!selectedFilterSets.passOutYear.has(rec.pass_out_year)) return false;
+      }
+      if (excludeKey !== 'status' && selectedFilterSets.status.size > 0) {
+        if (!selectedFilterSets.status.has(rec.status)) return false;
+      }
+      if (excludeKey !== 'location' && selectedFilterSets.location.size > 0) {
+        const loc = getRecordLocationValue(rec);
+        if (!selectedFilterSets.location.has(loc)) return false;
+      }
+      if (searchQuery && !(rec._searchHaystack || '').includes(searchQuery)) {
+        return false;
+      }
+      return true;
+    }
+
+    function computeCrossFilteredOptions(all, searchQuery = '') {
+      const recordsForTrade = all.filter(rec => doesRecordMatchOtherFilters(rec, 'trade', searchQuery));
+      const recordsForAdmYear = all.filter(rec => doesRecordMatchOtherFilters(rec, 'admissionYear', searchQuery));
+      const recordsForPassYear = all.filter(rec => doesRecordMatchOtherFilters(rec, 'passOutYear', searchQuery));
+      const recordsForStatus = all.filter(rec => doesRecordMatchOtherFilters(rec, 'status', searchQuery));
+      const recordsForLocation = all.filter(rec => doesRecordMatchOtherFilters(rec, 'location', searchQuery));
+
+      availableFilterOptions.trade = Array.from(
+        new Set(recordsForTrade.map(r => r.trade_name).filter(Boolean))
+      ).sort();
+
+      availableFilterOptions.admissionYear = Array.from(
+        new Set(recordsForAdmYear.map(r => r.admission_year).filter(Boolean))
+      ).sort().reverse();
+
+      availableFilterOptions.passOutYear = Array.from(
+        new Set(recordsForPassYear.map(r => r.pass_out_year).filter(Boolean))
+      ).sort().reverse();
+
+      if (all.length === 0) {
+        availableFilterOptions.status = [...CANONICAL_CAREER_STATUSES];
+      } else {
+        const presentStatuses = new Set(recordsForStatus.map(r => r.status).filter(Boolean));
+        availableFilterOptions.status = CANONICAL_CAREER_STATUSES.filter(s => presentStatuses.has(s));
+      }
+
+      availableFilterOptions.location = Array.from(
+        new Set(recordsForLocation.map(r => getRecordLocationValue(r)).filter(Boolean))
+      ).sort();
+    }
+
+    function rebuildFilterOptions() {
+      const all = getAllCompiledPassRecords();
+      const searchQuery = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+      // Pass 1: Compute cross-filtered options for each dropdown based on other active selections
+      computeCrossFilteredOptions(all, searchQuery);
+
+      // Prune any selected values in a dropdown that no longer exist in that dropdown's cross-filtered options
+      let prunedAny = false;
+      Object.keys(FILTER_CONFIG).forEach(key => {
+        const validSet = new Set(availableFilterOptions[key]);
+        Array.from(selectedFilterSets[key]).forEach(val => {
+          if (!validSet.has(val)) {
+            selectedFilterSets[key].delete(val);
+            prunedAny = true;
+          }
+        });
+      });
+
+      // Pass 2: If any stale selection was pruned, recompute once more so all dropdowns are 100% consistent
+      if (prunedAny) {
+        computeCrossFilteredOptions(all, searchQuery);
+      }
+
+      Object.keys(FILTER_CONFIG).forEach(key => {
+        updateMultiSelectFilterUI(key);
+      });
+    }
+
     function resetFilters() {
-      document.getElementById('filterPassOutYear').value = 'ALL';
-      document.getElementById('filterAdmissionYear').value = 'ALL';
-      document.getElementById('filterTrade').value = 'ALL';
-      document.getElementById('filterStatus').value = 'ALL';
-      document.getElementById('filterLocation').value = 'ALL';
+      Object.keys(selectedFilterSets).forEach(key => {
+        selectedFilterSets[key].clear();
+        const cfg = FILTER_CONFIG[key];
+        if (cfg && cfg.searchId) {
+          const searchEl = document.getElementById(cfg.searchId);
+          if (searchEl) searchEl.value = '';
+        }
+      });
       document.getElementById('searchInput').value = '';
       applyFiltersAndRender();
     }
 
     function applyFiltersAndRender() {
+      // First update all dropdown menus dynamically based on the current active filter selections
+      rebuildFilterOptions();
+
       const all = getAllCompiledPassRecords();
-      const passYearFilter = document.getElementById('filterPassOutYear').value;
-      const admYearFilter = document.getElementById('filterAdmissionYear').value;
-      const tradeFilter = document.getElementById('filterTrade').value;
-      const statusFilter = document.getElementById('filterStatus').value;
-      const locationFilter = document.getElementById('filterLocation').value;
+      const passYearSet = selectedFilterSets.passOutYear;
+      const admYearSet = selectedFilterSets.admissionYear;
+      const tradeSet = selectedFilterSets.trade;
+      const statusSet = selectedFilterSets.status;
+      const locationSet = selectedFilterSets.location;
       const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
 
-      // 1. Base Pass-out Strength Cohort: Applies Session, Pass-out Year, Trade, Location, and Search,
-      //    but DOES NOT filter out records by Career Status so Total Pass-out Strength never changes when a Career Status is selected.
+      // 1. Base Pass-out Strength Cohort: Applies Admission Year, Pass-out Year, Trade, Location, and Search,
+      //    but DOES NOT filter out records by Career Status so Total Pass-out Strength never changes when Career Statuses are selected.
       currentBaseStrengthStudents = all.filter(rec => {
-        if (passYearFilter !== 'ALL' && rec.pass_out_year !== passYearFilter) return false;
-        if (admYearFilter !== 'ALL' && rec.admission_year !== admYearFilter) return false;
-        if (tradeFilter !== 'ALL' && rec.trade_name !== tradeFilter) return false;
+        if (passYearSet.size > 0 && !passYearSet.has(rec.pass_out_year)) return false;
+        if (admYearSet.size > 0 && !admYearSet.has(rec.admission_year)) return false;
+        if (tradeSet.size > 0 && !tradeSet.has(rec.trade_name)) return false;
 
-        if (locationFilter !== 'ALL') {
-          const recLoc = (rec.district && rec.state)
-            ? `${rec.district} (${rec.state})`
-            : (rec.district || rec.state || rec.company_address || '');
-          if (recLoc !== locationFilter) return false;
+        if (locationSet.size > 0) {
+          const recLoc = getRecordLocationValue(rec);
+          if (!locationSet.has(recLoc)) return false;
         }
 
         if (searchQuery && !(rec._searchHaystack || '').includes(searchQuery)) {
@@ -2606,32 +3208,17 @@
         return true;
       });
 
-      // 2. Status-Filtered Student Records: Applies the Career Status filter on top of currentBaseStrengthStudents
+      // 2. Status-Filtered Student Records: Applies the multi-select Career Status filter on top of currentBaseStrengthStudents
       //    for the student-level tables (PDF Style Trade Pages & Combined Student List).
-      if (statusFilter === 'ALL') {
+      if (statusSet.size === 0) {
         currentFilteredStudents = currentBaseStrengthStudents;
       } else {
-        currentFilteredStudents = currentBaseStrengthStudents.filter(rec => {
-          if (statusFilter === 'ENGAGED_ONLY') {
-            return rec.status !== 'Unemployed';
-          }
-          if (statusFilter === 'JOB_APPRENTICE_ONLY') {
-            return rec.status === 'Worker' || rec.status === 'Apprentice';
-          }
-          if (statusFilter === 'SELF_EMPLOYED_ONLY') {
-            return rec.status === 'Self Employed (With loan)' || rec.status === 'Self Employed (Without Loan)';
-          }
-          if (statusFilter === 'HIGHER_EDU_ITI_ONLY') {
-            return rec.status === 'Higher Education' || rec.status === 'Another Course in ITI';
-          }
-          return rec.status === statusFilter;
-        });
+        currentFilteredStudents = currentBaseStrengthStudents.filter(rec => statusSet.has(rec.status));
       }
 
       // Compute Trade-wise Summary and KPI totals using the full pass-out strength cohort (currentBaseStrengthStudents)
-      // so Total Pass-outs (e.g. 1,393) and category percentages (e.g. 282 / 1,393 = 20.24%) remain 100% accurate.
       computeTradeWiseSummary(currentBaseStrengthStudents);
-      updateKpiStrip(statusFilter);
+      updateKpiStrip();
       renderOfficialHeader();
       renderColumnDropdownList();
       renderMainTable();
@@ -2783,14 +3370,49 @@
       currentTradeGrandTotal = gt;
     }
 
+    function getKpiTargetStatuses(statusValue) {
+      if (statusValue === 'ENGAGED_ONLY') {
+        return ['Apprentice', 'Worker', 'Self Employed (With loan)', 'Self Employed (Without Loan)', 'Higher Education', 'Another Course in ITI'];
+      }
+      if (statusValue === 'JOB_APPRENTICE_ONLY') {
+        return ['Apprentice', 'Worker'];
+      }
+      if (statusValue === 'SELF_EMPLOYED_ONLY') {
+        return ['Self Employed (With loan)', 'Self Employed (Without Loan)'];
+      }
+      if (statusValue === 'HIGHER_EDU_ITI_ONLY') {
+        return ['Higher Education', 'Another Course in ITI'];
+      }
+      if (statusValue === 'Unemployed') {
+        return ['Unemployed'];
+      }
+      return [];
+    }
+
+    function doesStatusSetMatch(targetArr) {
+      const statusSet = selectedFilterSets.status;
+      if (targetArr.length === 0) {
+        return statusSet.size === 0 || statusSet.size === CANONICAL_CAREER_STATUSES.length;
+      }
+      if (statusSet.size !== targetArr.length) return false;
+      return targetArr.every(s => statusSet.has(s));
+    }
+
     function filterByKpiCard(statusValue) {
-      const sel = document.getElementById('filterStatus');
-      if (!sel) return;
-      sel.value = (sel.value === statusValue && statusValue !== 'ALL') ? 'ALL' : statusValue;
+      const targetArr = getKpiTargetStatuses(statusValue);
+      const statusSet = selectedFilterSets.status;
+
+      if (statusValue === 'ALL' || doesStatusSetMatch(targetArr)) {
+        statusSet.clear();
+      } else {
+        statusSet.clear();
+        targetArr.forEach(s => statusSet.add(s));
+      }
+      updateMultiSelectFilterUI('status');
       applyFiltersAndRender();
     }
 
-    function updateKpiStrip(activeStatusFilter = 'ALL') {
+    function updateKpiStrip() {
       const gt = currentTradeGrandTotal || {
         total: 0, total_engaged: 0, job_apprentice: 0,
         self_with_loan: 0, self_without_loan: 0, higher_edu: 0, another_iti: 0, unemployed: 0
@@ -2829,13 +3451,13 @@
       document.getElementById('kpiUnemployedPct').textContent = pctStr(unemp);
       document.getElementById('kpiBarUnemployed').style.width = `${pctNum(unemp)}%`;
 
-      // Highlight active KPI filter card
-      document.getElementById('kpiCardAll')?.classList.toggle('active-filter', activeStatusFilter === 'ALL' && total > 0);
-      document.getElementById('kpiCardEngaged')?.classList.toggle('active-filter', activeStatusFilter === 'ENGAGED_ONLY');
-      document.getElementById('kpiCardJobAppr')?.classList.toggle('active-filter', activeStatusFilter === 'JOB_APPRENTICE_ONLY');
-      document.getElementById('kpiCardSelfEmp')?.classList.toggle('active-filter', activeStatusFilter === 'SELF_EMPLOYED_ONLY');
-      document.getElementById('kpiCardHigherEdu')?.classList.toggle('active-filter', activeStatusFilter === 'HIGHER_EDU_ITI_ONLY');
-      document.getElementById('kpiCardUnemployed')?.classList.toggle('active-filter', activeStatusFilter === 'Unemployed');
+      // Highlight active KPI filter card based on multi-select status set
+      document.getElementById('kpiCardAll')?.classList.toggle('active-filter', doesStatusSetMatch([]) && total > 0);
+      document.getElementById('kpiCardEngaged')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('ENGAGED_ONLY')));
+      document.getElementById('kpiCardJobAppr')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('JOB_APPRENTICE_ONLY')));
+      document.getElementById('kpiCardSelfEmp')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('SELF_EMPLOYED_ONLY')));
+      document.getElementById('kpiCardHigherEdu')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('HIGHER_EDU_ITI_ONLY')));
+      document.getElementById('kpiCardUnemployed')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('Unemployed')));
     }
 
     /*************************************************************************
@@ -2863,24 +3485,30 @@
       const passYearStr = passOverride || (uniquePassYears.length > 0 ? uniquePassYears.join(', ') : '-');
 
       const activeFilters = [];
-      const fPass = document.getElementById('filterPassOutYear').value;
-      const fAdm = document.getElementById('filterAdmissionYear').value;
-      const fTrade = document.getElementById('filterTrade').value;
-      const fStatus = document.getElementById('filterStatus').value;
-      const fLoc = document.getElementById('filterLocation').value;
       const fSearch = document.getElementById('searchInput').value.trim();
 
-      if (fPass !== 'ALL') activeFilters.push(`Pass-out: ${fPass}`);
-      if (fAdm !== 'ALL') activeFilters.push(`Admission: ${fAdm}`);
-      if (fTrade !== 'ALL') activeFilters.push(`Trade: ${fTrade}`);
-      if (fStatus !== 'ALL') activeFilters.push(`Status: ${fStatus}`);
-      if (fLoc !== 'ALL') activeFilters.push(`Location: ${fLoc}`);
+      if (selectedFilterSets.trade.size > 0) {
+        activeFilters.push(`Trade: ${Array.from(selectedFilterSets.trade).join(', ')}`);
+      }
+      if (selectedFilterSets.admissionYear.size > 0) {
+        activeFilters.push(`Admission: ${Array.from(selectedFilterSets.admissionYear).join(', ')}`);
+      }
+      if (selectedFilterSets.passOutYear.size > 0) {
+        activeFilters.push(`Pass-out: ${Array.from(selectedFilterSets.passOutYear).join(', ')}`);
+      }
+      if (selectedFilterSets.status.size > 0 && selectedFilterSets.status.size < CANONICAL_CAREER_STATUSES.length) {
+        activeFilters.push(`Status: ${Array.from(selectedFilterSets.status).join(', ')}`);
+      }
+      if (selectedFilterSets.location.size > 0) {
+        activeFilters.push(`Location: ${Array.from(selectedFilterSets.location).join(', ')}`);
+      }
       if (fSearch) activeFilters.push(`Search: "${fSearch}"`);
 
       const filtersStr = activeFilters.length > 0 ? activeFilters.join(' | ') : 'All Compiled PASS Records';
       const totalStrengthCount = currentBaseStrengthStudents.length;
       const shownCount = currentFilteredStudents.length;
-      const totalShownStr = (fStatus !== 'ALL' && shownCount !== totalStrengthCount)
+      const hasStatusRestriction = selectedFilterSets.status.size > 0 && selectedFilterSets.status.size < CANONICAL_CAREER_STATUSES.length;
+      const totalShownStr = (hasStatusRestriction && shownCount !== totalStrengthCount)
         ? `${totalStrengthCount.toLocaleString('en-IN')} (Selected Status: ${shownCount.toLocaleString('en-IN')})`
         : totalStrengthCount.toLocaleString('en-IN');
 
@@ -2991,10 +3619,10 @@
       const orientSel = document.getElementById('printOrientationSelect');
       if (tabName === 'pdf_student') {
         orientSel.value = 'portrait';
-        updatePrintOrientation('portrait');
+        updatePrintOrientation('portrait', true);
       } else if (tabName === 'trade') {
         orientSel.value = 'landscape';
-        updatePrintOrientation('landscape');
+        updatePrintOrientation('landscape', true);
       }
 
       if (!userEditedReportTitle) {
@@ -3201,6 +3829,105 @@
       return escapeHtml(cleanLabel);
     }
 
+    function getColumnWidthWeight(colId) {
+      if (colId === 'sr_no' || colId === 'raw_sno') return 0.55;
+      if (colId === 'admission_year' || colId === 'pass_out_year' || colId === 'monthly_income_plain' || colId === 'salary_formatted' || colId === 'training_from' || colId === 'training_to') return 0.95;
+      if (colId === 'contact_no' || colId === 'company_number' || colId === 'registration_no' || colId === 'enrollment_no' || colId === 'admission_number') return 1.2;
+      if (colId === 'pdf_career_status' || colId === 'raw_position_offered') return 1.35;
+      if (colId === 'student_name') return 1.65;
+      if (colId === 'trade_name' || colId === 'college_name' || colId === 'designation' || colId === 'company_email') return 1.85;
+      if (colId === 'company_name' || colId === 'company_address' || colId === 'smart_detail' || colId === 'self_employment_description' || colId === 'buisness_location' || colId === 'another_institute_name') return 2.35;
+      return 1.35;
+    }
+
+    // Dynamically split a trade's student list into physical print pages based on selected Print Layout
+    // ('portrait' = A4 Portrait, 'landscape' = A4 Landscape, 'legal_portrait' = Legal Portrait, 'legal_landscape' = Legal Landscape)
+    function paginateTradeStudentsForPrintLayout(sheetStudents, activeCols, orientation, tradeName, hasTopHeaderOnFirstPage) {
+      if (!sheetStudents || sheetStudents.length === 0) return [[]];
+
+      // Printable content dimensions in points (1mm = 2.83465pt) matching @page rules in updatePrintOrientation
+      const LAYOUT_SPECS = {
+        portrait:        { widthPt: 538.6, heightPt: 785.2 }, // A4 Portrait (210x297mm, 10mm margin)
+        landscape:       { widthPt: 796.5, heightPt: 549.9 }, // A4 Landscape (297x210mm, 8mm margin)
+        legal_portrait:  { widthPt: 555.3, heightPt: 951.3 }, // Legal Portrait (216x356mm, 10mm margin)
+        legal_landscape: { widthPt: 962.6, heightPt: 566.6 }  // Legal Landscape (356x216mm, 8mm margin)
+      };
+
+      const spec = LAYOUT_SPECS[orientation] || LAYOUT_SPECS.portrait;
+
+      // Calculate character capacity per line for each active column at 8.5pt font size (~4.75pt avg char width)
+      const totalColPaddingPt = activeCols.length * 10;
+      const usableTextWidthPt = Math.max(200, spec.widthPt - totalColPaddingPt);
+      const weights = activeCols.map(c => getColumnWidthWeight(c.id));
+      const totalWeight = weights.reduce((sum, w) => sum + w, 0) || 1;
+
+      const colCharCapacities = activeCols.map((col, idx) => {
+        const colTextWidthPt = usableTextWidthPt * (weights[idx] / totalWeight);
+        return Math.max(5, Math.floor(colTextWidthPt / 4.75));
+      });
+
+      // Fixed vertical height per printed sheet: trade banner (~28pt or ~40pt if wrapped) + table header (~32pt) + footer (~22pt) + safety buffer (~26pt)
+      const bannerWraps = (orientation === 'portrait' || orientation === 'legal_portrait') && String(tradeName || '').length > 42;
+      const baseChromePt = (bannerWraps ? 40 : 28) + 32 + 22 + 26;
+      const fullPageRowBudgetPt = Math.max(180, spec.heightPt - baseChromePt);
+      const firstPageRowBudgetPt = hasTopHeaderOnFirstPage
+        ? Math.max(140, fullPageRowBudgetPt - 88)
+        : fullPageRowBudgetPt;
+
+      const pages = [];
+      let currentChunk = [];
+      let usedHeightPt = 0;
+      let currentBudgetPt = firstPageRowBudgetPt;
+
+      sheetStudents.forEach((student, rIdx) => {
+        let maxLinesInRow = 1;
+
+        activeCols.forEach((col, cIdx) => {
+          let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
+          let valStr = String(cellVal ?? '').trim();
+          if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
+            valStr = '';
+          }
+          if (!valStr) return;
+
+          const cap = colCharCapacities[cIdx];
+          let cellLines = 1;
+
+          if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
+            const parts = valStr.split(' (');
+            const line1 = Math.max(1, Math.ceil((parts[0] || '').length / cap));
+            const line2 = Math.max(1, Math.ceil(((parts[1] ? '(' + parts[1] : '')).length / cap));
+            cellLines = line1 + line2;
+          } else {
+            cellLines = Math.max(1, Math.ceil(valStr.length / cap));
+          }
+
+          if (cellLines > maxLinesInRow) {
+            maxLinesInRow = cellLines;
+          }
+        });
+
+        // Print row height in pt: each line at 8.5pt * 1.3 line-height (~11.2pt) + 8.5pt top/bottom cell padding & border
+        const rowHeightPt = (maxLinesInRow * 11.2) + 8.5;
+
+        if (currentChunk.length > 0 && (usedHeightPt + rowHeightPt) > currentBudgetPt) {
+          pages.push(currentChunk);
+          currentChunk = [student];
+          usedHeightPt = rowHeightPt;
+          currentBudgetPt = fullPageRowBudgetPt;
+        } else {
+          currentChunk.push(student);
+          usedHeightPt += rowHeightPt;
+        }
+      });
+
+      if (currentChunk.length > 0) {
+        pages.push(currentChunk);
+      }
+
+      return pages.length > 0 ? pages : [[]];
+    }
+
     function renderMainTable() {
       const pdfContainer = document.getElementById('pdfStyleReportContainer');
       const tableWrapper = document.getElementById('tableWrapper');
@@ -3228,8 +3955,11 @@
         const groups = groupStudentsByTradeAndSession(currentFilteredStudents);
         const onePagePerTrade = document.getElementById('togOnePagePerTrade').checked;
         const showPage1Of1 = document.getElementById('togShowPage1Of1').checked;
+        const orientSel = document.getElementById('printOrientationSelect');
+        const currentOrientation = orientSel ? orientSel.value : 'portrait';
+        const showTopHeaderInPdfMode = document.getElementById('togShowTopHeaderInPdfMode').checked;
 
-        pdfContainer.innerHTML = groups.map(group => {
+        pdfContainer.innerHTML = groups.map((group, groupIdx) => {
           const bannerText = `${escapeHtml(group.trade_name)} &nbsp; | &nbsp; ADMISSION YR: ${escapeHtml(group.admission_year)} &nbsp; | &nbsp; PASS YR: ${escapeHtml(group.pass_out_year)}`;
 
           // Sort students inside this trade sheet if user clicked a column header
@@ -3248,40 +3978,53 @@
             return `<th onclick="handleColumnSort('${col.id}')" style="cursor: pointer;" title="Click to sort by ${escapeHtml(col.label)}">${labelHtml}<span class="sort-indicator">${arrow}</span></th>`;
           }).join('')}</tr>`;
 
-          const tbodyHtml = sheetStudents.map((student, rIdx) => {
-            return `<tr>${activeCols.map(col => {
-              let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
-              let valStr = String(cellVal ?? '').trim();
-              if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
-                valStr = '';
-              }
+          const hasTopHeaderOnFirstPage = showTopHeaderInPdfMode && groupIdx === 0;
+          const pageChunks = paginateTradeStudentsForPrintLayout(
+            sheetStudents,
+            activeCols,
+            currentOrientation,
+            group.trade_name,
+            hasTopHeaderOnFirstPage
+          );
+          const totalPages = pageChunks.length;
 
-              const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
-              if (col.pdfClass) classes.push(col.pdfClass);
-              if (col.isNumeric) classes.push('tabular-nums');
+          return pageChunks.map((pageStudents, pageIdx) => {
+            const tbodyHtml = pageStudents.map((student, rIdx) => {
+              return `<tr>${activeCols.map(col => {
+                let cellVal = col.id === 'sr_no' ? (student.sr_no ?? (rIdx + 1)) : (student[col.id] ?? '');
+                let valStr = String(cellVal ?? '').trim();
+                if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
+                  valStr = '';
+                }
 
-              if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
-                const parts = valStr.split(' (');
-                return `<td class="${classes.join(' ')}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
-              }
+                const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
+                if (col.pdfClass) classes.push(col.pdfClass);
+                if (col.isNumeric) classes.push('tabular-nums');
 
-              return `<td class="${classes.join(' ')}">${escapeHtml(valStr)}</td>`;
-            }).join('')}</tr>`;
+                if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
+                  const parts = valStr.split(' (');
+                  return `<td class="${classes.join(' ')}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
+                }
+
+                return `<td class="${classes.join(' ')}">${escapeHtml(valStr)}</td>`;
+              }).join('')}</tr>`;
+            }).join('');
+
+            const footerHtml = showPage1Of1 ? `<div class="pdf-page-footer">${pageIdx + 1} of ${totalPages}</div>` : '';
+            const shouldBreakAfter = onePagePerTrade || (pageIdx < totalPages - 1);
+            const breakClass = shouldBreakAfter ? 'page-break-sheet' : '';
+
+            return `
+              <article class="pdf-trade-sheet ${breakClass}">
+                <div class="pdf-trade-banner">${bannerText}</div>
+                <table class="pdf-table">
+                  <thead>${theadHtml}</thead>
+                  <tbody>${tbodyHtml}</tbody>
+                </table>
+                ${footerHtml}
+              </article>
+            `;
           }).join('');
-
-          const footerHtml = showPage1Of1 ? `<div class="pdf-page-footer">1 of 1</div>` : '';
-          const breakClass = onePagePerTrade ? 'page-break-sheet' : '';
-
-          return `
-            <article class="pdf-trade-sheet ${breakClass}">
-              <div class="pdf-trade-banner">${bannerText}</div>
-              <table class="pdf-table">
-                <thead>${theadHtml}</thead>
-                <tbody>${tbodyHtml}</tbody>
-              </table>
-              ${footerHtml}
-            </article>
-          `;
         }).join('');
 
         return;
@@ -3553,7 +4296,9 @@
         selectedStudentCols = new Set([
           'sr_no', 'student_name', 'trade_name', 'admission_year', 'pass_out_year', 'pdf_career_status', 'contact_no'
         ]);
-        document.getElementById('filterStatus').value = 'Unemployed';
+        selectedFilterSets.status.clear();
+        selectedFilterSets.status.add('Unemployed');
+        updateMultiSelectFilterUI('status');
         document.getElementById('presetStudentCalling')?.classList.add('active');
         applyFiltersAndRender();
         return;
