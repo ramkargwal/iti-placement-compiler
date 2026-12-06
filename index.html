@@ -731,52 +731,6 @@
       flex-shrink: 0;
     }
 
-    /* Header Settings Collapsible Panel */
-    .header-settings-panel {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-crisp);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-    }
-
-    .header-settings-panel.hidden {
-      display: none;
-    }
-
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      margin-top: 0.75rem;
-    }
-
-    @media (max-width: 1024px) {
-      .settings-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .toggles-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.15rem;
-      margin-top: 0.85rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-crisp);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .checkbox-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-    }
-
     /* Report Controls & Toolbar — Single-Line Uniform Layout */
     .report-toolbar {
       display: flex;
@@ -869,6 +823,29 @@
       color: var(--accent-primary);
     }
 
+    .target-pct-input {
+      width: 64px;
+      height: 26px;
+      padding: 0 0.35rem;
+      border: 1.5px solid var(--accent-primary);
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .target-pct-input:focus {
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+
+    .target-quick-btn {
+      width: 52px !important;
+    }
+
     /* 100% Flexible Column Selector Dropdown */
     .col-dropdown-wrapper {
       position: relative;
@@ -942,57 +919,6 @@
 
     .col-check-item:hover {
       background-color: var(--bg-subtle);
-    }
-
-    /* Official Top Header Block */
-    .official-report-header {
-      border: 1.5px solid #1e293b;
-      border-radius: 6px;
-      padding: 0.95rem 1.25rem;
-      margin-bottom: 1rem;
-      background-color: #ffffff;
-    }
-
-    .official-dept-name {
-      text-align: center;
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--text-secondary);
-      margin-bottom: 0.15rem;
-    }
-
-    .official-iti-name {
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.15rem;
-    }
-
-    .official-report-title {
-      text-align: center;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--bg-navy-accent);
-      padding-bottom: 0.55rem;
-      margin-bottom: 0.55rem;
-      border-bottom: 1px solid var(--border-crisp);
-    }
-
-    .official-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .official-meta-item strong {
-      color: var(--text-primary);
-      font-weight: 600;
     }
 
     /* =====================================================================
@@ -1113,12 +1039,12 @@
       background-color: #ffffff;
     }
 
-    /* Standard Data Table Wrapper (Used for 18-Column Summary & Combined Table) */
+    /* Standard Data Table Wrapper (Used for 18-Column Summary, Combined Table & Targets) */
     .table-scroll-wrapper {
       width: 100%;
       overflow-x: auto;
-      max-height: 70vh;
-      overflow-y: auto;
+      overflow-y: visible;
+      max-height: none;
       border: 1px solid #64748b;
       border-radius: 6px;
       background-color: var(--bg-surface);
@@ -1207,9 +1133,6 @@
     }
 
     .report-table tfoot td {
-      position: sticky;
-      bottom: 0;
-      z-index: 9;
       background: linear-gradient(180deg, #e2e8f0 0%, #dbeafe 100%);
       color: #0f172a;
       font-weight: 700;
@@ -1227,32 +1150,40 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Official Print Signature Footer */
-    .official-signature-footer {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-top: 2.25rem;
-      padding: 1.25rem 2rem 0.5rem;
-      border-top: 1px dashed var(--border-crisp);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-primary);
+    /* Targets Table Merged Rowspan & Trade Separator Styles */
+    .report-table td.target-merged-cell {
+      vertical-align: middle !important;
+      background-color: #ffffff !important;
+      font-weight: 700;
+      color: #0f172a;
     }
 
-    .official-signature-footer.hidden {
-      display: none;
+    .report-table th.target-trade-col,
+    .report-table td.target-trade-col {
+      width: 23%;
+      max-width: 200px;
+      white-space: normal !important;
+      word-break: break-word;
+      line-height: 1.35;
     }
 
-    .sig-box {
-      text-align: center;
-      min-width: 220px;
+    .report-table td.trade-name-wrap {
+      max-width: 190px;
+      white-space: normal !important;
+      word-break: break-word;
+      line-height: 1.3;
     }
 
-    .sig-line {
-      border-top: 1px solid #0f172a;
-      padding-top: 0.35rem;
-      margin-top: 2rem;
+    .report-table td.target-total-cell {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--bg-navy-accent);
+      background-color: #f0f9ff !important;
+    }
+
+    .report-table tbody tr.target-group-last-row td,
+    .report-table tbody td.target-trade-group-end {
+      border-bottom: 1.5px solid #1e293b !important;
     }
 
     /* Empty State */
@@ -1301,7 +1232,6 @@
       .upload-panel,
       .kpi-strip,
       .filter-panel,
-      .header-settings-panel,
       .report-toolbar {
         display: none !important;
       }
@@ -1455,16 +1385,6 @@
       }
 
       /* Standard 18-Column Summary & Combined Table Print Rules */
-      .official-report-header {
-        width: calc(100% - 2px) !important;
-        margin: 0 auto 8pt !important;
-        box-sizing: border-box !important;
-        border: 1.5px solid #000000 !important;
-        border-radius: 0 !important;
-        padding: 6pt 10pt !important;
-        page-break-inside: avoid;
-      }
-
       .table-scroll-wrapper {
         max-height: none !important;
         overflow: visible !important;
@@ -1539,6 +1459,27 @@
         print-color-adjust: exact !important;
       }
 
+      .report-table tbody td.target-merged-cell {
+        vertical-align: middle !important;
+        background-color: #ffffff !important;
+        font-weight: 700 !important;
+        color: #000000 !important;
+      }
+
+      .report-table tbody td.target-total-cell {
+        background-color: #ffedd5 !important;
+        font-weight: 800 !important;
+        color: #000000 !important;
+        border-right: 1.5px solid #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .report-table tbody tr.target-group-last-row td,
+      .report-table tbody td.target-trade-group-end {
+        border-bottom: 1.5px solid #000000 !important;
+      }
+
       .report-table tfoot td {
         background-color: #ffedd5 !important;
         background-image: none !important;
@@ -1552,12 +1493,6 @@
 
       .sort-indicator {
         display: none !important;
-      }
-
-      .official-signature-footer {
-        border-top: none !important;
-        margin-top: 18pt !important;
-        page-break-inside: avoid;
       }
     }
   </style>
@@ -1577,7 +1512,7 @@
       <button type="button" class="top-nav-link active" id="navPdfReportBtn" onclick="switchReportTab('pdf_student')">Student-wise</button>
       <button type="button" class="top-nav-link" id="navTradeReportBtn" onclick="switchReportTab('trade')">Trade Summary</button>
       <button type="button" class="top-nav-link" id="navStudentReportBtn" onclick="switchReportTab('student')">Combined List</button>
-      <button type="button" class="top-nav-link" id="navHeaderSettingsBtn" onclick="toggleHeaderSettings()">Settings</button>
+      <button type="button" class="top-nav-link" id="navTargetsReportBtn" onclick="switchReportTab('targets')">Targets</button>
     </nav>
 
     <button type="button" class="top-nav-cta" onclick="triggerPrintReport()">Print</button>
@@ -1870,145 +1805,7 @@
       </div>
     </section>
 
-    <!-- 4. Expandable Official Header & Print Layout Settings Panel -->
-    <section id="headerSettingsPanel" class="header-settings-panel hidden no-print" aria-label="Official Header Settings">
-      <div style="display: flex; align-items: center; justify-content: space-between;">
-        <h2 class="panel-title">Official Top Header, PDF Print Layout &amp; Signature Settings</h2>
-        <button type="button" class="btn btn-sm" onclick="toggleHeaderSettings()">Close Settings</button>
-      </div>
-
-      <div class="settings-grid">
-        <div class="form-field">
-          <label class="form-label" for="hdrDeptInput">Department Name</label>
-          <input
-            type="text"
-            id="hdrDeptInput"
-            class="form-input"
-            value="SKILL DEVELOPMENT & INDUSTRIAL TRAINING DEPARTMENT, HARYANA"
-            oninput="renderOfficialHeader()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrItiInput">Name of ITI (Auto-filled from Name Of ITI)</label>
-          <input
-            type="text"
-            id="hdrItiInput"
-            class="form-input"
-            value="GOVT. ITI HANSI"
-            oninput="userEditedItiName = true; renderOfficialHeader()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrTitleInput">Report Title</label>
-          <input
-            type="text"
-            id="hdrTitleInput"
-            class="form-input"
-            value="TRADE-WISE STUDENT PLACEMENT REPORT"
-            oninput="userEditedReportTitle = true; renderOfficialHeader()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrAdmYearOverride">Admission Year Override (Single 4-Digit Year, leave blank for Auto)</label>
-          <input
-            type="text"
-            id="hdrAdmYearOverride"
-            class="form-input"
-            placeholder="Auto (Admission Year)"
-            oninput="applyFiltersAndRender()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrPassYearOverride">Pass-out Year Override (Leave blank for Auto)</label>
-          <input
-            type="text"
-            id="hdrPassYearOverride"
-            class="form-input"
-            placeholder="Auto (from Passout Year)"
-            oninput="applyFiltersAndRender()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrDateInput">Report Date</label>
-          <input
-            type="date"
-            id="hdrDateInput"
-            class="form-input"
-            onchange="renderOfficialHeader()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrBranchInput">Branch Name</label>
-          <input
-            type="text"
-            id="hdrBranchInput"
-            class="form-input"
-            value="Placement Branch"
-            oninput="renderOfficialHeader()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrSigLeftInput">Left Signature Line Label</label>
-          <input
-            type="text"
-            id="hdrSigLeftInput"
-            class="form-input"
-            value="Prepared By / Placement Officer"
-            oninput="renderOfficialHeader()"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="hdrSigRightInput">Right Signature Line Label</label>
-          <input
-            type="text"
-            id="hdrSigRightInput"
-            class="form-input"
-            value="Principal, Govt. ITI Hansi"
-            oninput="renderOfficialHeader()"
-          />
-        </div>
-      </div>
-
-      <div class="toggles-row">
-        <strong>PDF &amp; Print Layout Options:</strong>
-        <label class="checkbox-label">
-          <input type="checkbox" id="togOnePagePerTrade" checked onchange="renderMainTable()" />
-          1 Page Per Trade on Print (Exact PDF Style)
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" id="togShowPage1Of1" checked onchange="renderMainTable()" />
-          Show Page Number Footer ("1 of N") Below Each Trade Sheet
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" id="togShowTopHeaderInPdfMode" onchange="renderOfficialHeader(); renderMainTable();" />
-          Include Department Top Header Block Above PDF Sheets
-        </label>
-        <label class="checkbox-label"><input type="checkbox" id="togSigFooter" onchange="renderOfficialHeader()" /> Signature Footer at Bottom</label>
-      </div>
-
-      <div class="toggles-row">
-        <strong>Top Header Block Fields:</strong>
-        <label class="checkbox-label"><input type="checkbox" id="togDept" checked onchange="renderOfficialHeader()" /> Department Name</label>
-        <label class="checkbox-label"><input type="checkbox" id="togIti" checked onchange="renderOfficialHeader()" /> Name of ITI</label>
-        <label class="checkbox-label"><input type="checkbox" id="togTitle" checked onchange="renderOfficialHeader()" /> Report Title</label>
-        <label class="checkbox-label"><input type="checkbox" id="togAdmYear" checked onchange="renderOfficialHeader()" /> Admission Year</label>
-        <label class="checkbox-label"><input type="checkbox" id="togPassYear" checked onchange="renderOfficialHeader()" /> Pass-out Year</label>
-        <label class="checkbox-label"><input type="checkbox" id="togDate" checked onchange="renderOfficialHeader()" /> Report Date</label>
-        <label class="checkbox-label"><input type="checkbox" id="togBranch" checked onchange="renderOfficialHeader()" /> Branch</label>
-        <label class="checkbox-label"><input type="checkbox" id="togFilters" checked onchange="renderOfficialHeader()" /> Applied Filters</label>
-        <label class="checkbox-label"><input type="checkbox" id="togTotalShown" checked onchange="renderOfficialHeader()" /> Total Pass-outs Shown</label>
-      </div>
-    </section>
-
-    <!-- 5. Main Report Workspace -->
+    <!-- 4. Main Report Workspace -->
     <section class="panel" aria-label="Official Placement Report">
       <!-- Report Switcher & Action Toolbar (Single Line: Actions Left, Presets Right) -->
       <div class="report-toolbar no-print">
@@ -2080,22 +1877,27 @@
             <button type="button" class="preset-btn" id="presetTradePcts" onclick="applyTradePreset('percentages')">Percent (%)</button>
             <button type="button" class="preset-btn" id="presetTradeExec" onclick="applyTradePreset('executive')">+ Salary Info</button>
           </div>
-        </div>
-      </div>
 
-      <!-- OFFICIAL TOP HEADER BLOCK (Shown in Trade Summary & Combined Table, or optionally in PDF Mode) -->
-      <div class="official-report-header" id="officialHeaderBlock">
-        <div class="official-dept-name" id="dispDeptName">SKILL DEVELOPMENT &amp; INDUSTRIAL TRAINING DEPARTMENT, HARYANA</div>
-        <div class="official-iti-name" id="dispItiName">GOVT. ITI HANSI</div>
-        <div class="official-report-title" id="dispReportTitle">TRADE-WISE STUDENT PLACEMENT REPORT</div>
-
-        <div class="official-meta-row">
-          <span class="official-meta-item" id="dispMetaAdmYear"><strong>Admission Year:</strong> <span class="tabular-nums" id="valAdmYear">-</span></span>
-          <span class="official-meta-item" id="dispMetaPassYear"><strong>Pass-out Year:</strong> <span class="tabular-nums" id="valPassYear">-</span></span>
-          <span class="official-meta-item" id="dispMetaDate"><strong>Report Date:</strong> <span class="tabular-nums" id="valReportDate">-</span></span>
-          <span class="official-meta-item" id="dispMetaBranch"><strong>Branch:</strong> <span id="valBranch">Placement Branch</span></span>
-          <span class="official-meta-item" id="dispMetaFilters"><strong>Applied Filters:</strong> <span id="valFilters">All Records</span></span>
-          <span class="official-meta-item" id="dispMetaTotalShown"><strong>Total Pass-outs Shown:</strong> <span class="tabular-nums" id="valTotalShown">0</span></span>
+          <!-- Target Percentage Control for Job Fair Instructor Targets Report -->
+          <div id="targetControlsGroup" class="preset-group" style="display: none;">
+            <label class="preset-label" for="jobFairTargetPctInput">Set Target (%):</label>
+            <input
+              type="number"
+              id="jobFairTargetPctInput"
+              class="target-pct-input tabular-nums"
+              min="0"
+              max="100"
+              step="1"
+              value="50"
+              title="Enter Unemployed Target Percentage for Job Fair"
+              oninput="handleTargetPercentChange(this.value)"
+            />
+            <span class="preset-label" style="padding-left: 0;">%</span>
+            <button type="button" class="preset-btn target-quick-btn" id="targetQuickBtn25" onclick="setJobFairTargetPct(25)">25%</button>
+            <button type="button" class="preset-btn target-quick-btn active" id="targetQuickBtn50" onclick="setJobFairTargetPct(50)">50%</button>
+            <button type="button" class="preset-btn target-quick-btn" id="targetQuickBtn75" onclick="setJobFairTargetPct(75)">75%</button>
+            <button type="button" class="preset-btn target-quick-btn" id="targetQuickBtn100" onclick="setJobFairTargetPct(100)">100%</button>
+          </div>
         </div>
       </div>
 
@@ -2117,16 +1919,6 @@
       <div id="emptyStateBlock" class="empty-state" style="display: none;">
         <h3>No Master Data Loaded Yet</h3>
         <p>Upload one or more Excel or CSV files in the box above to view and print reports.</p>
-      </div>
-
-      <!-- Official Print / Report Signature Footer -->
-      <div class="official-signature-footer hidden" id="officialSignatureFooter">
-        <div class="sig-box">
-          <div class="sig-line" id="dispSigLeft">Prepared By / Placement Officer</div>
-        </div>
-        <div class="sig-box">
-          <div class="sig-line" id="dispSigRight">Principal, Govt. ITI Hansi</div>
-        </div>
       </div>
     </section>
   </main>
@@ -2359,28 +2151,24 @@
 
     // Application State
     let uploadedFiles = [];
-    let activeTab = 'pdf_student'; // 'pdf_student' | 'trade' | 'student'
+    let activeTab = 'pdf_student'; // 'pdf_student' | 'trade' | 'student' | 'targets'
     let selectedTradeCols = new Set(TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
     let selectedStudentCols = new Set(STUDENT_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
 
     let tradeSort = { colId: 'trade_name', dir: 'asc' };
     let studentSort = { colId: 'sr_no', dir: 'asc' };
-
-    let userEditedItiName = false;
-    let userEditedReportTitle = false;
+    let jobFairTargetPct = 50;
 
     let currentBaseStrengthStudents = [];
     let currentFilteredStudents = [];
     let currentTradeSummaryRows = [];
     let currentTradeGrandTotal = null;
 
-    // Initialize Date & Start Clean (Zero Data Loaded by Default)
+    // Start Clean (Zero Data Loaded by Default)
     window.addEventListener('DOMContentLoaded', () => {
       if (typeof window.syncMobileDesktopScale === 'function') {
         window.syncMobileDesktopScale();
       }
-      const todayIso = new Date().toISOString().split('T')[0];
-      document.getElementById('hdrDateInput').value = todayIso;
 
       document.addEventListener('click', (e) => {
         const wrapper = document.getElementById('colDropdownWrapper');
@@ -2916,7 +2704,6 @@
       }
 
       if (loadedNames.length > 0) {
-        syncAutoCollegeName();
         rebuildFilterOptions();
         renderUploadedFilesTable();
         applyFiltersAndRender();
@@ -3018,15 +2805,6 @@
         f.passRecords.forEach(r => all.push(r));
       });
       return all;
-    }
-
-    function syncAutoCollegeName() {
-      if (userEditedItiName) return;
-      const all = getAllCompiledPassRecords();
-      const firstCollege = all.find(r => r.college_name)?.college_name;
-      if (firstCollege) {
-        document.getElementById('hdrItiInput').value = firstCollege;
-      }
     }
 
     /*************************************************************************
@@ -3366,7 +3144,6 @@
       // Compute Trade-wise Summary and KPI totals using the full pass-out strength cohort (currentBaseStrengthStudents)
       computeTradeWiseSummary(currentBaseStrengthStudents);
       updateKpiStrip();
-      renderOfficialHeader();
       renderColumnDropdownList();
       renderMainTable();
     }
@@ -3608,148 +3385,7 @@
     }
 
     /*************************************************************************
-     * OFFICIAL TOP HEADER BLOCK RENDERER
-     *************************************************************************/
-    function getComputedHeaderValues() {
-      const dept = document.getElementById('hdrDeptInput').value.trim();
-      const iti = document.getElementById('hdrItiInput').value.trim();
-      const title = document.getElementById('hdrTitleInput').value.trim();
-      const branch = document.getElementById('hdrBranchInput').value.trim();
-      const rawDate = document.getElementById('hdrDateInput').value;
-
-      let formattedDate = rawDate;
-      if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
-        const [y, m, d] = rawDate.split('-');
-        formattedDate = `${d}-${m}-${y}`;
-      }
-
-      const admOverride = document.getElementById('hdrAdmYearOverride').value.trim();
-      const uniqueAdmYears = Array.from(new Set(currentBaseStrengthStudents.map(r => r.admission_year).filter(Boolean))).sort();
-      const admYearStr = admOverride || (uniqueAdmYears.length > 0 ? uniqueAdmYears.join(', ') : '-');
-
-      const passOverride = document.getElementById('hdrPassYearOverride').value.trim();
-      const uniquePassYears = Array.from(new Set(currentBaseStrengthStudents.map(r => r.pass_out_year).filter(Boolean))).sort();
-      const passYearStr = passOverride || (uniquePassYears.length > 0 ? uniquePassYears.join(', ') : '-');
-
-      const activeFilters = [];
-      const fSearch = document.getElementById('searchInput').value.trim();
-
-      if (selectedFilterSets.trade.size > 0) {
-        activeFilters.push(`Trade: ${Array.from(selectedFilterSets.trade).join(', ')}`);
-      }
-      if (selectedFilterSets.admissionYear.size > 0) {
-        activeFilters.push(`Admission: ${Array.from(selectedFilterSets.admissionYear).join(', ')}`);
-      }
-      if (selectedFilterSets.passOutYear.size > 0) {
-        activeFilters.push(`Pass-out: ${Array.from(selectedFilterSets.passOutYear).join(', ')}`);
-      }
-      if (selectedFilterSets.status.size > 0 && selectedFilterSets.status.size < CANONICAL_CAREER_STATUSES.length) {
-        activeFilters.push(`Status: ${Array.from(selectedFilterSets.status).join(', ')}`);
-      }
-      if (selectedFilterSets.location.size > 0) {
-        activeFilters.push(`Location: ${Array.from(selectedFilterSets.location).join(', ')}`);
-      }
-      if (fSearch) activeFilters.push(`Search: "${fSearch}"`);
-
-      const filtersStr = activeFilters.length > 0 ? activeFilters.join(' | ') : 'All Compiled PASS Records';
-      const totalStrengthCount = currentBaseStrengthStudents.length;
-      const shownCount = currentFilteredStudents.length;
-      const hasStatusRestriction = selectedFilterSets.status.size > 0 && selectedFilterSets.status.size < CANONICAL_CAREER_STATUSES.length;
-      const totalShownStr = (hasStatusRestriction && shownCount !== totalStrengthCount)
-        ? `${totalStrengthCount.toLocaleString('en-IN')} (Selected Status: ${shownCount.toLocaleString('en-IN')})`
-        : totalStrengthCount.toLocaleString('en-IN');
-
-      return {
-        dept,
-        iti,
-        title,
-        admYearOverride: admOverride,
-        passYearOverride: passOverride,
-        admYearStr,
-        passYearStr,
-        formattedDate,
-        branch,
-        filtersStr,
-        totalShownStr,
-        sigLeft: document.getElementById('hdrSigLeftInput').value.trim(),
-        sigRight: document.getElementById('hdrSigRightInput').value.trim(),
-        showDept: document.getElementById('togDept').checked,
-        showIti: document.getElementById('togIti').checked,
-        showTitle: document.getElementById('togTitle').checked,
-        showAdmYear: document.getElementById('togAdmYear').checked,
-        showPassYear: document.getElementById('togPassYear').checked,
-        showDate: document.getElementById('togDate').checked,
-        showBranch: document.getElementById('togBranch').checked,
-        showFilters: document.getElementById('togFilters').checked,
-        showTotalShown: document.getElementById('togTotalShown').checked,
-        showSigFooter: document.getElementById('togSigFooter').checked,
-        showTopHeaderInPdfMode: document.getElementById('togShowTopHeaderInPdfMode').checked
-      };
-    }
-
-    function renderOfficialHeader() {
-      const h = getComputedHeaderValues();
-      const headerBlock = document.getElementById('officialHeaderBlock');
-
-      // In PDF Style Mode, the top header block is optional (off by default on print so printed PDF matches script_cf0fcbbe.pdf 100%)
-      if (activeTab === 'pdf_student' && !h.showTopHeaderInPdfMode) {
-        headerBlock.classList.add('hide-on-print');
-        headerBlock.style.display = 'none';
-      } else {
-        headerBlock.classList.remove('hide-on-print');
-        headerBlock.style.display = '';
-      }
-
-      const setVis = (id, show) => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = show ? '' : 'none';
-      };
-
-      document.getElementById('dispDeptName').textContent = h.dept;
-      document.getElementById('dispItiName').textContent = h.iti;
-      document.getElementById('dispReportTitle').textContent = h.title;
-      document.getElementById('valAdmYear').textContent = h.admYearStr;
-      document.getElementById('valPassYear').textContent = h.passYearStr;
-      document.getElementById('valReportDate').textContent = h.formattedDate;
-      document.getElementById('valBranch').textContent = h.branch;
-      document.getElementById('valFilters').textContent = h.filtersStr;
-      document.getElementById('valTotalShown').textContent = h.totalShownStr;
-
-      document.getElementById('dispSigLeft').textContent = h.sigLeft;
-      document.getElementById('dispSigRight').textContent = h.sigRight;
-
-      setVis('dispDeptName', h.showDept);
-      setVis('dispItiName', h.showIti);
-      setVis('dispReportTitle', h.showTitle);
-      setVis('dispMetaAdmYear', h.showAdmYear);
-      setVis('dispMetaPassYear', h.showPassYear);
-      setVis('dispMetaDate', h.showDate);
-      setVis('dispMetaBranch', h.showBranch);
-      setVis('dispMetaFilters', h.showFilters);
-      setVis('dispMetaTotalShown', h.showTotalShown);
-
-      const sigFooter = document.getElementById('officialSignatureFooter');
-      if (h.showSigFooter) {
-        sigFooter.classList.remove('hidden');
-      } else {
-        sigFooter.classList.add('hidden');
-      }
-    }
-
-    function toggleHeaderSettings() {
-      const panel = document.getElementById('headerSettingsPanel');
-      panel.classList.toggle('hidden');
-      const navBtn = document.getElementById('navHeaderSettingsBtn');
-      if (!panel.classList.contains('hidden')) {
-        navBtn.classList.add('active');
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        navBtn.classList.remove('active');
-      }
-    }
-
-    /*************************************************************************
-     * TAB SWITCHING & RENDERING (PDF STYLE SHEETS vs 18-COL SUMMARY vs COMBINED)
+     * TAB SWITCHING & RENDERING (PDF STYLE SHEETS vs 18-COL SUMMARY vs COMBINED vs TARGETS)
      *************************************************************************/
     function switchReportTab(tabName) {
       activeTab = tabName;
@@ -3757,14 +3393,23 @@
       document.getElementById('navPdfReportBtn').classList.toggle('active', tabName === 'pdf_student');
       document.getElementById('navTradeReportBtn').classList.toggle('active', tabName === 'trade');
       document.getElementById('navStudentReportBtn').classList.toggle('active', tabName === 'student');
+      document.getElementById('navTargetsReportBtn')?.classList.toggle('active', tabName === 'targets');
 
-      // Show relevant presets
+      // Show relevant presets / target controls & column selector visibility
+      const colWrap = document.getElementById('colDropdownWrapper');
+      if (colWrap) {
+        colWrap.style.display = tabName === 'targets' ? 'none' : '';
+      }
       document.getElementById('tradePresetsGroup').style.display = tabName === 'trade' ? 'inline-flex' : 'none';
-      document.getElementById('studentPresetsGroup').style.display = tabName !== 'trade' ? 'inline-flex' : 'none';
+      document.getElementById('studentPresetsGroup').style.display = (tabName === 'pdf_student' || tabName === 'student') ? 'inline-flex' : 'none';
+      const targetCtrlGroup = document.getElementById('targetControlsGroup');
+      if (targetCtrlGroup) {
+        targetCtrlGroup.style.display = tabName === 'targets' ? 'inline-flex' : 'none';
+      }
 
       // Auto-adjust Print Orientation selector
       const orientSel = document.getElementById('printOrientationSelect');
-      if (tabName === 'pdf_student') {
+      if (tabName === 'pdf_student' || tabName === 'targets') {
         orientSel.value = 'portrait';
         updatePrintOrientation('portrait', true);
       } else if (tabName === 'trade') {
@@ -3772,27 +3417,130 @@
         updatePrintOrientation('landscape', true);
       }
 
-      if (!userEditedReportTitle) {
-        document.getElementById('hdrTitleInput').value =
-          tabName === 'trade'
-            ? 'TRADE-WISE PLACEMENT SUMMARY REPORT'
-            : 'STUDENT-WISE PLACEMENT & FOLLOW-UP REPORT';
-      }
-
-      renderOfficialHeader();
       renderColumnDropdownList();
       renderMainTable();
+    }
+
+    function updateTargetQuickButtonsHighlight() {
+      [25, 50, 75, 100].forEach(val => {
+        const btn = document.getElementById(`targetQuickBtn${val}`);
+        if (btn) {
+          btn.classList.toggle('active', Number(jobFairTargetPct) === val);
+        }
+      });
+    }
+
+    function handleTargetPercentChange(rawValue) {
+      const parsed = parseFloat(String(rawValue ?? '').trim());
+      if (isNaN(parsed)) {
+        jobFairTargetPct = 0;
+      } else {
+        jobFairTargetPct = Math.max(0, Math.min(100, parsed));
+      }
+      updateTargetQuickButtonsHighlight();
+      renderMainTable();
+    }
+
+    function setJobFairTargetPct(pctVal) {
+      jobFairTargetPct = Math.max(0, Math.min(100, Number(pctVal) || 0));
+      const inputEl = document.getElementById('jobFairTargetPctInput');
+      if (inputEl) {
+        inputEl.value = String(jobFairTargetPct);
+      }
+      updateTargetQuickButtonsHighlight();
+      renderMainTable();
+    }
+
+    // Compute Trade-wise & Pass-out Year-wise Job Fair Instructor Targets based on Unemployed Students
+    function computeTradeJobFairTargets(records) {
+      const tradeMap = new Map();
+
+      records.forEach(rec => {
+        const tradeName = (rec.trade_name || 'UNSPECIFIED TRADE').toUpperCase();
+        const passYear = rec.pass_out_year || '-';
+
+        if (!tradeMap.has(tradeName)) {
+          tradeMap.set(tradeName, new Map());
+        }
+        const yearMap = tradeMap.get(tradeName);
+        if (!yearMap.has(passYear)) {
+          yearMap.set(passYear, {
+            pass_out_year: passYear,
+            total_passout: 0,
+            unemployed: 0
+          });
+        }
+        const entry = yearMap.get(passYear);
+        entry.total_passout++;
+        if (rec.status === 'Unemployed') {
+          entry.unemployed++;
+        }
+      });
+
+      const pctNum = Number(jobFairTargetPct) || 0;
+      const pctLabel = `${Number.isInteger(pctNum) ? pctNum : pctNum.toFixed(1)}%`;
+
+      let grandTotalPassout = 0;
+      let grandTotalUnemployed = 0;
+      let grandTotalTarget = 0;
+
+      const sortedTradeNames = Array.from(tradeMap.keys()).sort((a, b) => a.localeCompare(b));
+      const tradeGroups = sortedTradeNames.map((tradeName, idx) => {
+        const yearMap = tradeMap.get(tradeName);
+        const sessions = Array.from(yearMap.values()).sort((a, b) =>
+          String(a.pass_out_year).localeCompare(String(b.pass_out_year), undefined, { numeric: true })
+        );
+
+        let tradeTotalPassout = 0;
+        let tradeTotalUnemployed = 0;
+        let tradeTotalTarget = 0;
+
+        const computedSessions = sessions.map(s => {
+          const targetStudents = Math.round((s.unemployed * pctNum) / 100);
+          tradeTotalPassout += s.total_passout;
+          tradeTotalUnemployed += s.unemployed;
+          tradeTotalTarget += targetStudents;
+
+          return {
+            pass_out_year: s.pass_out_year,
+            total_passout: s.total_passout,
+            unemployed: s.unemployed,
+            target_pct_label: pctLabel,
+            target_students: targetStudents
+          };
+        });
+
+        grandTotalPassout += tradeTotalPassout;
+        grandTotalUnemployed += tradeTotalUnemployed;
+        grandTotalTarget += tradeTotalTarget;
+
+        return {
+          sr_no: idx + 1,
+          trade_name: tradeName,
+          sessions: computedSessions,
+          trade_total_passout: tradeTotalPassout,
+          trade_total_unemployed: tradeTotalUnemployed,
+          trade_total_target: tradeTotalTarget
+        };
+      });
+
+      return {
+        tradeGroups,
+        pctLabel,
+        grandTotalPassout,
+        grandTotalUnemployed,
+        grandTotalTarget
+      };
     }
 
     // Group filtered records into (Admission Year, Trade Name) batches matching Pages 1–68 of script_cf0fcbbe.pdf
     // and compute the banner's PASS YR as the mode (most frequent) Passout Year of that trade group
     function groupStudentsByTradeAndSession(records) {
-      const h = getComputedHeaderValues();
       const groupMap = new Map();
 
       records.forEach(rec => {
         const trade = (rec.trade_name || 'UNSPECIFIED TRADE').toUpperCase();
-        const admYr = h.admYearOverride || rec.admission_year || '-';
+        const admYr = rec.admission_year || '-';
         const key = `${admYr}__${trade}`;
 
         if (!groupMap.has(key)) {
@@ -3807,7 +3555,7 @@
         const g = groupMap.get(key);
         g.students.push(rec);
 
-        const recPassYr = h.passYearOverride || rec.pass_out_year || '';
+        const recPassYr = rec.pass_out_year || '';
         if (recPassYr) {
           g.pass_year_counts.set(recPassYr, (g.pass_year_counts.get(recPassYr) || 0) + 1);
         }
@@ -3815,9 +3563,7 @@
 
       const groups = Array.from(groupMap.values());
       groups.forEach(g => {
-        if (h.passYearOverride) {
-          g.pass_out_year = h.passYearOverride;
-        } else if (g.pass_year_counts.size > 0) {
+        if (g.pass_year_counts.size > 0) {
           // Pick the mode (most frequent) Passout Year in this trade group (matching script_cf0fcbbe.pdf 100%)
           let bestYr = '-';
           let bestCount = -1;
@@ -3991,7 +3737,7 @@
     // ('portrait' = A4 Portrait, 'landscape' = A4 Landscape, 'legal_portrait' = Legal Portrait, 'legal_landscape' = Legal Landscape)
     // Includes Auto-Fit Full Page compact scaling so slightly overflowing sheets (e.g. 1-8 extra rows) fit on a single page
     // and guarantees no sheet ever splits mid-page in Chrome / Edge Print Preview.
-    function paginateTradeStudentsForPrintLayout(sheetStudents, activeCols, orientation, tradeName, hasTopHeaderOnFirstPage) {
+    function paginateTradeStudentsForPrintLayout(sheetStudents, activeCols, orientation, tradeName) {
       if (!sheetStudents || sheetStudents.length === 0) {
         return [{ students: [], autoFitCompact: false, printZoom: 1 }];
       }
@@ -4065,28 +3811,13 @@
       // Chrome-calibrated fixed vertical chrome height: banner (28pt) + thead (32pt) + footer (22pt) + safety margin (28pt) = 110pt
       const normalChromePt = 110;
       const compactChromePt = 84;
-      const topHeaderExtraPt = 86;
-
-      const fullPageNormalBudgetPt = Math.max(180, spec.heightPt - normalChromePt);
-      const firstPageNormalBudgetPt = hasTopHeaderOnFirstPage
-        ? Math.max(140, fullPageNormalBudgetPt - topHeaderExtraPt)
-        : fullPageNormalBudgetPt;
-
-      // Maximum compact height allowed when Auto-Fitting remaining rows onto the current page (up to zoom ~0.88)
-      const getMaxAutoFitCompactRowBudget = (isFirstPageWithHeader) => {
-        const usablePagePt = (spec.heightPt - 22) - (isFirstPageWithHeader ? topHeaderExtraPt : 0);
-        return (usablePagePt / 0.88) - compactChromePt;
-      };
+      const normalBudgetPt = Math.max(180, spec.heightPt - normalChromePt);
+      const maxCompactBudgetPt = ((spec.heightPt - 22) / 0.88) - compactChromePt;
 
       const rawPages = [];
       let idx = 0;
 
       while (idx < rowMetrics.length) {
-        const isFirstPageOfSheet = rawPages.length === 0;
-        const isFirstPageWithHeader = isFirstPageOfSheet && hasTopHeaderOnFirstPage;
-        const normalBudgetPt = isFirstPageWithHeader ? firstPageNormalBudgetPt : fullPageNormalBudgetPt;
-        const maxCompactBudgetPt = getMaxAutoFitCompactRowBudget(isFirstPageWithHeader);
-
         // Check if ALL remaining rows from idx..end can fit on this single page:
         let remainingNormalSum = 0;
         let remainingCompactSum = 0;
@@ -4102,7 +3833,6 @@
             items: chunkItems,
             normalSum: remainingNormalSum,
             compactSum: remainingCompactSum,
-            isFirstPageWithHeader,
             autoFitCompact: false
           });
           break;
@@ -4116,7 +3846,6 @@
             items: chunkItems,
             normalSum: remainingNormalSum,
             compactSum: remainingCompactSum,
-            isFirstPageWithHeader,
             autoFitCompact: true
           });
           break;
@@ -4142,14 +3871,13 @@
           items: chunkItems,
           normalSum: curNormalSum,
           compactSum: curCompactSum,
-          isFirstPageWithHeader,
           autoFitCompact: false
         });
       }
 
       // Compute exact safety printZoom for every page chunk so Chrome Print Preview NEVER spills 1-3 rows onto an unnumbered page
       return rawPages.map(page => {
-        const usablePagePt = (spec.heightPt - 24) - (page.isFirstPageWithHeader ? topHeaderExtraPt : 0);
+        const usablePagePt = spec.heightPt - 24;
         let printZoom = 1;
 
         if (page.autoFitCompact) {
@@ -4227,7 +3955,8 @@
       const tbody = document.getElementById('reportTbody');
       const tfoot = document.getElementById('reportTfoot');
 
-      if (currentFilteredStudents.length === 0) {
+      const activeDataset = activeTab === 'targets' ? currentBaseStrengthStudents : currentFilteredStudents;
+      if (activeDataset.length === 0) {
         pdfContainer.style.display = 'none';
         tableWrapper.style.display = 'none';
         emptyBlock.style.display = 'block';
@@ -4244,14 +3973,12 @@
 
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
         const groups = groupStudentsByTradeAndSession(currentFilteredStudents);
-        const onePagePerTrade = document.getElementById('togOnePagePerTrade').checked;
-        const showPage1Of1El = document.getElementById('togShowPage1Of1');
-        const showPage1Of1 = showPage1Of1El ? showPage1Of1El.checked : true;
+        const onePagePerTrade = true;
+        const showPage1Of1 = true;
         const orientSel = document.getElementById('printOrientationSelect');
         const currentOrientation = orientSel ? orientSel.value : 'portrait';
-        const showTopHeaderInPdfMode = document.getElementById('togShowTopHeaderInPdfMode').checked;
 
-        pdfContainer.innerHTML = groups.map((group, groupIdx) => {
+        pdfContainer.innerHTML = groups.map(group => {
           const bannerMeta = buildAdaptiveTradeBanner(
             group.trade_name,
             group.admission_year,
@@ -4275,13 +4002,11 @@
             return `<th onclick="handleColumnSort('${col.id}')" style="cursor: pointer;" title="Click to sort by ${escapeHtml(col.label)}">${labelHtml}<span class="sort-indicator">${arrow}</span></th>`;
           }).join('')}</tr>`;
 
-          const hasTopHeaderOnFirstPage = showTopHeaderInPdfMode && groupIdx === 0;
           const pageChunks = paginateTradeStudentsForPrintLayout(
             sheetStudents,
             activeCols,
             currentOrientation,
-            group.trade_name,
-            hasTopHeaderOnFirstPage
+            group.trade_name
           );
           const totalPages = pageChunks.length;
 
@@ -4338,7 +4063,67 @@
       pdfContainer.style.display = 'none';
       tableWrapper.style.display = 'block';
 
-      if (activeTab === 'trade') {
+      if (activeTab === 'targets') {
+        // VIEW 4: JOB FAIR INSTRUCTOR TARGETS REPORT (Trade-wise & Pass-out Year-wise)
+        const targetData = computeTradeJobFairTargets(currentBaseStrengthStudents);
+
+        thead.innerHTML = `
+          <tr>
+            <th class="num-col" style="width: 48px;">S. No.</th>
+            <th class="target-trade-col">Name Of Trade</th>
+            <th class="num-col" style="width: 11%;">Pass-out<br/>Year</th>
+            <th class="num-col" style="width: 14%;">Total Pass-out<br/>Students</th>
+            <th class="num-col" style="width: 14%;">Unemployed<br/>Students</th>
+            <th class="num-col" style="width: 11%;">Target<br/>(%)</th>
+            <th class="num-col" style="width: 14%;">Target<br/>Students</th>
+            <th class="num-col" style="width: 10%;">Total</th>
+          </tr>
+        `;
+
+        tbody.innerHTML = targetData.tradeGroups.map(trade => {
+          const rowSpan = trade.sessions.length;
+          return trade.sessions.map((session, sIdx) => {
+            const isLastSessionInTrade = sIdx === rowSpan - 1;
+            const trClass = isLastSessionInTrade ? ' class="target-group-last-row"' : '';
+
+            const mergedStartCells = sIdx === 0
+              ? `
+                <td rowspan="${rowSpan}" class="cell-center num-col target-merged-cell target-trade-group-end">${trade.sr_no}</td>
+                <td rowspan="${rowSpan}" class="cell-left target-merged-cell target-trade-col target-trade-group-end">${escapeHtml(trade.trade_name)}</td>
+              `
+              : '';
+
+            const mergedEndTotalCell = sIdx === 0
+              ? `<td rowspan="${rowSpan}" class="cell-center num-col target-merged-cell target-total-cell target-trade-group-end">${trade.trade_total_target.toLocaleString('en-IN')}</td>`
+              : '';
+
+            return `
+              <tr${trClass}>
+                ${mergedStartCells}
+                <td class="cell-center num-col">${escapeHtml(session.pass_out_year)}</td>
+                <td class="cell-center num-col">${session.total_passout.toLocaleString('en-IN')}</td>
+                <td class="cell-center num-col" style="font-weight: 600;">${session.unemployed.toLocaleString('en-IN')}</td>
+                <td class="cell-center num-col">${escapeHtml(session.target_pct_label)}</td>
+                <td class="cell-center num-col" style="font-weight: 700; color: var(--accent-primary);">${session.target_students.toLocaleString('en-IN')}</td>
+                ${mergedEndTotalCell}
+              </tr>
+            `;
+          }).join('');
+        }).join('');
+
+        tfoot.innerHTML = `
+          <tr>
+            <td class="cell-center num-col"></td>
+            <td class="cell-left target-trade-col">Grand Total</td>
+            <td class="cell-center num-col">All Years</td>
+            <td class="cell-center num-col">${targetData.grandTotalPassout.toLocaleString('en-IN')}</td>
+            <td class="cell-center num-col">${targetData.grandTotalUnemployed.toLocaleString('en-IN')}</td>
+            <td class="cell-center num-col">${escapeHtml(targetData.pctLabel)}</td>
+            <td class="cell-center num-col">${targetData.grandTotalTarget.toLocaleString('en-IN')}</td>
+            <td class="cell-center num-col">${targetData.grandTotalTarget.toLocaleString('en-IN')}</td>
+          </tr>
+        `;
+      } else if (activeTab === 'trade') {
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
 
         thead.innerHTML = `<tr>${activeCols.map(col => {
@@ -4355,10 +4140,11 @@
             const val = col.id === 'sr_no' ? (rIdx + 1) : (row[col.id] ?? '-');
             const alignClass = col.align === 'left' ? 'cell-left' : 'cell-center';
             const numClass = col.isNumeric ? 'num-col' : '';
+            const wrapClass = col.id === 'trade_name' ? 'trade-name-wrap' : '';
             const boldStyle = (col.id === 'trade_name' || col.id === 'total' || col.id === 'total_pct' || col.id === 'total_engaged')
               ? 'font-weight: 600;'
               : '';
-            return `<td class="${alignClass} ${numClass}" style="${boldStyle}">${escapeHtml(String(val))}</td>`;
+            return `<td class="${alignClass} ${numClass} ${wrapClass}" style="${boldStyle}">${escapeHtml(String(val))}</td>`;
           }).join('')}</tr>`;
         }).join('');
 
@@ -4613,8 +4399,7 @@
     /*************************************************************************
      * EXCEL (.XLSX) EXPORT ENGINE
      *************************************************************************/
-    function buildSheetRowsWithOfficialHeader(reportType) {
-      const h = getComputedHeaderValues();
+    function buildSheetRowsForExport(reportType) {
       const aoa = [];
 
       if (reportType === 'pdf_student') {
@@ -4639,27 +4424,60 @@
         return { aoa, colCount: activeCols.length };
       }
 
-      if (h.showDept && h.dept) aoa.push([h.dept]);
-      if (h.showIti && h.iti) aoa.push([h.iti]);
+      if (reportType === 'targets') {
+        const targetData = computeTradeJobFairTargets(currentBaseStrengthStudents);
+        const merges = [];
+        aoa.push([
+          'S. No.',
+          'Name Of Trade',
+          'Pass-out Year',
+          'Total Pass-out Students',
+          'Unemployed Students',
+          'Target (%)',
+          'Target Students',
+          'Total'
+        ]);
 
-      const sheetTitle = reportType === 'trade'
-        ? 'TRADE-WISE PLACEMENT SUMMARY REPORT'
-        : 'STUDENT-WISE PLACEMENT & FOLLOW-UP REPORT';
-      if (h.showTitle && sheetTitle) aoa.push([sheetTitle]);
+        let currentRowIdx = 1; // Row 0 is header
+        targetData.tradeGroups.forEach(trade => {
+          const startRow = currentRowIdx;
+          const rowSpan = trade.sessions.length;
 
-      const metaParts = [];
-      if (h.showAdmYear) metaParts.push(`Admission Year: ${h.admYearStr}`);
-      if (h.showPassYear) metaParts.push(`Pass-out Year: ${h.passYearStr}`);
-      if (h.showDate) metaParts.push(`Report Date: ${h.formattedDate}`);
-      if (h.showBranch) metaParts.push(`Branch: ${h.branch}`);
-      if (metaParts.length > 0) aoa.push([metaParts.join('   |   ')]);
+          trade.sessions.forEach((session, sIdx) => {
+            aoa.push([
+              sIdx === 0 ? trade.sr_no : '',
+              sIdx === 0 ? trade.trade_name : '',
+              session.pass_out_year,
+              session.total_passout,
+              session.unemployed,
+              session.target_pct_label,
+              session.target_students,
+              sIdx === 0 ? trade.trade_total_target : ''
+            ]);
+            currentRowIdx++;
+          });
 
-      const filterParts = [];
-      if (h.showFilters) filterParts.push(`Applied Filters: ${h.filtersStr}`);
-      if (h.showTotalShown) filterParts.push(`Total Pass-outs Shown: ${h.totalShownStr}`);
-      if (filterParts.length > 0) aoa.push([filterParts.join('   |   ')]);
+          if (rowSpan > 1) {
+            const endRow = startRow + rowSpan - 1;
+            merges.push({ s: { r: startRow, c: 0 }, e: { r: endRow, c: 0 } });
+            merges.push({ s: { r: startRow, c: 1 }, e: { r: endRow, c: 1 } });
+            merges.push({ s: { r: startRow, c: 7 }, e: { r: endRow, c: 7 } });
+          }
+        });
 
-      aoa.push([]);
+        aoa.push([
+          '',
+          'Grand Total',
+          'All Years',
+          targetData.grandTotalPassout,
+          targetData.grandTotalUnemployed,
+          targetData.pctLabel,
+          targetData.grandTotalTarget,
+          targetData.grandTotalTarget
+        ]);
+
+        return { aoa, colCount: 8, merges };
+      }
 
       if (reportType === 'trade') {
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
@@ -4702,7 +4520,7 @@
       }
     }
 
-    function createFormattedWorksheet(aoa) {
+    function createFormattedWorksheet(aoa, merges = []) {
       const ws = XLSX.utils.aoa_to_sheet(aoa);
       const colWidths = [];
       aoa.forEach(row => {
@@ -4713,43 +4531,51 @@
         });
       });
       ws['!cols'] = colWidths.map(w => ({ wch: w }));
+      if (merges && merges.length > 0) {
+        ws['!merges'] = merges;
+      }
       return ws;
     }
 
     function exportCurrentViewExcel() {
-      if (currentFilteredStudents.length === 0) {
+      const activeDataset = activeTab === 'targets' ? currentBaseStrengthStudents : currentFilteredStudents;
+      if (activeDataset.length === 0) {
         return;
       }
 
-      const { aoa } = buildSheetRowsWithOfficialHeader(activeTab);
-      const ws = createFormattedWorksheet(aoa);
+      const { aoa, merges } = buildSheetRowsForExport(activeTab);
+      const ws = createFormattedWorksheet(aoa, merges);
       const wb = XLSX.utils.book_new();
       const sheetName = activeTab === 'trade'
         ? 'Trade-wise Summary'
-        : (activeTab === 'pdf_student' ? 'Trade-wise Student Sheets' : 'Student-wise List');
+        : (activeTab === 'pdf_student'
+          ? 'Trade-wise Student Sheets'
+          : (activeTab === 'targets' ? 'Job Fair Targets' : 'Student-wise List'));
       XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
-      const dateSuffix = document.getElementById('hdrDateInput').value || 'Report';
+      const dateSuffix = new Date().toISOString().split('T')[0];
       const fileName = `ITI_Placement_${sheetName.replace(/\s+/g, '_')}_${dateSuffix}.xlsx`;
 
       XLSX.writeFile(wb, fileName);
     }
 
     function exportCombinedWorkbookExcel() {
-      if (currentFilteredStudents.length === 0) {
+      if (currentBaseStrengthStudents.length === 0 && currentFilteredStudents.length === 0) {
         return;
       }
 
-      const pdfStudentData = buildSheetRowsWithOfficialHeader('pdf_student');
-      const tradeData = buildSheetRowsWithOfficialHeader('trade');
-      const studentData = buildSheetRowsWithOfficialHeader('student');
+      const pdfStudentData = buildSheetRowsForExport('pdf_student');
+      const tradeData = buildSheetRowsForExport('trade');
+      const studentData = buildSheetRowsForExport('student');
+      const targetsData = buildSheetRowsForExport('targets');
 
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(pdfStudentData.aoa), 'PDF Style Trade Sheets');
       XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(tradeData.aoa), 'Trade-wise Summary (18 Col)');
       XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(studentData.aoa), 'Combined Student List');
+      XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(targetsData.aoa, targetsData.merges), 'Job Fair Targets');
 
-      const dateSuffix = document.getElementById('hdrDateInput').value || 'Report';
+      const dateSuffix = new Date().toISOString().split('T')[0];
       const fileName = `ITI_Complete_Placement_Workbook_${dateSuffix}.xlsx`;
       XLSX.writeFile(wb, fileName);
     }
