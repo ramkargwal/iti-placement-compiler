@@ -1443,6 +1443,7 @@
         transition: none !important;
         color: #000000 !important;
         font-weight: 700 !important;
+         line-height: 1.2 !important;
         border: 1px solid #000000 !important;
         border-top: 1.5px solid #000000 !important;
         border-bottom: 1.5px solid #000000 !important;
@@ -1456,6 +1457,7 @@
         position: static !important;
         border: 1px solid #000000 !important;
         padding: 3.5pt 4pt !important;
+        line-height: 1.2 !important;
         color: #000000 !important;
         white-space: normal !important;
       }
@@ -3990,21 +3992,21 @@
         legal_landscape: { widthPt: 962.6, heightPt: 566.6, isLandscape: true }   // Legal Landscape
       };
       const spec = LAYOUT_SPECS[orientation] || LAYOUT_SPECS.portrait;
-      const tradeNameCharCap = spec.isLandscape ? 30 : 20;
+      const tradeNameCharCap = spec.isLandscape ? 32 : 22;
 
       const tradeMetrics = tradeGroups.map(trade => {
         const rowSpan = Math.max(1, trade.sessions.length);
         const nameLines = Math.max(1, Math.ceil(String(trade.trade_name || '').length / tradeNameCharCap));
 
-        // Normal print height: ~19.5pt per session row (or wrapped trade name height if taller)
-        const normalRowsPt = rowSpan * 19.5;
-        const normalNamePt = 8 + (nameLines * 11.8);
-        const normalPt = Math.max(normalRowsPt, normalNamePt) + 1.5;
+        // Calibrated normal print height: 18.0pt per session row (8pt font * 1.2 + 7pt padding + border)
+        const normalRowsPt = rowSpan * 18.0;
+        const normalNamePt = 7 + (nameLines * 10.5);
+        const normalPt = Math.max(normalRowsPt, normalNamePt) + 0.8;
 
-        // Compact auto-fit height: ~15.2pt per session row
-        const compactRowsPt = rowSpan * 15.2;
-        const compactNamePt = 6 + (nameLines * 9.8);
-        const compactPt = Math.max(compactRowsPt, compactNamePt) + 1.2;
+        // Calibrated compact auto-fit height: 14.3pt per session row (7.4pt font * 1.18 + 4.2pt padding + border)
+        const compactRowsPt = rowSpan * 14.3;
+        const compactNamePt = 5.5 + (nameLines * 8.6);
+        const compactPt = Math.max(compactRowsPt, compactNamePt) + 0.6;
 
         return {
           trade,
@@ -4013,14 +4015,16 @@
         };
       });
 
-      // Fixed page chrome: thead (~30pt) + page footer (~20pt) + safety margin (~26pt) = 76pt
-      const normalChromePt = 76;
-      const compactChromePt = 58;
-      const normalGrandTotalPt = 21.5;
-      const compactGrandTotalPt = 17.5;
+      // Calibrated fixed page chrome: thead (~26pt) + page footer (~15pt) + safety margin (~5pt) = 46pt
+      const normalChromePt = 46;
+      const compactChromePt = 38;
+      const normalGrandTotalPt = 19.5;
+      const compactGrandTotalPt = 15.5;
 
       const normalBudgetPt = Math.max(180, spec.heightPt - normalChromePt);
-      const maxCompactBudgetPt = ((spec.heightPt - 22) / 0.88) - compactChromePt;
+      const maxNormalZoomBudgetPt = normalBudgetPt + 26;
+      const maxAutoFitOverflowNormalPt = normalBudgetPt + 115; // Up to ~6 extra rows auto-fit onto current page
+      const maxCompactBudgetPt = ((spec.heightPt - 18) / 0.88) - compactChromePt;
 
       const rawPages = [];
       let idx = 0;
@@ -4033,8 +4037,8 @@
           remainingCompactSum += tradeMetrics[j].compactPt;
         }
 
-        // 1. Check if ALL remaining trades + Grand Total fit on this single page at normal height
-        if ((remainingNormalSum + normalGrandTotalPt) <= normalBudgetPt) {
+        // 1. Check if ALL remaining trades + Grand Total fit on this single page in Normal Mode
+        if ((remainingNormalSum + normalGrandTotalPt) <= maxNormalZoomBudgetPt) {
           rawPages.push({
             items: tradeMetrics.slice(idx),
             normalSum: remainingNormalSum + normalGrandTotalPt,
@@ -4044,8 +4048,11 @@
           break;
         }
 
-        // 2. Auto-Fit Full Page: if remaining trades + Grand Total overflow slightly, pull them onto this page!
-        if ((remainingCompactSum + compactGrandTotalPt) <= maxCompactBudgetPt) {
+        // 2. Auto-Fit Full Page: if only a few extra lines/trades overflow (up to ~6 rows), auto-fit them onto this page
+        if (
+          (remainingNormalSum + normalGrandTotalPt) <= maxAutoFitOverflowNormalPt &&
+          (remainingCompactSum + compactGrandTotalPt) <= maxCompactBudgetPt
+        ) {
           rawPages.push({
             items: tradeMetrics.slice(idx),
             normalSum: remainingNormalSum + normalGrandTotalPt,
@@ -4055,7 +4062,9 @@
           break;
         }
 
-        // 3. Otherwise, fill the current page with complete trades only (never splitting a trade in half)
+        // 3. Otherwise, there is genuinely more data than fits on one page:
+        // Fill the current page all the way to the bottom in Normal Mode (never turning on autoFitCompact
+        // on a non-final page, which would shrink the table and leave blank space at the bottom).
         const chunkItems = [];
         let curNormalSum = 0;
         let curCompactSum = 0;
@@ -4063,9 +4072,9 @@
         while (idx < tradeMetrics.length) {
           const item = tradeMetrics[idx];
           if (chunkItems.length > 0 && (curNormalSum + item.normalPt) > normalBudgetPt) {
-            // If this single trade only overflows normalBudgetPt by a tiny margin (<= 22pt),
-            // pull it onto the current page using autoFitCompact so we don't leave a gap at the bottom
-            if ((curCompactSum + item.compactPt) <= normalBudgetPt && (curNormalSum + item.normalPt) <= (normalBudgetPt + 22)) {
+            // Pull the boundary trade onto the current page if it fits within maxNormalZoomBudgetPt (+26pt)
+            // so the current page fills ~97-98% of the page height with zero blank gap at the bottom.
+            if ((curNormalSum + item.normalPt) <= maxNormalZoomBudgetPt) {
               chunkItems.push(item);
               curNormalSum += item.normalPt;
               curCompactSum += item.compactPt;
@@ -4082,31 +4091,28 @@
         const isFinalChunk = idx >= tradeMetrics.length;
         const extraNormal = isFinalChunk ? normalGrandTotalPt : 0;
         const extraCompact = isFinalChunk ? compactGrandTotalPt : 0;
-        const needsCompact = (curNormalSum + extraNormal) > normalBudgetPt;
 
         rawPages.push({
           items: chunkItems,
           normalSum: curNormalSum + extraNormal,
           compactSum: curCompactSum + extraCompact,
-          autoFitCompact: needsCompact
+          autoFitCompact: false
         });
       }
 
       return rawPages.map(page => {
-        const usablePagePt = spec.heightPt - 24;
+        const usablePagePt = spec.heightPt - 14;
         let printZoom = 1;
 
         if (page.autoFitCompact) {
           const totalCompactHeightPt = page.compactSum + compactChromePt;
           if (totalCompactHeightPt > usablePagePt) {
-            printZoom = Math.max(0.84, Math.floor((usablePagePt / totalCompactHeightPt) * 100) / 100);
-          } else if (totalCompactHeightPt > usablePagePt * 0.94) {
-            printZoom = 0.96;
+            printZoom = Math.max(0.86, Math.floor(((usablePagePt - 4) / totalCompactHeightPt) * 100) / 100);
           }
         } else {
           const totalNormalHeightPt = page.normalSum + normalChromePt;
-          if (totalNormalHeightPt > usablePagePt * 0.93) {
-            printZoom = Math.max(0.92, Math.min(0.97, Math.floor(((usablePagePt * 0.95) / totalNormalHeightPt) * 100) / 100));
+          if (totalNormalHeightPt > usablePagePt) {
+            printZoom = Math.max(0.92, Math.min(0.99, Math.floor(((usablePagePt - 4) / totalNormalHeightPt) * 100) / 100));
           }
         }
 
