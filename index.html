@@ -771,6 +771,7 @@
     }
 
     select.toolbar-ctrl {
+      width: 158px;
       text-align: left;
       padding-right: 1.4rem !important;
     }
@@ -3037,15 +3038,10 @@
         return;
       }
 
-      const arr = Array.from(selectedSet);
+      const count = selectedSet.size;
       btn.classList.add('has-selection');
-      btn.title = arr.join(', ');
-
-      if (arr.length === 1) {
-        labelEl.textContent = arr[0];
-      } else {
-        labelEl.textContent = `${arr.length} Selected (${arr.join(', ')})`;
-      }
+      btn.title = `${count} Selected`;
+      labelEl.textContent = `${count} Selected`;
     }
 
     function renderMultiSelectList(filterKey) {
