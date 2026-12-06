@@ -2,31 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" id="appViewportMeta" content="width=1360" />
-  <script>
-    (function () {
-      function applyDesktopViewportOnMobile() {
-        try {
-          var meta = document.getElementById('appViewportMeta');
-          if (!meta) return;
-          var sw = Math.min(window.screen.width || 0, window.screen.availWidth || 0) || window.innerWidth || 0;
-          if (sw > 0 && sw < 1360) {
-            var scale = Math.max(0.18, Math.floor((sw / 1360) * 1000) / 1000);
-            meta.setAttribute(
-              'content',
-              'width=1360, initial-scale=' + scale + ', minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes'
-            );
-          } else {
-            meta.setAttribute('content', 'width=1360');
-          }
-        } catch (e) {}
-      }
-      applyDesktopViewportOnMobile();
-      window.addEventListener('orientationchange', function () {
-        setTimeout(applyDesktopViewportOnMobile, 120);
-      });
-    })();
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ITI Placement Branch Compiler &amp; Report System</title>
   <meta name="description" content="Single-file web application for Government ITI Placement Branches to compile multi-session ERP master Excel files and generate official PDF-style Trade-wise Student Sheets and 18-column Summary Reports." />
   <meta property="og:title" content="ITI Placement Branch Compiler &amp; Report System" />
@@ -81,10 +57,7 @@
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
-      min-width: 1360px;
       -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
     }
 
     .tabular-nums {
@@ -229,6 +202,12 @@
       grid-template-columns: 245px 1fr;
       gap: 0.85rem;
       align-items: stretch;
+    }
+
+    @media (max-width: 768px) {
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .dropzone {
@@ -396,6 +375,18 @@
       gap: 0.75rem;
     }
 
+    @media (max-width: 1200px) {
+      .kpi-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .kpi-cell {
       position: relative;
       overflow: hidden;
@@ -521,6 +512,18 @@
       grid-template-columns: repeat(5, minmax(130px, 1fr)) 1.5fr auto;
       gap: 0.75rem;
       align-items: end;
+    }
+
+    @media (max-width: 1280px) {
+      .filter-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
     }
 
     .form-field {
@@ -708,6 +711,12 @@
       margin-top: 0.75rem;
     }
 
+    @media (max-width: 1024px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .toggles-row {
       display: flex;
       align-items: center;
@@ -739,6 +748,12 @@
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-light);
       margin-bottom: 1rem;
+    }
+
+    @media (max-width: 1100px) {
+      .report-toolbar {
+        flex-wrap: wrap;
+      }
     }
 
     .toolbar-actions {
@@ -1230,8 +1245,6 @@
       }
 
       html, body {
-        min-width: 0 !important;
-        width: auto !important;
         background: #ffffff !important;
         color: #000000 !important;
         font-size: 9.5pt;
@@ -3014,7 +3027,7 @@
       if (!menu.classList.contains('hidden')) {
         renderMultiSelectList(filterKey);
         positionMultiSelectMenu(filterKey);
-        if (cfg.searchId && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        if (cfg.searchId) {
           document.getElementById(cfg.searchId)?.focus();
         }
       }
