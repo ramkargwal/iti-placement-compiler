@@ -2,7 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" id="appViewportMeta" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var MOBILE_DESKTOP_BASE_WIDTH = 980;
+      function syncMobileDesktopScale() {
+        try {
+          var docEl = document.documentElement;
+          var body = document.body;
+          if (!docEl) return;
+          var vw = docEl.clientWidth || window.innerWidth || 0;
+          if (!body) return;
+          if (vw > 0 && vw < MOBILE_DESKTOP_BASE_WIDTH) {
+            var scale = vw / MOBILE_DESKTOP_BASE_WIDTH;
+            body.style.width = MOBILE_DESKTOP_BASE_WIDTH + 'px';
+            body.style.minWidth = MOBILE_DESKTOP_BASE_WIDTH + 'px';
+            body.style.zoom = scale.toFixed(5);
+          } else {
+            body.style.width = '';
+            body.style.minWidth = '';
+            body.style.zoom = '';
+          }
+        } catch (e) {}
+      }
+      window.syncMobileDesktopScale = syncMobileDesktopScale;
+      window.addEventListener('DOMContentLoaded', syncMobileDesktopScale);
+      window.addEventListener('load', syncMobileDesktopScale);
+      window.addEventListener('resize', syncMobileDesktopScale);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(syncMobileDesktopScale, 80);
+        setTimeout(syncMobileDesktopScale, 250);
+      });
+      window.addEventListener('beforeprint', function () {
+        try {
+          if (document.body) {
+            document.body.style.zoom = '';
+            document.body.style.width = '';
+            document.body.style.minWidth = '';
+          }
+        } catch (e) {}
+      });
+      window.addEventListener('afterprint', function () {
+        setTimeout(syncMobileDesktopScale, 60);
+      });
+    })();
+  </script>
   <title>ITI Placement Branch Compiler &amp; Report System</title>
   <meta name="description" content="Single-file web application for Government ITI Placement Branches to compile multi-session ERP master Excel files and generate official PDF-style Trade-wise Student Sheets and 18-column Summary Reports." />
   <meta property="og:title" content="ITI Placement Branch Compiler &amp; Report System" />
@@ -51,13 +95,26 @@
       padding: 0;
     }
 
-    html, body {
+    html {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
+      width: 100%;
+      margin: 0 auto;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     .tabular-nums {
@@ -202,12 +259,6 @@
       grid-template-columns: 245px 1fr;
       gap: 0.85rem;
       align-items: stretch;
-    }
-
-    @media (max-width: 768px) {
-      .upload-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .dropzone {
@@ -381,12 +432,6 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .kpi-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
     .kpi-cell {
       position: relative;
       overflow: hidden;
@@ -520,12 +565,6 @@
       }
     }
 
-    @media (max-width: 768px) {
-      .filter-bar {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .form-field {
       display: flex;
       flex-direction: column;
@@ -617,7 +656,7 @@
       position: absolute;
       left: 0;
       top: calc(100% + 5px);
-      width: min(330px, calc(100vw - 24px));
+      width: 330px;
       max-height: 380px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -840,7 +879,7 @@
       left: 0;
       right: auto;
       top: calc(100% + 6px);
-      width: min(370px, calc(100vw - 24px));
+      width: 370px;
       max-height: 490px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -1245,6 +1284,10 @@
       }
 
       html, body {
+        zoom: 1 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        overflow: visible !important;
         background: #ffffff !important;
         color: #000000 !important;
         font-size: 9.5pt;
@@ -2333,6 +2376,9 @@
 
     // Initialize Date & Start Clean (Zero Data Loaded by Default)
     window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.syncMobileDesktopScale === 'function') {
+        window.syncMobileDesktopScale();
+      }
       const todayIso = new Date().toISOString().split('T')[0];
       document.getElementById('hdrDateInput').value = todayIso;
 
@@ -2353,6 +2399,9 @@
       });
 
       window.addEventListener('resize', () => {
+        if (typeof window.syncMobileDesktopScale === 'function') {
+          window.syncMobileDesktopScale();
+        }
         positionColumnDropdownMenu();
         Object.keys(FILTER_CONFIG).forEach(key => positionMultiSelectMenu(key));
         autoFitTradeBannersOnScreen();
@@ -2994,12 +3043,13 @@
       menu.style.right = 'auto';
 
       const wrapperRect = wrapper.getBoundingClientRect();
+      const bodyRect = document.body.getBoundingClientRect();
       const menuWidth = menu.offsetWidth || 320;
-      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+      const containerWidth = bodyRect.width || document.documentElement.clientWidth || window.innerWidth;
       const margin = 12;
 
-      if (wrapperRect.left + menuWidth > viewportWidth - margin) {
-        const desiredLeftInViewport = Math.max(margin, viewportWidth - margin - menuWidth);
+      if (wrapperRect.left + menuWidth > containerWidth - margin) {
+        const desiredLeftInViewport = Math.max(margin, containerWidth - margin - menuWidth);
         const offsetLeft = desiredLeftInViewport - wrapperRect.left;
         menu.style.left = `${Math.round(offsetLeft)}px`;
       } else if (wrapperRect.left < margin) {
@@ -3027,7 +3077,7 @@
       if (!menu.classList.contains('hidden')) {
         renderMultiSelectList(filterKey);
         positionMultiSelectMenu(filterKey);
-        if (cfg.searchId) {
+        if (cfg.searchId && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
           document.getElementById(cfg.searchId)?.focus();
         }
       }
@@ -4378,13 +4428,14 @@
       menu.style.right = 'auto';
 
       const wrapperRect = wrapper.getBoundingClientRect();
+      const bodyRect = document.body.getBoundingClientRect();
       const menuWidth = menu.offsetWidth || 370;
-      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+      const containerWidth = bodyRect.width || document.documentElement.clientWidth || window.innerWidth;
       const margin = 12;
 
       // Clamp horizontally so the dropdown never overflows the right edge OR the left edge of the screen
-      if (wrapperRect.left + menuWidth > viewportWidth - margin) {
-        const desiredLeftInViewport = Math.max(margin, viewportWidth - margin - menuWidth);
+      if (wrapperRect.left + menuWidth > containerWidth - margin) {
+        const desiredLeftInViewport = Math.max(margin, containerWidth - margin - menuWidth);
         const offsetLeft = desiredLeftInViewport - wrapperRect.left;
         menu.style.left = `${Math.round(offsetLeft)}px`;
       } else if (wrapperRect.left < margin) {
