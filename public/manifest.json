@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "ITI Placement Branch Compiler & Report System",
+  "short_name": "ITI Report",
+  "description": "Compile multi-session ITI placement Excel/CSV files and generate official PDF-style Trade-wise Student Sheets, 18-Column Summary Reports, and Job Fair Targets.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
