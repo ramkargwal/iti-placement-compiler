@@ -2324,7 +2324,174 @@
     let currentTradeGrandTotal = null;
     let currentTradeSummaryByYear = [];
 
-    // Start Clean (Zero Data Loaded by Default)
+    const STORAGE_KEY_ITI_COMPILER = 'iti_placement_compiler_state_v1';
+
+    function savePersistedAppState() {
+      try {
+        if (!uploadedFiles || uploadedFiles.length === 0) {
+          localStorage.removeItem(STORAGE_KEY_ITI_COMPILER);
+          return;
+        }
+
+        const compactFiles = uploadedFiles.map(file => ({
+          id: file.id,
+          name: file.name,
+          ignoredCount: file.ignoredCount || 0,
+          admissionYearOverride: file.admissionYearOverride || '',
+          detectedPassYears: file.detectedPassYears || [],
+          detectedAdmYears: file.detectedAdmYears || [],
+          passRecords: (file.passRecords || []).map(rec => {
+            const compactRec = {};
+            Object.keys(rec).forEach(k => {
+              if (k === '_searchHaystack') return;
+              const val = rec[k];
+              if (val !== '' && val !== null && val !== undefined) {
+                compactRec[k] = val;
+              }
+            });
+            return compactRec;
+          })
+        }));
+
+        const customCols = STUDENT_COLUMNS.filter(c => c.rawHeaderKey);
+
+        const payload = {
+          version: 1,
+          uploadedFiles: compactFiles,
+          customCols,
+          activeTab,
+          jobFairTargetPct,
+          selectedTradeCols: Array.from(selectedTradeCols),
+          selectedStudentCols: Array.from(selectedStudentCols)
+        };
+
+        localStorage.setItem(STORAGE_KEY_ITI_COMPILER, JSON.stringify(payload));
+      } catch (err) {
+        console.warn('Could not save state to localStorage:', err);
+      }
+    }
+
+    function restorePersistedAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ITI_COMPILER);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.uploadedFiles) || parsed.uploadedFiles.length === 0) {
+          return;
+        }
+
+        if (Array.isArray(parsed.customCols) && parsed.customCols.length > 0) {
+          const existingIds = new Set(BASE_STUDENT_COLUMNS.map(c => c.id));
+          const extraCols = parsed.customCols.filter(c => c && c.id && !existingIds.has(c.id));
+          STUDENT_COLUMNS = [...BASE_STUDENT_COLUMNS, ...extraCols];
+        } else {
+          STUDENT_COLUMNS = [...BASE_STUDENT_COLUMNS];
+        }
+
+        uploadedFiles = parsed.uploadedFiles.map(file => {
+          const hydratedRecords = (file.passRecords || []).map(compactRec => {
+            const rec = {
+              sr_no: 0,
+              raw_sno: '',
+              college_name: '',
+              enrollment_no: '',
+              registration_no: '',
+              student_name: '',
+              trade_name: 'UNSPECIFIED TRADE',
+              training_from: '',
+              training_to: '',
+              auto_admission_year: '',
+              admission_year: '',
+              pass_out_year: '',
+              student_status: 'PASS',
+              raw_position_offered: '',
+              status: 'Unemployed',
+              pdf_career_status: 'Unemployed',
+              salary_num: 0,
+              salary_formatted: '-',
+              monthly_income_plain: '',
+              self_employment_proof: '',
+              reason_non_available_doc: '',
+              bank_proof_status: '',
+              reason_non_bank_loan_doc: '',
+              country: '',
+              state: '',
+              district: '',
+              another_institute_name: '',
+              contract_reg_no: '',
+              self_employed_date: '',
+              self_employment_description: '',
+              funding_scheme_detail: '',
+              buisness_location: '',
+              event_mode: '',
+              establishment_type: '',
+              establishment_othertype_mention: '',
+              company_name: '',
+              company_address: '',
+              company_number: '',
+              company_email: '',
+              designation: '',
+              admission_number: '',
+              venue: '',
+              hrex_registration_date: '',
+              higher_education_type: '',
+              trade_higher_education: '',
+              iti_other_specify: '',
+              other_trade_mention: '',
+              institute_location: '',
+              other_event_box: '',
+              student_skill_participation_state_above: '',
+              contact_no: '',
+              source_file: file.name || '',
+              smart_detail: '',
+              ...compactRec
+            };
+
+            STUDENT_COLUMNS.forEach(sc => {
+              if (rec[sc.id] === undefined) {
+                rec[sc.id] = '';
+              }
+            });
+
+            rec.admission_year = file.admissionYearOverride || rec.auto_admission_year || rec.admission_year || '';
+            rec._searchHaystack = buildSearchHaystack(rec);
+            return rec;
+          });
+
+          return {
+            id: file.id || ('file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+            name: file.name || 'Uploaded File',
+            passRecords: hydratedRecords,
+            ignoredCount: file.ignoredCount || 0,
+            admissionYearOverride: file.admissionYearOverride || '',
+            detectedPassYears: file.detectedPassYears || [],
+            detectedAdmYears: file.detectedAdmYears || []
+          };
+        });
+
+        if (typeof parsed.jobFairTargetPct === 'number' && !isNaN(parsed.jobFairTargetPct)) {
+          jobFairTargetPct = Math.max(0, Math.min(100, parsed.jobFairTargetPct));
+          const inputEl = document.getElementById('jobFairTargetPctInput');
+          if (inputEl) inputEl.value = String(jobFairTargetPct);
+          updateTargetQuickButtonsHighlight();
+        }
+
+        if (Array.isArray(parsed.selectedTradeCols) && parsed.selectedTradeCols.length > 0) {
+          selectedTradeCols = new Set(parsed.selectedTradeCols);
+        }
+        if (Array.isArray(parsed.selectedStudentCols) && parsed.selectedStudentCols.length > 0) {
+          selectedStudentCols = new Set(parsed.selectedStudentCols);
+        }
+
+        if (parsed.activeTab && ['pdf_student', 'trade', 'student', 'targets'].includes(parsed.activeTab)) {
+          activeTab = parsed.activeTab;
+        }
+      } catch (err) {
+        console.warn('Could not restore state from localStorage:', err);
+      }
+    }
+
+    // Initialize Application & Restore Persisted State if Present
     window.addEventListener('DOMContentLoaded', () => {
       if (typeof window.syncMobileDesktopScale === 'function') {
         window.syncMobileDesktopScale();
@@ -2355,9 +2522,13 @@
         autoFitTradeBannersOnScreen();
       });
 
+      restorePersistedAppState();
       rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
+      if (activeTab !== 'pdf_student') {
+        switchReportTab(activeTab);
+      }
     });
 
     function updatePrintOrientation(orientation, skipRender = false) {
@@ -2864,6 +3035,7 @@
       }
 
       if (loadedNames.length > 0) {
+        savePersistedAppState();
         rebuildFilterOptions();
         renderUploadedFilesTable();
         applyFiltersAndRender();
@@ -2872,6 +3044,7 @@
 
     function removeUploadedFile(fileId) {
       uploadedFiles = uploadedFiles.filter(f => f.id !== fileId);
+      savePersistedAppState();
       rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
@@ -2879,6 +3052,8 @@
 
     function clearAllFiles() {
       uploadedFiles = [];
+      STUDENT_COLUMNS = [...BASE_STUDENT_COLUMNS];
+      savePersistedAppState();
       rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
@@ -2915,6 +3090,7 @@
         rec.admission_year = cleaned || rec.auto_admission_year;
         rec._searchHaystack = buildSearchHaystack(rec);
       });
+      savePersistedAppState();
       rebuildFilterOptions();
       applyFiltersAndRender();
     }
@@ -3604,6 +3780,7 @@
         updatePrintOrientation('landscape', true);
       }
 
+      savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
     }
@@ -3625,6 +3802,7 @@
         jobFairTargetPct = Math.max(0, Math.min(100, parsed));
       }
       updateTargetQuickButtonsHighlight();
+      savePersistedAppState();
       renderMainTable();
     }
 
@@ -3635,6 +3813,7 @@
         inputEl.value = String(jobFairTargetPct);
       }
       updateTargetQuickButtonsHighlight();
+      savePersistedAppState();
       renderMainTable();
     }
 
@@ -4769,6 +4948,7 @@
       } else {
         selectedSet.delete(colId);
       }
+      savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
     }
@@ -4780,6 +4960,7 @@
         selectedStudentCols = new Set(STUDENT_COLUMNS.map(c => c.id));
       }
       clearActivePresetHighlights();
+      savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
     }
@@ -4799,6 +4980,7 @@
         selectedStudentCols = new Set();
       }
       clearActivePresetHighlights();
+      savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
     }
@@ -4831,6 +5013,7 @@
         ]);
         document.getElementById('presetTradeExec').classList.add('active');
       }
+      savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
     }
@@ -4866,9 +5049,11 @@
         selectedFilterSets.status.add('Unemployed');
         updateMultiSelectFilterUI('status');
         document.getElementById('presetStudentCalling')?.classList.add('active');
+        savePersistedAppState();
         applyFiltersAndRender();
         return;
       }
+      savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
     }
