@@ -1167,11 +1167,40 @@
       line-height: 1.35;
     }
 
+    .report-table th.trade-name-wrap,
     .report-table td.trade-name-wrap {
-      max-width: 190px;
+      width: 20%;
+      min-width: 195px;
+      max-width: 250px;
       white-space: normal !important;
-      word-break: break-word;
-      line-height: 1.3;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-height: 1.26;
+    }
+
+    /* Compact numeric column spacing in 18-Column Trade Summary tables so Trade Name gets more room */
+    .report-table.trade-summary-table thead th {
+      padding: 0.36rem 0.22rem;
+      font-size: 0.73rem;
+      line-height: 1.18;
+    }
+
+    .report-table.trade-summary-table tbody td,
+    .report-table.trade-summary-table tfoot td {
+      padding: 0.34rem 0.24rem;
+    }
+
+    .report-table.trade-summary-table th.trade-name-wrap,
+    .report-table.trade-summary-table td.trade-name-wrap {
+      padding: 0.36rem 0.5rem;
+    }
+
+    .report-table.trade-summary-table th.trade-sno-col,
+    .report-table.trade-summary-table td.trade-sno-col {
+      width: 34px;
+      min-width: 32px;
+      max-width: 38px;
+      padding: 0.34rem 0.18rem;
     }
 
     .report-table td.target-total-cell {
@@ -1188,6 +1217,45 @@
 
     .print-only-targets {
       display: none !important;
+    }
+
+    /* Trade Summary Main Table & Pass-out Year-wise Section Banners */
+    .trade-table-section-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid #1e3a8a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .trade-table-section-banner.year-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #1d4ed8 100%);
+      border-bottom: 1.5px solid #0369a1;
+    }
+
+    .trade-table-section-banner .banner-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.015em;
+    }
+
+    .year-wise-trade-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      margin-top: 1.35rem;
     }
 
     /* Empty State */
@@ -1417,6 +1485,44 @@
         box-shadow: none !important;
       }
 
+      .year-wise-trade-container {
+        gap: 0 !important;
+        margin-top: 0 !important;
+      }
+
+      .trade-year-table-block {
+        page-break-before: always !important;
+        break-before: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        margin-top: 0 !important;
+      }
+
+      .trade-table-section-banner,
+      .trade-table-section-banner.year-banner {
+        width: calc(100% - 2px) !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        background-color: #fed7aa !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 9.5pt !important;
+        font-weight: 800 !important;
+        padding: 4.5pt 7pt !important;
+        border: 1.5px solid #000000 !important;
+        border-bottom: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .trade-table-section-banner .banner-meta {
+        background: transparent !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 8.5pt !important;
+        font-weight: 700 !important;
+      }
+
       .report-table {
         width: calc(100% - 2px) !important;
         margin: 0 auto !important;
@@ -1460,6 +1566,25 @@
         line-height: 1.2 !important;
         color: #000000 !important;
         white-space: normal !important;
+      }
+
+      .report-table.trade-summary-table thead th {
+        padding: 3pt 2pt !important;
+        font-size: 7.4pt !important;
+      }
+
+      .report-table.trade-summary-table tbody td,
+      .report-table.trade-summary-table tfoot td {
+        padding: 2.8pt 2pt !important;
+        font-size: 7.6pt !important;
+      }
+
+      .report-table.trade-summary-table th.trade-name-wrap,
+      .report-table.trade-summary-table td.trade-name-wrap {
+        width: 19% !important;
+        min-width: 135pt !important;
+        max-width: 175pt !important;
+        padding: 2.8pt 4pt !important;
       }
 
       .report-table thead th:first-child,
@@ -1937,12 +2062,16 @@
 
       <!-- VIEW 2 & 3: Standard Data Table Container (18-Column Summary & Combined Table) -->
       <div class="table-scroll-wrapper" id="tableWrapper" style="display: none;">
+        <div id="mainTableTitleBanner" class="trade-table-section-banner" style="display: none;"></div>
         <table class="report-table" id="mainReportTable">
           <thead id="reportThead"></thead>
           <tbody id="reportTbody"></tbody>
           <tfoot id="reportTfoot"></tfoot>
         </table>
       </div>
+
+      <!-- VIEW 2B: Pass-out Year-wise Separate Trade Summary Tables -->
+      <div id="yearWiseTradeTablesContainer" class="year-wise-trade-container" style="display: none;"></div>
 
       <!-- Empty State when 0 PASS records are loaded -->
       <div id="emptyStateBlock" class="empty-state" style="display: none;">
@@ -2192,6 +2321,7 @@
     let currentFilteredStudents = [];
     let currentTradeSummaryRows = [];
     let currentTradeGrandTotal = null;
+    let currentTradeSummaryByYear = [];
 
     // Start Clean (Zero Data Loaded by Default)
     window.addEventListener('DOMContentLoaded', () => {
@@ -3180,7 +3310,7 @@
     /*************************************************************************
      * TRADE-WISE SUMMARY AGGREGATION (18 OFFICIAL COLUMNS) & SINGLE-PASS KPIs
      *************************************************************************/
-    function computeTradeWiseSummary(records) {
+    function buildTradeSummaryForRecords(records) {
       const tradeMap = new Map();
       const gt = {
         sr_no: '',
@@ -3292,8 +3422,6 @@
         row.sr_no = idx + 1;
       });
 
-      currentTradeSummaryRows = rows;
-
       const gtEngaged = gt.apprentice + gt.worker + gt.self_with_loan + gt.self_without_loan + gt.higher_edu + gt.another_iti;
       const gtJobAppr = gt.apprentice + gt.worker;
       const gtSalCount = allSalaries.length;
@@ -3320,7 +3448,41 @@
       gt.pass_out_years = Array.from(allPassYears).sort().join(', ') || '-';
       gt.admission_years = Array.from(allAdmYears).sort().join(', ') || '-';
 
-      currentTradeGrandTotal = gt;
+      return {
+        rows,
+        grandTotal: gt
+      };
+    }
+
+    function computeTradeWiseSummary(records) {
+      // 1. Main Combined Trade Summary across all pass-out years in the selected cohort
+      const mainSummary = buildTradeSummaryForRecords(records);
+      currentTradeSummaryRows = mainSummary.rows;
+      currentTradeGrandTotal = mainSummary.grandTotal;
+
+      // 2. Separate Pass-out Year-wise Trade Summaries (only trades present in each specific Pass-out Year)
+      const recordsByPassYear = new Map();
+      records.forEach(rec => {
+        const yr = String(rec.pass_out_year || '-').trim() || '-';
+        if (!recordsByPassYear.has(yr)) {
+          recordsByPassYear.set(yr, []);
+        }
+        recordsByPassYear.get(yr).push(rec);
+      });
+
+      const sortedPassYears = Array.from(recordsByPassYear.keys()).sort((a, b) =>
+        String(a).localeCompare(String(b), undefined, { numeric: true })
+      );
+
+      currentTradeSummaryByYear = sortedPassYears.map(yr => {
+        const yearRecords = recordsByPassYear.get(yr) || [];
+        const yearSummary = buildTradeSummaryForRecords(yearRecords);
+        return {
+          pass_out_year: yr,
+          rows: yearSummary.rows,
+          grandTotal: yearSummary.grandTotal
+        };
+      });
     }
 
     function getKpiTargetStatuses(statusValue) {
@@ -3658,7 +3820,7 @@
           tradeSort.colId = colId;
           tradeSort.dir = 'asc';
         }
-        computeTradeWiseSummary(currentFilteredStudents);
+        computeTradeWiseSummary(currentBaseStrengthStudents);
       } else {
         if (studentSort.colId === colId) {
           studentSort.dir = studentSort.dir === 'asc' ? 'desc' : 'asc';
@@ -4015,9 +4177,9 @@
         };
       });
 
-      // Calibrated fixed page chrome: thead (~26pt) + page footer (~15pt) + safety margin (~5pt) = 46pt
-      const normalChromePt = 46;
-      const compactChromePt = 38;
+      // Calibrated fixed page chrome: title banner (~22pt) + thead (~26pt) + page footer (~15pt) + safety margin (~5pt) = 68pt
+      const normalChromePt = 68;
+      const compactChromePt = 56;
       const normalGrandTotalPt = 19.5;
       const compactGrandTotalPt = 15.5;
 
@@ -4127,6 +4289,9 @@
     function renderMainTable() {
       const pdfContainer = document.getElementById('pdfStyleReportContainer');
       const tableWrapper = document.getElementById('tableWrapper');
+      const mainTableBanner = document.getElementById('mainTableTitleBanner');
+      const yearWiseTradeContainer = document.getElementById('yearWiseTradeTablesContainer');
+      const mainReportTable = document.getElementById('mainReportTable');
       const emptyBlock = document.getElementById('emptyStateBlock');
       const thead = document.getElementById('reportThead');
       const tbody = document.getElementById('reportTbody');
@@ -4134,8 +4299,19 @@
 
       pdfContainer.classList.remove('print-only-targets');
       tableWrapper.classList.remove('hide-on-print');
+      if (mainReportTable) {
+        mainReportTable.classList.toggle('trade-summary-table', activeTab === 'trade');
+      }
+      if (mainTableBanner) {
+        mainTableBanner.style.display = 'none';
+        mainTableBanner.innerHTML = '';
+      }
+      if (yearWiseTradeContainer) {
+        yearWiseTradeContainer.style.display = 'none';
+        yearWiseTradeContainer.innerHTML = '';
+      }
 
-      const activeDataset = activeTab === 'targets' ? currentBaseStrengthStudents : currentFilteredStudents;
+      const activeDataset = (activeTab === 'targets' || activeTab === 'trade') ? currentBaseStrengthStudents : currentFilteredStudents;
       if (activeDataset.length === 0) {
         pdfContainer.style.display = 'none';
         tableWrapper.style.display = 'none';
@@ -4306,12 +4482,31 @@
           </tr>
         `;
 
-        // 1. On-screen full continuous table
+        // 1. Top title/remark banner for Targets table (on screen & print)
+        const targetPassYearsSet = new Set();
+        targetData.tradeGroups.forEach(t => t.sessions.forEach(s => {
+          if (s.pass_out_year && s.pass_out_year !== '-') targetPassYearsSet.add(s.pass_out_year);
+        }));
+        const targetYearsList = Array.from(targetPassYearsSet).sort((a, b) =>
+          String(a).localeCompare(String(b), undefined, { numeric: true })
+        ).join(', ');
+        const targetYearsSuffix = targetYearsList ? ` (PASS-OUT YEARS: ${targetYearsList})` : '';
+        const targetBannerInnerHtml = `
+          <span class="banner-title">JOB FAIR INSTRUCTOR TARGETS REPORT${escapeHtml(targetYearsSuffix)}</span>
+          <span class="banner-meta">Trades: ${targetData.tradeGroups.length} &nbsp;|&nbsp; Unemployed: ${targetData.grandTotalUnemployed.toLocaleString('en-IN')} &nbsp;|&nbsp; Target (${escapeHtml(targetData.pctLabel)}): ${targetData.grandTotalTarget.toLocaleString('en-IN')}</span>
+        `;
+
+        if (mainTableBanner) {
+          mainTableBanner.style.display = 'flex';
+          mainTableBanner.innerHTML = targetBannerInnerHtml;
+        }
+
+        // 2. On-screen full continuous table
         thead.innerHTML = targetTheadHtml;
         tbody.innerHTML = buildTargetTradeRowsHtml(targetData.tradeGroups);
         tfoot.innerHTML = targetTfootHtml;
 
-        // 2. Print-paginated pages (guarantees no trade ever splits across pages & Grand Total only prints on the last page)
+        // 3. Print-paginated pages (guarantees no trade ever splits across pages & Grand Total only prints on the last page)
         const targetPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation);
         const totalTargetPages = targetPrintPages.length;
 
@@ -4328,6 +4523,7 @@
 
           return `
             <article class="${sheetClasses.join(' ')}"${sheetStyleAttr}>
+              <div class="trade-table-section-banner">${targetBannerInnerHtml}</div>
               <table class="report-table">
                 <thead>${targetTheadHtml}</thead>
                 <tbody>${buildTargetTradeRowsHtml(pageObj.trades)}</tbody>
@@ -4340,21 +4536,25 @@
       } else if (activeTab === 'trade') {
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
 
-        thead.innerHTML = `<tr>${activeCols.map(col => {
+        const buildTradeTheadHtml = () => `<tr>${activeCols.map(col => {
           const isSorted = tradeSort.colId === col.id;
           const arrow = isSorted ? (tradeSort.dir === 'asc' ? '&#9650;' : '&#9660;') : '';
           const labelHtml = formatTableColumnHeaderHtml(col, true);
-          return `<th class="${col.isNumeric ? 'num-col' : ''}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
+          const colClasses = [];
+          if (col.isNumeric) colClasses.push('num-col');
+          if (col.id === 'trade_name') colClasses.push('trade-name-wrap');
+          if (col.id === 'sr_no') colClasses.push('trade-sno-col');
+          return `<th class="${colClasses.join(' ')}" onclick="handleColumnSort('${col.id}')" title="Click to sort by ${escapeHtml(col.label)}">
             ${labelHtml}<span class="sort-indicator">${arrow}</span>
           </th>`;
         }).join('')}</tr>`;
 
-        tbody.innerHTML = currentTradeSummaryRows.map((row, rIdx) => {
+        const buildTradeTbodyHtml = (rowsList) => rowsList.map((row, rIdx) => {
           return `<tr>${activeCols.map(col => {
             const val = col.id === 'sr_no' ? (rIdx + 1) : (row[col.id] ?? '-');
             const alignClass = col.align === 'left' ? 'cell-left' : 'cell-center';
             const numClass = col.isNumeric ? 'num-col' : '';
-            const wrapClass = col.id === 'trade_name' ? 'trade-name-wrap' : '';
+            const wrapClass = col.id === 'trade_name' ? 'trade-name-wrap' : (col.id === 'sr_no' ? 'trade-sno-col' : '');
             const boldStyle = (col.id === 'trade_name' || col.id === 'total' || col.id === 'total_pct' || col.id === 'total_engaged')
               ? 'font-weight: 600;'
               : '';
@@ -4362,19 +4562,86 @@
           }).join('')}</tr>`;
         }).join('');
 
-        if (currentTradeGrandTotal) {
-          tfoot.innerHTML = `<tr>${activeCols.map(col => {
-            const val = currentTradeGrandTotal[col.id] ?? '';
+        const buildTradeTfootHtml = (gtObj) => {
+          if (!gtObj) return '';
+          return `<tr>${activeCols.map(col => {
+            const val = gtObj[col.id] ?? '';
             const alignClass = col.align === 'left' ? 'cell-left' : 'cell-center';
             const numClass = col.isNumeric ? 'num-col' : '';
-            return `<td class="${alignClass} ${numClass}">${escapeHtml(String(val))}</td>`;
+            const extraClass = col.id === 'trade_name' ? 'trade-name-wrap' : (col.id === 'sr_no' ? 'trade-sno-col' : '');
+            return `<td class="${alignClass} ${numClass} ${extraClass}">${escapeHtml(String(val))}</td>`;
           }).join('')}</tr>`;
-        } else {
-          tfoot.innerHTML = '';
+        };
+
+        const sharedTheadHtml = buildTradeTheadHtml();
+
+        // 1. Main Compiled Table (All Pass-out Years Combined)
+        const allYearsLabel = currentTradeGrandTotal?.pass_out_years && currentTradeGrandTotal.pass_out_years !== '-'
+          ? `ALL PASS-OUT YEARS: ${currentTradeGrandTotal.pass_out_years}`
+          : 'ALL PASS-OUT YEARS';
+        const mainTotalPassouts = (currentTradeGrandTotal?.total || 0).toLocaleString('en-IN');
+
+        if (mainTableBanner) {
+          mainTableBanner.style.display = 'flex';
+          mainTableBanner.innerHTML = `
+            <span class="banner-title">OVERALL COMPILED TRADE-WISE SUMMARY (${escapeHtml(allYearsLabel)})</span>
+            <span class="banner-meta">Trades: ${currentTradeSummaryRows.length} &nbsp;|&nbsp; Total Pass-outs: ${mainTotalPassouts}</span>
+          `;
+        }
+
+        thead.innerHTML = sharedTheadHtml;
+        tbody.innerHTML = buildTradeTbodyHtml(currentTradeSummaryRows);
+        tfoot.innerHTML = buildTradeTfootHtml(currentTradeGrandTotal);
+
+        // 2. Separate Pass-out Year-wise Trade Summary Tables
+        if (yearWiseTradeContainer && currentTradeSummaryByYear.length > 0) {
+          yearWiseTradeContainer.style.display = 'flex';
+          yearWiseTradeContainer.innerHTML = currentTradeSummaryByYear.map(yearGroup => {
+            const yrLabel = escapeHtml(String(yearGroup.pass_out_year));
+            const yrTradesCount = yearGroup.rows.length;
+            const yrTotalStudents = (yearGroup.grandTotal?.total || 0).toLocaleString('en-IN');
+            const yrTfootHtml = buildTradeTfootHtml(yearGroup.grandTotal);
+
+            return `
+              <div class="table-scroll-wrapper trade-year-table-block">
+                <div class="trade-table-section-banner year-banner">
+                  <span class="banner-title">PASS-OUT YEAR: ${yrLabel} &mdash; TRADE-WISE PLACEMENT SUMMARY</span>
+                  <span class="banner-meta">Trades: ${yrTradesCount} &nbsp;|&nbsp; Pass-out Students: ${yrTotalStudents}</span>
+                </div>
+                <table class="report-table trade-summary-table">
+                  <thead>${sharedTheadHtml}</thead>
+                  <tbody>${buildTradeTbodyHtml(yearGroup.rows)}</tbody>
+                  <tfoot>${yrTfootHtml}</tfoot>
+                </table>
+              </div>
+            `;
+          }).join('');
         }
       } else {
         // Combined Student Table (View 3)
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
+
+        const studentTradesSet = new Set();
+        const studentYearsSet = new Set();
+        currentFilteredStudents.forEach(s => {
+          if (s.trade_name) studentTradesSet.add(s.trade_name);
+          if (s.pass_out_year && s.pass_out_year !== '-') studentYearsSet.add(s.pass_out_year);
+        });
+        const studentYearsList = Array.from(studentYearsSet).sort((a, b) =>
+          String(a).localeCompare(String(b), undefined, { numeric: true })
+        ).join(', ');
+        const studentYearsSuffix = studentYearsList ? ` (PASS-OUT YEARS: ${studentYearsList})` : '';
+        const activeStatusSuffix = selectedFilterSets.status.size > 0 && selectedFilterSets.status.size < CANONICAL_CAREER_STATUSES.length
+          ? ` — STATUS: ${Array.from(selectedFilterSets.status).join(', ').toUpperCase()}`
+          : '';
+
+        if (mainTableBanner) {
+          mainTableBanner.style.display = 'flex';
+          mainTableBanner.innerHTML = `
+            <span class="banner-title">COMBINED STUDENT-WISE PLACEMENT LIST${escapeHtml(studentYearsSuffix)}${escapeHtml(activeStatusSuffix)}</span>
+            <span class="banner-meta">Trades: ${studentTradesSet.size} &nbsp;|&nbsp; Total Students: ${currentFilteredStudents.length.toLocaleString('en-IN')}</span>
+          `;
+        }
 
         const sortedStudents = currentFilteredStudents.map((s, idx) => ({ ...s, sr_no: idx + 1 }));
         if (studentSort.colId !== 'sr_no') {
@@ -4640,7 +4907,19 @@
 
       if (reportType === 'targets') {
         const targetData = computeTradeJobFairTargets(currentBaseStrengthStudents);
+        const targetPassYearsSet = new Set();
+        targetData.tradeGroups.forEach(t => t.sessions.forEach(s => {
+          if (s.pass_out_year && s.pass_out_year !== '-') targetPassYearsSet.add(s.pass_out_year);
+        }));
+        const targetYearsList = Array.from(targetPassYearsSet).sort((a, b) =>
+          String(a).localeCompare(String(b), undefined, { numeric: true })
+        ).join(', ');
+        const targetYearsSuffix = targetYearsList ? ` (PASS-OUT YEARS: ${targetYearsList})` : '';
+
         const merges = [];
+        aoa.push([
+          `JOB FAIR INSTRUCTOR TARGETS REPORT${targetYearsSuffix}   |   Trades: ${targetData.tradeGroups.length}   |   Unemployed: ${targetData.grandTotalUnemployed}   |   Target (${targetData.pctLabel}): ${targetData.grandTotalTarget}`
+        ]);
         aoa.push([
           'S. No.',
           'Name Of Trade',
@@ -4652,7 +4931,7 @@
           'Total'
         ]);
 
-        let currentRowIdx = 1; // Row 0 is header
+        let currentRowIdx = 2; // Row 0 is banner, Row 1 is column header
         targetData.tradeGroups.forEach(trade => {
           const startRow = currentRowIdx;
           const rowSpan = trade.sessions.length;
@@ -4695,6 +4974,12 @@
 
       if (reportType === 'trade') {
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
+        const allYearsLabel = currentTradeGrandTotal?.pass_out_years && currentTradeGrandTotal.pass_out_years !== '-'
+          ? `ALL PASS-OUT YEARS: ${currentTradeGrandTotal.pass_out_years}`
+          : 'ALL PASS-OUT YEARS';
+
+        // 1. Main Compiled Table
+        aoa.push([`OVERALL COMPILED TRADE-WISE SUMMARY (${allYearsLabel})`]);
         aoa.push(activeCols.map(c => c.label));
 
         currentTradeSummaryRows.forEach((row, rIdx) => {
@@ -4712,9 +4997,45 @@
           }));
         }
 
+        // 2. Pass-out Year-wise Separate Tables
+        currentTradeSummaryByYear.forEach(yearGroup => {
+          aoa.push([]);
+          aoa.push([`PASS-OUT YEAR: ${yearGroup.pass_out_year} - TRADE-WISE PLACEMENT SUMMARY`]);
+          aoa.push(activeCols.map(c => c.label));
+
+          yearGroup.rows.forEach((row, rIdx) => {
+            aoa.push(activeCols.map(col => {
+              if (col.id === 'sr_no') return rIdx + 1;
+              const val = row[col.id];
+              return val !== undefined && val !== null ? val : '-';
+            }));
+          });
+
+          if (yearGroup.grandTotal) {
+            aoa.push(activeCols.map(col => {
+              const val = yearGroup.grandTotal[col.id];
+              return val !== undefined && val !== null ? val : '';
+            }));
+          }
+        });
+
         return { aoa, colCount: activeCols.length };
       } else {
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
+        const studentTradesSet = new Set();
+        const studentYearsSet = new Set();
+        currentFilteredStudents.forEach(s => {
+          if (s.trade_name) studentTradesSet.add(s.trade_name);
+          if (s.pass_out_year && s.pass_out_year !== '-') studentYearsSet.add(s.pass_out_year);
+        });
+        const studentYearsList = Array.from(studentYearsSet).sort((a, b) =>
+          String(a).localeCompare(String(b), undefined, { numeric: true })
+        ).join(', ');
+        const studentYearsSuffix = studentYearsList ? ` (PASS-OUT YEARS: ${studentYearsList})` : '';
+
+        aoa.push([
+          `COMBINED STUDENT-WISE PLACEMENT LIST${studentYearsSuffix}   |   Trades: ${studentTradesSet.size}   |   Total Students: ${currentFilteredStudents.length}`
+        ]);
         aoa.push(activeCols.map(c => c.label));
 
         const sortedStudents = currentFilteredStudents.map((s, idx) => ({ ...s, sr_no: idx + 1 }));
