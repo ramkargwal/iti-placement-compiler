@@ -1186,6 +1186,10 @@
       border-bottom: 1.5px solid #1e293b !important;
     }
 
+    .print-only-targets {
+      display: none !important;
+    }
+
     /* Empty State */
     .empty-state {
       text-align: center;
@@ -1384,6 +1388,27 @@
         font-size: 7.5pt !important;
       }
 
+      .pdf-trade-sheet.auto-fit-compact .report-table {
+        font-size: 7.4pt !important;
+      }
+
+      .pdf-trade-sheet.auto-fit-compact .report-table thead th {
+        padding: 3pt 4pt !important;
+        line-height: 1.15 !important;
+      }
+
+      .pdf-trade-sheet.auto-fit-compact .report-table tbody td,
+      .pdf-trade-sheet.auto-fit-compact .report-table tfoot td {
+        padding: 2.1pt 4pt !important;
+        line-height: 1.18 !important;
+      }
+
+      .print-only-targets {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+
       /* Standard 18-Column Summary & Combined Table Print Rules */
       .table-scroll-wrapper {
         max-height: none !important;
@@ -1406,7 +1431,9 @@
       }
 
       .report-table tfoot {
-        display: table-footer-group !important;
+        display: table-row-group !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
 
       .report-table thead th {
@@ -2211,7 +2238,7 @@
       } else {
         styleEl.textContent = `@media print { @page { size: A4 portrait; margin: 10mm; } }`;
       }
-      if (!skipRender && typeof renderMainTable === 'function' && currentFilteredStudents.length > 0) {
+      if (!skipRender && typeof renderMainTable === 'function' && (currentBaseStrengthStudents.length > 0 || currentFilteredStudents.length > 0)) {
         renderMainTable();
       }
     }
@@ -3947,6 +3974,150 @@
       });
     }
 
+    // Dynamically paginate Targets trade groups into print pages so no trade's multi-session rows
+    // ever split across a page break (either auto-fitting remaining trades onto the current page
+    // or shifting the complete trade to the next page), and place Grand Total ONLY on the final page.
+    function paginateTargetTradesForPrintLayout(targetData, orientation) {
+      const tradeGroups = targetData.tradeGroups || [];
+      if (tradeGroups.length === 0) {
+        return [{ trades: [], autoFitCompact: false, printZoom: 1 }];
+      }
+
+      const LAYOUT_SPECS = {
+        portrait:        { widthPt: 538.6, heightPt: 785.2, isLandscape: false }, // A4 Portrait
+        landscape:       { widthPt: 796.5, heightPt: 549.9, isLandscape: true },  // A4 Landscape
+        legal_portrait:  { widthPt: 555.3, heightPt: 951.3, isLandscape: false }, // Legal Portrait
+        legal_landscape: { widthPt: 962.6, heightPt: 566.6, isLandscape: true }   // Legal Landscape
+      };
+      const spec = LAYOUT_SPECS[orientation] || LAYOUT_SPECS.portrait;
+      const tradeNameCharCap = spec.isLandscape ? 30 : 20;
+
+      const tradeMetrics = tradeGroups.map(trade => {
+        const rowSpan = Math.max(1, trade.sessions.length);
+        const nameLines = Math.max(1, Math.ceil(String(trade.trade_name || '').length / tradeNameCharCap));
+
+        // Normal print height: ~19.5pt per session row (or wrapped trade name height if taller)
+        const normalRowsPt = rowSpan * 19.5;
+        const normalNamePt = 8 + (nameLines * 11.8);
+        const normalPt = Math.max(normalRowsPt, normalNamePt) + 1.5;
+
+        // Compact auto-fit height: ~15.2pt per session row
+        const compactRowsPt = rowSpan * 15.2;
+        const compactNamePt = 6 + (nameLines * 9.8);
+        const compactPt = Math.max(compactRowsPt, compactNamePt) + 1.2;
+
+        return {
+          trade,
+          normalPt,
+          compactPt
+        };
+      });
+
+      // Fixed page chrome: thead (~30pt) + page footer (~20pt) + safety margin (~26pt) = 76pt
+      const normalChromePt = 76;
+      const compactChromePt = 58;
+      const normalGrandTotalPt = 21.5;
+      const compactGrandTotalPt = 17.5;
+
+      const normalBudgetPt = Math.max(180, spec.heightPt - normalChromePt);
+      const maxCompactBudgetPt = ((spec.heightPt - 22) / 0.88) - compactChromePt;
+
+      const rawPages = [];
+      let idx = 0;
+
+      while (idx < tradeMetrics.length) {
+        let remainingNormalSum = 0;
+        let remainingCompactSum = 0;
+        for (let j = idx; j < tradeMetrics.length; j++) {
+          remainingNormalSum += tradeMetrics[j].normalPt;
+          remainingCompactSum += tradeMetrics[j].compactPt;
+        }
+
+        // 1. Check if ALL remaining trades + Grand Total fit on this single page at normal height
+        if ((remainingNormalSum + normalGrandTotalPt) <= normalBudgetPt) {
+          rawPages.push({
+            items: tradeMetrics.slice(idx),
+            normalSum: remainingNormalSum + normalGrandTotalPt,
+            compactSum: remainingCompactSum + compactGrandTotalPt,
+            autoFitCompact: false
+          });
+          break;
+        }
+
+        // 2. Auto-Fit Full Page: if remaining trades + Grand Total overflow slightly, pull them onto this page!
+        if ((remainingCompactSum + compactGrandTotalPt) <= maxCompactBudgetPt) {
+          rawPages.push({
+            items: tradeMetrics.slice(idx),
+            normalSum: remainingNormalSum + normalGrandTotalPt,
+            compactSum: remainingCompactSum + compactGrandTotalPt,
+            autoFitCompact: true
+          });
+          break;
+        }
+
+        // 3. Otherwise, fill the current page with complete trades only (never splitting a trade in half)
+        const chunkItems = [];
+        let curNormalSum = 0;
+        let curCompactSum = 0;
+
+        while (idx < tradeMetrics.length) {
+          const item = tradeMetrics[idx];
+          if (chunkItems.length > 0 && (curNormalSum + item.normalPt) > normalBudgetPt) {
+            // If this single trade only overflows normalBudgetPt by a tiny margin (<= 22pt),
+            // pull it onto the current page using autoFitCompact so we don't leave a gap at the bottom
+            if ((curCompactSum + item.compactPt) <= normalBudgetPt && (curNormalSum + item.normalPt) <= (normalBudgetPt + 22)) {
+              chunkItems.push(item);
+              curNormalSum += item.normalPt;
+              curCompactSum += item.compactPt;
+              idx++;
+            }
+            break;
+          }
+          chunkItems.push(item);
+          curNormalSum += item.normalPt;
+          curCompactSum += item.compactPt;
+          idx++;
+        }
+
+        const isFinalChunk = idx >= tradeMetrics.length;
+        const extraNormal = isFinalChunk ? normalGrandTotalPt : 0;
+        const extraCompact = isFinalChunk ? compactGrandTotalPt : 0;
+        const needsCompact = (curNormalSum + extraNormal) > normalBudgetPt;
+
+        rawPages.push({
+          items: chunkItems,
+          normalSum: curNormalSum + extraNormal,
+          compactSum: curCompactSum + extraCompact,
+          autoFitCompact: needsCompact
+        });
+      }
+
+      return rawPages.map(page => {
+        const usablePagePt = spec.heightPt - 24;
+        let printZoom = 1;
+
+        if (page.autoFitCompact) {
+          const totalCompactHeightPt = page.compactSum + compactChromePt;
+          if (totalCompactHeightPt > usablePagePt) {
+            printZoom = Math.max(0.84, Math.floor((usablePagePt / totalCompactHeightPt) * 100) / 100);
+          } else if (totalCompactHeightPt > usablePagePt * 0.94) {
+            printZoom = 0.96;
+          }
+        } else {
+          const totalNormalHeightPt = page.normalSum + normalChromePt;
+          if (totalNormalHeightPt > usablePagePt * 0.93) {
+            printZoom = Math.max(0.92, Math.min(0.97, Math.floor(((usablePagePt * 0.95) / totalNormalHeightPt) * 100) / 100));
+          }
+        }
+
+        return {
+          trades: page.items.map(x => x.trade),
+          autoFitCompact: page.autoFitCompact,
+          printZoom
+        };
+      });
+    }
+
     function renderMainTable() {
       const pdfContainer = document.getElementById('pdfStyleReportContainer');
       const tableWrapper = document.getElementById('tableWrapper');
@@ -3954,6 +4125,9 @@
       const thead = document.getElementById('reportThead');
       const tbody = document.getElementById('reportTbody');
       const tfoot = document.getElementById('reportTfoot');
+
+      pdfContainer.classList.remove('print-only-targets');
+      tableWrapper.classList.remove('hide-on-print');
 
       const activeDataset = activeTab === 'targets' ? currentBaseStrengthStudents : currentFilteredStudents;
       if (activeDataset.length === 0) {
@@ -4066,8 +4240,10 @@
       if (activeTab === 'targets') {
         // VIEW 4: JOB FAIR INSTRUCTOR TARGETS REPORT (Trade-wise & Pass-out Year-wise)
         const targetData = computeTradeJobFairTargets(currentBaseStrengthStudents);
+        const orientSel = document.getElementById('printOrientationSelect');
+        const currentOrientation = orientSel ? orientSel.value : 'portrait';
 
-        thead.innerHTML = `
+        const targetTheadHtml = `
           <tr>
             <th class="num-col" style="width: 48px;">S. No.</th>
             <th class="target-trade-col">Name Of Trade</th>
@@ -4080,7 +4256,7 @@
           </tr>
         `;
 
-        tbody.innerHTML = targetData.tradeGroups.map(trade => {
+        const buildTargetTradeRowsHtml = (tradeList) => tradeList.map(trade => {
           const rowSpan = trade.sessions.length;
           return trade.sessions.map((session, sIdx) => {
             const isLastSessionInTrade = sIdx === rowSpan - 1;
@@ -4111,7 +4287,7 @@
           }).join('');
         }).join('');
 
-        tfoot.innerHTML = `
+        const targetTfootHtml = `
           <tr>
             <td class="cell-center num-col"></td>
             <td class="cell-left target-trade-col">Grand Total</td>
@@ -4123,6 +4299,38 @@
             <td class="cell-center num-col">${targetData.grandTotalTarget.toLocaleString('en-IN')}</td>
           </tr>
         `;
+
+        // 1. On-screen full continuous table
+        thead.innerHTML = targetTheadHtml;
+        tbody.innerHTML = buildTargetTradeRowsHtml(targetData.tradeGroups);
+        tfoot.innerHTML = targetTfootHtml;
+
+        // 2. Print-paginated pages (guarantees no trade ever splits across pages & Grand Total only prints on the last page)
+        const targetPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation);
+        const totalTargetPages = targetPrintPages.length;
+
+        tableWrapper.classList.add('hide-on-print');
+        pdfContainer.classList.add('print-only-targets');
+        pdfContainer.innerHTML = targetPrintPages.map((pageObj, pageIdx) => {
+          const isLastPage = pageIdx === totalTargetPages - 1;
+          const sheetClasses = ['pdf-trade-sheet'];
+          if (!isLastPage) sheetClasses.push('page-break-sheet');
+          if (pageObj.autoFitCompact) sheetClasses.push('auto-fit-compact');
+          const sheetStyleAttr = pageObj.printZoom < 1 ? ` style="--sheet-print-zoom: ${pageObj.printZoom};"` : '';
+          const pageTfootHtml = isLastPage ? `<tfoot>${targetTfootHtml}</tfoot>` : '';
+          const footerHtml = `<div class="pdf-page-footer">${pageIdx + 1} of ${totalTargetPages}</div>`;
+
+          return `
+            <article class="${sheetClasses.join(' ')}"${sheetStyleAttr}>
+              <table class="report-table">
+                <thead>${targetTheadHtml}</thead>
+                <tbody>${buildTargetTradeRowsHtml(pageObj.trades)}</tbody>
+                ${pageTfootHtml}
+              </table>
+              ${footerHtml}
+            </article>
+          `;
+        }).join('');
       } else if (activeTab === 'trade') {
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
 
