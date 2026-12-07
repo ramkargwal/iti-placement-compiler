@@ -1302,6 +1302,11 @@
       border-bottom: 1.5px solid #1e293b !important;
     }
 
+    /* Extra vertical room for handwritten Instructor Name & Signature in the Receiving Sheet */
+    .report-table.receiving-sheet-table tbody td {
+      padding: 0.62rem 0.5rem;
+    }
+
     .print-only-targets {
       display: none !important;
     }
@@ -1697,6 +1702,14 @@
       .pdf-trade-sheet.auto-fit-compact .report-table tfoot td {
         padding: 2.1pt 3.5pt !important;
         line-height: 1.18 !important;
+      }
+
+      .report-table.receiving-sheet-table tbody td {
+        padding: 6.5pt 4.5pt !important;
+      }
+
+      .pdf-trade-sheet.auto-fit-compact .report-table.receiving-sheet-table tbody td {
+        padding: 4.8pt 4pt !important;
       }
 
       .print-only-targets {
@@ -2311,6 +2324,17 @@
             <button type="button" class="preset-btn target-quick-btn active" id="targetQuickBtn50" onclick="setJobFairTargetPct(50)">50%</button>
             <button type="button" class="preset-btn target-quick-btn" id="targetQuickBtn75" onclick="setJobFairTargetPct(75)">75%</button>
             <button type="button" class="preset-btn target-quick-btn" id="targetQuickBtn100" onclick="setJobFairTargetPct(100)">100%</button>
+            <select
+              id="targetTableModeSelect"
+              class="form-select toolbar-ctrl"
+              style="height: 28px; font-size: 0.74rem; padding: 0 1.55rem 0 0.45rem; margin-left: 0.25rem;"
+              onchange="handleTargetTableModeChange(this.value)"
+              title="Select which Targets tables to view, print, and export"
+            >
+              <option value="both">Print/View: Both Tables</option>
+              <option value="targets_only">Only Targets Table</option>
+              <option value="receiving_only">Only Receiving Sheet</option>
+            </select>
           </div>
         </div>
       </div>
@@ -2577,6 +2601,7 @@
     let tradeSort = { colId: 'trade_name', dir: 'asc' };
     let studentSort = { colId: 'sr_no', dir: 'asc' };
     let jobFairTargetPct = 50;
+    let targetTableMode = 'both'; // 'both' | 'targets_only' | 'receiving_only'
     let isResizingColumn = false;
 
     // User-resized column percentage maps per view ('pdf_student' | 'trade' | 'student' | 'targets' | 'targets_receiving')
@@ -2631,6 +2656,7 @@
           customCols,
           activeTab,
           jobFairTargetPct,
+          targetTableMode,
           selectedTradeCols: Array.from(selectedTradeCols),
           selectedStudentCols: Array.from(selectedStudentCols),
           customColumnWidthsPct
@@ -2745,6 +2771,12 @@
           const inputEl = document.getElementById('jobFairTargetPctInput');
           if (inputEl) inputEl.value = String(jobFairTargetPct);
           updateTargetQuickButtonsHighlight();
+        }
+
+        if (parsed.targetTableMode && ['both', 'targets_only', 'receiving_only'].includes(parsed.targetTableMode)) {
+          targetTableMode = parsed.targetTableMode;
+          const modeSelEl = document.getElementById('targetTableModeSelect');
+          if (modeSelEl) modeSelEl.value = targetTableMode;
         }
 
         if (Array.isArray(parsed.selectedTradeCols) && parsed.selectedTradeCols.length > 0) {
@@ -3905,7 +3937,7 @@
           higher_edu_pct: pct(g.higher_edu, g.total),
           another_iti_pct: pct(g.another_iti, g.total),
           unemployed_pct: pct(g.unemployed, g.total),
-          total_pct: g.total > 0 ? '100' : '0',
+          total_pct: g.total > 0 ? '100.00' : '0.00',
           total_engaged: totalEngaged,
           engaged_pct: pct(totalEngaged, g.total),
           job_apprentice: jobApprentice,
@@ -3941,7 +3973,7 @@
       gt.higher_edu_pct = pct(gt.higher_edu, gt.total);
       gt.another_iti_pct = pct(gt.another_iti, gt.total);
       gt.unemployed_pct = pct(gt.unemployed, gt.total);
-      gt.total_pct = gt.total > 0 ? '100' : '0';
+      gt.total_pct = gt.total > 0 ? '100.00' : '0.00';
       gt.total_engaged = gtEngaged;
       gt.engaged_pct = pct(gtEngaged, gt.total);
       gt.job_apprentice = gtJobAppr;
@@ -4150,6 +4182,16 @@
       renderMainTable();
     }
 
+    function handleTargetTableModeChange(modeVal) {
+      if (['both', 'targets_only', 'receiving_only'].includes(modeVal)) {
+        targetTableMode = modeVal;
+      } else {
+        targetTableMode = 'both';
+      }
+      savePersistedAppState();
+      renderMainTable();
+    }
+
     // Compute Trade-wise & Pass-out Year-wise Job Fair Instructor Targets based on Unemployed Students
     function computeTradeJobFairTargets(records) {
       const tradeMap = new Map();
@@ -4350,69 +4392,69 @@
       renderMainTable();
     }
 
-    // Format any multi-word column header onto 2 compact stacked lines so column width fits data tightly
+    // Single-line column header labels (wrap naturally via CSS only when column space requires it)
     const COMPACT_HEADER_HTML_MAP = {
       sr_no: 'S. No.',
-      student_name: 'Name Of<br/>Student',
-      pdf_career_status: 'Career<br/>Status',
-      monthly_income_plain: 'Monthly<br/>Income',
-      company_name: 'Name Of<br/>Establishment',
-      company_address: 'Address Of<br/>Establishment',
-      contact_no: 'Trainee<br/>Contact No.',
-      company_number: 'Contact No. Of<br/>Establishment',
-      company_email: 'Email / Website<br/>Of Establishment',
-      admission_year: 'Admission<br/>Year',
-      pass_out_year: 'Passout<br/>Year',
-      trade_name: 'Name Of<br/>Trade',
-      college_name: 'Name Of<br/>ITI',
-      raw_sno: 'File<br/>S.No.',
-      registration_no: 'Registration<br/>No.',
-      enrollment_no: 'Enrollment<br/>No.',
-      training_from: 'Training<br/>From',
-      training_to: 'Training<br/>To',
-      admission_number: 'Admission<br/>No.',
-      smart_detail: 'Company /<br/>Institute',
-      salary_formatted: 'Salary<br/>(₹)',
-      establishment_type: 'Establishment<br/>Type',
-      establishment_othertype_mention: 'Other Estab.<br/>Type',
-      event_mode: 'Event<br/>Mode',
-      other_event_box: 'Other<br/>Event',
-      contract_reg_no: 'Contract<br/>Reg. No.',
-      self_employment_description: 'Self Emp.<br/>Work',
-      self_employed_date: 'Self Emp.<br/>Date',
-      buisness_location: 'Business<br/>Location',
-      self_employment_proof: 'Self Emp.<br/>Proof',
-      reason_non_available_doc: 'Non-Available<br/>Doc Reason',
-      bank_proof_status: 'Bank Proof<br/>Status',
-      reason_non_bank_loan_doc: 'Non-Bank Loan<br/>Doc Reason',
-      funding_scheme_detail: 'Funding<br/>Scheme',
-      higher_education_type: 'Higher Edu<br/>Type',
-      trade_higher_education: 'Higher Edu<br/>Trade',
-      another_institute_name: 'Another<br/>Institute',
-      institute_location: 'Institute<br/>Location',
-      iti_other_specify: 'Other ITI<br/>Specify',
-      other_trade_mention: 'Other<br/>Trade',
-      hrex_registration_date: 'HREX Reg.<br/>Date',
-      student_skill_participation_state_above: 'Skill<br/>Participation',
-      raw_position_offered: 'Position<br/>Status',
-      source_file: 'Source<br/>File',
+      student_name: 'Name Of Student',
+      pdf_career_status: 'Career Status',
+      monthly_income_plain: 'Monthly Income',
+      company_name: 'Name Of Establishment',
+      company_address: 'Address Of Establishment',
+      contact_no: 'Trainee Contact No.',
+      company_number: 'Contact No. Of Establishment',
+      company_email: 'Email / Website Of Establishment',
+      admission_year: 'Admission Year',
+      pass_out_year: 'Passout Year',
+      trade_name: 'Name Of Trade',
+      college_name: 'Name Of ITI',
+      raw_sno: 'File S.No.',
+      registration_no: 'Registration No.',
+      enrollment_no: 'Enrollment No.',
+      training_from: 'Training From',
+      training_to: 'Training To',
+      admission_number: 'Admission No.',
+      smart_detail: 'Company / Institute',
+      salary_formatted: 'Salary (₹)',
+      establishment_type: 'Establishment Type',
+      establishment_othertype_mention: 'Other Estab. Type',
+      event_mode: 'Event Mode',
+      other_event_box: 'Other Event',
+      contract_reg_no: 'Contract Reg. No.',
+      self_employment_description: 'Self Emp. Work',
+      self_employed_date: 'Self Emp. Date',
+      buisness_location: 'Business Location',
+      self_employment_proof: 'Self Emp. Proof',
+      reason_non_available_doc: 'Non-Available Doc Reason',
+      bank_proof_status: 'Bank Proof Status',
+      reason_non_bank_loan_doc: 'Non-Bank Loan Doc Reason',
+      funding_scheme_detail: 'Funding Scheme',
+      higher_education_type: 'Higher Edu Type',
+      trade_higher_education: 'Higher Edu Trade',
+      another_institute_name: 'Another Institute',
+      institute_location: 'Institute Location',
+      iti_other_specify: 'Other ITI Specify',
+      other_trade_mention: 'Other Trade',
+      hrex_registration_date: 'HREX Reg. Date',
+      student_skill_participation_state_above: 'Skill Participation',
+      raw_position_offered: 'Position Status',
+      source_file: 'Source File',
       self_with_loan: 'Self Employed (With loan)',
       self_without_loan: 'Self Employed (Without Loan)',
       self_with_loan_pct: 'Self Employed (With loan)%',
       self_without_loan_pct: 'Self Employed (Without Loan)%',
-      higher_edu: 'Higher<br/>Education',
-      another_iti: 'Another Course<br/>in ITI',
-      higher_edu_pct: 'Higher<br/>Education%',
-      another_iti_pct: 'Another Course<br/>in ITI%',
-      total_engaged: 'Total<br/>Engaged',
-      job_apprentice: 'Job +<br/>Apprentice',
-      job_apprentice_pct: 'Job +<br/>Apprentice%',
-      avg_salary: 'Avg<br/>Salary',
-      min_salary: 'Min<br/>Salary',
-      max_salary: 'Max<br/>Salary',
-      salary_count: 'Salary<br/>Count',
-      pass_out_years: 'Pass-out<br/>Year',
-      admission_years: 'Admission<br/>Year'
+      higher_edu: 'Higher Education',
+      another_iti: 'Another Course in ITI',
+      higher_edu_pct: 'Higher Education%',
+      another_iti_pct: 'Another Course in ITI%',
+      total_engaged: 'Total Engaged',
+      job_apprentice: 'Job + Apprentice',
+      job_apprentice_pct: 'Job + Apprentice%',
+      avg_salary: 'Avg Salary',
+      min_salary: 'Min Salary',
+      max_salary: 'Max Salary',
+      salary_count: 'Salary Count',
+      pass_out_years: 'Pass-out Year',
+      admission_years: 'Admission Year'
     };
 
     function formatTableColumnHeaderHtml(col, isTradeReport = false) {
@@ -4422,13 +4464,7 @@
       if (COMPACT_HEADER_HTML_MAP[col.id]) {
         return COMPACT_HEADER_HTML_MAP[col.id];
       }
-      const cleanLabel = String(col.label || '').replace(/\s*\([^)]*\)\s*/g, '').trim() || String(col.label || '');
-      const words = cleanLabel.split(/\s+/);
-      if (words.length >= 2 && cleanLabel.length > 10) {
-        const mid = Math.ceil(words.length / 2);
-        return `${escapeHtml(words.slice(0, mid).join(' '))}<br/>${escapeHtml(words.slice(mid).join(' '))}`;
-      }
-      return escapeHtml(cleanLabel);
+      return escapeHtml(String(col.label || '').trim());
     }
 
     /*************************************************************************
@@ -5030,7 +5066,7 @@
     // Dynamically paginate Targets trade groups into print pages so no trade's multi-session rows
     // ever split across a page break (either auto-fitting remaining trades onto the current page
     // or shifting the complete trade to the next page), and place Grand Total ONLY on the final page.
-    function paginateTargetTradesForPrintLayout(targetData, orientation, colWidthsPct = null) {
+    function paginateTargetTradesForPrintLayout(targetData, orientation, colWidthsPct = null, isReceivingSheet = false) {
       const tradeGroups = targetData.tradeGroups || [];
       if (tradeGroups.length === 0) {
         return [{ trades: [], autoFitCompact: false, printZoom: 1 }];
@@ -5047,18 +5083,21 @@
       const tradeColWidthPt = Math.max(70, (spec.widthPt * (tradeColPct / 100)) - 10);
       const tradeNameCharCap = Math.max(14, Math.floor(tradeColWidthPt / 4.85));
 
+      const normalRowUnitPt = isReceivingSheet ? 23.5 : 18.0;
+      const compactRowUnitPt = isReceivingSheet ? 18.5 : 14.3;
+
       const tradeMetrics = tradeGroups.map(trade => {
         const rowSpan = Math.max(1, trade.sessions.length);
         const nameLines = Math.max(1, Math.ceil(String(trade.trade_name || '').length / tradeNameCharCap));
 
-        // Calibrated normal print height: 18.0pt per session row (8pt font * 1.2 + 7pt padding + border)
-        const normalRowsPt = rowSpan * 18.0;
-        const normalNamePt = 7 + (nameLines * 10.5);
+        // Calibrated normal print height per session row (taller for Receiving Sheet signature rows)
+        const normalRowsPt = rowSpan * normalRowUnitPt;
+        const normalNamePt = (isReceivingSheet ? 11 : 7) + (nameLines * 10.5);
         const normalPt = Math.max(normalRowsPt, normalNamePt) + 0.8;
 
-        // Calibrated compact auto-fit height: 14.3pt per session row (7.4pt font * 1.18 + 4.2pt padding + border)
-        const compactRowsPt = rowSpan * 14.3;
-        const compactNamePt = 5.5 + (nameLines * 8.6);
+        // Calibrated compact auto-fit height per session row
+        const compactRowsPt = rowSpan * compactRowUnitPt;
+        const compactNamePt = (isReceivingSheet ? 8.5 : 5.5) + (nameLines * 8.6);
         const compactPt = Math.max(compactRowsPt, compactNamePt) + 0.6;
 
         return {
@@ -5230,7 +5269,7 @@
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
         const pdfColWidthsPct = getEffectiveColumnWidthsPct('pdf_student', activeCols, currentFilteredStudents);
         const pdfColgroupHtml = buildColgroupHtml('pdf_student', activeCols, pdfColWidthsPct);
-        const pdfTableMinWidthAttr = activeCols.length > 12 ? ` style="min-width: ${activeCols.length * 82}px;"` : '';
+        const pdfTableMinWidthAttr = activeCols.length >= 5 ? ` style="min-width: ${Math.max(640, activeCols.length * 85)}px;"` : '';
 
         const groups = groupStudentsByTradeAndSession(currentFilteredStudents);
         const onePagePerTrade = true;
@@ -5332,15 +5371,18 @@
         if (reportColgroup) {
           reportColgroup.innerHTML = targetColgroupHtml;
         }
+        if (mainReportTable) {
+          mainReportTable.style.minWidth = '720px';
+        }
 
         const targetHeaderDefs = [
           { id: 'sr_no', html: 'S. No.', cls: 'num-col' },
           { id: 'trade_name', html: 'Name Of Trade', cls: 'target-trade-col' },
-          { id: 'pass_out_year', html: 'Pass-out<br/>Year', cls: 'num-col' },
-          { id: 'total_passout', html: 'Total Pass-out<br/>Students', cls: 'num-col' },
-          { id: 'unemployed', html: 'Unemployed<br/>Students', cls: 'num-col' },
-          { id: 'target_pct', html: 'Target<br/>(%)', cls: 'num-col' },
-          { id: 'target_students', html: 'Target<br/>Students', cls: 'num-col' },
+          { id: 'pass_out_year', html: 'Pass-out Year', cls: 'num-col' },
+          { id: 'total_passout', html: 'Total Pass-out Students', cls: 'num-col' },
+          { id: 'unemployed', html: 'Unemployed Students', cls: 'num-col' },
+          { id: 'target_pct', html: 'Target (%)', cls: 'num-col' },
+          { id: 'target_students', html: 'Target Students', cls: 'num-col' },
           { id: 'total', html: 'Total', cls: 'num-col' }
         ];
 
@@ -5408,12 +5450,16 @@
           <span class="banner-meta">Trades: ${targetData.tradeGroups.length} &nbsp;|&nbsp; Unemployed: ${targetData.grandTotalUnemployed.toLocaleString('en-IN')} &nbsp;|&nbsp; Target (${escapeHtml(targetData.pctLabel)}): ${targetData.grandTotalTarget.toLocaleString('en-IN')}</span>
         `;
 
+        const showTargetsTable = targetTableMode !== 'receiving_only';
+        const showReceivingTable = targetTableMode !== 'targets_only';
+
         if (mainTableBanner) {
-          mainTableBanner.style.display = 'flex';
+          mainTableBanner.style.display = showTargetsTable ? 'flex' : 'none';
           mainTableBanner.innerHTML = targetBannerInnerHtml;
         }
 
         // 2. On-screen full continuous Table 1 (Job Fair Instructor Targets Report)
+        tableWrapper.style.display = showTargetsTable ? 'block' : 'none';
         thead.innerHTML = targetTheadHtml;
         tbody.innerHTML = buildTargetTradeRowsHtml(targetData.tradeGroups);
         tfoot.innerHTML = targetTfootHtml;
@@ -5425,9 +5471,9 @@
         const receivingHeaderDefs = [
           { id: 'sr_no', html: 'S. No.', cls: 'num-col' },
           { id: 'trade_name', html: 'Name Of Trade', cls: 'target-trade-col' },
-          { id: 'pass_out_year', html: 'Pass-out<br/>Year', cls: 'num-col' },
-          { id: 'total_passout', html: 'Total Pass-out<br/>Students', cls: 'num-col' },
-          { id: 'instructor_name', html: 'Name Of<br/>Instructor', cls: '' },
+          { id: 'pass_out_year', html: 'Pass-out Year', cls: 'num-col' },
+          { id: 'total_passout', html: 'Total Pass-out Students', cls: 'num-col' },
+          { id: 'instructor_name', html: 'Name Of Instructor', cls: '' },
           { id: 'signature', html: 'Signature', cls: '' }
         ];
 
@@ -5479,35 +5525,40 @@
         `;
 
         if (yearWiseTradeContainer) {
-          yearWiseTradeContainer.style.display = 'flex';
+          yearWiseTradeContainer.style.display = showReceivingTable ? 'flex' : 'none';
           yearWiseTradeContainer.classList.add('hide-on-print');
-          yearWiseTradeContainer.innerHTML = `
+          if (!showTargetsTable) {
+            yearWiseTradeContainer.style.marginTop = '0';
+          } else {
+            yearWiseTradeContainer.style.marginTop = '';
+          }
+          yearWiseTradeContainer.innerHTML = showReceivingTable ? `
             <div class="table-scroll-wrapper trade-year-table-block">
               <div class="trade-table-section-banner year-banner">${receivingBannerInnerHtml}</div>
-              <table class="report-table">
+              <table class="report-table receiving-sheet-table" style="min-width: 680px;">
                 <colgroup>${receivingColgroupHtml}</colgroup>
                 <thead>${receivingTheadHtml}</thead>
                 <tbody>${buildReceivingTradeRowsHtml(targetData.tradeGroups)}</tbody>
                 <tfoot>${receivingTfootHtml}</tfoot>
               </table>
             </div>
-          `;
+          ` : '';
         }
 
-        // 4. Print-paginated pages for BOTH Table 1 (Job Fair Targets) and Table 2 (Instructor Receiving Sheet)
-        const targetPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation, targetWidthsPct);
+        // 4. Print-paginated pages for Table 1 (Job Fair Targets) and/or Table 2 (Instructor Receiving Sheet)
+        const targetPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation, targetWidthsPct, false);
         const totalTargetPages = targetPrintPages.length;
 
-        const receivingPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation, receivingWidthsPct);
+        const receivingPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation, receivingWidthsPct, true);
         const totalReceivingPages = receivingPrintPages.length;
 
         tableWrapper.classList.add('hide-on-print');
         pdfContainer.classList.add('print-only-targets');
 
-        const targetPrintHtml = targetPrintPages.map((pageObj, pageIdx) => {
+        const targetPrintHtml = showTargetsTable ? targetPrintPages.map((pageObj, pageIdx) => {
           const isLastTargetPage = pageIdx === totalTargetPages - 1;
-          // Always break after every page of Table 1 so Table 2 starts cleanly on a new printed page
-          const sheetClasses = ['pdf-trade-sheet', 'page-break-sheet'];
+          const sheetClasses = ['pdf-trade-sheet'];
+          if (!isLastTargetPage || showReceivingTable) sheetClasses.push('page-break-sheet');
           if (pageObj.autoFitCompact) sheetClasses.push('auto-fit-compact');
           const sheetStyleAttr = pageObj.printZoom < 1 ? ` style="--sheet-print-zoom: ${pageObj.printZoom};"` : '';
           const pageTfootHtml = isLastTargetPage ? `<tfoot>${targetTfootHtml}</tfoot>` : '';
@@ -5525,9 +5576,9 @@
               ${footerHtml}
             </article>
           `;
-        }).join('');
+        }).join('') : '';
 
-        const receivingPrintHtml = receivingPrintPages.map((pageObj, pageIdx) => {
+        const receivingPrintHtml = showReceivingTable ? receivingPrintPages.map((pageObj, pageIdx) => {
           const isLastReceivingPage = pageIdx === totalReceivingPages - 1;
           const sheetClasses = ['pdf-trade-sheet'];
           if (!isLastReceivingPage) sheetClasses.push('page-break-sheet');
@@ -5539,7 +5590,7 @@
           return `
             <article class="${sheetClasses.join(' ')}"${sheetStyleAttr}>
               <div class="trade-table-section-banner">${receivingBannerInnerHtml}</div>
-              <table class="report-table">
+              <table class="report-table receiving-sheet-table">
                 <colgroup>${receivingColgroupHtml}</colgroup>
                 <thead>${receivingTheadHtml}</thead>
                 <tbody>${buildReceivingTradeRowsHtml(pageObj.trades)}</tbody>
@@ -5548,18 +5599,24 @@
               ${footerHtml}
             </article>
           `;
-        }).join('');
+        }).join('') : '';
 
         pdfContainer.innerHTML = targetPrintHtml + receivingPrintHtml;
       } else if (activeTab === 'trade') {
+        if (yearWiseTradeContainer) {
+          yearWiseTradeContainer.style.marginTop = '';
+        }
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
         const tradeWidthsPct = getEffectiveColumnWidthsPct('trade', activeCols, currentTradeSummaryRows);
         const tradeColgroupHtml = buildColgroupHtml('trade', activeCols, tradeWidthsPct);
         if (reportColgroup) {
           reportColgroup.innerHTML = tradeColgroupHtml;
         }
-        if (mainReportTable && activeCols.length > 18) {
-          mainReportTable.style.minWidth = `${activeCols.length * 64}px`;
+        const tradeMinWidthPx = activeCols.length >= 6
+          ? (activeCols.length <= 10 ? activeCols.length * 76 : activeCols.length * 62)
+          : 0;
+        if (mainReportTable && tradeMinWidthPx > 0) {
+          mainReportTable.style.minWidth = `${tradeMinWidthPx}px`;
         }
 
         const buildTradeTheadHtml = () => `<tr>${activeCols.map(col => {
@@ -5622,7 +5679,7 @@
 
         // 2. Separate Pass-out Year-wise Trade Summary Tables
         if (yearWiseTradeContainer && currentTradeSummaryByYear.length > 0) {
-          const yearTableMinW = activeCols.length > 18 ? ` style="min-width: ${activeCols.length * 64}px;"` : '';
+          const yearTableMinW = tradeMinWidthPx > 0 ? ` style="min-width: ${tradeMinWidthPx}px;"` : '';
           yearWiseTradeContainer.style.display = 'flex';
           yearWiseTradeContainer.innerHTML = currentTradeSummaryByYear.map(yearGroup => {
             const yrLabel = escapeHtml(String(yearGroup.pass_out_year));
@@ -5648,14 +5705,17 @@
         }
       } else {
         // Combined Student Table (View 3)
+        if (yearWiseTradeContainer) {
+          yearWiseTradeContainer.style.marginTop = '';
+        }
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
         const studentWidthsPct = getEffectiveColumnWidthsPct('student', activeCols, currentFilteredStudents);
         const studentColgroupHtml = buildColgroupHtml('student', activeCols, studentWidthsPct);
         if (reportColgroup) {
           reportColgroup.innerHTML = studentColgroupHtml;
         }
-        if (mainReportTable && activeCols.length > 13) {
-          mainReportTable.style.minWidth = `${activeCols.length * 80}px`;
+        if (mainReportTable && activeCols.length >= 5) {
+          mainReportTable.style.minWidth = `${Math.max(660, activeCols.length * 84)}px`;
         }
 
         const studentTradesSet = new Set();
@@ -5701,7 +5761,10 @@
         tbody.innerHTML = sortedStudents.map(student => {
           return `<tr>${activeCols.map(col => {
             const rawVal = student[col.id];
-            const valStr = (rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== '') ? String(rawVal) : '';
+            let valStr = (rawVal !== undefined && rawVal !== null) ? String(rawVal).trim() : '';
+            if (valStr === '-' || valStr.toUpperCase() === 'N/A' || valStr.toLowerCase() === 'null') {
+              valStr = '';
+            }
             const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
             if (col.isNumeric) classes.push('num-col');
             if (col.wrap) classes.push('wrap-col');
@@ -5970,111 +6033,122 @@
         const targetYearsSuffix = targetYearsList ? ` (PASS-OUT YEARS: ${targetYearsList})` : '';
 
         const merges = [];
-        aoa.push([
-          `JOB FAIR INSTRUCTOR TARGETS REPORT${targetYearsSuffix}   |   Trades: ${targetData.tradeGroups.length}   |   Unemployed: ${targetData.grandTotalUnemployed}   |   Target (${targetData.pctLabel}): ${targetData.grandTotalTarget}`
-        ]);
-        aoa.push([
-          'S. No.',
-          'Name Of Trade',
-          'Pass-out Year',
-          'Total Pass-out Students',
-          'Unemployed Students',
-          'Target (%)',
-          'Target Students',
-          'Total'
-        ]);
+        let currentRowIdx = 0;
+        const showTargetsTable = targetTableMode !== 'receiving_only';
+        const showReceivingTable = targetTableMode !== 'targets_only';
 
-        let currentRowIdx = 2; // Row 0 is banner, Row 1 is column header
-        targetData.tradeGroups.forEach(trade => {
-          const startRow = currentRowIdx;
-          const rowSpan = trade.sessions.length;
+        if (showTargetsTable) {
+          aoa.push([
+            `JOB FAIR INSTRUCTOR TARGETS REPORT${targetYearsSuffix}   |   Trades: ${targetData.tradeGroups.length}   |   Unemployed: ${targetData.grandTotalUnemployed}   |   Target (${targetData.pctLabel}): ${targetData.grandTotalTarget}`
+          ]);
+          currentRowIdx++;
 
-          trade.sessions.forEach((session, sIdx) => {
-            aoa.push([
-              sIdx === 0 ? trade.sr_no : '',
-              sIdx === 0 ? trade.trade_name : '',
-              session.pass_out_year,
-              session.total_passout,
-              session.unemployed,
-              session.target_pct_label,
-              session.target_students,
-              sIdx === 0 ? trade.trade_total_target : ''
-            ]);
-            currentRowIdx++;
+          aoa.push([
+            'S. No.',
+            'Name Of Trade',
+            'Pass-out Year',
+            'Total Pass-out Students',
+            'Unemployed Students',
+            'Target (%)',
+            'Target Students',
+            'Total'
+          ]);
+          currentRowIdx++;
+
+          targetData.tradeGroups.forEach(trade => {
+            const startRow = currentRowIdx;
+            const rowSpan = trade.sessions.length;
+
+            trade.sessions.forEach((session, sIdx) => {
+              aoa.push([
+                sIdx === 0 ? trade.sr_no : '',
+                sIdx === 0 ? trade.trade_name : '',
+                session.pass_out_year,
+                session.total_passout,
+                session.unemployed,
+                session.target_pct_label,
+                session.target_students,
+                sIdx === 0 ? trade.trade_total_target : ''
+              ]);
+              currentRowIdx++;
+            });
+
+            if (rowSpan > 1) {
+              const endRow = startRow + rowSpan - 1;
+              merges.push({ s: { r: startRow, c: 0 }, e: { r: endRow, c: 0 } });
+              merges.push({ s: { r: startRow, c: 1 }, e: { r: endRow, c: 1 } });
+              merges.push({ s: { r: startRow, c: 7 }, e: { r: endRow, c: 7 } });
+            }
           });
 
-          if (rowSpan > 1) {
-            const endRow = startRow + rowSpan - 1;
-            merges.push({ s: { r: startRow, c: 0 }, e: { r: endRow, c: 0 } });
-            merges.push({ s: { r: startRow, c: 1 }, e: { r: endRow, c: 1 } });
-            merges.push({ s: { r: startRow, c: 7 }, e: { r: endRow, c: 7 } });
-          }
-        });
+          aoa.push([
+            '',
+            'Grand Total',
+            'All Years',
+            targetData.grandTotalPassout,
+            targetData.grandTotalUnemployed,
+            targetData.pctLabel,
+            targetData.grandTotalTarget,
+            targetData.grandTotalTarget
+          ]);
+          currentRowIdx++;
+        }
 
-        aoa.push([
-          '',
-          'Grand Total',
-          'All Years',
-          targetData.grandTotalPassout,
-          targetData.grandTotalUnemployed,
-          targetData.pctLabel,
-          targetData.grandTotalTarget,
-          targetData.grandTotalTarget
-        ]);
-        currentRowIdx++;
-
-        // 2. Append Table 2: INSTRUCTOR TARGET RECEIVING & ACKNOWLEDGMENT SHEET (6 Columns)
-        aoa.push([]);
-        currentRowIdx++;
-
-        aoa.push([
-          `INSTRUCTOR TARGET RECEIVING & ACKNOWLEDGMENT SHEET${targetYearsSuffix}   |   Trades: ${targetData.tradeGroups.length}   |   Total Pass-outs: ${targetData.grandTotalPassout}`
-        ]);
-        currentRowIdx++;
-
-        aoa.push([
-          'S. No.',
-          'Name Of Trade',
-          'Pass-out Year',
-          'Total Pass-out Students',
-          'Name Of Instructor',
-          'Signature'
-        ]);
-        currentRowIdx++;
-
-        targetData.tradeGroups.forEach(trade => {
-          const startRow = currentRowIdx;
-          const rowSpan = trade.sessions.length;
-
-          trade.sessions.forEach((session, sIdx) => {
-            aoa.push([
-              sIdx === 0 ? trade.sr_no : '',
-              sIdx === 0 ? trade.trade_name : '',
-              session.pass_out_year,
-              session.total_passout,
-              '',
-              ''
-            ]);
+        if (showReceivingTable) {
+          if (showTargetsTable) {
+            aoa.push([]);
             currentRowIdx++;
+          }
+
+          aoa.push([
+            `INSTRUCTOR TARGET RECEIVING & ACKNOWLEDGMENT SHEET${targetYearsSuffix}   |   Trades: ${targetData.tradeGroups.length}   |   Total Pass-outs: ${targetData.grandTotalPassout}`
+          ]);
+          currentRowIdx++;
+
+          aoa.push([
+            'S. No.',
+            'Name Of Trade',
+            'Pass-out Year',
+            'Total Pass-out Students',
+            'Name Of Instructor',
+            'Signature'
+          ]);
+          currentRowIdx++;
+
+          targetData.tradeGroups.forEach(trade => {
+            const startRow = currentRowIdx;
+            const rowSpan = trade.sessions.length;
+
+            trade.sessions.forEach((session, sIdx) => {
+              aoa.push([
+                sIdx === 0 ? trade.sr_no : '',
+                sIdx === 0 ? trade.trade_name : '',
+                session.pass_out_year,
+                session.total_passout,
+                '',
+                ''
+              ]);
+              currentRowIdx++;
+            });
+
+            if (rowSpan > 1) {
+              const endRow = startRow + rowSpan - 1;
+              merges.push({ s: { r: startRow, c: 0 }, e: { r: endRow, c: 0 } });
+              merges.push({ s: { r: startRow, c: 1 }, e: { r: endRow, c: 1 } });
+            }
           });
 
-          if (rowSpan > 1) {
-            const endRow = startRow + rowSpan - 1;
-            merges.push({ s: { r: startRow, c: 0 }, e: { r: endRow, c: 0 } });
-            merges.push({ s: { r: startRow, c: 1 }, e: { r: endRow, c: 1 } });
-          }
-        });
+          aoa.push([
+            '',
+            'Grand Total',
+            'All Years',
+            targetData.grandTotalPassout,
+            '',
+            ''
+          ]);
+        }
 
-        aoa.push([
-          '',
-          'Grand Total',
-          'All Years',
-          targetData.grandTotalPassout,
-          '',
-          ''
-        ]);
-
-        return { aoa, colCount: 8, merges };
+        return { aoa, colCount: showTargetsTable ? 8 : 6, merges };
       }
 
       if (reportType === 'trade') {
@@ -6152,7 +6226,9 @@
         sortedStudents.forEach(student => {
           aoa.push(activeCols.map(col => {
             const val = student[col.id];
-            return (val !== undefined && val !== null && String(val).trim() !== '') ? val : '';
+            const strVal = (val !== undefined && val !== null) ? String(val).trim() : '';
+            if (strVal === '-' || strVal.toUpperCase() === 'N/A' || strVal.toLowerCase() === 'null') return '';
+            return strVal !== '' ? val : '';
           }));
         });
 
