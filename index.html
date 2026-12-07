@@ -1283,26 +1283,27 @@
       line-height: 1.24;
     }
 
-    /* Compact numeric column spacing in 18-Column Trade Summary tables so Trade Name gets maximum room */
+    /* Compact numeric column spacing in 18-Column Trade Summary tables so headers & numbers fit cleanly */
     .report-table.trade-summary-table thead th {
-      padding: 0.36rem 0.22rem;
-      font-size: 0.74rem;
+      padding: 0.34rem 0.15rem;
+      font-size: 0.71rem;
       line-height: 1.18;
     }
 
     .report-table.trade-summary-table tbody td,
     .report-table.trade-summary-table tfoot td {
-      padding: 0.34rem 0.24rem;
+      padding: 0.32rem 0.16rem;
+      font-size: 0.75rem;
     }
 
     .report-table.trade-summary-table th.trade-name-wrap,
     .report-table.trade-summary-table td.trade-name-wrap {
-      padding: 0.36rem 0.52rem;
+      padding: 0.34rem 0.45rem;
     }
 
     .report-table.trade-summary-table th.trade-sno-col,
     .report-table.trade-summary-table td.trade-sno-col {
-      padding: 0.34rem 0.16rem;
+      padding: 0.32rem 0.12rem;
     }
 
     .report-table td.target-total-cell {
@@ -1837,19 +1838,19 @@
       }
 
       .report-table.trade-summary-table thead th {
-        padding: 3pt 2pt !important;
-        font-size: 7.4pt !important;
+        padding: 2.8pt 1.5pt !important;
+        font-size: 7.1pt !important;
       }
 
       .report-table.trade-summary-table tbody td,
       .report-table.trade-summary-table tfoot td {
-        padding: 2.8pt 2pt !important;
-        font-size: 7.6pt !important;
+        padding: 2.6pt 1.5pt !important;
+        font-size: 7.3pt !important;
       }
 
       .report-table.trade-summary-table th.trade-name-wrap,
       .report-table.trade-summary-table td.trade-name-wrap {
-        padding: 2.8pt 4pt !important;
+        padding: 2.6pt 3.5pt !important;
       }
 
       .col-resize-handle {
@@ -2697,6 +2698,7 @@
 
         const payload = {
           version: 1,
+          colWidthVersion: 2,
           uploadedFiles: compactFiles,
           customCols,
           activeTab,
@@ -2838,7 +2840,7 @@
           selectedStudentCols = new Set(parsed.selectedStudentCols);
         }
 
-        if (parsed.customColumnWidthsPct && typeof parsed.customColumnWidthsPct === 'object') {
+        if (parsed.colWidthVersion === 2 && parsed.customColumnWidthsPct && typeof parsed.customColumnWidthsPct === 'object') {
           ['pdf_student', 'trade', 'student', 'targets', 'targets_receiving'].forEach(scopeKey => {
             if (parsed.customColumnWidthsPct[scopeKey] && typeof parsed.customColumnWidthsPct[scopeKey] === 'object') {
               customColumnWidthsPct[scopeKey] = { ...parsed.customColumnWidthsPct[scopeKey] };
@@ -4584,16 +4586,57 @@
       { id: 'signature', label: 'Signature', isNumeric: false }
     ];
 
-    function getHeaderMaxLineLength(col, isTradeReport = false) {
+    // Measure wrapped header width based on longest unbroken word + multi-word wrap balance
+    function getHeaderWrapMetrics(col, isTradeReport = false) {
       const headerHtml = formatTableColumnHeaderHtml(col, isTradeReport);
-      const lines = String(headerHtml).split(/<br\s*\/?>/i);
-      let maxLen = 4;
-      lines.forEach(line => {
-        const plain = line.replace(/<[^>]+>/g, '').replace(/&[^;]+;/g, ' ').trim();
-        if (plain.length > maxLen) maxLen = plain.length;
+      const plain = String(headerHtml)
+        .replace(/<br\s*\/?>/gi, ' ')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&[^;]+;/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const words = plain.split(/\s+/).filter(Boolean);
+      let longestWordLen = 3;
+      words.forEach(w => {
+        if (w.length > longestWordLen) longestWordLen = w.length;
       });
-      return maxLen;
+      const totalLen = plain.length || 4;
+      // Multi-word headers wrap naturally into 2-3 lines, so effective line width is bounded by longestWordLen and totalLen / 2.2
+      const wrappedLineLen = words.length > 1
+        ? Math.max(longestWordLen, Math.ceil(totalLen / (words.length >= 3 ? 2.4 : 1.9)))
+        : longestWordLen;
+      return { totalLen, longestWordLen, wrappedLineLen };
     }
+
+    // Calibrated base weights for all 28 Trade Summary columns so every numeric & text column is evenly balanced
+    const TRADE_COL_BASE_WEIGHTS = {
+      admission_years: 4.8,
+      pass_out_years: 4.6,
+      apprentice: 5.0,
+      worker: 4.1,
+      self_with_loan: 5.3,
+      self_without_loan: 5.5,
+      higher_edu: 5.0,
+      another_iti: 4.9,
+      unemployed: 5.0,
+      total: 4.0,
+      apprentice_pct: 5.3,
+      worker_pct: 4.3,
+      self_with_loan_pct: 5.5,
+      self_without_loan_pct: 5.7,
+      higher_edu_pct: 5.2,
+      another_iti_pct: 5.1,
+      unemployed_pct: 5.4,
+      total_pct: 4.2,
+      total_engaged: 4.8,
+      engaged_pct: 4.8,
+      job_apprentice: 5.0,
+      job_apprentice_pct: 5.2,
+      avg_salary: 5.2,
+      min_salary: 5.0,
+      max_salary: 5.0,
+      salary_count: 4.6
+    };
 
     function computeAutoColumnWidthsPct(scope, activeCols, rowsData = []) {
       const numCols = activeCols.length;
@@ -4626,73 +4669,60 @@
         }
       });
 
-      // 1. TARGETS VIEW (8 columns) & INSTRUCTOR RECEIVING TABLE (6 columns): Prioritize Name Of Trade so long trade names minimize wrapping
+      // 1. TARGETS VIEW (8 columns) & INSTRUCTOR RECEIVING TABLE (6 columns): Balanced widths so headers & numbers fit cleanly
       if (scope === 'targets' || scope === 'targets_receiving') {
-        const maxTradeLen = Math.max(28, colDataMaxLen['trade_name'] || 42);
-        const tradeShare = scope === 'targets_receiving'
-          ? (maxTradeLen >= 38 ? 36.0 : 33.0)
-          : (maxTradeLen >= 38 ? 35.5 : 32.0);
-        const snoShare = 4.4;
-        const remainingShare = 100 - tradeShare - snoShare;
-        const otherWeights = scope === 'targets_receiving'
+        const targetWeightsMap = scope === 'targets_receiving'
           ? {
-              pass_out_year: 0.78,
-              total_passout: 1.02,
-              instructor_name: 1.65,
-              signature: 1.34
+              sr_no: 5.0,
+              trade_name: 31.0,
+              pass_out_year: 11.0,
+              total_passout: 13.0,
+              instructor_name: 22.0,
+              signature: 18.0
             }
           : {
-              pass_out_year: 0.92,
-              total_passout: 1.14,
-              unemployed: 1.1,
-              target_pct: 0.86,
-              target_students: 1.06,
-              total: 0.92
+              sr_no: 5.0,
+              trade_name: 29.0,
+              pass_out_year: 10.0,
+              total_passout: 12.5,
+              unemployed: 12.5,
+              target_pct: 9.5,
+              target_students: 11.5,
+              total: 10.0
             };
-        let weightSum = 0;
-        activeCols.forEach(c => {
-          if (c.id !== 'sr_no' && c.id !== 'trade_name') {
-            weightSum += (otherWeights[c.id] || 1.0);
-          }
-        });
-        return activeCols.map(c => {
-          if (c.id === 'sr_no') return snoShare;
-          if (c.id === 'trade_name') return tradeShare;
-          return remainingShare * ((otherWeights[c.id] || 1.0) / Math.max(1, weightSum));
-        });
+        const weights = activeCols.map(c => targetWeightsMap[c.id] || 10.0);
+        const weightSum = weights.reduce((a, b) => a + b, 0) || 100;
+        return weights.map(w => (w / weightSum) * 100);
       }
 
       // 2. TRADE SUMMARY VIEW (Counts Only 10 cols, Official 18 cols, Executive 24 cols, or custom selection)
       if (scope === 'trade') {
         const hasSno = activeCols.some(c => c.id === 'sr_no');
         const hasTradeName = activeCols.some(c => c.id === 'trade_name');
-        const maxTradeLen = Math.max(26, colDataMaxLen['trade_name'] || 43);
 
-        // Give Name of Trade generous priority share based on visible column count & actual trade name length
         let snoShare = 0;
         let tradeShare = 0;
 
         if (hasSno) {
-          if (numCols <= 7) snoShare = 4.5;
-          else if (numCols <= 11) snoShare = 3.6;
-          else if (numCols <= 19) snoShare = 2.65;
-          else snoShare = 2.3;
+          if (numCols <= 7) snoShare = 4.8;
+          else if (numCols <= 11) snoShare = 4.2;
+          else if (numCols <= 19) snoShare = 3.0;
+          else snoShare = 2.4;
         }
 
         if (hasTradeName) {
-          const lengthFactor = Math.min(1.12, Math.max(0.88, maxTradeLen / 40));
           if (numCols <= 6) {
-            tradeShare = Math.min(46, 38 * lengthFactor);
+            tradeShare = 36.0;
           } else if (numCols <= 11) {
-            // e.g. Counts Only (10 cols) or Percentages Only (10 cols): ~32% keeps 45-char trade names on 1 single line!
-            tradeShare = Math.min(36, Math.max(29, 32.0 * lengthFactor));
+            // Counts Only (10 cols) or Percentages Only (10 cols): 25% for Trade Name, 70.8% for the 8 numeric columns (~8.8% each)
+            tradeShare = 25.0;
           } else if (numCols <= 15) {
-            tradeShare = Math.min(29, Math.max(24, 26.5 * lengthFactor));
+            tradeShare = 21.0;
           } else if (numCols <= 19) {
-            // Official 18 columns: ~23.5% gives Trade Name maximum room without cramping the 16 numeric columns
-            tradeShare = Math.min(25.5, Math.max(21.5, 23.5 * lengthFactor));
+            // Official 18 columns: 17.5% for Trade Name, leaving 79.5% so all 16 numeric columns get 4.0% to 5.7% each
+            tradeShare = 17.5;
           } else {
-            tradeShare = Math.min(21, Math.max(17.5, 19.0 * lengthFactor));
+            tradeShare = 14.5;
           }
         }
 
@@ -4704,15 +4734,12 @@
 
         const remainingPct = Math.max(20, 100 - snoShare - tradeShare);
         const otherWeights = otherCols.map(col => {
-          const headerLen = getHeaderMaxLineLength(col, true);
-          const dataLen = Math.max(3, colData90thLen[col.id] || 4);
-          // Balanced weight from header line width + data width so wider headers like "Self Employed (Without Loan)"
-          // get slightly more room than short headers like "Worker" or "Total"
-          let w = Math.max(headerLen * 0.72, dataLen * 0.95) + 3.2;
-          if (col.id === 'worker' || col.id === 'total' || col.id === 'worker_pct' || col.id === 'total_pct') {
-            w *= 0.88;
+          if (TRADE_COL_BASE_WEIGHTS[col.id]) {
+            return TRADE_COL_BASE_WEIGHTS[col.id];
           }
-          return w;
+          const metrics = getHeaderWrapMetrics(col, true);
+          const dataLen = Math.max(3, colData90thLen[col.id] || 4);
+          return Math.max(4.0, Math.min(6.0, Math.max(metrics.wrappedLineLen * 0.48, dataLen * 0.65) + 1.8));
         });
 
         const totalOtherWeight = otherWeights.reduce((acc, w) => acc + w, 0) || 1;
@@ -4727,57 +4754,57 @@
       }
 
       // 3. STUDENT-WISE PDF SHEETS ('pdf_student') & COMBINED STUDENT LIST ('student')
+      const STUDENT_BASE_WEIGHTS = {
+        sr_no: numCols <= 7 ? 5.2 : (numCols <= 13 ? 3.4 : 2.6),
+        raw_sno: numCols <= 7 ? 5.2 : (numCols <= 13 ? 3.4 : 2.6),
+        admission_year: 6.4,
+        pass_out_year: 6.2,
+        training_from: 7.0,
+        training_to: 7.0,
+        registration_no: 9.5,
+        enrollment_no: 9.5,
+        admission_number: 8.5,
+        monthly_income_plain: numCols <= 7 ? 10.8 : 7.2,
+        salary_formatted: numCols <= 7 ? 10.8 : 7.2,
+        contact_no: numCols <= 9 ? 10.0 : 7.8,
+        company_number: numCols <= 9 ? 10.0 : 7.8,
+        pdf_career_status: numCols <= 7 ? 17.5 : 11.2,
+        raw_position_offered: numCols <= 7 ? 16.5 : 10.8,
+        student_name: numCols <= 7 ? 19.5 : 12.5,
+        trade_name: numCols <= 8 ? 22.0 : 15.0,
+        college_name: 10.0,
+        company_name: numCols <= 7 ? 23.5 : 14.5,
+        company_address: numCols <= 7 ? 23.5 : 14.5,
+        smart_detail: numCols <= 7 ? 22.0 : 14.0,
+        company_email: 11.5,
+        designation: 10.5,
+        district: 8.0,
+        state: 7.5,
+        country: 7.0
+      };
+
       const rawWeights = activeCols.map(col => {
         const id = col.id;
-        const headerLen = getHeaderMaxLineLength(col, false);
+        const metrics = getHeaderWrapMetrics(col, false);
         const data90 = colData90thLen[id] || 0;
-        const dataMax = colDataMaxLen[id] || 0;
 
         if (id === 'sr_no' || id === 'raw_sno') {
-          return numCols <= 7 ? 3.8 : (numCols <= 13 ? 3.2 : 2.6);
+          return STUDENT_BASE_WEIGHTS[id];
         }
 
-        if (id === 'admission_year' || id === 'pass_out_year') {
-          return Math.max(5.5, headerLen * 0.68);
+        if (STUDENT_BASE_WEIGHTS[id] !== undefined) {
+          const baseW = STUDENT_BASE_WEIGHTS[id];
+          // Slightly blend actual 90th-percentile data length while keeping within balanced bounds
+          if (data90 > 0 && id !== 'admission_year' && id !== 'pass_out_year') {
+            const dataTarget = Math.max(6.5, Math.min(25.0, Math.sqrt(data90) * 3.3));
+            return (baseW * 0.72) + (dataTarget * 0.28);
+          }
+          return baseW;
         }
 
-        if (id === 'monthly_income_plain' || id === 'salary_formatted') {
-          return Math.max(6.2, Math.max(headerLen * 0.72, data90 * 0.85));
-        }
-
-        if (id === 'contact_no' || id === 'company_number') {
-          return Math.max(7.8, Math.max(headerLen * 0.72, data90 * 0.82));
-        }
-
-        if (id === 'pdf_career_status' || id === 'raw_position_offered') {
-          const effStatusLen = Math.max(headerLen, data90 || 12, Math.min(28, dataMax || 18));
-          return Math.max(10.5, Math.min(21, effStatusLen * 0.72));
-        }
-
-        // High priority for Name Of Trade whenever included in Student-wise or Combined List
-        if (id === 'trade_name') {
-          const effectiveTradeLen = Math.max(22, data90 || 32, Math.min(44, dataMax || 36));
-          const priorityBoost = numCols <= 8 ? 1.55 : (numCols <= 14 ? 1.42 : 1.28);
-          return Math.max(14, effectiveTradeLen * 0.58 * priorityBoost);
-        }
-
-        if (id === 'student_name') {
-          const effLen = Math.max(14, data90 || 18);
-          return Math.max(11.5, Math.min(21, effLen * 0.78));
-        }
-
-        if (id === 'company_name' || id === 'company_address' || id === 'smart_detail' || id === 'self_employment_description' || id === 'buisness_location' || id === 'another_institute_name') {
-          const effLen = Math.max(16, data90 || 24);
-          return Math.max(13.5, Math.min(28, effLen * 0.74));
-        }
-
-        if (id === 'college_name' || id === 'company_email' || id === 'designation') {
-          const effLen = Math.max(12, data90 || 18);
-          return Math.max(10.5, Math.min(20, effLen * 0.7));
-        }
-
-        const effLen = Math.max(headerLen, Math.min(28, data90 || headerLen));
-        return Math.max(6.5, effLen * 0.72);
+        const effHeaderW = Math.max(6.5, Math.min(16.0, metrics.wrappedLineLen * 0.9));
+        const effDataW = data90 > 0 ? Math.max(6.5, Math.min(20.0, Math.sqrt(data90) * 3.1)) : effHeaderW;
+        return (effHeaderW * 0.55) + (effDataW * 0.45);
       });
 
       const weightSum = rawWeights.reduce((a, b) => a + b, 0) || 1;
@@ -5374,7 +5401,7 @@
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
         const pdfColWidthsPct = getEffectiveColumnWidthsPct('pdf_student', activeCols, currentFilteredStudents);
         const pdfColgroupHtml = buildColgroupHtml('pdf_student', activeCols, pdfColWidthsPct);
-        const pdfTableMinWidthAttr = activeCols.length >= 5 ? ` style="min-width: ${Math.max(640, activeCols.length * 85)}px;"` : '';
+        const pdfTableMinWidthAttr = activeCols.length > 13 ? ` style="min-width: ${activeCols.length * 72}px;"` : '';
 
         const groups = groupStudentsByTradeAndSession(currentFilteredStudents);
         const onePagePerTrade = true;
@@ -5475,9 +5502,6 @@
         const targetColgroupHtml = buildColgroupHtml('targets', TARGETS_TABLE_COLUMNS, targetWidthsPct);
         if (reportColgroup) {
           reportColgroup.innerHTML = targetColgroupHtml;
-        }
-        if (mainReportTable) {
-          mainReportTable.style.minWidth = '720px';
         }
 
         const targetHeaderDefs = [
@@ -5634,7 +5658,7 @@
           }
           yearWiseTradeContainer.innerHTML = showReceivingTable ? `
             <div class="table-scroll-wrapper trade-year-table-block">
-              <table class="report-table receiving-sheet-table" style="min-width: 680px;">
+              <table class="report-table receiving-sheet-table">
                 <colgroup>${receivingColgroupHtml}</colgroup>
                 <thead>${receivingTheadHtml}</thead>
                 <tbody>${buildReceivingTradeRowsHtml(targetData.tradeGroups)}</tbody>
@@ -5713,9 +5737,7 @@
         if (reportColgroup) {
           reportColgroup.innerHTML = tradeColgroupHtml;
         }
-        const tradeMinWidthPx = activeCols.length >= 6
-          ? (activeCols.length <= 10 ? activeCols.length * 76 : activeCols.length * 62)
-          : 0;
+        const tradeMinWidthPx = activeCols.length > 18 ? activeCols.length * 52 : 0;
         if (mainReportTable && tradeMinWidthPx > 0) {
           mainReportTable.style.minWidth = `${tradeMinWidthPx}px`;
         }
@@ -5821,8 +5843,8 @@
         if (reportColgroup) {
           reportColgroup.innerHTML = studentColgroupHtml;
         }
-        if (mainReportTable && activeCols.length >= 5) {
-          mainReportTable.style.minWidth = `${Math.max(660, activeCols.length * 84)}px`;
+        if (mainReportTable && activeCols.length > 13) {
+          mainReportTable.style.minWidth = `${activeCols.length * 72}px`;
         }
 
         const studentTradesSet = new Set();
