@@ -2019,7 +2019,7 @@
     <!-- 2. Compact KPI Summary Strip (Gradient Dashboard Theme with Progress Bars & Icons) -->
     <section class="kpi-strip no-print" aria-label="Placement KPI Summary">
       <!-- Card 1: Total Pass-outs -->
-      <div class="kpi-cell kpi-blue" id="kpiCardAll" onclick="filterByKpiCard('ALL')" title="Click to show All Pass-out Students">
+      <div class="kpi-cell kpi-blue active-filter" id="kpiCardAll" onclick="filterByKpiCard('ALL')" title="Click to show All Pass-out Students">
         <span class="kpi-label">Total Pass-outs</span>
         <div class="kpi-value tabular-nums" id="kpiTotalPass">0</div>
         <div class="kpi-subline"><span class="tabular-nums" id="kpiTotalPassPct">100.00%</span> Overall Students</div>
@@ -2324,10 +2324,10 @@
           <!-- Quick Column Presets for Student / PDF Style Report -->
           <div id="studentPresetsGroup" class="preset-group">
             <span class="preset-label">Presets:</span>
-            <button type="button" class="preset-btn active" id="presetStudentPdf6" onclick="applyStudentPreset('pdf6')">PDF (6 Cols)</button>
+            <button type="button" class="preset-btn" id="presetStudentPdf6" onclick="applyStudentPreset('pdf6')">PDF (6 Cols)</button>
             <button type="button" class="preset-btn" id="presetStudentContact9" onclick="applyStudentPreset('contact9')">+ Contact (9 Cols)</button>
             <button type="button" class="preset-btn" id="presetStudentPortal13" onclick="applyStudentPreset('portal13')">Portal (13 Cols)</button>
-            <button type="button" class="preset-btn" id="presetStudentCalling" onclick="applyStudentPreset('calling')">Calling Sheet</button>
+            <button type="button" class="preset-btn active" id="presetStudentCalling" onclick="applyStudentPreset('calling')">Calling Sheet</button>
           </div>
 
           <!-- Quick Column Presets for Trade-wise Summary -->
@@ -2456,9 +2456,9 @@
       { id: 'sr_no', label: 'S. No.', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, align: 'center', pdfClass: 'pdf-col-sno' },
       { id: 'raw_sno', label: 'File S.No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
       { id: 'college_name', label: 'Name Of ITI', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false, align: 'left' },
-      { id: 'trade_name', label: 'Name Of Trade', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: false, align: 'left' },
-      { id: 'admission_year', label: 'Admission Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
-      { id: 'pass_out_year', label: 'Passout Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'trade_name', label: 'Name Of Trade', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: true, isNumeric: false, align: 'left' },
+      { id: 'admission_year', label: 'Admission Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'pass_out_year', label: 'Passout Year', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: true, isNumeric: true, align: 'center' },
 
       // 2. Enrollment & Training Period Identifiers (ERP 43-Col)
       { id: 'registration_no', label: 'Registration No.', group: '3. Student & Admission Info (ERP 43-Col)', defaultChecked: false, isNumeric: false, align: 'center' },
@@ -2471,14 +2471,14 @@
       { id: 'student_name', label: 'Name Of Student', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'left', pdfClass: 'pdf-col-name' },
       { id: 'pdf_career_status', label: 'Career Status', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'center', pdfClass: 'pdf-col-status' },
       { id: 'raw_position_offered', label: 'Position Status', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
-      { id: 'monthly_income_plain', label: 'Monthly Income', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: true, align: 'center', pdfClass: 'pdf-col-income' },
+      { id: 'monthly_income_plain', label: 'Monthly Income', group: '1. PDF Report Default Columns (6)', defaultChecked: false, isNumeric: true, align: 'center', pdfClass: 'pdf-col-income' },
       { id: 'salary_formatted', label: 'Salary (₹)', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: true, align: 'center' },
       { id: 'designation', label: 'Designation', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'left' },
 
       // 4. Establishment Name, Address, Contact & Job/Event Details
-      { id: 'company_name', label: 'Name Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'left', wrap: true, pdfClass: 'pdf-col-estab' },
+      { id: 'company_name', label: 'Name Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: false, isNumeric: false, align: 'left', wrap: true, pdfClass: 'pdf-col-estab' },
       { id: 'smart_detail', label: 'Company / Institute', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'left', wrap: true },
-      { id: 'company_address', label: 'Address Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: true, isNumeric: false, align: 'left', wrap: true, pdfClass: 'pdf-col-addr' },
+      { id: 'company_address', label: 'Address Of Establishment', group: '1. PDF Report Default Columns (6)', defaultChecked: false, isNumeric: false, align: 'left', wrap: true, pdfClass: 'pdf-col-addr' },
       { id: 'district', label: 'District', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
       { id: 'state', label: 'State', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
       { id: 'country', label: 'Country', group: '4. Job, Establishment & Event (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
@@ -2512,7 +2512,7 @@
       { id: 'student_skill_participation_state_above', label: 'Skill Participation', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
 
       // 7. Trainee Contact Number & Source File (At the end of the table)
-      { id: 'contact_no', label: 'Trainee Contact No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: false, isNumeric: true, align: 'center' },
+      { id: 'contact_no', label: 'Trainee Contact No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: true, isNumeric: true, align: 'center' },
       { id: 'source_file', label: 'Source File', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' }
     ];
 
@@ -2934,12 +2934,18 @@
       });
 
       restorePersistedAppState();
+      selectedFilterSets.status.clear();
+      activeTab = 'pdf_student';
+      selectedStudentCols = new Set([
+        'sr_no', 'student_name', 'trade_name', 'admission_year', 'pass_out_year', 'pdf_career_status', 'contact_no'
+      ]);
+      clearActivePresetHighlights();
+      document.getElementById('presetStudentCalling')?.classList.add('active');
+      document.getElementById('presetTradeOfficial')?.classList.add('active');
       rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
-      if (activeTab !== 'pdf_student') {
-        switchReportTab(activeTab);
-      }
+      switchReportTab(activeTab);
     });
 
     function updatePrintOrientation(orientation, skipRender = false) {
@@ -4190,7 +4196,7 @@
       document.getElementById('kpiBarUnemployed').style.width = `${pctNum(unemp)}%`;
 
       // Highlight active KPI filter card based on multi-select status set
-      document.getElementById('kpiCardAll')?.classList.toggle('active-filter', doesStatusSetMatch([]) && total > 0);
+      document.getElementById('kpiCardAll')?.classList.toggle('active-filter', doesStatusSetMatch([]));
       document.getElementById('kpiCardEngaged')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('ENGAGED_ONLY')));
       document.getElementById('kpiCardJobAppr')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('JOB_APPRENTICE_ONLY')));
       document.getElementById('kpiCardSelfEmp')?.classList.toggle('active-filter', doesStatusSetMatch(getKpiTargetStatuses('SELF_EMPLOYED_ONLY')));
@@ -6077,7 +6083,7 @@
       } else {
         customColumnWidthsPct.pdf_student = {};
         customColumnWidthsPct.student = {};
-        applyStudentPreset('pdf6');
+        applyStudentPreset('calling');
       }
     }
 
@@ -6159,13 +6165,7 @@
         selectedStudentCols = new Set([
           'sr_no', 'student_name', 'trade_name', 'admission_year', 'pass_out_year', 'pdf_career_status', 'contact_no'
         ]);
-        selectedFilterSets.status.clear();
-        selectedFilterSets.status.add('Unemployed');
-        updateMultiSelectFilterUI('status');
         document.getElementById('presetStudentCalling')?.classList.add('active');
-        savePersistedAppState();
-        applyFiltersAndRender();
-        return;
       }
       savePersistedAppState();
       renderColumnDropdownList();
