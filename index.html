@@ -437,6 +437,21 @@
       border-bottom: none;
     }
 
+    .files-table tfoot td {
+      background: linear-gradient(180deg, #e2e8f0 0%, #dbeafe 100%);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.44rem 0.65rem;
+      border-top: 1.5px solid #1e3a8a;
+      border-bottom: none;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .files-table tfoot td:first-child {
+      text-align: left;
+    }
+
     .inline-year-input {
       width: 96px;
       padding: 0.22rem 0.45rem;
@@ -1433,6 +1448,7 @@
         border-color: #334155;
       }
 
+      html[data-theme="dark"] .files-table tfoot td,
       html[data-theme="dark"] .report-table tfoot td {
         background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
         color: #f8fafc;
@@ -1739,6 +1755,11 @@
         margin-top: 0 !important;
       }
 
+      .trade-year-table-block.first-printed-year-block {
+        page-break-before: auto !important;
+        break-before: auto !important;
+      }
+
       .trade-table-section-banner,
       .trade-table-section-banner.year-banner {
         width: calc(100% - 2px) !important;
@@ -1988,6 +2009,7 @@
             <tbody id="uploadedFilesTbody">
               <!-- Populated dynamically -->
             </tbody>
+            <tfoot id="uploadedFilesTfoot"></tfoot>
           </table>
         </div>
       </div>
@@ -2265,6 +2287,17 @@
             </div>
           </div>
 
+          <button
+            type="button"
+            class="btn toolbar-ctrl"
+            id="resetColWidthsBtn"
+            style="width: 112px;"
+            onclick="resetCurrentViewColumnWidths()"
+            title="Reset all column widths in current view to Auto-Fit"
+          >
+            Reset Widths
+          </button>
+
           <select
             id="printOrientationSelect"
             class="form-select toolbar-ctrl"
@@ -2303,6 +2336,17 @@
             <button type="button" class="preset-btn" id="presetTradeCounts" onclick="applyTradePreset('counts')">Counts Only</button>
             <button type="button" class="preset-btn" id="presetTradePcts" onclick="applyTradePreset('percentages')">Percent (%)</button>
             <button type="button" class="preset-btn" id="presetTradeExec" onclick="applyTradePreset('executive')">+ Salary Info</button>
+            <select
+              id="tradeTableModeSelect"
+              class="form-select toolbar-ctrl"
+              style="height: 28px; font-size: 0.74rem; padding: 0 1.55rem 0 0.45rem; margin-left: 0.25rem;"
+              onchange="handleTradeTableModeChange(this.value)"
+              title="Select which Trade Summary tables to view, print, and export"
+            >
+              <option value="all">Print/View: All Tables</option>
+              <option value="overall_only">Only Overall Summary</option>
+              <option value="yearwise_only">Only Year-wise Tables</option>
+            </select>
           </div>
 
           <!-- Target Percentage Control for Job Fair Instructor Targets Report -->
@@ -2602,6 +2646,7 @@
     let studentSort = { colId: 'sr_no', dir: 'asc' };
     let jobFairTargetPct = 50;
     let targetTableMode = 'both'; // 'both' | 'targets_only' | 'receiving_only'
+    let tradeTableMode = 'all'; // 'all' | 'overall_only' | 'yearwise_only'
     let isResizingColumn = false;
 
     // User-resized column percentage maps per view ('pdf_student' | 'trade' | 'student' | 'targets' | 'targets_receiving')
@@ -2657,6 +2702,7 @@
           activeTab,
           jobFairTargetPct,
           targetTableMode,
+          tradeTableMode,
           selectedTradeCols: Array.from(selectedTradeCols),
           selectedStudentCols: Array.from(selectedStudentCols),
           customColumnWidthsPct
@@ -2777,6 +2823,12 @@
           targetTableMode = parsed.targetTableMode;
           const modeSelEl = document.getElementById('targetTableModeSelect');
           if (modeSelEl) modeSelEl.value = targetTableMode;
+        }
+
+        if (parsed.tradeTableMode && ['all', 'overall_only', 'yearwise_only'].includes(parsed.tradeTableMode)) {
+          tradeTableMode = parsed.tradeTableMode;
+          const tradeModeSelEl = document.getElementById('tradeTableModeSelect');
+          if (tradeModeSelEl) tradeModeSelEl.value = tradeTableMode;
         }
 
         if (Array.isArray(parsed.selectedTradeCols) && parsed.selectedTradeCols.length > 0) {
@@ -3449,11 +3501,13 @@
       });
       savePersistedAppState();
       rebuildFilterOptions();
+      renderUploadedFilesTable();
       applyFiltersAndRender();
     }
 
     function renderUploadedFilesTable() {
       const tbody = document.getElementById('uploadedFilesTbody');
+      const tfoot = document.getElementById('uploadedFilesTfoot');
       if (uploadedFiles.length === 0) {
         tbody.innerHTML = `
           <tr>
@@ -3462,16 +3516,17 @@
             </td>
           </tr>
         `;
+        if (tfoot) tfoot.innerHTML = '';
         return;
       }
 
       tbody.innerHTML = uploadedFiles.map(file => {
-        const passYearsStr = file.detectedPassYears.length > 0 ? file.detectedPassYears.join(', ') : '-';
+        const passYearsStr = file.detectedPassYears.length > 0 ? file.detectedPassYears.join(', ') : '';
         const autoAdmPlaceholder = file.detectedAdmYears.length > 0 ? file.detectedAdmYears.join(', ') : 'Auto';
         return `
           <tr>
             <td style="font-weight: 600; color: var(--text-primary);">${escapeHtml(file.name)}</td>
-            <td class="tabular-nums" style="color: var(--semantic-green); font-weight: 600;">${file.passRecords.length} Students</td>
+            <td class="tabular-nums" style="color: var(--semantic-green); font-weight: 600;">${file.passRecords.length.toLocaleString('en-IN')} Students</td>
             <td>
               <input
                 type="text"
@@ -3490,6 +3545,35 @@
           </tr>
         `;
       }).join('');
+
+      if (tfoot) {
+        const totalPassStudents = uploadedFiles.reduce((sum, f) => sum + (f.passRecords ? f.passRecords.length : 0), 0);
+        const allAdmYears = new Set();
+        const allPassYears = new Set();
+        uploadedFiles.forEach(f => {
+          if (f.admissionYearOverride) {
+            allAdmYears.add(f.admissionYearOverride);
+          } else if (Array.isArray(f.detectedAdmYears)) {
+            f.detectedAdmYears.forEach(y => { if (y) allAdmYears.add(y); });
+          }
+          if (Array.isArray(f.detectedPassYears)) {
+            f.detectedPassYears.forEach(y => { if (y) allPassYears.add(y); });
+          }
+        });
+        const admYearsSummary = Array.from(allAdmYears).sort().join(', ');
+        const passYearsSummary = Array.from(allPassYears).sort().join(', ');
+        const filesCountLabel = `${uploadedFiles.length} ${uploadedFiles.length === 1 ? 'File' : 'Files'}`;
+
+        tfoot.innerHTML = `
+          <tr>
+            <td>Total (${filesCountLabel})</td>
+            <td class="tabular-nums" style="color: var(--semantic-green);">${totalPassStudents.toLocaleString('en-IN')} Students</td>
+            <td class="tabular-nums">${escapeHtml(admYearsSummary)}</td>
+            <td class="tabular-nums">${escapeHtml(passYearsSummary)}</td>
+            <td></td>
+          </tr>
+        `;
+      }
     }
 
     function getAllCompiledPassRecords() {
@@ -3937,7 +4021,7 @@
           higher_edu_pct: pct(g.higher_edu, g.total),
           another_iti_pct: pct(g.another_iti, g.total),
           unemployed_pct: pct(g.unemployed, g.total),
-          total_pct: g.total > 0 ? '100.00' : '0.00',
+          total_pct: g.total > 0 ? '100' : '0',
           total_engaged: totalEngaged,
           engaged_pct: pct(totalEngaged, g.total),
           job_apprentice: jobApprentice,
@@ -3973,7 +4057,7 @@
       gt.higher_edu_pct = pct(gt.higher_edu, gt.total);
       gt.another_iti_pct = pct(gt.another_iti, gt.total);
       gt.unemployed_pct = pct(gt.unemployed, gt.total);
-      gt.total_pct = gt.total > 0 ? '100.00' : '0.00';
+      gt.total_pct = gt.total > 0 ? '100' : '0';
       gt.total_engaged = gtEngaged;
       gt.engaged_pct = pct(gtEngaged, gt.total);
       gt.job_apprentice = gtJobAppr;
@@ -4187,6 +4271,16 @@
         targetTableMode = modeVal;
       } else {
         targetTableMode = 'both';
+      }
+      savePersistedAppState();
+      renderMainTable();
+    }
+
+    function handleTradeTableModeChange(modeVal) {
+      if (['all', 'overall_only', 'yearwise_only'].includes(modeVal)) {
+        tradeTableMode = modeVal;
+      } else {
+        tradeTableMode = 'all';
       }
       savePersistedAppState();
       renderMainTable();
@@ -4862,6 +4956,17 @@
         delete customColumnWidthsPct[scope][colId];
         // If only a subset remains custom, clear the scope so all columns snap cleanly to optimal data-driven widths
         customColumnWidthsPct[scope] = {};
+      }
+      savePersistedAppState();
+      renderMainTable();
+    }
+
+    function resetCurrentViewColumnWidths() {
+      if (activeTab === 'targets') {
+        customColumnWidthsPct.targets = {};
+        customColumnWidthsPct.targets_receiving = {};
+      } else if (customColumnWidthsPct[activeTab]) {
+        customColumnWidthsPct[activeTab] = {};
       }
       savePersistedAppState();
       renderMainTable();
@@ -5596,8 +5701,11 @@
 
         pdfContainer.innerHTML = targetPrintHtml + receivingPrintHtml;
       } else if (activeTab === 'trade') {
+        const showOverallTable = tradeTableMode !== 'yearwise_only';
+        const showYearWiseTables = tradeTableMode !== 'overall_only';
+
         if (yearWiseTradeContainer) {
-          yearWiseTradeContainer.style.marginTop = '';
+          yearWiseTradeContainer.style.marginTop = showOverallTable ? '' : '0';
         }
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
         const tradeWidthsPct = getEffectiveColumnWidthsPct('trade', activeCols, currentTradeSummaryRows);
@@ -5658,8 +5766,13 @@
           : 'ALL PASS-OUT YEARS';
         const mainTotalPassouts = (currentTradeGrandTotal?.total || 0).toLocaleString('en-IN');
 
+        tableWrapper.style.display = showOverallTable ? 'block' : 'none';
+        if (!showOverallTable) {
+          tableWrapper.classList.add('hide-on-print');
+        }
+
         if (mainTableBanner) {
-          mainTableBanner.style.display = 'flex';
+          mainTableBanner.style.display = showOverallTable ? 'flex' : 'none';
           mainTableBanner.innerHTML = `
             <span class="banner-title">OVERALL COMPILED TRADE-WISE SUMMARY (${escapeHtml(allYearsLabel)})</span>
             <span class="banner-meta">Trades: ${currentTradeSummaryRows.length} &nbsp;|&nbsp; Total Pass-outs: ${mainTotalPassouts}</span>
@@ -5671,17 +5784,18 @@
         tfoot.innerHTML = buildTradeTfootHtml(currentTradeGrandTotal);
 
         // 2. Separate Pass-out Year-wise Trade Summary Tables
-        if (yearWiseTradeContainer && currentTradeSummaryByYear.length > 0) {
+        if (yearWiseTradeContainer && showYearWiseTables && currentTradeSummaryByYear.length > 0) {
           const yearTableMinW = tradeMinWidthPx > 0 ? ` style="min-width: ${tradeMinWidthPx}px;"` : '';
           yearWiseTradeContainer.style.display = 'flex';
-          yearWiseTradeContainer.innerHTML = currentTradeSummaryByYear.map(yearGroup => {
+          yearWiseTradeContainer.innerHTML = currentTradeSummaryByYear.map((yearGroup, yIdx) => {
             const yrLabel = escapeHtml(String(yearGroup.pass_out_year));
             const yrTradesCount = yearGroup.rows.length;
             const yrTotalStudents = (yearGroup.grandTotal?.total || 0).toLocaleString('en-IN');
             const yrTfootHtml = buildTradeTfootHtml(yearGroup.grandTotal);
+            const firstBlockClass = (!showOverallTable && yIdx === 0) ? ' first-printed-year-block' : '';
 
             return `
-              <div class="table-scroll-wrapper trade-year-table-block">
+              <div class="table-scroll-wrapper trade-year-table-block${firstBlockClass}">
                 <div class="trade-table-section-banner year-banner">
                   <span class="banner-title">PASS-OUT YEAR: ${yrLabel} &mdash; TRADE-WISE PLACEMENT SUMMARY</span>
                   <span class="banner-meta">Trades: ${yrTradesCount} &nbsp;|&nbsp; Pass-out Students: ${yrTotalStudents}</span>
@@ -5767,8 +5881,58 @@
           }).join('')}</tr>`;
         }).join('');
 
-        tfoot.innerHTML = '';
+        const footerCells = buildCombinedStudentFooterCells(activeCols, sortedStudents);
+        tfoot.innerHTML = `<tr>${activeCols.map((col, cIdx) => {
+          const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
+          if (col.isNumeric) classes.push('num-col');
+          return `<td class="${classes.join(' ')}">${escapeHtml(footerCells[cIdx] || '')}</td>`;
+        }).join('')}</tr>`;
       }
+    }
+
+    function buildCombinedStudentFooterCells(activeCols, studentsList) {
+      if (!activeCols || activeCols.length === 0) return [];
+      const totalCount = studentsList.length;
+      const tradesCount = new Set(studentsList.map(s => s.trade_name).filter(Boolean)).size;
+      const admYearsStr = Array.from(new Set(studentsList.map(s => s.admission_year).filter(Boolean))).sort().join(', ');
+      const passYearsStr = Array.from(new Set(studentsList.map(s => s.pass_out_year).filter(y => y && y !== '-'))).sort().join(', ');
+      const engagedCount = studentsList.filter(s => s.status && s.status !== 'Unemployed').length;
+      const validSalaries = studentsList.map(s => s.salary_num || 0).filter(n => n > 0);
+      const avgSalary = validSalaries.length > 0
+        ? Math.round(validSalaries.reduce((a, b) => a + b, 0) / validSalaries.length)
+        : 0;
+
+      let primaryLabelColId = '';
+      if (activeCols.some(c => c.id === 'student_name')) {
+        primaryLabelColId = 'student_name';
+      } else if (activeCols.some(c => c.id === 'trade_name')) {
+        primaryLabelColId = 'trade_name';
+      } else {
+        const firstNonSno = activeCols.find(c => c.id !== 'sr_no' && c.id !== 'raw_sno');
+        primaryLabelColId = firstNonSno ? firstNonSno.id : activeCols[0].id;
+      }
+
+      return activeCols.map(col => {
+        if (col.id === primaryLabelColId) {
+          return `Total (${totalCount.toLocaleString('en-IN')} Students)`;
+        }
+        if (col.id === 'trade_name') {
+          return `${tradesCount} ${tradesCount === 1 ? 'Trade' : 'Trades'}`;
+        }
+        if (col.id === 'admission_year') {
+          return admYearsStr;
+        }
+        if (col.id === 'pass_out_year') {
+          return passYearsStr;
+        }
+        if (col.id === 'pdf_career_status' || col.id === 'raw_position_offered') {
+          return `Engaged: ${engagedCount.toLocaleString('en-IN')}`;
+        }
+        if (col.id === 'monthly_income_plain' || col.id === 'salary_formatted') {
+          return avgSalary > 0 ? `Avg: ${avgSalary.toLocaleString('en-IN')}` : '';
+        }
+        return '';
+      });
     }
 
     /*************************************************************************
@@ -6144,33 +6308,15 @@
         const allYearsLabel = currentTradeGrandTotal?.pass_out_years && currentTradeGrandTotal.pass_out_years !== '-'
           ? `ALL PASS-OUT YEARS: ${currentTradeGrandTotal.pass_out_years}`
           : 'ALL PASS-OUT YEARS';
+        const showOverallTable = tradeTableMode !== 'yearwise_only';
+        const showYearWiseTables = tradeTableMode !== 'overall_only';
 
         // 1. Main Compiled Table
-        aoa.push([`OVERALL COMPILED TRADE-WISE SUMMARY (${allYearsLabel})`]);
-        aoa.push(activeCols.map(c => c.label));
-
-        currentTradeSummaryRows.forEach((row, rIdx) => {
-          aoa.push(activeCols.map(col => {
-            if (col.id === 'sr_no') return rIdx + 1;
-            const val = row[col.id];
-            return val !== undefined && val !== null ? val : '-';
-          }));
-        });
-
-        if (currentTradeGrandTotal) {
-          aoa.push(activeCols.map(col => {
-            const val = currentTradeGrandTotal[col.id];
-            return val !== undefined && val !== null ? val : '';
-          }));
-        }
-
-        // 2. Pass-out Year-wise Separate Tables
-        currentTradeSummaryByYear.forEach(yearGroup => {
-          aoa.push([]);
-          aoa.push([`PASS-OUT YEAR: ${yearGroup.pass_out_year} - TRADE-WISE PLACEMENT SUMMARY`]);
+        if (showOverallTable) {
+          aoa.push([`OVERALL COMPILED TRADE-WISE SUMMARY (${allYearsLabel})`]);
           aoa.push(activeCols.map(c => c.label));
 
-          yearGroup.rows.forEach((row, rIdx) => {
+          currentTradeSummaryRows.forEach((row, rIdx) => {
             aoa.push(activeCols.map(col => {
               if (col.id === 'sr_no') return rIdx + 1;
               const val = row[col.id];
@@ -6178,13 +6324,39 @@
             }));
           });
 
-          if (yearGroup.grandTotal) {
+          if (currentTradeGrandTotal) {
             aoa.push(activeCols.map(col => {
-              const val = yearGroup.grandTotal[col.id];
+              const val = currentTradeGrandTotal[col.id];
               return val !== undefined && val !== null ? val : '';
             }));
           }
-        });
+        }
+
+        // 2. Pass-out Year-wise Separate Tables
+        if (showYearWiseTables) {
+          currentTradeSummaryByYear.forEach((yearGroup, yIdx) => {
+            if (showOverallTable || yIdx > 0) {
+              aoa.push([]);
+            }
+            aoa.push([`PASS-OUT YEAR: ${yearGroup.pass_out_year} - TRADE-WISE PLACEMENT SUMMARY`]);
+            aoa.push(activeCols.map(c => c.label));
+
+            yearGroup.rows.forEach((row, rIdx) => {
+              aoa.push(activeCols.map(col => {
+                if (col.id === 'sr_no') return rIdx + 1;
+                const val = row[col.id];
+                return val !== undefined && val !== null ? val : '-';
+              }));
+            });
+
+            if (yearGroup.grandTotal) {
+              aoa.push(activeCols.map(col => {
+                const val = yearGroup.grandTotal[col.id];
+                return val !== undefined && val !== null ? val : '';
+              }));
+            }
+          });
+        }
 
         return { aoa, colCount: activeCols.length };
       } else {
@@ -6219,6 +6391,10 @@
             return strVal !== '' ? val : '';
           }));
         });
+
+        if (sortedStudents.length > 0) {
+          aoa.push(buildCombinedStudentFooterCells(activeCols, sortedStudents));
+        }
 
         return { aoa, colCount: activeCols.length };
       }
