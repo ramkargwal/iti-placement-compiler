@@ -3465,6 +3465,14 @@
       uploadedFiles.forEach(f => {
         f.passRecords.forEach(r => all.push(r));
       });
+      // Default global sort: Trade Name alphabetically (A-Z) first, then Pass-out Year ascending, then Admission Year ascending
+      all.sort((a, b) => {
+        const tradeCmp = String(a.trade_name || '').localeCompare(String(b.trade_name || ''), undefined, { sensitivity: 'base' });
+        if (tradeCmp !== 0) return tradeCmp;
+        const passYrCmp = String(a.pass_out_year || '').localeCompare(String(b.pass_out_year || ''), undefined, { numeric: true });
+        if (passYrCmp !== 0) return passYrCmp;
+        return String(a.admission_year || '').localeCompare(String(b.admission_year || ''), undefined, { numeric: true });
+      });
       return all;
     }
 
@@ -4271,12 +4279,13 @@
         }
       });
 
-      // Sort groups: Admission Year ascending/order, then Trade Name A-Z (matching PDF trade sequence)
+      // Sort groups: Trade Name alphabetically (A-Z) FIRST, then Pass-out Year ascending, then Admission Year ascending
       groups.sort((a, b) => {
-        if (a.admission_year !== b.admission_year) {
-          return String(a.admission_year).localeCompare(String(b.admission_year), undefined, { numeric: true });
-        }
-        return a.trade_name.localeCompare(b.trade_name);
+        const tradeCmp = String(a.trade_name || '').localeCompare(String(b.trade_name || ''), undefined, { sensitivity: 'base' });
+        if (tradeCmp !== 0) return tradeCmp;
+        const passYrCmp = String(a.pass_out_year || '').localeCompare(String(b.pass_out_year || ''), undefined, { numeric: true });
+        if (passYrCmp !== 0) return passYrCmp;
+        return String(a.admission_year || '').localeCompare(String(b.admission_year || ''), undefined, { numeric: true });
       });
 
       return groups;
@@ -4309,7 +4318,15 @@
       } else {
         cmp = String(valA ?? '').localeCompare(String(valB ?? ''), undefined, { numeric: true, sensitivity: 'base' });
       }
-      return dir === 'asc' ? cmp : -cmp;
+
+      if (cmp !== 0) {
+        return dir === 'asc' ? cmp : -cmp;
+      }
+
+      // Tie-breaker: always keep Trade Name alphabetical (A-Z) and Pass-out Year chronological
+      const tradeTie = String(a.trade_name || '').localeCompare(String(b.trade_name || ''), undefined, { sensitivity: 'base' });
+      if (tradeTie !== 0) return tradeTie;
+      return String(a.pass_out_year || '').localeCompare(String(b.pass_out_year || ''), undefined, { numeric: true });
     }
 
     function handleColumnSort(colId) {
