@@ -4396,10 +4396,10 @@
       student_skill_participation_state_above: 'Skill<br/>Participation',
       raw_position_offered: 'Position<br/>Status',
       source_file: 'Source<br/>File',
-      self_with_loan: 'Self Employed<br/>(With loan)',
-      self_without_loan: 'Self Employed<br/>(Without Loan)',
-      self_with_loan_pct: 'Self Employed<br/>(With loan)%',
-      self_without_loan_pct: 'Self Employed<br/>(Without Loan)%',
+      self_with_loan: 'Self Employed (With loan)',
+      self_without_loan: 'Self Employed (Without Loan)',
+      self_with_loan_pct: 'Self Employed (With loan)%',
+      self_without_loan_pct: 'Self Employed (Without Loan)%',
       higher_edu: 'Higher<br/>Education',
       another_iti: 'Another Course<br/>in ITI',
       higher_edu_pct: 'Higher<br/>Education%',
@@ -4620,7 +4620,8 @@
         }
 
         if (id === 'pdf_career_status' || id === 'raw_position_offered') {
-          return Math.max(9.5, Math.min(15.5, Math.max(headerLen, data90 * 0.62)));
+          const effStatusLen = Math.max(headerLen, data90 || 12, Math.min(28, dataMax || 18));
+          return Math.max(10.5, Math.min(21, effStatusLen * 0.72));
         }
 
         // High priority for Name Of Trade whenever included in Student-wise or Combined List
@@ -4873,16 +4874,7 @@
           if (!valStr) return;
 
           const cap = colCharCapacities[cIdx];
-          let cellLines = 1;
-
-          if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
-            const parts = valStr.split(' (');
-            const line1 = Math.max(1, Math.ceil((parts[0] || '').length / cap));
-            const line2 = Math.max(1, Math.ceil(((parts[1] ? '(' + parts[1] : '')).length / cap));
-            cellLines = line1 + line2;
-          } else {
-            cellLines = Math.max(1, Math.ceil(valStr.length / cap));
-          }
+          const cellLines = Math.max(1, Math.ceil(valStr.length / cap));
 
           if (cellLines > maxLinesInRow) {
             maxLinesInRow = cellLines;
@@ -5293,11 +5285,6 @@
                 const classes = [col.align === 'left' ? 'cell-left' : 'cell-center'];
                 if (col.pdfClass) classes.push(col.pdfClass);
                 if (col.isNumeric) classes.push('tabular-nums');
-
-                if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
-                  const parts = valStr.split(' (');
-                  return `<td class="${classes.join(' ')}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
-                }
 
                 return `<td class="${classes.join(' ')}">${escapeHtml(valStr)}</td>`;
               }).join('')}</tr>`;
@@ -5719,11 +5706,6 @@
             if (col.isNumeric) classes.push('num-col');
             if (col.wrap) classes.push('wrap-col');
             const boldName = col.id === 'student_name' ? 'font-weight: 600;' : '';
-
-            if ((col.id === 'pdf_career_status' || col.id === 'raw_position_offered') && valStr.startsWith('Self Employed (')) {
-              const parts = valStr.split(' (');
-              return `<td class="${classes.join(' ')}" style="${boldName}">${escapeHtml(parts[0])}<br/>(${escapeHtml(parts[1])}</td>`;
-            }
 
             return `<td class="${classes.join(' ')}" style="${boldName}">${escapeHtml(valStr)}</td>`;
           }).join('')}</tr>`;
