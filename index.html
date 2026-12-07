@@ -2579,12 +2579,13 @@
     let jobFairTargetPct = 50;
     let isResizingColumn = false;
 
-    // User-resized column percentage maps per view ('pdf_student' | 'trade' | 'student' | 'targets')
+    // User-resized column percentage maps per view ('pdf_student' | 'trade' | 'student' | 'targets' | 'targets_receiving')
     let customColumnWidthsPct = {
       pdf_student: {},
       trade: {},
       student: {},
-      targets: {}
+      targets: {},
+      targets_receiving: {}
     };
 
     let currentBaseStrengthStudents = [];
@@ -2754,7 +2755,7 @@
         }
 
         if (parsed.customColumnWidthsPct && typeof parsed.customColumnWidthsPct === 'object') {
-          ['pdf_student', 'trade', 'student', 'targets'].forEach(scopeKey => {
+          ['pdf_student', 'trade', 'student', 'targets', 'targets_receiving'].forEach(scopeKey => {
             if (parsed.customColumnWidthsPct[scopeKey] && typeof parsed.customColumnWidthsPct[scopeKey] === 'object') {
               customColumnWidthsPct[scopeKey] = { ...parsed.customColumnWidthsPct[scopeKey] };
             }
@@ -4427,6 +4428,16 @@
       { id: 'total', label: 'Total', isNumeric: true }
     ];
 
+    const TARGETS_RECEIVING_TABLE_COLUMNS = [
+      { id: 'sr_no', label: 'S. No.', isNumeric: true },
+      { id: 'trade_name', label: 'Name Of Trade', isNumeric: false },
+      { id: 'pass_out_year', label: 'Pass-out Year', isNumeric: true },
+      { id: 'total_passout', label: 'Total Pass-out Students', isNumeric: true },
+      { id: 'unemployed', label: 'Unemployed Students', isNumeric: true },
+      { id: 'instructor_name', label: 'Name Of Instructor', isNumeric: false },
+      { id: 'signature', label: 'Signature', isNumeric: false }
+    ];
+
     function getHeaderMaxLineLength(col, isTradeReport = false) {
       const headerHtml = formatTableColumnHeaderHtml(col, isTradeReport);
       const lines = String(headerHtml).split(/<br\s*\/?>/i);
@@ -4469,20 +4480,30 @@
         }
       });
 
-      // 1. TARGETS VIEW (8 columns): Prioritize Name Of Trade so long trade names minimize wrapping
-      if (scope === 'targets') {
+      // 1. TARGETS VIEW (8 columns) & INSTRUCTOR RECEIVING TABLE (7 columns): Prioritize Name Of Trade so long trade names minimize wrapping
+      if (scope === 'targets' || scope === 'targets_receiving') {
         const maxTradeLen = Math.max(28, colDataMaxLen['trade_name'] || 42);
-        const tradeShare = maxTradeLen >= 38 ? 35.5 : 32.0;
+        const tradeShare = scope === 'targets_receiving'
+          ? (maxTradeLen >= 38 ? 35.0 : 32.0)
+          : (maxTradeLen >= 38 ? 35.5 : 32.0);
         const snoShare = 4.4;
         const remainingShare = 100 - tradeShare - snoShare;
-        const otherWeights = {
-          pass_out_year: 0.92,
-          total_passout: 1.14,
-          unemployed: 1.1,
-          target_pct: 0.86,
-          target_students: 1.06,
-          total: 0.92
-        };
+        const otherWeights = scope === 'targets_receiving'
+          ? {
+              pass_out_year: 0.78,
+              total_passout: 1.02,
+              unemployed: 0.98,
+              instructor_name: 1.65,
+              signature: 1.34
+            }
+          : {
+              pass_out_year: 0.92,
+              total_passout: 1.14,
+              unemployed: 1.1,
+              target_pct: 0.86,
+              target_students: 1.06,
+              total: 0.92
+            };
         let weightSum = 0;
         activeCols.forEach(c => {
           if (c.id !== 'sr_no' && c.id !== 'trade_name') {
@@ -4765,7 +4786,7 @@
         savePersistedAppState();
 
         // Re-sync print pagination if on Student-wise PDF sheets or Targets so print preview reflects resized widths
-        if (scope === 'targets' || scope === 'pdf_student') {
+        if (scope === 'targets' || scope === 'targets_receiving' || scope === 'pdf_student') {
           renderMainTable();
         }
 
@@ -5170,6 +5191,7 @@
         mainTableBanner.innerHTML = '';
       }
       if (yearWiseTradeContainer) {
+        yearWiseTradeContainer.classList.remove('hide-on-print');
         yearWiseTradeContainer.style.display = 'none';
         yearWiseTradeContainer.innerHTML = '';
       }
@@ -5389,24 +5411,107 @@
           mainTableBanner.innerHTML = targetBannerInnerHtml;
         }
 
-        // 2. On-screen full continuous table
+        // 2. On-screen full continuous Table 1 (Job Fair Instructor Targets Report)
         thead.innerHTML = targetTheadHtml;
         tbody.innerHTML = buildTargetTradeRowsHtml(targetData.tradeGroups);
         tfoot.innerHTML = targetTfootHtml;
 
-        // 3. Print-paginated pages (guarantees no trade ever splits across pages & Grand Total only prints on the last page)
+        // 3. Build Table 2: 7-Column INSTRUCTOR TARGET RECEIVING & ACKNOWLEDGMENT SHEET (placed directly below Table 1)
+        const receivingWidthsPct = getEffectiveColumnWidthsPct('targets_receiving', TARGETS_RECEIVING_TABLE_COLUMNS, targetData.tradeGroups);
+        const receivingColgroupHtml = buildColgroupHtml('targets_receiving', TARGETS_RECEIVING_TABLE_COLUMNS, receivingWidthsPct);
+
+        const receivingHeaderDefs = [
+          { id: 'sr_no', html: 'S. No.', cls: 'num-col' },
+          { id: 'trade_name', html: 'Name Of Trade', cls: 'target-trade-col' },
+          { id: 'pass_out_year', html: 'Pass-out<br/>Year', cls: 'num-col' },
+          { id: 'total_passout', html: 'Total Pass-out<br/>Students', cls: 'num-col' },
+          { id: 'unemployed', html: 'Unemployed<br/>Students', cls: 'num-col' },
+          { id: 'instructor_name', html: 'Name Of<br/>Instructor', cls: '' },
+          { id: 'signature', html: 'Signature', cls: '' }
+        ];
+
+        const receivingTheadHtml = `
+          <tr>
+            ${receivingHeaderDefs.map(h => `<th data-col-id="${h.id}" class="${h.cls}" title="Drag right border to resize column">${h.html}${buildResizeHandleHtml('targets_receiving', h.id)}</th>`).join('')}
+          </tr>
+        `;
+
+        const buildReceivingTradeRowsHtml = (tradeList) => tradeList.map(trade => {
+          const rowSpan = trade.sessions.length;
+          return trade.sessions.map((session, sIdx) => {
+            const isLastSessionInTrade = sIdx === rowSpan - 1;
+            const trClass = isLastSessionInTrade ? ' class="target-group-last-row"' : '';
+
+            const mergedStartCells = sIdx === 0
+              ? `
+                <td rowspan="${rowSpan}" class="cell-center num-col target-merged-cell target-trade-group-end">${trade.sr_no}</td>
+                <td rowspan="${rowSpan}" class="cell-left target-merged-cell target-trade-col target-trade-group-end">${escapeHtml(trade.trade_name)}</td>
+              `
+              : '';
+
+            return `
+              <tr${trClass}>
+                ${mergedStartCells}
+                <td class="cell-center num-col">${escapeHtml(session.pass_out_year)}</td>
+                <td class="cell-center num-col">${session.total_passout.toLocaleString('en-IN')}</td>
+                <td class="cell-center num-col" style="font-weight: 600;">${session.unemployed.toLocaleString('en-IN')}</td>
+                <td class="cell-left"></td>
+                <td class="cell-center"></td>
+              </tr>
+            `;
+          }).join('');
+        }).join('');
+
+        const receivingTfootHtml = `
+          <tr>
+            <td class="cell-center num-col"></td>
+            <td class="cell-left target-trade-col">Grand Total</td>
+            <td class="cell-center num-col">All Years</td>
+            <td class="cell-center num-col">${targetData.grandTotalPassout.toLocaleString('en-IN')}</td>
+            <td class="cell-center num-col">${targetData.grandTotalUnemployed.toLocaleString('en-IN')}</td>
+            <td class="cell-left"></td>
+            <td class="cell-center"></td>
+          </tr>
+        `;
+
+        const receivingBannerInnerHtml = `
+          <span class="banner-title">INSTRUCTOR TARGET RECEIVING &amp; ACKNOWLEDGMENT SHEET${escapeHtml(targetYearsSuffix)}</span>
+          <span class="banner-meta">Trades: ${targetData.tradeGroups.length} &nbsp;|&nbsp; Total Pass-outs: ${targetData.grandTotalPassout.toLocaleString('en-IN')} &nbsp;|&nbsp; Unemployed: ${targetData.grandTotalUnemployed.toLocaleString('en-IN')}</span>
+        `;
+
+        if (yearWiseTradeContainer) {
+          yearWiseTradeContainer.style.display = 'flex';
+          yearWiseTradeContainer.classList.add('hide-on-print');
+          yearWiseTradeContainer.innerHTML = `
+            <div class="table-scroll-wrapper trade-year-table-block">
+              <div class="trade-table-section-banner year-banner">${receivingBannerInnerHtml}</div>
+              <table class="report-table">
+                <colgroup>${receivingColgroupHtml}</colgroup>
+                <thead>${receivingTheadHtml}</thead>
+                <tbody>${buildReceivingTradeRowsHtml(targetData.tradeGroups)}</tbody>
+                <tfoot>${receivingTfootHtml}</tfoot>
+              </table>
+            </div>
+          `;
+        }
+
+        // 4. Print-paginated pages for BOTH Table 1 (Job Fair Targets) and Table 2 (Instructor Receiving Sheet)
         const targetPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation, targetWidthsPct);
         const totalTargetPages = targetPrintPages.length;
 
+        const receivingPrintPages = paginateTargetTradesForPrintLayout(targetData, currentOrientation, receivingWidthsPct);
+        const totalReceivingPages = receivingPrintPages.length;
+
         tableWrapper.classList.add('hide-on-print');
         pdfContainer.classList.add('print-only-targets');
-        pdfContainer.innerHTML = targetPrintPages.map((pageObj, pageIdx) => {
-          const isLastPage = pageIdx === totalTargetPages - 1;
-          const sheetClasses = ['pdf-trade-sheet'];
-          if (!isLastPage) sheetClasses.push('page-break-sheet');
+
+        const targetPrintHtml = targetPrintPages.map((pageObj, pageIdx) => {
+          const isLastTargetPage = pageIdx === totalTargetPages - 1;
+          // Always break after every page of Table 1 so Table 2 starts cleanly on a new printed page
+          const sheetClasses = ['pdf-trade-sheet', 'page-break-sheet'];
           if (pageObj.autoFitCompact) sheetClasses.push('auto-fit-compact');
           const sheetStyleAttr = pageObj.printZoom < 1 ? ` style="--sheet-print-zoom: ${pageObj.printZoom};"` : '';
-          const pageTfootHtml = isLastPage ? `<tfoot>${targetTfootHtml}</tfoot>` : '';
+          const pageTfootHtml = isLastTargetPage ? `<tfoot>${targetTfootHtml}</tfoot>` : '';
           const footerHtml = `<div class="pdf-page-footer">${pageIdx + 1} of ${totalTargetPages}</div>`;
 
           return `
@@ -5422,6 +5527,31 @@
             </article>
           `;
         }).join('');
+
+        const receivingPrintHtml = receivingPrintPages.map((pageObj, pageIdx) => {
+          const isLastReceivingPage = pageIdx === totalReceivingPages - 1;
+          const sheetClasses = ['pdf-trade-sheet'];
+          if (!isLastReceivingPage) sheetClasses.push('page-break-sheet');
+          if (pageObj.autoFitCompact) sheetClasses.push('auto-fit-compact');
+          const sheetStyleAttr = pageObj.printZoom < 1 ? ` style="--sheet-print-zoom: ${pageObj.printZoom};"` : '';
+          const pageTfootHtml = isLastReceivingPage ? `<tfoot>${receivingTfootHtml}</tfoot>` : '';
+          const footerHtml = `<div class="pdf-page-footer">${pageIdx + 1} of ${totalReceivingPages}</div>`;
+
+          return `
+            <article class="${sheetClasses.join(' ')}"${sheetStyleAttr}>
+              <div class="trade-table-section-banner">${receivingBannerInnerHtml}</div>
+              <table class="report-table">
+                <colgroup>${receivingColgroupHtml}</colgroup>
+                <thead>${receivingTheadHtml}</thead>
+                <tbody>${buildReceivingTradeRowsHtml(pageObj.trades)}</tbody>
+                ${pageTfootHtml}
+              </table>
+              ${footerHtml}
+            </article>
+          `;
+        }).join('');
+
+        pdfContainer.innerHTML = targetPrintHtml + receivingPrintHtml;
       } else if (activeTab === 'trade') {
         const activeCols = TRADE_COLUMNS.filter(c => selectedTradeCols.has(c.id));
         const tradeWidthsPct = getEffectiveColumnWidthsPct('trade', activeCols, currentTradeSummaryRows);
@@ -5896,6 +6026,61 @@
           targetData.pctLabel,
           targetData.grandTotalTarget,
           targetData.grandTotalTarget
+        ]);
+        currentRowIdx++;
+
+        // 2. Append Table 2: INSTRUCTOR TARGET RECEIVING & ACKNOWLEDGMENT SHEET (7 Columns)
+        aoa.push([]);
+        currentRowIdx++;
+
+        aoa.push([
+          `INSTRUCTOR TARGET RECEIVING & ACKNOWLEDGMENT SHEET${targetYearsSuffix}   |   Trades: ${targetData.tradeGroups.length}   |   Total Pass-outs: ${targetData.grandTotalPassout}   |   Unemployed: ${targetData.grandTotalUnemployed}`
+        ]);
+        currentRowIdx++;
+
+        aoa.push([
+          'S. No.',
+          'Name Of Trade',
+          'Pass-out Year',
+          'Total Pass-out Students',
+          'Unemployed Students',
+          'Name Of Instructor',
+          'Signature'
+        ]);
+        currentRowIdx++;
+
+        targetData.tradeGroups.forEach(trade => {
+          const startRow = currentRowIdx;
+          const rowSpan = trade.sessions.length;
+
+          trade.sessions.forEach((session, sIdx) => {
+            aoa.push([
+              sIdx === 0 ? trade.sr_no : '',
+              sIdx === 0 ? trade.trade_name : '',
+              session.pass_out_year,
+              session.total_passout,
+              session.unemployed,
+              '',
+              ''
+            ]);
+            currentRowIdx++;
+          });
+
+          if (rowSpan > 1) {
+            const endRow = startRow + rowSpan - 1;
+            merges.push({ s: { r: startRow, c: 0 }, e: { r: endRow, c: 0 } });
+            merges.push({ s: { r: startRow, c: 1 }, e: { r: endRow, c: 1 } });
+          }
+        });
+
+        aoa.push([
+          '',
+          'Grand Total',
+          'All Years',
+          targetData.grandTotalPassout,
+          targetData.grandTotalUnemployed,
+          '',
+          ''
         ]);
 
         return { aoa, colCount: 8, merges };
