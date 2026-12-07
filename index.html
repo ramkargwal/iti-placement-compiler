@@ -5519,11 +5519,6 @@
           </tr>
         `;
 
-        const receivingBannerInnerHtml = `
-          <span class="banner-title">INSTRUCTOR TARGET RECEIVING &amp; ACKNOWLEDGMENT SHEET${escapeHtml(targetYearsSuffix)}</span>
-          <span class="banner-meta">Trades: ${targetData.tradeGroups.length} &nbsp;|&nbsp; Total Pass-outs: ${targetData.grandTotalPassout.toLocaleString('en-IN')}</span>
-        `;
-
         if (yearWiseTradeContainer) {
           yearWiseTradeContainer.style.display = showReceivingTable ? 'flex' : 'none';
           yearWiseTradeContainer.classList.add('hide-on-print');
@@ -5534,7 +5529,6 @@
           }
           yearWiseTradeContainer.innerHTML = showReceivingTable ? `
             <div class="table-scroll-wrapper trade-year-table-block">
-              <div class="trade-table-section-banner year-banner">${receivingBannerInnerHtml}</div>
               <table class="report-table receiving-sheet-table" style="min-width: 680px;">
                 <colgroup>${receivingColgroupHtml}</colgroup>
                 <thead>${receivingTheadHtml}</thead>
@@ -5589,7 +5583,6 @@
 
           return `
             <article class="${sheetClasses.join(' ')}"${sheetStyleAttr}>
-              <div class="trade-table-section-banner">${receivingBannerInnerHtml}</div>
               <table class="report-table receiving-sheet-table">
                 <colgroup>${receivingColgroupHtml}</colgroup>
                 <thead>${receivingTheadHtml}</thead>
@@ -6099,11 +6092,6 @@
             aoa.push([]);
             currentRowIdx++;
           }
-
-          aoa.push([
-            `INSTRUCTOR TARGET RECEIVING & ACKNOWLEDGMENT SHEET${targetYearsSuffix}   |   Trades: ${targetData.tradeGroups.length}   |   Total Pass-outs: ${targetData.grandTotalPassout}`
-          ]);
-          currentRowIdx++;
 
           aoa.push([
             'S. No.',
