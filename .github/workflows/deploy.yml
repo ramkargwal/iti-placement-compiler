@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -60,6 +61,21 @@ jobs:
           path: ${{ runner.temp }}/artifact.tar
           overwrite: true
           if-no-files-found: error
+
+      - name: Wait for GitHub Pages artifact indexing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARTIFACT_NAME="github-pages-${{ github.run_id }}-${{ github.run_attempt }}"
+          for i in 1 2 3 4 5 6; do
+            sleep 3
+            FOUND=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq ".artifacts | map(select(.name == \"$ARTIFACT_NAME\")) | length" 2>/dev/null || echo "0")
+            if [ "$FOUND" -gt 0 ]; then
+              echo "Artifact $ARTIFACT_NAME is indexed and ready (check $i)."
+              break
+            fi
+            echo "Waiting for GitHub REST API to index $ARTIFACT_NAME (check $i)..."
+          done
 
       - name: Deploy to GitHub Pages
         id: deployment
