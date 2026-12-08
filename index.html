@@ -1754,6 +1754,640 @@
       html[data-theme="dark"] .kpi-cell.active-filter {
         outline-color: #f8fafc;
       }
+
+      html[data-theme="dark"] .vc-exec-card,
+      html[data-theme="dark"] .vc-card {
+        background: #0f172a;
+        border-color: #334155;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      }
+
+      html[data-theme="dark"] .vc-card-header {
+        background: #1e293b;
+        border-bottom-color: #334155;
+      }
+
+      html[data-theme="dark"] .vc-card-title {
+        color: #f8fafc;
+      }
+
+      html[data-theme="dark"] .vc-card-subtitle,
+      html[data-theme="dark"] .vc-exec-sub,
+      html[data-theme="dark"] .vc-stat-lbl {
+        color: #94a3b8;
+      }
+
+      html[data-theme="dark"] .vc-card-badge {
+        background: #0f172a;
+        color: #cbd5e1;
+        border-color: #475569;
+      }
+
+      html[data-theme="dark"] .vc-legend-item,
+      html[data-theme="dark"] .vc-stat-box,
+      html[data-theme="dark"] .vc-mini-card,
+      html[data-theme="dark"] .vc-funnel-row {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      html[data-theme="dark"] .vc-legend-name,
+      html[data-theme="dark"] .vc-legend-val,
+      html[data-theme="dark"] .vc-exec-val,
+      html[data-theme="dark"] .vc-stat-val,
+      html[data-theme="dark"] .vc-hbar-label,
+      html[data-theme="dark"] .vc-lollipop-name,
+      html[data-theme="dark"] .vc-funnel-stage {
+        color: #f1f5f9;
+      }
+
+      html[data-theme="dark"] .vc-hbar-track,
+      html[data-theme="dark"] .vc-lollipop-track,
+      html[data-theme="dark"] .vc-meter-track,
+      html[data-theme="dark"] .vc-funnel-track {
+        background: #334155;
+      }
+
+      html[data-theme="dark"] .vc-vbar-wrap {
+        background: #131c31;
+        border-color: #334155;
+      }
+
+      html[data-theme="dark"] .vc-svg-text {
+        fill: #e2e8f0 !important;
+      }
+
+      html[data-theme="dark"] .vc-svg-subtext {
+        fill: #94a3b8 !important;
+      }
+
+      html[data-theme="dark"] .vc-svg-grid {
+        stroke: #334155 !important;
+      }
+    }
+
+    /* =====================================================================
+       VISUAL CHARTS & 360° ANALYTICS DASHBOARD STYLES
+       ===================================================================== */
+    .visual-charts-dashboard {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: var(--bg-body);
+    }
+
+    .vc-exec-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .vc-exec-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid #2563eb;
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.8rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .vc-exec-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .vc-exec-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .vc-exec-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vc-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .vc-col-4 {
+      grid-column: span 4;
+    }
+
+    .vc-col-6 {
+      grid-column: span 6;
+    }
+
+    .vc-col-8 {
+      grid-column: span 8;
+    }
+
+    .vc-col-12 {
+      grid-column: span 12;
+    }
+
+    @media (max-width: 1200px) {
+      .vc-exec-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .vc-col-4, .vc-col-6, .vc-col-8 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .vc-exec-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .vc-col-4, .vc-col-6, .vc-col-8, .vc-col-12 {
+        grid-column: span 12;
+      }
+    }
+
+    .vc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .vc-card-header {
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .vc-card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .vc-card-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .vc-card-subtitle {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .vc-card-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vc-card-body {
+      padding: 0.9rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Donut & Pie Layout */
+    .vc-donut-layout {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .vc-svg-box {
+      flex: 0 0 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .vc-legend-list {
+      flex: 1;
+      min-width: 185px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .vc-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.26rem 0.48rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 0.73rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .vc-legend-item:hover {
+      transform: translateX(2px);
+      border-color: #3b82f6;
+    }
+
+    .vc-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      min-width: 0;
+    }
+
+    .vc-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .vc-legend-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vc-legend-right {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vc-legend-val {
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .vc-legend-pct {
+      font-weight: 700;
+      font-size: 0.69rem;
+      padding: 0.06rem 0.32rem;
+      border-radius: 3px;
+      background: rgba(37, 99, 235, 0.1);
+      color: #2563eb;
+    }
+
+    /* Horizontal Stacked & Progress Bars */
+    .vc-hbar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .vc-hbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .vc-hbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      gap: 0.5rem;
+    }
+
+    .vc-hbar-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vc-hbar-meta {
+      font-weight: 700;
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .vc-hbar-track {
+      height: 15px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .vc-hbar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Vertical Column Bar Chart */
+    .vc-vbar-wrap {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.85rem 0.65rem 0.5rem;
+      overflow-x: auto;
+    }
+
+    .vc-vbar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.55rem;
+      height: 215px;
+      min-width: 100%;
+      padding-top: 1.3rem;
+      border-bottom: 2px solid var(--border-strong);
+      position: relative;
+    }
+
+    .vc-vbar-avg-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 2px dashed #dc2626;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .vc-vbar-avg-tag {
+      position: absolute;
+      right: 4px;
+      top: -17px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .vc-vbar-col {
+      flex: 1 0 38px;
+      max-width: 68px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .vc-vbar-val {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vc-vbar-fill {
+      width: 72%;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.25s ease, filter 0.15s ease;
+      min-height: 3px;
+    }
+
+    .vc-vbar-col:hover .vc-vbar-fill {
+      filter: brightness(1.12);
+    }
+
+    .vc-vbar-labels {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: 0.4rem;
+    }
+
+    .vc-vbar-lbl {
+      flex: 1 0 38px;
+      max-width: 68px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.15;
+      word-break: break-word;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* Stat Mini Grid & Meters */
+    .vc-stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .vc-stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 0.42rem 0.5rem;
+      text-align: center;
+    }
+
+    .vc-stat-lbl {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .vc-stat-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 0.1rem;
+    }
+
+    /* Lollipop Chart */
+    .vc-lollipop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .vc-lollipop-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1.3fr) 2fr auto;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.73rem;
+    }
+
+    .vc-lollipop-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vc-lollipop-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .vc-lollipop-stem {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .vc-lollipop-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      margin-left: -6px;
+      flex-shrink: 0;
+    }
+
+    .vc-lollipop-val {
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 78px;
+      text-align: right;
+    }
+
+    /* Funnel Chart */
+    .vc-funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .vc-funnel-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      padding: 0.4rem 0.6rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    .vc-funnel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+    }
+
+    .vc-funnel-stage {
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .vc-funnel-track {
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .vc-funnel-bar {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.25s ease;
+    }
+
+    /* Treemap Grid */
+    .vc-treemap-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      min-height: 135px;
+      align-content: stretch;
+    }
+
+    .vc-treemap-cell {
+      border-radius: 5px;
+      padding: 0.42rem 0.55rem;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 85px;
+      min-height: 54px;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .vc-treemap-cell:hover {
+      transform: scale(1.015);
+      filter: brightness(1.08);
+    }
+
+    .vc-treemap-title {
+      font-size: 0.71rem;
+      font-weight: 800;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    .vc-treemap-meta {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.94;
+      font-variant-numeric: tabular-nums;
+      margin-top: 0.2rem;
     }
 
     .empty-state h3 {
@@ -2184,6 +2818,7 @@
       <button type="button" class="top-nav-link" id="navTradeReportBtn" onclick="switchReportTab('trade')">Trade Summary</button>
       <button type="button" class="top-nav-link" id="navStudentReportBtn" onclick="switchReportTab('student')">Combined List</button>
       <button type="button" class="top-nav-link" id="navTargetsReportBtn" onclick="switchReportTab('targets')">Targets</button>
+      <button type="button" class="top-nav-link" id="navVisualChartsBtn" onclick="switchReportTab('visual_charts')">Visual Charts</button>
     </nav>
 
     <div class="top-nav-actions">
@@ -2693,6 +3328,15 @@
               <option value="receiving_only">Only Receiving Sheet</option>
             </select>
           </div>
+
+          <div id="visualChartsPresetsGroup" class="preset-group" style="display: none;">
+            <span class="preset-label">Charts View:</span>
+            <button type="button" class="preset-btn active" id="vcFilterBtn_all" onclick="setVisualChartsSectionFilter('all')">All 12 Charts</button>
+            <button type="button" class="preset-btn" id="vcFilterBtn_distribution" onclick="setVisualChartsSectionFilter('distribution')">Pie, Donut & Gauge</button>
+            <button type="button" class="preset-btn" id="vcFilterBtn_trades" onclick="setVisualChartsSectionFilter('trades')">Trade Bars & Radar</button>
+            <button type="button" class="preset-btn" id="vcFilterBtn_trends" onclick="setVisualChartsSectionFilter('trends')">Year & Cohort Trends</button>
+            <button type="button" class="preset-btn" id="vcFilterBtn_insights" onclick="setVisualChartsSectionFilter('insights')">Salary, Funnel & Top Recruiters</button>
+          </div>
         </div>
       </div>
 
@@ -2714,6 +3358,9 @@
 
       <!-- VIEW 2B: Pass-out Year-wise Separate Trade Summary Tables -->
       <div id="yearWiseTradeTablesContainer" class="year-wise-trade-container" style="display: none;"></div>
+
+      <!-- VIEW 5: VISUAL CHARTS & 360° ANALYTICS DASHBOARD -->
+      <div id="visualChartsContainer" class="visual-charts-dashboard" style="display: none;"></div>
 
       <!-- Empty State when 0 PASS records are loaded -->
       <div id="emptyStateBlock" class="empty-state" style="display: none;">
@@ -2960,6 +3607,7 @@
     let jobFairTargetPct = 50;
     let targetTableMode = 'both'; // 'both' | 'targets_only' | 'receiving_only'
     let tradeTableMode = 'all'; // 'all' | 'overall_only' | 'yearwise_only'
+    let visualChartsSectionFilter = 'all'; // 'all' | 'distribution' | 'trades' | 'trends' | 'insights'
     let isResizingColumn = false;
 
     // User-resized column percentage maps per view ('pdf_student' | 'trade' | 'student' | 'targets' | 'targets_receiving')
@@ -3160,7 +3808,7 @@
           });
         }
 
-        if (parsed.activeTab && ['pdf_student', 'trade', 'student', 'targets'].includes(parsed.activeTab)) {
+        if (parsed.activeTab && ['pdf_student', 'trade', 'student', 'targets', 'visual_charts'].includes(parsed.activeTab)) {
           activeTab = parsed.activeTab;
         }
       } catch (err) {
@@ -5243,11 +5891,16 @@
       document.getElementById('navTradeReportBtn').classList.toggle('active', tabName === 'trade');
       document.getElementById('navStudentReportBtn').classList.toggle('active', tabName === 'student');
       document.getElementById('navTargetsReportBtn')?.classList.toggle('active', tabName === 'targets');
+      document.getElementById('navVisualChartsBtn')?.classList.toggle('active', tabName === 'visual_charts');
 
       // Show relevant presets / target controls & column selector visibility
       const colWrap = document.getElementById('colDropdownWrapper');
       if (colWrap) {
-        colWrap.style.display = tabName === 'targets' ? 'none' : '';
+        colWrap.style.display = (tabName === 'targets' || tabName === 'visual_charts') ? 'none' : '';
+      }
+      const resetWidthsBtn = document.getElementById('resetColWidthsBtn');
+      if (resetWidthsBtn && (tabName === 'targets' || tabName === 'visual_charts')) {
+        resetWidthsBtn.style.display = 'none';
       }
       document.getElementById('tradePresetsGroup').style.display = tabName === 'trade' ? 'inline-flex' : 'none';
       document.getElementById('studentPresetsGroup').style.display = (tabName === 'pdf_student' || tabName === 'student') ? 'inline-flex' : 'none';
@@ -5255,13 +5908,17 @@
       if (targetCtrlGroup) {
         targetCtrlGroup.style.display = tabName === 'targets' ? 'inline-flex' : 'none';
       }
+      const vcPresetsGroup = document.getElementById('visualChartsPresetsGroup');
+      if (vcPresetsGroup) {
+        vcPresetsGroup.style.display = tabName === 'visual_charts' ? 'inline-flex' : 'none';
+      }
 
       // Auto-adjust Print Orientation selector
       const orientSel = document.getElementById('printOrientationSelect');
       if (tabName === 'pdf_student' || tabName === 'targets') {
         orientSel.value = 'portrait';
         updatePrintOrientation('portrait', true);
-      } else if (tabName === 'trade') {
+      } else if (tabName === 'trade' || tabName === 'visual_charts') {
         orientSel.value = 'landscape';
         updatePrintOrientation('landscape', true);
       } else if (tabName === 'student') {
@@ -5275,6 +5932,15 @@
       }
       savePersistedAppState();
       renderColumnDropdownList();
+      renderMainTable();
+    }
+
+    function setVisualChartsSectionFilter(sectionKey) {
+      visualChartsSectionFilter = sectionKey || 'all';
+      ['all', 'distribution', 'trades', 'trends', 'insights'].forEach(k => {
+        const btn = document.getElementById(`vcFilterBtn_${k}`);
+        if (btn) btn.classList.toggle('active', k === visualChartsSectionFilter);
+      });
       renderMainTable();
     }
 
@@ -6416,6 +7082,11 @@
         yearWiseTradeContainer.innerHTML = '';
       }
 
+      const visualChartsContainer = document.getElementById('visualChartsContainer');
+      if (visualChartsContainer) {
+        visualChartsContainer.style.display = 'none';
+      }
+
       const activeDataset = (activeTab === 'targets' || activeTab === 'trade') ? currentBaseStrengthStudents : currentFilteredStudents;
       if (activeDataset.length === 0) {
         pdfContainer.style.display = 'none';
@@ -6431,6 +7102,19 @@
       }
       if (mainReportTable) {
         mainReportTable.style.minWidth = '';
+      }
+
+      // ===================================================================
+      // VIEW 5: VISUAL CHARTS & 360° ANALYTICS DASHBOARD
+      // ===================================================================
+      if (activeTab === 'visual_charts') {
+        pdfContainer.style.display = 'none';
+        tableWrapper.style.display = 'none';
+        if (visualChartsContainer) {
+          visualChartsContainer.style.display = 'flex';
+          renderVisualChartsDashboard(visualChartsContainer, currentFilteredStudents);
+        }
+        return;
       }
 
       // ===================================================================
@@ -7449,6 +8133,69 @@
         }
 
         return { aoa, colCount: activeCols.length };
+      } else if (tabType === 'visual_charts') {
+        const total = currentFilteredStudents.length;
+        const fmtPct = (cnt, den) => (den > 0 ? ((cnt / den) * 100).toFixed(1) + '%' : '0.0%');
+
+        const statusCounts = {
+          'Apprentice': 0,
+          'Outsource/Contractual Worker': 0,
+          'Regular Worker': 0,
+          'Self Employed': 0,
+          'Higher Education': 0,
+          'Another Course in ITI': 0,
+          'Unemployed': 0
+        };
+        currentFilteredStudents.forEach(s => {
+          const st = s.status || 'Unemployed';
+          statusCounts[st] = (statusCounts[st] || 0) + 1;
+        });
+
+        const engagedCount = total - (statusCounts['Unemployed'] || 0);
+        aoa.push([`ITI VISUAL CHARTS & 360° ANALYTICS SUMMARY   |   Total Students: ${total}   |   Engaged: ${engagedCount} (${fmtPct(engagedCount, total)})`]);
+        aoa.push([]);
+        aoa.push(['1. CAREER STATUS DISTRIBUTION (7 CANONICAL CATEGORIES)']);
+        aoa.push(['Sr. No.', 'Career Status Category', 'Student Count', 'Share (%)']);
+        Object.keys(statusCounts).forEach((st, idx) => {
+          aoa.push([idx + 1, st, statusCounts[st], fmtPct(statusCounts[st], total)]);
+        });
+        aoa.push(['', 'TOTAL', total, '100.0%']);
+        aoa.push([]);
+
+        aoa.push(['2. TRADE-WISE ENGAGEMENT & PLACEMENT BREAKDOWN']);
+        aoa.push(['Sr. No.', 'Name of Trade', 'Total Pass-outs', 'Job + Apprentice', 'Self Employed', 'Higher Edu / ITI', 'Total Engaged', 'Engagement %', 'Unemployed', 'Unemployed %']);
+        const tradeMap = new Map();
+        currentFilteredStudents.forEach(s => {
+          const tr = s.trade_name || 'UNSPECIFIED TRADE';
+          if (!tradeMap.has(tr)) {
+            tradeMap.set(tr, { total: 0, jobApp: 0, selfEmp: 0, higherEdu: 0, unemp: 0 });
+          }
+          const g = tradeMap.get(tr);
+          g.total++;
+          if (s.status === 'Apprentice' || s.status === 'Outsource/Contractual Worker' || s.status === 'Regular Worker') g.jobApp++;
+          else if (s.status === 'Self Employed') g.selfEmp++;
+          else if (s.status === 'Higher Education' || s.status === 'Another Course in ITI') g.higherEdu++;
+          else g.unemp++;
+        });
+        Array.from(tradeMap.entries())
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .forEach(([trName, g], idx) => {
+            const eng = g.jobApp + g.selfEmp + g.higherEdu;
+            aoa.push([
+              idx + 1,
+              trName,
+              g.total,
+              g.jobApp,
+              g.selfEmp,
+              g.higherEdu,
+              eng,
+              fmtPct(eng, g.total),
+              g.unemp,
+              fmtPct(g.unemp, g.total)
+            ]);
+          });
+
+        return { aoa, colCount: 10 };
       } else {
         const activeCols = STUDENT_COLUMNS.filter(c => selectedStudentCols.has(c.id));
         const studentTradesSet = new Set();
@@ -7520,7 +8267,9 @@
         ? 'Trade-wise Summary'
         : (activeTab === 'pdf_student'
           ? 'Trade-wise Student Sheets'
-          : (activeTab === 'targets' ? 'Job Fair Targets' : 'Student-wise List'));
+          : (activeTab === 'targets'
+            ? 'Job Fair Targets'
+            : (activeTab === 'visual_charts' ? 'Visual Analytics Summary' : 'Student-wise List')));
       XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
       const dateSuffix = new Date().toISOString().split('T')[0];
@@ -7538,16 +8287,976 @@
       const tradeData = buildSheetRowsForExport('trade');
       const studentData = buildSheetRowsForExport('student');
       const targetsData = buildSheetRowsForExport('targets');
+      const visualAnalyticsData = buildSheetRowsForExport('visual_charts');
 
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(pdfStudentData.aoa), 'PDF Style Trade Sheets');
       XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(tradeData.aoa), 'Trade-wise Summary (18 Col)');
       XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(studentData.aoa), 'Combined Student List');
       XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(targetsData.aoa, targetsData.merges), 'Job Fair Targets');
+      XLSX.utils.book_append_sheet(wb, createFormattedWorksheet(visualAnalyticsData.aoa), 'Visual Analytics Summary');
 
       const dateSuffix = new Date().toISOString().split('T')[0];
       const fileName = `ITI_Complete_Placement_Workbook_${dateSuffix}.xlsx`;
       XLSX.writeFile(wb, fileName);
+    }
+
+    /*************************************************************************
+     * VISUAL CHARTS & 360° ANALYTICS DASHBOARD ENGINE (12 INTERACTIVE CHARTS)
+     *************************************************************************/
+    function filterByCareerStatusFromChart(statusName) {
+      const statusSel = document.getElementById('filterStatus');
+      if (!statusSel) return;
+      if (statusSel.value === statusName) {
+        statusSel.value = 'ALL';
+      } else {
+        statusSel.value = statusName;
+      }
+      applyFiltersAndRender();
+    }
+
+    function filterByTradeFromChart(tradeName) {
+      const tradeSel = document.getElementById('filterTrade');
+      if (!tradeSel) return;
+      if (tradeSel.value === tradeName) {
+        tradeSel.value = 'ALL';
+      } else {
+        tradeSel.value = tradeName;
+      }
+      applyFiltersAndRender();
+    }
+
+    function renderVisualChartsDashboard(container, students) {
+      if (!container) return;
+      const total = students.length;
+      const fmt1 = (cnt, den) => (den > 0 ? ((cnt / den) * 100).toFixed(1) : '0.0');
+      const fmtPct = (cnt, den) => fmt1(cnt, den) + '%';
+
+      // 1. Canonical 7 Career Status counts
+      const statusConfig = [
+        { key: 'Apprentice', label: 'Apprentice', color: '#2563eb' },
+        { key: 'Outsource/Contractual Worker', label: 'Outsource / Contractual', color: '#0284c7' },
+        { key: 'Regular Worker', label: 'Regular Worker', color: '#0d9488' },
+        { key: 'Self Employed', label: 'Self Employed', color: '#7c3aed' },
+        { key: 'Higher Education', label: 'Higher Education', color: '#d97706' },
+        { key: 'Another Course in ITI', label: 'Another Course in ITI', color: '#ea580c' },
+        { key: 'Unemployed', label: 'Unemployed', color: '#dc2626' }
+      ];
+      const statusCounts = {};
+      statusConfig.forEach(s => { statusCounts[s.key] = 0; });
+
+      // Aggregations
+      const tradeMap = new Map();
+      const passYearMap = new Map();
+      const admYearMap = new Map();
+      const companyMap = new Map();
+      const locationMap = new Map();
+      const salaries = [];
+      let twoYearTotal = 0, twoYearEngaged = 0, twoYearJobApp = 0, twoYearSelf = 0, twoYearHigher = 0;
+      let oneYearTotal = 0, oneYearEngaged = 0, oneYearJobApp = 0, oneYearSelf = 0, oneYearHigher = 0;
+      let withPhoneCount = 0, withDetailCount = 0, withSalaryCount = 0, withEnrollmentCount = 0;
+
+      students.forEach(s => {
+        const st = s.status || 'Unemployed';
+        statusCounts[st] = (statusCounts[st] || 0) + 1;
+
+        const isJobApp = (st === 'Apprentice' || st === 'Outsource/Contractual Worker' || st === 'Regular Worker');
+        const isSelf = (st === 'Self Employed');
+        const isHigher = (st === 'Higher Education' || st === 'Another Course in ITI');
+        const isUnemp = (st === 'Unemployed');
+        const isEngaged = !isUnemp;
+
+        // Data quality checks
+        if (s.contact_no && String(s.contact_no).trim() !== '' && String(s.contact_no).trim() !== '-') withPhoneCount++;
+        if (s.smart_detail && String(s.smart_detail).trim() !== '' && String(s.smart_detail).trim() !== '-') withDetailCount++;
+        if (s.enrollment_no && String(s.enrollment_no).trim() !== '' && String(s.enrollment_no).trim() !== '-') withEnrollmentCount++;
+        if (typeof s.salary_num === 'number' && s.salary_num > 0) {
+          salaries.push(s.salary_num);
+          withSalaryCount++;
+        }
+
+        // Trade aggregation
+        const tr = s.trade_name || 'UNSPECIFIED TRADE';
+        if (!tradeMap.has(tr)) {
+          tradeMap.set(tr, {
+            trade_name: tr,
+            total: 0,
+            engaged: 0,
+            jobApp: 0,
+            apprentice: 0,
+            wageWorker: 0,
+            selfEmp: 0,
+            higherEdu: 0,
+            unemp: 0,
+            salarySum: 0,
+            salaryCnt: 0
+          });
+        }
+        const tObj = tradeMap.get(tr);
+        tObj.total++;
+        if (isEngaged) tObj.engaged++;
+        if (isJobApp) tObj.jobApp++;
+        if (st === 'Apprentice') tObj.apprentice++;
+        if (st === 'Outsource/Contractual Worker' || st === 'Regular Worker') tObj.wageWorker++;
+        if (isSelf) tObj.selfEmp++;
+        if (isHigher) tObj.higherEdu++;
+        if (isUnemp) tObj.unemp++;
+        if (typeof s.salary_num === 'number' && s.salary_num > 0) {
+          tObj.salarySum += s.salary_num;
+          tObj.salaryCnt++;
+        }
+
+        // Course duration (2-Year vs 1-Year ITI Trade)
+        const is2Yr = (typeof isTwoYearTrade === 'function') ? isTwoYearTrade(tr) : false;
+        if (is2Yr) {
+          twoYearTotal++;
+          if (isEngaged) twoYearEngaged++;
+          if (isJobApp) twoYearJobApp++;
+          if (isSelf) twoYearSelf++;
+          if (isHigher) twoYearHigher++;
+        } else {
+          oneYearTotal++;
+          if (isEngaged) oneYearEngaged++;
+          if (isJobApp) oneYearJobApp++;
+          if (isSelf) oneYearSelf++;
+          if (isHigher) oneYearHigher++;
+        }
+
+        // Pass-out year aggregation
+        const pYr = (s.pass_out_year && String(s.pass_out_year).trim() !== '' && s.pass_out_year !== '-') ? String(s.pass_out_year).trim() : 'Unspecified';
+        if (!passYearMap.has(pYr)) {
+          passYearMap.set(pYr, { year: pYr, total: 0, engaged: 0, jobApp: 0, selfEmp: 0, higherEdu: 0, unemp: 0 });
+        }
+        const pyObj = passYearMap.get(pYr);
+        pyObj.total++;
+        if (isEngaged) pyObj.engaged++;
+        if (isJobApp) pyObj.jobApp++;
+        if (isSelf) pyObj.selfEmp++;
+        if (isHigher) pyObj.higherEdu++;
+        if (isUnemp) pyObj.unemp++;
+
+        // Admission year aggregation
+        const aYr = (s.admission_year && String(s.admission_year).trim() !== '' && s.admission_year !== '-') ? String(s.admission_year).trim() : 'Unspecified';
+        if (!admYearMap.has(aYr)) {
+          admYearMap.set(aYr, { year: aYr, total: 0, engaged: 0, jobApp: 0, selfEmp: 0, higherEdu: 0, unemp: 0 });
+        }
+        const ayObj = admYearMap.get(aYr);
+        ayObj.total++;
+        if (isEngaged) ayObj.engaged++;
+        if (isJobApp) ayObj.jobApp++;
+        if (isSelf) ayObj.selfEmp++;
+        if (isHigher) ayObj.higherEdu++;
+        if (isUnemp) ayObj.unemp++;
+
+        // Top Establishment / Company / Institute aggregation
+        const rawOrg = (s.company_name || s.another_institute_name || '').trim();
+        if (rawOrg && rawOrg !== '-' && rawOrg.toUpperCase() !== 'NA' && rawOrg.toUpperCase() !== 'N/A' && rawOrg.toUpperCase() !== 'NULL') {
+          const normOrg = rawOrg.replace(/\s+/g, ' ');
+          companyMap.set(normOrg, (companyMap.get(normOrg) || 0) + 1);
+        }
+
+        // Location / District aggregation
+        const rawLoc = (s.district || s.company_address || s.buisness_location || s.institute_location || '').trim();
+        if (rawLoc && rawLoc !== '-' && rawLoc.toUpperCase() !== 'NA' && rawLoc.toUpperCase() !== 'N/A' && rawLoc.toUpperCase() !== 'NULL') {
+          const normLoc = rawLoc.replace(/\s+/g, ' ');
+          locationMap.set(normLoc, (locationMap.get(normLoc) || 0) + 1);
+        }
+      });
+
+      const unempCount = statusCounts['Unemployed'] || 0;
+      const engagedCount = total - unempCount;
+      const jobAppCount = (statusCounts['Apprentice'] || 0) + (statusCounts['Outsource/Contractual Worker'] || 0) + (statusCounts['Regular Worker'] || 0);
+      const selfEmpCount = statusCounts['Self Employed'] || 0;
+      const higherEduCount = (statusCounts['Higher Education'] || 0) + (statusCounts['Another Course in ITI'] || 0);
+
+      const tradesList = Array.from(tradeMap.values()).sort((a, b) => b.total - a.total);
+      const topEngagedTrade = [...tradesList].sort((a, b) => (b.engaged / (b.total || 1)) - (a.engaged / (a.total || 1)))[0];
+
+      // Salary stats
+      salaries.sort((a, b) => a - b);
+      const avgSalary = salaries.length > 0 ? Math.round(salaries.reduce((acc, v) => acc + v, 0) / salaries.length) : 0;
+      const medianSalary = salaries.length > 0 ? Math.round(salaries[Math.floor(salaries.length / 2)]) : 0;
+      const maxSalary = salaries.length > 0 ? Math.round(salaries[salaries.length - 1]) : 0;
+      const minSalary = salaries.length > 0 ? Math.round(salaries[0]) : 0;
+
+      // Section visibility helper
+      const showDist = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'distribution';
+      const showTrades = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'trades';
+      const showTrends = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'trends';
+      const showInsights = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'insights';
+
+      // =====================================================================
+      // CHART 1: DONUT CHART (7 CANONICAL CAREER STATUSES)
+      // =====================================================================
+      const rDonut = 66;
+      const cDonut = 2 * Math.PI * rDonut;
+      let accOffsetDonut = 0;
+      const donutSegmentsSvg = statusConfig.map(sc => {
+        const cnt = statusCounts[sc.key] || 0;
+        if (cnt <= 0 || total <= 0) return '';
+        const frac = cnt / total;
+        const segLen = frac * cDonut;
+        const dashArray = `${segLen.toFixed(2)} ${(cDonut - segLen).toFixed(2)}`;
+        const dashOffset = (-accOffsetDonut).toFixed(2);
+        accOffsetDonut += segLen;
+        return `<circle cx="92" cy="92" r="${rDonut}" fill="transparent" stroke="${sc.color}" stroke-width="24" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 92 92)"><title>${escapeHtml(sc.label)}: ${cnt} (${fmtPct(cnt, total)})</title></circle>`;
+      }).join('');
+
+      const donutLegendHtml = statusConfig.map(sc => {
+        const cnt = statusCounts[sc.key] || 0;
+        return `
+          <div class="vc-legend-item" onclick="filterByCareerStatusFromChart('${escapeHtml(sc.key)}')" title="Click to filter by ${escapeHtml(sc.label)}">
+            <div class="vc-legend-left">
+              <span class="vc-swatch" style="background:${sc.color};"></span>
+              <span class="vc-legend-name">${escapeHtml(sc.label)}</span>
+            </div>
+            <div class="vc-legend-right">
+              <span class="vc-legend-val">${cnt}</span>
+              <span class="vc-legend-pct">${fmtPct(cnt, total)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // =====================================================================
+      // CHART 2: SOLID PIE CHART (4 MACRO CAREER PATHWAYS)
+      // =====================================================================
+      const macroPathways = [
+        { label: 'Job + Apprentice', count: jobAppCount, color: '#2563eb' },
+        { label: 'Self Employed', count: selfEmpCount, color: '#7c3aed' },
+        { label: 'Higher Edu / ITI', count: higherEduCount, color: '#d97706' },
+        { label: 'Unemployed', count: unempCount, color: '#dc2626' }
+      ];
+      const rPie = 39;
+      const cPie = 2 * Math.PI * rPie;
+      let accOffsetPie = 0;
+      const pieSlicesSvg = macroPathways.map(mp => {
+        if (mp.count <= 0 || total <= 0) return '';
+        const frac = mp.count / total;
+        const segLen = frac * cPie;
+        const dashArray = `${segLen.toFixed(2)} ${(cPie - segLen).toFixed(2)}`;
+        const dashOffset = (-accOffsetPie).toFixed(2);
+        accOffsetPie += segLen;
+        return `<circle cx="92" cy="92" r="${rPie}" fill="transparent" stroke="${mp.color}" stroke-width="78" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 92 92)"><title>${escapeHtml(mp.label)}: ${mp.count} (${fmtPct(mp.count, total)})</title></circle>`;
+      }).join('');
+
+      const pieLegendHtml = macroPathways.map(mp => `
+        <div class="vc-legend-item">
+          <div class="vc-legend-left">
+            <span class="vc-swatch" style="background:${mp.color};"></span>
+            <span class="vc-legend-name">${escapeHtml(mp.label)}</span>
+          </div>
+          <div class="vc-legend-right">
+            <span class="vc-legend-val">${mp.count}</span>
+            <span class="vc-legend-pct">${fmtPct(mp.count, total)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // =====================================================================
+      // CHART 3: SPEEDOMETER GAUGE & BENCHMARK PROGRESS METERS
+      // =====================================================================
+      const engagedFrac = total > 0 ? (engagedCount / total) : 0;
+      const engagedPctNum = Number((engagedFrac * 100).toFixed(1));
+      const gaugeArcLen = Math.PI * 74; // ~232.48
+      const gaugeFillLen = (engagedFrac * gaugeArcLen).toFixed(2);
+      const needleAngleDeg = -90 + (engagedFrac * 180);
+      const gaugeColor = engagedPctNum >= 65 ? '#16a34a' : (engagedPctNum >= 40 ? '#2563eb' : '#d97706');
+
+      // =====================================================================
+      // CHART 4: TRADE-WISE HORIZONTAL STACKED BAR CHART
+      // =====================================================================
+      const stackedBarsHtml = tradesList.map(t => {
+        const pJob = fmt1(t.jobApp, t.total);
+        const pSelf = fmt1(t.selfEmp, t.total);
+        const pHigh = fmt1(t.higherEdu, t.total);
+        const pUnemp = fmt1(t.unemp, t.total);
+        const pEng = fmt1(t.engaged, t.total);
+        return `
+          <div class="vc-hbar-row" onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" style="cursor:pointer;" title="Click to filter by ${escapeHtml(t.trade_name)}">
+            <div class="vc-hbar-top">
+              <span class="vc-hbar-label">${escapeHtml(t.trade_name)}</span>
+              <span class="vc-hbar-meta">${t.engaged}/${t.total} Engaged (${pEng}%)</span>
+            </div>
+            <div class="vc-hbar-track">
+              <div class="vc-hbar-seg" style="width:${pJob}%; background:#2563eb;" title="Job + Apprentice: ${t.jobApp} (${pJob}%)"></div>
+              <div class="vc-hbar-seg" style="width:${pSelf}%; background:#7c3aed;" title="Self Employed: ${t.selfEmp} (${pSelf}%)"></div>
+              <div class="vc-hbar-seg" style="width:${pHigh}%; background:#d97706;" title="Higher Edu / ITI: ${t.higherEdu} (${pHigh}%)"></div>
+              <div class="vc-hbar-seg" style="width:${pUnemp}%; background:#dc2626;" title="Unemployed: ${t.unemp} (${pUnemp}%)"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // =====================================================================
+      // CHART 5: TRADE-WISE ENGAGEMENT % VERTICAL COLUMN BAR CHART
+      // =====================================================================
+      const tradesByEngPct = [...tradesList].sort((a, b) => (b.engaged / (b.total || 1)) - (a.engaged / (a.total || 1)));
+      const overallEngPctVal = Number(fmt1(engagedCount, total));
+      const vbarColsHtml = tradesByEngPct.map(t => {
+        const pctVal = Number(fmt1(t.engaged, t.total));
+        const barColor = pctVal >= overallEngPctVal ? '#2563eb' : '#0284c7';
+        return `
+          <div class="vc-vbar-col" onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" title="${escapeHtml(t.trade_name)}: ${t.engaged}/${t.total} Engaged (${pctVal.toFixed(1)}%)">
+            <span class="vc-vbar-val">${pctVal.toFixed(1)}%</span>
+            <div class="vc-vbar-fill" style="height:${Math.max(3, pctVal)}%; background:${barColor};"></div>
+          </div>
+        `;
+      }).join('');
+      const vbarLabelsHtml = tradesByEngPct.map(t => `
+        <div class="vc-vbar-lbl" title="${escapeHtml(t.trade_name)}">${escapeHtml(t.trade_name)}</div>
+      `).join('');
+
+      // =====================================================================
+      // CHART 6: PASS-OUT YEAR MULTI-SERIES SVG AREA & LINE TREND GRAPH
+      // =====================================================================
+      const passYearsSorted = Array.from(passYearMap.values()).sort((a, b) =>
+        String(a.year).localeCompare(String(b.year), undefined, { numeric: true })
+      );
+      const maxPassYearCount = Math.max(1, ...passYearsSorted.map(p => p.total));
+      const svgW = 540, svgH = 210, padL = 42, padR = 24, padT = 22, padB = 34;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+      const getPtX = (idx, len) => len <= 1 ? (padL + plotW / 2) : (padL + (idx / (len - 1)) * plotW);
+      const getPtY = (val) => padT + plotH - ((val / maxPassYearCount) * plotH);
+
+      const totalPts = passYearsSorted.map((p, i) => ({ x: getPtX(i, passYearsSorted.length), y: getPtY(p.total), val: p.total, year: p.year, pct: '100.0%' }));
+      const engPts = passYearsSorted.map((p, i) => ({ x: getPtX(i, passYearsSorted.length), y: getPtY(p.engaged), val: p.engaged, year: p.year, pct: fmtPct(p.engaged, p.total) }));
+      const jobPts = passYearsSorted.map((p, i) => ({ x: getPtX(i, passYearsSorted.length), y: getPtY(p.jobApp), val: p.jobApp, year: p.year, pct: fmtPct(p.jobApp, p.total) }));
+
+      const buildPolyline = (pts) => pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const buildArea = (pts) => {
+        if (pts.length === 0) return '';
+        const base = padT + plotH;
+        return `${pts[0].x.toFixed(1)},${base} ` + buildPolyline(pts) + ` ${pts[pts.length - 1].x.toFixed(1)},${base}`;
+      };
+
+      const yGridLinesSvg = [0, 0.25, 0.5, 0.75, 1].map(frac => {
+        const y = padT + plotH * (1 - frac);
+        const lblVal = Math.round(maxPassYearCount * frac);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" class="vc-svg-grid" stroke="#e2e8f0" stroke-dasharray="3,3" />
+          <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="vc-svg-subtext" fill="#64748b" font-size="10" font-weight="700">${lblVal}</text>
+        `;
+      }).join('');
+
+      const xLabelsSvg = passYearsSorted.map((p, i) => {
+        const x = getPtX(i, passYearsSorted.length);
+        return `<text x="${x.toFixed(1)}" y="${svgH - 10}" text-anchor="middle" class="vc-svg-text" fill="#1e293b" font-size="10.5" font-weight="800">${escapeHtml(p.year)} (${fmtPct(p.engaged, p.total)})</text>`;
+      }).join('');
+
+      // =====================================================================
+      // CHART 7: ADMISSION YEAR COHORT GROUPED COLUMN BAR CHART
+      // =====================================================================
+      const admYearsSorted = Array.from(admYearMap.values()).sort((a, b) =>
+        String(a.year).localeCompare(String(b.year), undefined, { numeric: true })
+      );
+      const maxAdmTotal = Math.max(1, ...admYearsSorted.map(a => a.total));
+      const groupedCohortHtml = admYearsSorted.map(a => {
+        const hTot = Math.max(4, (a.total / maxAdmTotal) * 100).toFixed(1);
+        const hEng = Math.max(4, (a.engaged / maxAdmTotal) * 100).toFixed(1);
+        const hUnemp = Math.max(4, (a.unemp / maxAdmTotal) * 100).toFixed(1);
+        const engPct = fmtPct(a.engaged, a.total);
+        const unempPct = fmtPct(a.unemp, a.total);
+        return `
+          <div style="flex:1 0 92px; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+            <div style="font-size:0.65rem; font-weight:800; color:var(--text-secondary); margin-bottom:4px;">${engPct} Engaged</div>
+            <div style="display:flex; align-items:flex-end; gap:5px; height:165px; width:100%; justify-content:center; border-bottom:2px solid var(--border-strong); padding:0 4px;">
+              <div style="width:20px; height:${hTot}%; background:#3b82f6; border-radius:3px 3px 0 0;" title="Admission ${escapeHtml(a.year)} Total Pass-outs: ${a.total} (100.0%)"></div>
+              <div style="width:20px; height:${hEng}%; background:#16a34a; border-radius:3px 3px 0 0;" title="Admission ${escapeHtml(a.year)} Engaged: ${a.engaged} (${engPct})"></div>
+              <div style="width:20px; height:${hUnemp}%; background:#dc2626; border-radius:3px 3px 0 0;" title="Admission ${escapeHtml(a.year)} Unemployed: ${a.unemp} (${unempPct})"></div>
+            </div>
+            <div style="font-size:0.72rem; font-weight:800; color:var(--text-primary); margin-top:5px;">Batch ${escapeHtml(a.year)}</div>
+            <div style="font-size:0.65rem; font-weight:700; color:var(--text-secondary);">${a.total} Trainees</div>
+          </div>
+        `;
+      }).join('');
+
+      // =====================================================================
+      // CHART 8: MULTI-AXIS RADAR / SPIDER CHART (TOP 5 TRADES ACROSS 5 AXES)
+      // =====================================================================
+      const top5Trades = tradesList.slice(0, 5);
+      const maxTop5Total = Math.max(1, ...top5Trades.map(t => t.total));
+      const radarAxes = [
+        { label: 'Engagement %' },
+        { label: 'Apprentice %' },
+        { label: 'Wage Job %' },
+        { label: 'Higher/Self %' },
+        { label: 'Batch Share %' }
+      ];
+      const rCx = 135, rCy = 112, rMax = 76;
+      const getRadarPt = (axisIdx, normVal) => {
+        const angle = -Math.PI / 2 + (axisIdx * 2 * Math.PI) / 5;
+        const dist = Math.max(0.06, Math.min(1, normVal)) * rMax;
+        return {
+          x: rCx + dist * Math.cos(angle),
+          y: rCy + dist * Math.sin(angle)
+        };
+      };
+      const radarRingsSvg = [0.25, 0.5, 0.75, 1].map(level => {
+        const pts = [0, 1, 2, 3, 4].map(i => {
+          const p = getRadarPt(i, level);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="none" class="vc-svg-grid" stroke="#cbd5e1" stroke-width="1" />`;
+      }).join('');
+      const radarSpokesSvg = radarAxes.map((ax, i) => {
+        const endPt = getRadarPt(i, 1);
+        const lblPt = getRadarPt(i, 1.24);
+        return `
+          <line x1="${rCx}" y1="${rCy}" x2="${endPt.x.toFixed(1)}" y2="${endPt.y.toFixed(1)}" class="vc-svg-grid" stroke="#cbd5e1" stroke-width="1" />
+          <text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + 3).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e293b" font-size="9.5" font-weight="800">${ax.label}</text>
+        `;
+      }).join('');
+      const radarColors = ['#2563eb', '#16a34a', '#d97706', '#7c3aed', '#dc2626'];
+      const radarPolygonsSvg = top5Trades.map((t, idx) => {
+        const col = radarColors[idx % radarColors.length];
+        const engNorm = t.total > 0 ? (t.engaged / t.total) : 0;
+        const appNorm = t.total > 0 ? (t.apprentice / t.total) : 0;
+        const wageNorm = t.total > 0 ? (t.wageWorker / t.total) : 0;
+        const hsNorm = t.total > 0 ? ((t.selfEmp + t.higherEdu) / t.total) : 0;
+        const shareNorm = t.total / maxTop5Total;
+        const norms = [engNorm, appNorm, wageNorm, hsNorm, shareNorm];
+        const polyPts = norms.map((nv, axisIdx) => {
+          const pt = getRadarPt(axisIdx, nv);
+          return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+        }).join(' ');
+        return `<polygon points="${polyPts}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="2"><title>${escapeHtml(t.trade_name)}: Engaged ${fmtPct(t.engaged, t.total)}, Apprentice ${fmtPct(t.apprentice, t.total)}, Wage Job ${fmtPct(t.wageWorker, t.total)}</title></polygon>`;
+      }).join('');
+
+      // =====================================================================
+      // CHART 9: 2-YEAR vs 1-YEAR ITI TRADE CONCENTRIC RADIAL RING & SPLIT
+      // =====================================================================
+      const twoYrSharePct = fmtPct(twoYearTotal, total);
+      const oneYrSharePct = fmtPct(oneYearTotal, total);
+      const twoYrEngPct = fmtPct(twoYearEngaged, twoYearTotal);
+      const oneYrEngPct = fmtPct(oneYearEngaged, oneYearTotal);
+      const cOuter = 2 * Math.PI * 66;
+      const cInner = 2 * Math.PI * 46;
+      const outerLen = ((twoYearTotal > 0 ? (twoYearEngaged / twoYearTotal) : 0) * cOuter).toFixed(2);
+      const innerLen = ((oneYearTotal > 0 ? (oneYearEngaged / oneYearTotal) : 0) * cInner).toFixed(2);
+
+      // =====================================================================
+      // CHART 10: MONTHLY SALARY / STIPEND BRACKET BAR HISTOGRAM
+      // =====================================================================
+      const salaryBuckets = [
+        { label: 'Up to ₹8,000', min: 1, max: 8000, count: 0, color: '#3b82f6' },
+        { label: '₹8,001 - ₹10,000', min: 8001, max: 10000, count: 0, color: '#0284c7' },
+        { label: '₹10,001 - ₹12,500', min: 10001, max: 12500, count: 0, color: '#0d9488' },
+        { label: '₹12,501 - ₹15,000', min: 12501, max: 15000, count: 0, color: '#16a34a' },
+        { label: '₹15,001 - ₹20,000', min: 15001, max: 20000, count: 0, color: '#7c3aed' },
+        { label: 'Above ₹20,000', min: 20001, max: Infinity, count: 0, color: '#d97706' }
+      ];
+      salaries.forEach(sal => {
+        for (const b of salaryBuckets) {
+          if (sal >= b.min && sal <= b.max) {
+            b.count++;
+            break;
+          }
+        }
+      });
+      const totalWithSal = salaries.length;
+      const salaryHistogramHtml = salaryBuckets.map(b => {
+        const pct = fmt1(b.count, totalWithSal);
+        return `
+          <div class="vc-hbar-row">
+            <div class="vc-hbar-top">
+              <span class="vc-hbar-label">${b.label}</span>
+              <span class="vc-hbar-meta">${b.count} Trainees (${pct}%)</span>
+            </div>
+            <div class="vc-hbar-track">
+              <div class="vc-hbar-seg" style="width:${pct}%; background:${b.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // =====================================================================
+      // CHART 11: PLACEMENT CONVERSION FUNNEL & DATA READINESS MATRIX
+      // =====================================================================
+      const funnelStages = [
+        { stage: '1. Total PASS Trainees Recorded', count: total, pct: fmtPct(total, total), widthPct: '100.0', color: '#1e40af' },
+        { stage: '2. Contact / Mobile Verified Trainees', count: withPhoneCount, pct: fmtPct(withPhoneCount, total), widthPct: fmt1(withPhoneCount, total), color: '#2563eb' },
+        { stage: '3. Total Career-Engaged Trainees (Job/App/Self/Higher)', count: engagedCount, pct: fmtPct(engagedCount, total), widthPct: fmt1(engagedCount, total), color: '#0d9488' },
+        { stage: '4. Direct Industry Employment (Apprentice + Wage + Self)', count: jobAppCount + selfEmpCount, pct: fmtPct(jobAppCount + selfEmpCount, total), widthPct: fmt1(jobAppCount + selfEmpCount, total), color: '#16a34a' },
+        { stage: '5. Verified Monthly Income / Stipend Disclosed', count: withSalaryCount, pct: fmtPct(withSalaryCount, total), widthPct: fmt1(withSalaryCount, total), color: '#7c3aed' }
+      ];
+      const funnelHtml = funnelStages.map(f => `
+        <div class="vc-funnel-row">
+          <div class="vc-funnel-head">
+            <span class="vc-funnel-stage">${f.stage}</span>
+            <span class="vc-hbar-meta">${f.count} (${f.pct})</span>
+          </div>
+          <div class="vc-funnel-track">
+            <div class="vc-funnel-bar" style="width:${Math.max(4, Number(f.widthPct))}%; background:${f.color};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // =====================================================================
+      // CHART 12: TOP RECRUITERS / LOCATIONS LOLLIPOP + TRADE SHARE TREEMAP
+      // =====================================================================
+      let topEntities = Array.from(companyMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      let entityHeading = 'Top Establishments / Institutes';
+      if (topEntities.length === 0) {
+        topEntities = Array.from(locationMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        entityHeading = 'Top Placement Locations / Districts';
+      }
+      const maxEntityCnt = topEntities.length > 0 ? Math.max(1, topEntities[0][1]) : 1;
+      const lollipopHtml = topEntities.length > 0
+        ? topEntities.map(([name, cnt], idx) => {
+            const barW = Math.max(6, (cnt / maxEntityCnt) * 100).toFixed(1);
+            const sharePct = fmtPct(cnt, engagedCount || total);
+            const colors = ['#2563eb', '#0284c7', '#0d9488', '#16a34a', '#7c3aed', '#d97706'];
+            const c = colors[idx % colors.length];
+            return `
+              <div class="vc-lollipop-row" title="${escapeHtml(name)}: ${cnt} Trainees (${sharePct} of engaged)">
+                <span class="vc-lollipop-name">${idx + 1}. ${escapeHtml(name)}</span>
+                <div class="vc-lollipop-track">
+                  <div class="vc-lollipop-stem" style="width:${barW}%; background:${c};"></div>
+                  <div class="vc-lollipop-dot" style="background:${c};"></div>
+                </div>
+                <span class="vc-lollipop-val">${cnt} (${sharePct})</span>
+              </div>
+            `;
+          }).join('')
+        : `<div style="font-size:0.74rem; color:var(--text-muted); padding:0.4rem 0;">No specific company/institute names recorded in current filter.</div>`;
+
+      const treemapPalette = ['#1e40af', '#0369a1', '#0f766e', '#15803d', '#6d28d9', '#b45309', '#be123c', '#334155', '#4338ca', '#047857'];
+      const treemapCellsHtml = tradesList.slice(0, 10).map((t, idx) => {
+        const shareNum = Number(fmt1(t.total, total));
+        const engPct = fmtPct(t.engaged, t.total);
+        const bg = treemapPalette[idx % treemapPalette.length];
+        return `
+          <div class="vc-treemap-cell" style="flex: ${Math.max(12, Math.round(shareNum))} 1 115px; background:${bg};" onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" title="Click to filter by ${escapeHtml(t.trade_name)} (${t.total} Trainees, ${shareNum.toFixed(1)}% Share, ${engPct} Engaged)">
+            <div class="vc-treemap-title">${escapeHtml(t.trade_name)}</div>
+            <div class="vc-treemap-meta">${t.total} (${shareNum.toFixed(1)}%) • ${engPct} Eng.</div>
+          </div>
+        `;
+      }).join('');
+
+      // Render complete dashboard HTML
+      container.innerHTML = `
+        <!-- EXECUTIVE ANALYTICS RIBBON -->
+        <div class="vc-exec-strip">
+          <div class="vc-exec-card" style="border-top-color:#2563eb;">
+            <span class="vc-exec-lbl">Overall Engagement Rate</span>
+            <span class="vc-exec-val">${fmtPct(engagedCount, total)}</span>
+            <span class="vc-exec-sub">${engagedCount} of ${total} PASS Trainees</span>
+          </div>
+          <div class="vc-exec-card" style="border-top-color:#0284c7;">
+            <span class="vc-exec-lbl">Wage + Apprenticeship Rate</span>
+            <span class="vc-exec-val">${fmtPct(jobAppCount, total)}</span>
+            <span class="vc-exec-sub">${jobAppCount} Placed in Industry Jobs/Appr.</span>
+          </div>
+          <div class="vc-exec-card" style="border-top-color:#7c3aed;">
+            <span class="vc-exec-lbl">Self-Employment Rate</span>
+            <span class="vc-exec-val">${fmtPct(selfEmpCount, total)}</span>
+            <span class="vc-exec-sub">${selfEmpCount} Trainees in Own Enterprise</span>
+          </div>
+          <div class="vc-exec-card" style="border-top-color:#d97706;">
+            <span class="vc-exec-lbl">Higher Education Progression</span>
+            <span class="vc-exec-val">${fmtPct(higherEduCount, total)}</span>
+            <span class="vc-exec-sub">${higherEduCount} in Higher Edu / ITI Course</span>
+          </div>
+          <div class="vc-exec-card" style="border-top-color:#16a34a;">
+            <span class="vc-exec-lbl">Best Performing Trade</span>
+            <span class="vc-exec-val">${topEngagedTrade ? fmtPct(topEngagedTrade.engaged, topEngagedTrade.total) : '0.0%'}</span>
+            <span class="vc-exec-sub" title="${topEngagedTrade ? escapeHtml(topEngagedTrade.trade_name) : '-'}">${topEngagedTrade ? escapeHtml(topEngagedTrade.trade_name) : 'No Trade Data'}</span>
+          </div>
+          <div class="vc-exec-card" style="border-top-color:#dc2626;">
+            <span class="vc-exec-lbl">Unemployed Pool (Job Fair)</span>
+            <span class="vc-exec-val">${fmtPct(unempCount, total)}</span>
+            <span class="vc-exec-sub">${unempCount} Trainees Available for Placement</span>
+          </div>
+        </div>
+
+        <!-- 12-CHART RESPONSIVE VISUAL ANALYTICS GRID -->
+        <div class="vc-grid">
+          ${showDist ? `
+          <!-- CHART 1: DONUT CHART -->
+          <div class="vc-card vc-col-4">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">1. Career Status Donut Chart</div>
+                <div class="vc-card-subtitle">All 7 Canonical Career Categories (Click legend to filter)</div>
+              </div>
+              <span class="vc-card-badge">Donut Chart</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-donut-layout">
+                <div class="vc-svg-box">
+                  <svg width="184" height="184" viewBox="0 0 184 184">
+                    <circle cx="92" cy="92" r="${rDonut}" fill="transparent" stroke="#e2e8f0" stroke-width="24" />
+                    ${donutSegmentsSvg}
+                    <text x="92" y="86" text-anchor="middle" class="vc-svg-text" fill="#0f172a" font-size="20" font-weight="800">${total}</text>
+                    <text x="92" y="104" text-anchor="middle" class="vc-svg-subtext" fill="#64748b" font-size="10.5" font-weight="700">PASS Trainees</text>
+                  </svg>
+                </div>
+                <div class="vc-legend-list">
+                  ${donutLegendHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 2: SOLID PIE CHART -->
+          <div class="vc-card vc-col-4">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">2. Macro Career Pathways Pie Chart</div>
+                <div class="vc-card-subtitle">4 Core Outcome Streams Share (%)</div>
+              </div>
+              <span class="vc-card-badge">Pie Chart</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-donut-layout">
+                <div class="vc-svg-box">
+                  <svg width="184" height="184" viewBox="0 0 184 184">
+                    <circle cx="92" cy="92" r="78" fill="#e2e8f0" />
+                    ${pieSlicesSvg}
+                  </svg>
+                </div>
+                <div class="vc-legend-list">
+                  ${pieLegendHtml}
+                  <div class="vc-stat-box" style="margin-top:0.25rem;">
+                    <div class="vc-stat-lbl">Engaged vs Unemployed Ratio</div>
+                    <div class="vc-stat-val">${fmtPct(engagedCount, total)} : ${fmtPct(unempCount, total)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 3: SPEEDOMETER GAUGE & BENCHMARK METERS -->
+          <div class="vc-card vc-col-4">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">3. Engagement Speedometer Gauge</div>
+                <div class="vc-card-subtitle">Institute Placement Index & Pathway Meters</div>
+              </div>
+              <span class="vc-card-badge">Gauge Meter</span>
+            </div>
+            <div class="vc-card-body">
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <svg width="210" height="118" viewBox="0 0 210 118">
+                  <path d="M 31 102 A 74 74 0 0 1 179 102" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round" />
+                  <path d="M 31 102 A 74 74 0 0 1 179 102" fill="none" stroke="${gaugeColor}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${gaugeFillLen} 300" />
+                  <g transform="rotate(${needleAngleDeg.toFixed(1)} 105 102)">
+                    <line x1="105" y1="102" x2="105" y2="38" stroke="#0f172a" class="vc-svg-text" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="105" cy="102" r="6" fill="#0f172a" />
+                  </g>
+                  <text x="105" y="86" text-anchor="middle" class="vc-svg-text" fill="#0f172a" font-size="18" font-weight="800">${engagedPctNum.toFixed(1)}%</text>
+                  <text x="24" y="115" text-anchor="start" class="vc-svg-subtext" fill="#64748b" font-size="9.5" font-weight="700">0.0%</text>
+                  <text x="105" y="16" text-anchor="middle" class="vc-svg-subtext" fill="#64748b" font-size="9.5" font-weight="700">50.0%</text>
+                  <text x="186" y="115" text-anchor="end" class="vc-svg-subtext" fill="#64748b" font-size="9.5" font-weight="700">100.0%</text>
+                </svg>
+              </div>
+              <div class="vc-stat-row">
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Apprentice</div>
+                  <div class="vc-stat-val" style="color:#2563eb;">${fmtPct(statusCounts['Apprentice'] || 0, total)}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Wage Job</div>
+                  <div class="vc-stat-val" style="color:#0d9488;">${fmtPct((statusCounts['Outsource/Contractual Worker'] || 0) + (statusCounts['Regular Worker'] || 0), total)}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Self Emp.</div>
+                  <div class="vc-stat-val" style="color:#7c3aed;">${fmtPct(selfEmpCount, total)}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Higher Edu</div>
+                  <div class="vc-stat-val" style="color:#d97706;">${fmtPct(higherEduCount, total)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          ` : ''}
+
+          ${showTrades ? `
+          <!-- CHART 4: TRADE-WISE HORIZONTAL STACKED BAR CHART -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">4. Trade-wise Career Composition (100% Stacked Bar Chart)</div>
+                <div class="vc-card-subtitle">Proportional Breakdown of Job/Apprentice, Self-Employed, Higher Edu & Unemployed per Trade</div>
+              </div>
+              <span class="vc-card-badge">Stacked Bar</span>
+            </div>
+            <div class="vc-card-body">
+              <div style="display:flex; gap:0.85rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#2563eb;"></span>Job + Apprentice</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#7c3aed;"></span>Self Employed</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#d97706;"></span>Higher Edu / ITI</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed</span>
+              </div>
+              <div class="vc-hbar-list">
+                ${stackedBarsHtml}
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 5: TRADE-WISE ENGAGEMENT % VERTICAL COLUMN CHART -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">5. Trade-wise Engagement Rate (%) Column Bar Chart</div>
+                <div class="vc-card-subtitle">Ranked Vertical Columns with Institute Average Benchmark Line (${overallEngPctVal.toFixed(1)}%)</div>
+              </div>
+              <span class="vc-card-badge">Column Chart</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-vbar-wrap">
+                <div class="vc-vbar-chart">
+                  <div class="vc-vbar-avg-line" style="bottom:${Math.min(96, Math.max(2, overallEngPctVal))}%;">
+                    <span class="vc-vbar-avg-tag">Avg: ${overallEngPctVal.toFixed(1)}%</span>
+                  </div>
+                  ${vbarColsHtml}
+                </div>
+                <div class="vc-vbar-labels">
+                  ${vbarLabelsHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+          ` : ''}
+
+          ${showTrends ? `
+          <!-- CHART 6: PASS-OUT YEAR MULTI-SERIES AREA & LINE TREND GRAPH -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">6. Pass-out Year Multi-Series Area & Line Trend Graph</div>
+                <div class="vc-card-subtitle">Year-over-Year Progression of Total Pass-outs, Engaged Trainees & Industry Placements</div>
+              </div>
+              <span class="vc-card-badge">Area & Line Graph</span>
+            </div>
+            <div class="vc-card-body">
+              <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#2563eb;"></span>Total Pass-outs (100.0%)</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#16a34a;"></span>Total Engaged (${fmtPct(engagedCount, total)})</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#7c3aed;"></span>Job + Apprentice (${fmtPct(jobAppCount, total)})</span>
+              </div>
+              <div style="width:100%; overflow-x:auto;">
+                <svg width="100%" height="215" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none" style="min-width:420px;">
+                  ${yGridLinesSvg}
+                  <polygon points="${buildArea(totalPts)}" fill="#2563eb" fill-opacity="0.10" />
+                  <polygon points="${buildArea(engPts)}" fill="#16a34a" fill-opacity="0.16" />
+                  <polyline points="${buildPolyline(totalPts)}" fill="none" stroke="#2563eb" stroke-width="2.5" />
+                  <polyline points="${buildPolyline(engPts)}" fill="none" stroke="#16a34a" stroke-width="2.5" />
+                  <polyline points="${buildPolyline(jobPts)}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" />
+                  ${totalPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"><title>Pass-out ${escapeHtml(p.year)} Total: ${p.val} (${p.pct})</title></circle><text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e40af" font-size="9.5" font-weight="800">${p.val}</text>`).join('')}
+                  ${engPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"><title>Pass-out ${escapeHtml(p.year)} Engaged: ${p.val} (${p.pct})</title></circle>`).join('')}
+                  ${jobPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="#7c3aed" stroke="#fff" stroke-width="1.2"><title>Pass-out ${escapeHtml(p.year)} Job+Apprentice: ${p.val} (${p.pct})</title></circle>`).join('')}
+                  ${xLabelsSvg}
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 7: ADMISSION COHORT GROUPED COLUMN CHART -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">7. Admission Session Cohort Grouped Column Chart</div>
+                <div class="vc-card-subtitle">Side-by-Side Comparison of Total Strength, Engaged & Unemployed by Admission Year</div>
+              </div>
+              <span class="vc-card-badge">Grouped Bar Chart</span>
+            </div>
+            <div class="vc-card-body">
+              <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#3b82f6;"></span>Total Batch Strength</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#16a34a;"></span>Engaged Trainees</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed Trainees</span>
+              </div>
+              <div class="vc-vbar-wrap" style="display:flex; gap:0.75rem; align-items:flex-end; overflow-x:auto; padding-top:0.5rem;">
+                ${groupedCohortHtml}
+              </div>
+            </div>
+          </div>
+          ` : ''}
+
+          ${showTrades ? `
+          <!-- CHART 8: MULTI-AXIS RADAR / SPIDER CHART -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">8. Multi-Axis Trade Performance Spider / Radar Chart</div>
+                <div class="vc-card-subtitle">Top 5 Trades Compared Across 5 Placement & Progression Dimensions</div>
+              </div>
+              <span class="vc-card-badge">Radar / Spider Chart</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-donut-layout">
+                <div class="vc-svg-box" style="flex:0 0 265px;">
+                  <svg width="270" height="220" viewBox="0 0 270 220">
+                    ${radarRingsSvg}
+                    ${radarSpokesSvg}
+                    ${radarPolygonsSvg}
+                  </svg>
+                </div>
+                <div class="vc-legend-list">
+                  ${top5Trades.map((t, idx) => `
+                    <div class="vc-legend-item" onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')">
+                      <div class="vc-legend-left">
+                        <span class="vc-swatch" style="background:${radarColors[idx % radarColors.length]};"></span>
+                        <span class="vc-legend-name">${escapeHtml(t.trade_name)}</span>
+                      </div>
+                      <div class="vc-legend-right">
+                        <span class="vc-legend-val">${t.total}</span>
+                        <span class="vc-legend-pct">${fmtPct(t.engaged, t.total)} Eng.</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 9: 2-YEAR vs 1-YEAR ITI TRADE RADIAL RING & SPLIT COMPARISON -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">9. Course Duration Split (2-Year vs. 1-Year ITI Trades)</div>
+                <div class="vc-card-subtitle">Concentric Radial Ring Chart & Career Outcome Comparison by Trade Duration</div>
+              </div>
+              <span class="vc-card-badge">Radial Ring Chart</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-donut-layout">
+                <div class="vc-svg-box">
+                  <svg width="180" height="180" viewBox="0 0 180 180">
+                    <circle cx="90" cy="90" r="66" fill="none" stroke="#e2e8f0" stroke-width="14" />
+                    <circle cx="90" cy="90" r="66" fill="none" stroke="#2563eb" stroke-width="14" stroke-linecap="round" stroke-dasharray="${outerLen} 500" transform="rotate(-90 90 90)">
+                      <title>2-Year Engineering Trades Engagement: ${twoYrEngPct}</title>
+                    </circle>
+                    <circle cx="90" cy="90" r="46" fill="none" stroke="#e2e8f0" stroke-width="14" />
+                    <circle cx="90" cy="90" r="46" fill="none" stroke="#0d9488" stroke-width="14" stroke-linecap="round" stroke-dasharray="${innerLen} 400" transform="rotate(-90 90 90)">
+                      <title>1-Year ITI Trades Engagement: ${oneYrEngPct}</title>
+                    </circle>
+                    <text x="90" y="86" text-anchor="middle" class="vc-svg-text" fill="#0f172a" font-size="13" font-weight="800">2Yr vs 1Yr</text>
+                    <text x="90" y="102" text-anchor="middle" class="vc-svg-subtext" fill="#64748b" font-size="10" font-weight="700">Radial Rings</text>
+                  </svg>
+                </div>
+                <div class="vc-legend-list">
+                  <div class="vc-legend-item" style="border-left:4px solid #2563eb;">
+                    <div class="vc-legend-left">
+                      <span class="vc-legend-name">2-Year ITI Trades (${twoYearTotal} • ${twoYrSharePct})</span>
+                    </div>
+                    <div class="vc-legend-right">
+                      <span class="vc-legend-pct">${twoYrEngPct} Engaged</span>
+                    </div>
+                  </div>
+                  <div style="font-size:0.69rem; color:var(--text-secondary); padding:0 0.35rem 0.25rem;">
+                    Job+Appr: <strong>${fmtPct(twoYearJobApp, twoYearTotal)}</strong> • Self: <strong>${fmtPct(twoYearSelf, twoYearTotal)}</strong> • Higher: <strong>${fmtPct(twoYearHigher, twoYearTotal)}</strong>
+                  </div>
+                  <div class="vc-legend-item" style="border-left:4px solid #0d9488;">
+                    <div class="vc-legend-left">
+                      <span class="vc-legend-name">1-Year ITI Trades (${oneYearTotal} • ${oneYrSharePct})</span>
+                    </div>
+                    <div class="vc-legend-right">
+                      <span class="vc-legend-pct" style="color:#0d9488; background:rgba(13,148,136,0.12);">${oneYrEngPct} Engaged</span>
+                    </div>
+                  </div>
+                  <div style="font-size:0.69rem; color:var(--text-secondary); padding:0 0.35rem;">
+                    Job+Appr: <strong>${fmtPct(oneYearJobApp, oneYearTotal)}</strong> • Self: <strong>${fmtPct(oneYearSelf, oneYearTotal)}</strong> • Higher: <strong>${fmtPct(oneYearHigher, oneYearTotal)}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          ` : ''}
+
+          ${showInsights ? `
+          <!-- CHART 10: MONTHLY SALARY / STIPEND BRACKET BAR HISTOGRAM -->
+          <div class="vc-card vc-col-4">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">10. Monthly Salary / Stipend Histogram</div>
+                <div class="vc-card-subtitle">Income Distribution Across ${totalWithSal} Placed Trainees (${fmtPct(totalWithSal, total)} of Total)</div>
+              </div>
+              <span class="vc-card-badge">Histogram</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-stat-row">
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Minimum</div>
+                  <div class="vc-stat-val">${minSalary > 0 ? '₹' + minSalary.toLocaleString('en-IN') : '-'}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Average</div>
+                  <div class="vc-stat-val" style="color:#2563eb;">${avgSalary > 0 ? '₹' + avgSalary.toLocaleString('en-IN') : '-'}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Median</div>
+                  <div class="vc-stat-val" style="color:#0d9488;">${medianSalary > 0 ? '₹' + medianSalary.toLocaleString('en-IN') : '-'}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Maximum</div>
+                  <div class="vc-stat-val" style="color:#16a34a;">${maxSalary > 0 ? '₹' + maxSalary.toLocaleString('en-IN') : '-'}</div>
+                </div>
+              </div>
+              <div class="vc-hbar-list">
+                ${salaryHistogramHtml}
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 11: PLACEMENT CONVERSION FUNNEL & DATA COMPLETENESS -->
+          <div class="vc-card vc-col-4">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">11. Placement Conversion Funnel Chart</div>
+                <div class="vc-card-subtitle">5-Stage Trainee Progression & Portal Verification Funnel</div>
+              </div>
+              <span class="vc-card-badge">Funnel Chart</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-funnel-list">
+                ${funnelHtml}
+              </div>
+              <div class="vc-stat-row" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Roll/Enrollment</div>
+                  <div class="vc-stat-val">${fmtPct(withEnrollmentCount, total)}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Phone Verified</div>
+                  <div class="vc-stat-val">${fmtPct(withPhoneCount, total)}</div>
+                </div>
+                <div class="vc-stat-box">
+                  <div class="vc-stat-lbl">Org/Detail Filled</div>
+                  <div class="vc-stat-val">${fmtPct(withDetailCount, total)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 12: TOP RECRUITERS LOLLIPOP CHART & PROPORTIONAL TRADE TREEMAP -->
+          <div class="vc-card vc-col-4">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">12. Lollipop Chart & Trade Share Treemap</div>
+                <div class="vc-card-subtitle">${escapeHtml(entityHeading)} + Proportional Batch Share Mosaic</div>
+              </div>
+              <span class="vc-card-badge">Lollipop + Treemap</span>
+            </div>
+            <div class="vc-card-body">
+              <div class="vc-lollipop-list">
+                ${lollipopHtml}
+              </div>
+              <div style="border-top:1px solid var(--border-color); padding-top:0.55rem;">
+                <div style="font-size:0.7rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem; text-transform:uppercase;">Proportional Trade Strength Treemap (Click to filter)</div>
+                <div class="vc-treemap-grid">
+                  ${treemapCellsHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function escapeHtml(str) {
