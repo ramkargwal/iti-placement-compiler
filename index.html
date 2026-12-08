@@ -3493,11 +3493,11 @@
 
           <div id="visualChartsPresetsGroup" class="preset-group" style="display: none;">
             <span class="preset-label">Charts View:</span>
-            <button type="button" class="preset-btn active" id="vcFilterBtn_all" onclick="setVisualChartsSectionFilter('all')">All 12 Charts</button>
+            <button type="button" class="preset-btn active" id="vcFilterBtn_all" onclick="setVisualChartsSectionFilter('all')">All 11 Charts</button>
             <button type="button" class="preset-btn" id="vcFilterBtn_distribution" onclick="setVisualChartsSectionFilter('distribution')">Pie, Donut & Gauge</button>
             <button type="button" class="preset-btn" id="vcFilterBtn_trades" onclick="setVisualChartsSectionFilter('trades')">Trade Bars & Radar</button>
             <button type="button" class="preset-btn" id="vcFilterBtn_trends" onclick="setVisualChartsSectionFilter('trends')">Year & Cohort Trends</button>
-            <button type="button" class="preset-btn" id="vcFilterBtn_insights" onclick="setVisualChartsSectionFilter('insights')">Salary, Funnel & Top Recruiters</button>
+            <button type="button" class="preset-btn" id="vcFilterBtn_insights" onclick="setVisualChartsSectionFilter('insights')">Salary & Top Recruiters</button>
           </div>
         </div>
       </div>
@@ -8469,10 +8469,10 @@
     /*************************************************************************
      * VISUAL CHARTS & 360° ANALYTICS DASHBOARD ENGINE (12 INTERACTIVE CHARTS)
      *************************************************************************/
-    let visualChartsTradeSortMode = 'strength'; // 'strength' | 'engagement' | 'alpha'
+    let visualChartsTradeSortMode = 'engagement'; // 'engagement' | 'strength' | 'alpha'
 
     function setVisualChartsTradeSortMode(mode) {
-      visualChartsTradeSortMode = mode || 'strength';
+      visualChartsTradeSortMode = mode || 'engagement';
       renderMainTable();
     }
 
@@ -9077,29 +9077,7 @@
       }).join('');
 
       // =====================================================================
-      // CHART 11: PLACEMENT CONVERSION FUNNEL & DATA READINESS MATRIX
-      // =====================================================================
-      const funnelStages = [
-        { stage: '1. Total PASS Trainees Recorded', count: total, pct: fmtPct(total, total), widthPct: '100.0', color: '#1e40af' },
-        { stage: '2. Contact / Mobile Verified Trainees', count: withPhoneCount, pct: fmtPct(withPhoneCount, total), widthPct: fmt1(withPhoneCount, total), color: '#2563eb' },
-        { stage: '3. Total Career-Engaged (Job/Appr/Self/Higher)', count: engagedCount, pct: fmtPct(engagedCount, total), widthPct: fmt1(engagedCount, total), color: '#0d9488' },
-        { stage: '4. Direct Employment (Appr + Worker + Self)', count: jobAppCount + selfEmpCount, pct: fmtPct(jobAppCount + selfEmpCount, total), widthPct: fmt1(jobAppCount + selfEmpCount, total), color: '#16a34a' },
-        { stage: '5. Monthly Income / Stipend Disclosed', count: withSalaryCount, pct: fmtPct(withSalaryCount, total), widthPct: fmt1(withSalaryCount, total), color: '#7c3aed' }
-      ];
-      const funnelHtml = funnelStages.map(f => `
-        <div class="vc-funnel-row">
-          <div class="vc-funnel-head">
-            <span class="vc-funnel-stage">${f.stage}</span>
-            <span class="vc-hbar-meta">${f.count} (${f.pct})</span>
-          </div>
-          <div class="vc-funnel-track">
-            <div class="vc-funnel-bar" style="width:${Math.max(4, Number(f.widthPct))}%; background:${f.color};"></div>
-          </div>
-        </div>
-      `).join('');
-
-      // =====================================================================
-      // CHART 12: TOP RECRUITERS / ESTABLISHMENTS & LOCATIONS LOLLIPOP
+      // CHART 11: TOP RECRUITERS / ESTABLISHMENTS & LOCATIONS LOLLIPOP
       // =====================================================================
       const topCompanies = Array.from(companyMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const topLocations = Array.from(locationMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -9144,56 +9122,9 @@
           }).join('')
         : '';
 
-      const treemapPalette = ['#1e40af', '#0369a1', '#0f766e', '#15803d', '#6d28d9', '#b45309', '#be123c', '#334155', '#4338ca', '#047857', '#1d4ed8', '#0e7490'];
-      const treemapCellsHtml = tradesListByStrength.map((t, idx) => {
-        const shareNum = Number(fmt1(t.total, total));
-        const engPct = fmtPct(t.engaged, t.total);
-        const bg = treemapPalette[idx % treemapPalette.length];
-        return `
-          <div class="vc-treemap-cell" style="flex: ${Math.max(10, Math.round(shareNum * 1.5))} 1 140px; background:${bg};" onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" title="Click to filter by ${escapeHtml(t.trade_name)} (${t.total} Trainees, ${shareNum.toFixed(1)}% Share, ${engPct} Engaged)">
-            <div class="vc-treemap-title">${escapeHtml(t.trade_name)}</div>
-            <div class="vc-treemap-meta">${t.total} Trainees (${shareNum.toFixed(1)}% Share) • ${engPct} Engaged</div>
-          </div>
-        `;
-      }).join('');
-
       // Render complete dashboard HTML
       container.innerHTML = `
         ${activeFilterBannerHtml}
-
-        <!-- EXECUTIVE ANALYTICS RIBBON (CLICK TO QUICK-FILTER) -->
-        <div class="vc-exec-strip">
-          <div class="vc-exec-card" style="border-top-color:#2563eb;" onclick="filterByMacroGroupFromChart('ENGAGED_ONLY')" title="Click to filter all Career-Engaged Trainees">
-            <span class="vc-exec-lbl">Overall Engagement Rate</span>
-            <span class="vc-exec-val">${fmtPct(engagedCount, total)}</span>
-            <span class="vc-exec-sub">${engagedCount} of ${total} PASS Trainees</span>
-          </div>
-          <div class="vc-exec-card" style="border-top-color:#0284c7;" onclick="filterByMacroGroupFromChart('JOB_APPRENTICE_ONLY')" title="Click to filter Job + Apprentice Trainees">
-            <span class="vc-exec-lbl">Job + Apprenticeship Rate</span>
-            <span class="vc-exec-val">${fmtPct(jobAppCount, total)}</span>
-            <span class="vc-exec-sub">Appr: ${appCount} (${fmtPct(appCount, total)}) • Worker: ${workerCount} (${fmtPct(workerCount, total)})</span>
-          </div>
-          <div class="vc-exec-card" style="border-top-color:#7c3aed;" onclick="filterByMacroGroupFromChart('SELF_EMPLOYED_ONLY')" title="Click to filter Self-Employed Trainees">
-            <span class="vc-exec-lbl">Self-Employment Rate</span>
-            <span class="vc-exec-val">${fmtPct(selfEmpCount, total)}</span>
-            <span class="vc-exec-sub">Loan: ${selfWithLoanCount} • Without Loan: ${selfWithoutLoanCount}</span>
-          </div>
-          <div class="vc-exec-card" style="border-top-color:#d97706;" onclick="filterByMacroGroupFromChart('HIGHER_EDU_ITI_ONLY')" title="Click to filter Higher Education / Another ITI Trainees">
-            <span class="vc-exec-lbl">Higher Edu / Another ITI</span>
-            <span class="vc-exec-val">${fmtPct(higherEduCount, total)}</span>
-            <span class="vc-exec-sub">Higher Edu: ${higherEduOnlyCount} • Another ITI: ${anotherItiCount}</span>
-          </div>
-          <div class="vc-exec-card" style="border-top-color:#16a34a;" onclick="${topEngagedTrade ? `filterByTradeFromChart('${escapeHtml(topEngagedTrade.trade_name)}')` : ''}" title="Click to filter Best Performing Trade">
-            <span class="vc-exec-lbl">Best Performing Trade</span>
-            <span class="vc-exec-val">${topEngagedTrade ? fmtPct(topEngagedTrade.engaged, topEngagedTrade.total) : '0.0%'}</span>
-            <span class="vc-exec-sub" title="${topEngagedTrade ? escapeHtml(topEngagedTrade.trade_name) : '-'}">${topEngagedTrade ? `${escapeHtml(topEngagedTrade.trade_name)} (${topEngagedTrade.engaged}/${topEngagedTrade.total})` : 'No Trade Data'}</span>
-          </div>
-          <div class="vc-exec-card" style="border-top-color:#dc2626;" onclick="filterByMacroGroupFromChart('Unemployed')" title="Click to filter Unemployed Trainees">
-            <span class="vc-exec-lbl">Unemployed Pool (Job Fair)</span>
-            <span class="vc-exec-val">${fmtPct(unempCount, total)}</span>
-            <span class="vc-exec-sub">${unempCount} Trainees Available for Placement</span>
-          </div>
-        </div>
 
         <!-- RESPONSIVE VISUAL ANALYTICS GRID -->
         <div class="vc-grid">
@@ -9308,8 +9239,8 @@
               </div>
               <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;" class="no-print">
                 <span style="font-size:0.68rem; font-weight:800; color:var(--text-secondary);">Sort:</span>
-                <button type="button" class="preset-btn ${visualChartsTradeSortMode === 'strength' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('strength')">By Strength</button>
                 <button type="button" class="preset-btn ${visualChartsTradeSortMode === 'engagement' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('engagement')">By Engagement %</button>
+                <button type="button" class="preset-btn ${visualChartsTradeSortMode === 'strength' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('strength')">By Strength</button>
                 <button type="button" class="preset-btn ${visualChartsTradeSortMode === 'alpha' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('alpha')">A → Z</button>
                 <span class="vc-card-badge">100% Stacked Bar</span>
               </div>
@@ -9524,7 +9455,7 @@
 
           ${showInsights ? `
           <!-- CHART 10: MONTHLY SALARY / STIPEND BRACKET BAR HISTOGRAM -->
-          <div class="vc-card vc-col-4">
+          <div class="vc-card vc-col-6">
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">10. Monthly Salary / Stipend Histogram</div>
@@ -9557,41 +9488,11 @@
             </div>
           </div>
 
-          <!-- CHART 11: PLACEMENT CONVERSION FUNNEL & DATA COMPLETENESS -->
-          <div class="vc-card vc-col-4">
+          <!-- CHART 11: TOP RECRUITERS & LOCATIONS LOLLIPOP CHART -->
+          <div class="vc-card vc-col-6">
             <div class="vc-card-header">
               <div class="vc-card-title-group">
-                <div class="vc-card-title">11. Placement Conversion Funnel Chart</div>
-                <div class="vc-card-subtitle">5-Stage Trainee Progression & Portal Verification Funnel</div>
-              </div>
-              <span class="vc-card-badge">Funnel Chart</span>
-            </div>
-            <div class="vc-card-body">
-              <div class="vc-funnel-list">
-                ${funnelHtml}
-              </div>
-              <div class="vc-stat-row" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
-                <div class="vc-stat-box">
-                  <div class="vc-stat-lbl">Roll/Enrollment</div>
-                  <div class="vc-stat-val">${fmtPct(withEnrollmentCount, total)}</div>
-                </div>
-                <div class="vc-stat-box">
-                  <div class="vc-stat-lbl">Phone Verified</div>
-                  <div class="vc-stat-val">${fmtPct(withPhoneCount, total)}</div>
-                </div>
-                <div class="vc-stat-box">
-                  <div class="vc-stat-lbl">Org/Detail Filled</div>
-                  <div class="vc-stat-val">${fmtPct(withDetailCount, total)}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CHART 12: TOP RECRUITERS & LOCATIONS LOLLIPOP CHART -->
-          <div class="vc-card vc-col-4">
-            <div class="vc-card-header">
-              <div class="vc-card-title-group">
-                <div class="vc-card-title">12. Top Recruiters & Locations Lollipop Chart</div>
+                <div class="vc-card-title">11. Top Recruiters & Locations Lollipop Chart</div>
                 <div class="vc-card-subtitle">Leading Establishments / Institutes & Placement Locations</div>
               </div>
               <span class="vc-card-badge">Lollipop Chart</span>
@@ -9609,22 +9510,6 @@
                 </div>
               </div>
               ` : ''}
-            </div>
-          </div>
-
-          <!-- FULL-WIDTH PROPORTIONAL TRADE SHARE & ENGAGEMENT TREEMAP MOSAIC -->
-          <div class="vc-card vc-col-12">
-            <div class="vc-card-header">
-              <div class="vc-card-title-group">
-                <div class="vc-card-title">Proportional Trade Strength & Engagement Treemap Mosaic (All ${tradesListByStrength.length} Trades)</div>
-                <div class="vc-card-subtitle">Block area is proportional to total PASS trainees per trade; shows Batch Share (%) and Engagement Rate (%) — Click any block to filter</div>
-              </div>
-              <span class="vc-card-badge">Treemap Mosaic</span>
-            </div>
-            <div class="vc-card-body">
-              <div class="vc-treemap-grid">
-                ${treemapCellsHtml}
-              </div>
             </div>
           </div>
           ` : ''}
