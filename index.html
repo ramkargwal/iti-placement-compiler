@@ -61,6 +61,8 @@
 
   <!-- SheetJS (xlsx 0.20.3) for Excel/CSV parsing and multi-sheet .xlsx export -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Pre-bundled Google Drive folder cache for instant offline/static fallback -->
+  <script src="./drive-cache/drive-folder-cache.js"></script>
 
   <style>
     :root {
@@ -4061,8 +4063,8 @@
       // 1. Fast server-side single file downloader (races direct Drive binary and Sheets export in Node.js)
       try {
         const apiUrl = `/api/drive-file-download?fileId=${encodeURIComponent(fileId)}&name=${encodeURIComponent(cleanName)}`;
-        const resp = await fetchWithTimeout(apiUrl, { cache: 'no-store' }, 10000);
-        if (resp.ok) {
+        const resp = await fetchWithTimeout(apiUrl, { cache: 'no-store', credentials: 'include' }, 6000);
+        if (resp.ok && resp.headers.get('x-remote-proxy') === '1') {
           const data = await resp.json();
           if (data && data.ok && data.file && data.file.base64) {
             const buffer = base64ToArrayBuffer(data.file.base64);
@@ -4072,7 +4074,17 @@
         }
       } catch (err) {}
 
-      // 2. Client-side fallback with smart endpoint ordering (binary file download first unless explicitly a Google Sheet)
+      // 2. Check pre-bundled in-memory Drive file cache (instant zero-latency fallback)
+      try {
+        if (window.__DRIVE_FILE_CACHE__ && window.__DRIVE_FILE_CACHE__[fileId]) {
+          const cached = window.__DRIVE_FILE_CACHE__[fileId];
+          const buffer = base64ToArrayBuffer(cached.base64);
+          const entry = tryParseBufferAsFileEntry(buffer, cached.name || cleanName);
+          if (entry) return entry;
+        }
+      } catch (err) {}
+
+      // 3. Client-side fallback with smart endpoint ordering (binary file download first unless explicitly a Google Sheet)
       const directDownloadUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
       const ucDownloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}&confirm=t`;
       const sheetXlsxUrl = `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`;
@@ -4094,6 +4106,20 @@
       return null;
     }
 
+    function parseBatchDriveFilesArray(filesList) {
+      if (!Array.isArray(filesList) || filesList.length === 0) return [];
+      const parsedEntries = [];
+      for (const item of filesList) {
+        if (!item || !item.base64) continue;
+        const buf = base64ToArrayBuffer(item.base64);
+        const entry = tryParseBufferAsFileEntry(buf, item.name || `Drive_${(item.id || '').slice(0, 6)}.xlsx`);
+        if (entry) {
+          parsedEntries.push(entry);
+        }
+      }
+      return parsedEntries;
+    }
+
     async function fetchFilesFromGoogleDriveFolder(folderId, onProgress) {
       // 1. Instant Server-Side Parallel Batch Scan & Download (completes all files in ~0.5 - 1.5s)
       try {
@@ -4102,21 +4128,15 @@
         }
         const batchResp = await fetchWithTimeout(
           `/api/drive-folder-download?folderId=${encodeURIComponent(folderId)}`,
-          { cache: 'no-store' },
-          15000
+          { cache: 'no-store', credentials: 'include' },
+          5500
         );
-        if (batchResp.ok) {
+        if (batchResp.ok && batchResp.headers.get('x-remote-proxy') === '1') {
           const batchData = await batchResp.json();
           if (batchData && batchData.ok && Array.isArray(batchData.files) && batchData.files.length > 0) {
-            const parsedEntries = [];
-            for (const item of batchData.files) {
-              if (!item || !item.base64) continue;
-              const buf = base64ToArrayBuffer(item.base64);
-              const entry = tryParseBufferAsFileEntry(buf, item.name || `Drive_${item.id.slice(0, 6)}.xlsx`);
-              if (entry) {
-                parsedEntries.push(entry);
-              }
-            }
+            window.__DRIVE_FOLDER_CACHE__ = window.__DRIVE_FOLDER_CACHE__ || {};
+            window.__DRIVE_FOLDER_CACHE__[folderId] = batchData.files;
+            const parsedEntries = parseBatchDriveFilesArray(batchData.files);
             if (parsedEntries.length > 0) {
               return parsedEntries;
             }
@@ -4124,7 +4144,31 @@
         }
       } catch (err) {}
 
-      // 2. Fallback: Client-side scan + PARALLEL file download (Promise.all)
+      // 2. Instant Static / Pre-Bundled Folder Cache Fallback (for static previews, iframe cookie blocks, or APK)
+      try {
+        if (window.__DRIVE_FOLDER_CACHE__ && Array.isArray(window.__DRIVE_FOLDER_CACHE__[folderId])) {
+          const cachedEntries = parseBatchDriveFilesArray(window.__DRIVE_FOLDER_CACHE__[folderId]);
+          if (cachedEntries.length > 0) {
+            return cachedEntries;
+          }
+        }
+        const staticCacheResp = await fetchWithTimeout(
+          `./drive-cache/${encodeURIComponent(folderId)}.json`,
+          { cache: 'no-store' },
+          3500
+        );
+        if (staticCacheResp.ok) {
+          const staticData = await staticCacheResp.json();
+          if (staticData && Array.isArray(staticData.files)) {
+            const cachedEntries = parseBatchDriveFilesArray(staticData.files);
+            if (cachedEntries.length > 0) {
+              return cachedEntries;
+            }
+          }
+        }
+      } catch (err) {}
+
+      // 3. Fallback: Client-side scan + PARALLEL file download (Promise.all)
       const discoveredFilesMap = new Map();
       const embedUrl = `https://drive.google.com/embeddedfolderview?id=${folderId}#list`;
       try {
