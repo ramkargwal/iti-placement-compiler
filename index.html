@@ -257,8 +257,9 @@
     .panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-crisp);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 1.15rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     .panel-header {
@@ -428,14 +429,15 @@
       font-family: var(--font-sans);
       font-size: 0.8rem;
       font-weight: 600;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--border-crisp);
       background-color: var(--bg-surface);
       color: var(--text-secondary);
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
     }
 
     .btn:hover {
@@ -445,26 +447,28 @@
     }
 
     .btn-primary {
-      background-color: var(--accent-primary);
-      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: #1e40af;
       color: #ffffff;
+      box-shadow: 0 1px 3px rgba(29, 78, 216, 0.22);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      border-color: #1e3a8a;
       color: #ffffff;
     }
 
     .btn-success {
-      background-color: #15803d;
-      border-color: #15803d;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      border-color: #166534;
       color: #ffffff;
+      box-shadow: 0 1px 3px rgba(21, 128, 61, 0.22);
     }
 
     .btn-success:hover {
-      background-color: #166534;
-      border-color: #166534;
+      background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
+      border-color: #14532d;
       color: #ffffff;
     }
 
@@ -566,10 +570,11 @@
 
     /* Uploaded Files List Table */
     .files-table-wrap {
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
       overflow-x: auto;
       background-color: var(--bg-surface);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
 
     .files-table {
@@ -601,6 +606,14 @@
       text-align: center;
     }
 
+    .files-table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .files-table tbody tr:hover {
+      background-color: #e0f2fe;
+    }
+
     .files-table td:first-child {
       text-align: left;
     }
@@ -629,16 +642,19 @@
       padding: 0.22rem 0.45rem;
       font-family: var(--font-mono);
       font-size: 0.78rem;
+      font-weight: 600;
       text-align: center;
       border: 1px solid var(--border-crisp);
-      border-radius: 4px;
+      border-radius: 6px;
       color: var(--text-primary);
       background-color: #ffffff;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
 
     .inline-year-input:focus {
-      outline: 2px solid var(--accent-primary);
-      border-color: transparent;
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.18);
     }
 
     /* KPI Summary Strip - 6 Gradient Dashboard Cards with Progress Bars & Watermark Icons */
@@ -795,7 +811,8 @@
 
     .form-label {
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       color: var(--text-secondary);
       white-space: nowrap;
     }
@@ -805,18 +822,26 @@
       width: 100%;
       padding: 0.42rem 0.65rem;
       font-family: var(--font-sans);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-primary);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-crisp);
-      border-radius: 6px;
+      border-radius: 7px;
       height: 34px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .form-select:hover,
+    .form-input:hover {
+      border-color: var(--border-strong);
     }
 
     .form-select:focus,
     .form-input:focus {
-      outline: 2px solid var(--accent-primary);
-      border-color: transparent;
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.16);
     }
 
     /* Multi-Select Checkbox Filter Dropdowns */
@@ -835,13 +860,14 @@
       color: var(--text-primary);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-crisp);
-      border-radius: 6px;
+      border-radius: 7px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.4rem;
       text-align: left;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
       transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
     }
 
@@ -851,10 +877,18 @@
     }
 
     .ms-select-btn.has-selection {
-      border-color: var(--accent-primary);
-      background-color: var(--accent-soft);
-      color: var(--accent-primary);
-      font-weight: 600;
+      border: 1.5px solid var(--accent-primary);
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+
+    html[data-theme="dark"] .ms-select-btn.has-selection {
+      border-color: #60a5fa;
+      background-color: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
     }
 
     .ms-select-label {
@@ -874,6 +908,10 @@
       color: var(--accent-primary);
     }
 
+    html[data-theme="dark"] .ms-select-btn.has-selection .ms-select-arrow {
+      color: #93c5fd;
+    }
+
     .ms-dropdown-menu {
       position: absolute;
       left: 0;
@@ -882,8 +920,8 @@
       max-height: 380px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      box-shadow: 0 12px 28px -5px rgba(15, 23, 42, 0.24);
+      border-radius: 9px;
+      box-shadow: 0 14px 32px -5px rgba(15, 23, 42, 0.24);
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -1003,9 +1041,9 @@
       align-items: center;
       gap: 0.35rem;
       background-color: var(--bg-subtle);
-      padding: 0.18rem 0.4rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-light);
+      padding: 0.22rem 0.45rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-crisp);
       flex-wrap: nowrap;
       flex-shrink: 0;
     }
@@ -1021,8 +1059,8 @@
     .preset-btn {
       background: #ffffff;
       border: 1px solid var(--border-crisp);
-      border-radius: 4px;
-      height: 26px;
+      border-radius: 6px;
+      height: 27px;
       width: 116px;
       padding: 0 0.4rem;
       font-family: var(--font-sans);
@@ -1037,21 +1075,29 @@
       justify-content: center;
       text-align: center;
       box-sizing: border-box;
+      transition: all 140ms ease;
     }
 
-    .preset-btn:hover,
-    .preset-btn.active {
+    .preset-btn:hover {
       background-color: var(--accent-soft);
       border-color: var(--accent-primary);
       color: var(--accent-primary);
     }
 
+    .preset-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: #1e40af;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(29, 78, 216, 0.25);
+    }
+
     .target-pct-input {
       width: 64px;
-      height: 26px;
+      height: 27px;
       padding: 0 0.35rem;
       border: 1.5px solid var(--accent-primary);
-      border-radius: 4px;
+      border-radius: 6px;
       background-color: #ffffff;
       color: var(--text-primary);
       font-family: var(--font-sans);
@@ -1083,8 +1129,8 @@
       max-height: 490px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      box-shadow: 0 12px 28px -5px rgba(15, 23, 42, 0.22);
+      border-radius: 9px;
+      box-shadow: 0 14px 32px -5px rgba(15, 23, 42, 0.24);
       z-index: 50;
       display: flex;
       flex-direction: column;
@@ -1156,7 +1202,7 @@
     .pdf-trade-sheet {
       background-color: #ffffff;
       border: 1px solid #64748b;
-      border-radius: 6px;
+      border-radius: 8px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
       overflow-x: auto;
     }
@@ -1275,7 +1321,7 @@
       overflow-y: visible;
       max-height: none;
       border: 1px solid #64748b;
-      border-radius: 6px;
+      border-radius: 8px;
       background-color: var(--bg-surface);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
@@ -1501,31 +1547,33 @@
 
     /* Trade Summary Main Table & Pass-out Year-wise Section Banners */
     .trade-table-section-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      background: linear-gradient(90deg, #115e59 0%, #0369a1 32%, #1d4ed8 68%, #3730a3 100%);
       color: #ffffff;
       font-size: 0.88rem;
       font-weight: 800;
       letter-spacing: 0.025em;
-      padding: 0.55rem 0.9rem;
+      padding: 0.58rem 0.95rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      border-bottom: 1.5px solid #1e3a8a;
+      border-bottom: 1.5px solid #0f172a;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
     .trade-table-section-banner.year-banner {
-      background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #1d4ed8 100%);
-      border-bottom: 1.5px solid #0369a1;
+      background: linear-gradient(90deg, #0f766e 0%, #0284c7 45%, #2563eb 100%);
+      border-bottom: 1.5px solid #0f172a;
     }
 
     .trade-table-section-banner .banner-meta {
       font-size: 0.8rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 0.18rem 0.6rem;
       border-radius: 6px;
       letter-spacing: 0.015em;
@@ -1570,6 +1618,10 @@
         --semantic-red-bg: rgba(239, 68, 68, 0.16);
       }
 
+      html[data-theme="dark"] .panel {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      }
+
       html[data-theme="dark"] .files-table th,
       html[data-theme="dark"] .pdf-table thead th,
       html[data-theme="dark"] .report-table thead th {
@@ -1588,6 +1640,7 @@
         color: #60a5fa;
       }
 
+      html[data-theme="dark"] .files-table-wrap,
       html[data-theme="dark"] .pdf-trade-sheet,
       html[data-theme="dark"] .table-scroll-wrapper {
         background-color: #111827;
@@ -1600,16 +1653,19 @@
         background-color: #111827;
       }
 
+      html[data-theme="dark"] .files-table tbody tr:nth-child(odd),
       html[data-theme="dark"] .pdf-table tbody tr:nth-child(odd),
       html[data-theme="dark"] .report-table tbody tr:nth-child(odd) {
         background-color: #111827;
       }
 
+      html[data-theme="dark"] .files-table tbody tr:nth-child(even),
       html[data-theme="dark"] .pdf-table tbody tr:nth-child(even),
       html[data-theme="dark"] .report-table tbody tr:nth-child(even) {
         background-color: #162032;
       }
 
+      html[data-theme="dark"] .files-table tbody tr:hover,
       html[data-theme="dark"] .pdf-table tbody tr:hover,
       html[data-theme="dark"] .report-table tbody tr:hover {
         background-color: #1e293b;
@@ -1657,11 +1713,28 @@
         border-color: #334155;
       }
 
-      html[data-theme="dark"] .preset-btn:hover,
-      html[data-theme="dark"] .preset-btn.active {
+      html[data-theme="dark"] .preset-btn:hover {
         background-color: rgba(59, 130, 246, 0.22);
         border-color: #3b82f6;
         color: #60a5fa;
+      }
+
+      html[data-theme="dark"] .preset-btn.active {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        border-color: #3b82f6;
+        color: #ffffff;
+      }
+
+      html[data-theme="dark"] .link-modal-status.error {
+        background-color: rgba(239, 68, 68, 0.16);
+        color: #fca5a5;
+        border-color: rgba(248, 113, 113, 0.4);
+      }
+
+      html[data-theme="dark"] .link-modal-status.success {
+        background-color: rgba(22, 163, 74, 0.18);
+        color: #86efac;
+        border-color: rgba(74, 222, 128, 0.4);
       }
 
       html[data-theme="dark"] .btn-danger-outline {
@@ -2205,13 +2278,25 @@
             <div class="link-modal-desc">
               Paste a Google Drive Folder link, Website Folder link, GitHub Folder link, or direct Excel / CSV file link below and click <strong>OK</strong>.
             </div>
-            <input
-              type="url"
-              id="remoteDataLinkInput"
-              class="form-input"
-              placeholder="Paste Google Drive folder or website folder/file link here..."
-              onkeydown="if(event.key === 'Enter'){ event.preventDefault(); submitRemoteDataLink(); } else if(event.key === 'Escape'){ closeLinkLoaderModal(); }"
-            />
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <input
+                type="url"
+                id="remoteDataLinkInput"
+                class="form-input"
+                style="flex: 1;"
+                placeholder="Paste Google Drive folder or website folder/file link here..."
+                onkeydown="if(event.key === 'Enter'){ event.preventDefault(); submitRemoteDataLink(); } else if(event.key === 'Escape'){ closeLinkLoaderModal(); }"
+              />
+              <button
+                type="button"
+                class="btn btn-sm"
+                style="height: 34px; padding: 0 0.65rem; font-size: 0.75rem;"
+                onclick="clearRemoteDataLinkInput()"
+                title="Clear link input"
+              >
+                Clear
+              </button>
+            </div>
             <div id="linkLoaderStatusBox" class="link-modal-status hidden"></div>
             <div class="link-modal-actions">
               <button type="button" class="btn btn-sm" onclick="closeLinkLoaderModal()">Cancel</button>
@@ -3656,6 +3741,28 @@
       }
     }
 
+    function upsertUploadedFileEntry(newEntry) {
+      if (!newEntry) return;
+      const normName = String(newEntry.name || '').trim().toLowerCase();
+      const existingIdx = uploadedFiles.findIndex(
+        f => String(f.name || '').trim().toLowerCase() === normName
+      );
+      if (existingIdx !== -1) {
+        const prev = uploadedFiles[existingIdx];
+        newEntry.id = prev.id;
+        if (prev.admissionYearOverride) {
+          newEntry.admissionYearOverride = prev.admissionYearOverride;
+          newEntry.passRecords.forEach(rec => {
+            rec.admission_year = prev.admissionYearOverride || rec.auto_admission_year;
+            rec._searchHaystack = buildSearchHaystack(rec);
+          });
+        }
+        uploadedFiles[existingIdx] = newEntry;
+      } else {
+        uploadedFiles.push(newEntry);
+      }
+    }
+
     async function processUploadedFiles(fileList) {
       const filesArr = Array.from(fileList);
       let totalPassLoaded = 0;
@@ -3667,7 +3774,7 @@
           const buffer = await file.arrayBuffer();
           const workbook = XLSX.read(buffer, { type: 'array', raw: false });
           const entry = parseWorkbookToFileEntry(workbook, file.name);
-          uploadedFiles.push(entry);
+          upsertUploadedFileEntry(entry);
           totalPassLoaded += entry.passRecords.length;
           totalIgnored += entry.ignoredCount;
           loadedNames.push(file.name);
@@ -3685,6 +3792,18 @@
     }
 
     const STORAGE_KEY_LAST_REMOTE_LINK = 'iti_placement_last_remote_link_v1';
+
+    function clearRemoteDataLinkInput() {
+      const input = document.getElementById('remoteDataLinkInput');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      try {
+        localStorage.removeItem(STORAGE_KEY_LAST_REMOTE_LINK);
+      } catch (err) {}
+      setLinkLoaderStatus('');
+    }
 
     function setLinkLoaderStatus(message, type = 'info') {
       const box = document.getElementById('linkLoaderStatusBox');
@@ -4118,7 +4237,7 @@
           return;
         }
 
-        allNewEntries.forEach(entry => uploadedFiles.push(entry));
+        allNewEntries.forEach(entry => upsertUploadedFileEntry(entry));
         savePersistedAppState();
         rebuildFilterOptions();
         renderUploadedFilesTable();
@@ -4149,6 +4268,23 @@
     function clearAllFiles() {
       uploadedFiles = [];
       STUDENT_COLUMNS = [...BASE_STUDENT_COLUMNS];
+      Object.keys(selectedFilterSets).forEach(key => {
+        selectedFilterSets[key].clear();
+        const cfg = FILTER_CONFIG[key];
+        if (cfg && cfg.searchId) {
+          const searchEl = document.getElementById(cfg.searchId);
+          if (searchEl) searchEl.value = '';
+        }
+      });
+      const searchInputEl = document.getElementById('searchInput');
+      if (searchInputEl) searchInputEl.value = '';
+      customColumnWidthsPct = {
+        pdf_student: {},
+        trade: {},
+        student: {},
+        targets: {},
+        targets_receiving: {}
+      };
       savePersistedAppState();
       rebuildFilterOptions();
       renderUploadedFilesTable();
@@ -4914,8 +5050,15 @@
       } else if (tabName === 'trade') {
         orientSel.value = 'landscape';
         updatePrintOrientation('landscape', true);
+      } else if (tabName === 'student') {
+        const autoOrient = selectedStudentCols.size <= 7 ? 'portrait' : 'landscape';
+        orientSel.value = autoOrient;
+        updatePrintOrientation(autoOrient, true);
       }
 
+      if (typeof syncActivePresetHighlights === 'function') {
+        syncActivePresetHighlights();
+      }
       savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
@@ -6726,6 +6869,42 @@
       listContainer.innerHTML = html;
     }
 
+    function doesColSetMatchArray(colSet, targetArr) {
+      if (!colSet || colSet.size !== targetArr.length) return false;
+      return targetArr.every(id => colSet.has(id));
+    }
+
+    function syncActivePresetHighlights() {
+      const pdf6Cols = ['sr_no', 'student_name', 'pdf_career_status', 'monthly_income_plain', 'company_name', 'company_address'];
+      const contact9Cols = ['sr_no', 'student_name', 'pdf_career_status', 'monthly_income_plain', 'company_name', 'company_address', 'company_number', 'contact_no', 'company_email'];
+      const portal13Cols = ['sr_no', 'admission_year', 'college_name', 'trade_name', 'pass_out_year', 'student_name', 'pdf_career_status', 'monthly_income_plain', 'company_name', 'company_address', 'company_number', 'contact_no', 'company_email'];
+      const callingCols = ['sr_no', 'student_name', 'trade_name', 'admission_year', 'pass_out_year', 'pdf_career_status', 'contact_no'];
+
+      document.getElementById('presetStudentPdf6')?.classList.toggle('active', doesColSetMatchArray(selectedStudentCols, pdf6Cols));
+      document.getElementById('presetStudentContact9')?.classList.toggle('active', doesColSetMatchArray(selectedStudentCols, contact9Cols));
+      document.getElementById('presetStudentPortal13')?.classList.toggle('active', doesColSetMatchArray(selectedStudentCols, portal13Cols));
+      document.getElementById('presetStudentCalling')?.classList.toggle('active', doesColSetMatchArray(selectedStudentCols, callingCols));
+
+      const official18Cols = TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id);
+      const countsCols = ['sr_no', 'trade_name', 'apprentice', 'worker', 'self_with_loan', 'self_without_loan', 'higher_edu', 'another_iti', 'unemployed', 'total'];
+      const pctsCols = ['sr_no', 'trade_name', 'apprentice_pct', 'worker_pct', 'self_with_loan_pct', 'self_without_loan_pct', 'higher_edu_pct', 'another_iti_pct', 'unemployed_pct', 'total_pct'];
+      const execCols = [...official18Cols, 'total_engaged', 'engaged_pct', 'job_apprentice', 'job_apprentice_pct', 'avg_salary', 'max_salary'];
+
+      document.getElementById('presetTradeOfficial')?.classList.toggle('active', doesColSetMatchArray(selectedTradeCols, official18Cols));
+      document.getElementById('presetTradeCounts')?.classList.toggle('active', doesColSetMatchArray(selectedTradeCols, countsCols));
+      document.getElementById('presetTradePcts')?.classList.toggle('active', doesColSetMatchArray(selectedTradeCols, pctsCols));
+      document.getElementById('presetTradeExec')?.classList.toggle('active', doesColSetMatchArray(selectedTradeCols, execCols));
+    }
+
+    function syncCombinedListOrientationIfActive() {
+      if (activeTab === 'student') {
+        const orientSel = document.getElementById('printOrientationSelect');
+        const autoOrient = selectedStudentCols.size <= 7 ? 'portrait' : 'landscape';
+        if (orientSel) orientSel.value = autoOrient;
+        updatePrintOrientation(autoOrient, true);
+      }
+    }
+
     function toggleSingleColumn(colId, checked) {
       const selectedSet = activeTab === 'trade' ? selectedTradeCols : selectedStudentCols;
       const scopeKey = activeTab === 'trade' ? 'trade' : (activeTab === 'pdf_student' ? 'pdf_student' : 'student');
@@ -6735,6 +6914,8 @@
         selectedSet.delete(colId);
       }
       customColumnWidthsPct[scopeKey] = {};
+      syncActivePresetHighlights();
+      syncCombinedListOrientationIfActive();
       savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
@@ -6749,7 +6930,8 @@
         customColumnWidthsPct.pdf_student = {};
         customColumnWidthsPct.student = {};
       }
-      clearActivePresetHighlights();
+      syncActivePresetHighlights();
+      syncCombinedListOrientationIfActive();
       savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
@@ -6775,7 +6957,7 @@
         customColumnWidthsPct.pdf_student = {};
         customColumnWidthsPct.student = {};
       }
-      clearActivePresetHighlights();
+      syncActivePresetHighlights();
       savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
@@ -6786,37 +6968,32 @@
     }
 
     function applyTradePreset(presetName) {
-      clearActivePresetHighlights();
       customColumnWidthsPct.trade = {};
       if (presetName === 'official18') {
         selectedTradeCols = new Set(TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
-        document.getElementById('presetTradeOfficial').classList.add('active');
       } else if (presetName === 'counts') {
         selectedTradeCols = new Set([
           'sr_no', 'trade_name', 'apprentice', 'worker', 'self_with_loan',
           'self_without_loan', 'higher_edu', 'another_iti', 'unemployed', 'total'
         ]);
-        document.getElementById('presetTradeCounts').classList.add('active');
       } else if (presetName === 'percentages') {
         selectedTradeCols = new Set([
           'sr_no', 'trade_name', 'apprentice_pct', 'worker_pct', 'self_with_loan_pct',
           'self_without_loan_pct', 'higher_edu_pct', 'another_iti_pct', 'unemployed_pct', 'total_pct'
         ]);
-        document.getElementById('presetTradePcts').classList.add('active');
       } else if (presetName === 'executive') {
         selectedTradeCols = new Set([
           ...TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id),
           'total_engaged', 'engaged_pct', 'job_apprentice', 'job_apprentice_pct', 'avg_salary', 'max_salary'
         ]);
-        document.getElementById('presetTradeExec').classList.add('active');
       }
+      syncActivePresetHighlights();
       savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
     }
 
     function applyStudentPreset(presetName) {
-      clearActivePresetHighlights();
       customColumnWidthsPct.pdf_student = {};
       customColumnWidthsPct.student = {};
       if (presetName === 'pdf6') {
@@ -6824,14 +7001,12 @@
         selectedStudentCols = new Set([
           'sr_no', 'student_name', 'pdf_career_status', 'monthly_income_plain', 'company_name', 'company_address'
         ]);
-        document.getElementById('presetStudentPdf6')?.classList.add('active');
       } else if (presetName === 'contact9') {
         // 6 PDF columns + Trainee Contact No. + Establishment Contact No. + Establishment Email/Website
         selectedStudentCols = new Set([
           'sr_no', 'student_name', 'pdf_career_status', 'monthly_income_plain',
           'company_name', 'company_address', 'company_number', 'contact_no', 'company_email'
         ]);
-        document.getElementById('presetStudentContact9')?.classList.add('active');
       } else if (presetName === 'portal13') {
         // All 13 Columns from "Skill Development and Industrial Training Department, Haryana" CSV (using single 4-digit Admission Year)
         selectedStudentCols = new Set([
@@ -6839,13 +7014,13 @@
           'student_name', 'pdf_career_status', 'monthly_income_plain',
           'company_name', 'company_address', 'company_number', 'contact_no', 'company_email'
         ]);
-        document.getElementById('presetStudentPortal13')?.classList.add('active');
       } else if (presetName === 'calling') {
         selectedStudentCols = new Set([
           'sr_no', 'student_name', 'trade_name', 'admission_year', 'pass_out_year', 'pdf_career_status', 'contact_no'
         ]);
-        document.getElementById('presetStudentCalling')?.classList.add('active');
       }
+      syncActivePresetHighlights();
+      syncCombinedListOrientationIfActive();
       savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
