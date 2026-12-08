@@ -2247,7 +2247,7 @@
       <div class="kpi-cell kpi-blue active-filter" id="kpiCardAll" onclick="filterByKpiCard('ALL')" title="Click to show All Pass-out Students">
         <span class="kpi-label">Total Pass-outs</span>
         <div class="kpi-value tabular-nums" id="kpiTotalPass">0</div>
-        <div class="kpi-subline"><span class="tabular-nums" id="kpiTotalPassPct">100.00%</span> Overall Students</div>
+        <div class="kpi-subline"><span class="tabular-nums" id="kpiTotalPassPct">100.0%</span> Overall Students</div>
         <div class="kpi-progress-track">
           <div class="kpi-progress-fill" id="kpiBarTotalPass" style="width: 0%;"></div>
         </div>
@@ -2260,7 +2260,7 @@
       <div class="kpi-cell kpi-emerald" id="kpiCardEngaged" onclick="filterByKpiCard('ENGAGED_ONLY')" title="Click to filter All Engaged (Placed/Edu) Students">
         <span class="kpi-label">Total Engaged</span>
         <div class="kpi-value tabular-nums" id="kpiTotalEngaged">0</div>
-        <div class="kpi-subline"><span class="tabular-nums" id="kpiTotalEngagedPct">0.00%</span> Engaged</div>
+        <div class="kpi-subline"><span class="tabular-nums" id="kpiTotalEngagedPct">0.0%</span> Engaged</div>
         <div class="kpi-progress-track">
           <div class="kpi-progress-fill" id="kpiBarTotalEngaged" style="width: 0%;"></div>
         </div>
@@ -2273,7 +2273,7 @@
       <div class="kpi-cell kpi-indigo" id="kpiCardJobAppr" onclick="filterByKpiCard('JOB_APPRENTICE_ONLY')" title="Click to filter Job + Apprentice Students">
         <span class="kpi-label">Job + Apprentice</span>
         <div class="kpi-value tabular-nums" id="kpiJobApprentice">0</div>
-        <div class="kpi-subline"><span class="tabular-nums" id="kpiJobApprenticePct">0.00%</span> Worker + Appr.</div>
+        <div class="kpi-subline"><span class="tabular-nums" id="kpiJobApprenticePct">0.0%</span> Worker + Appr.</div>
         <div class="kpi-progress-track">
           <div class="kpi-progress-fill" id="kpiBarJobApprentice" style="width: 0%;"></div>
         </div>
@@ -2286,7 +2286,7 @@
       <div class="kpi-cell kpi-amber" id="kpiCardSelfEmp" onclick="filterByKpiCard('SELF_EMPLOYED_ONLY')" title="Click to filter Self Employed Students">
         <span class="kpi-label">Self Employed</span>
         <div class="kpi-value tabular-nums" id="kpiSelfEmployed">0</div>
-        <div class="kpi-subline"><span class="tabular-nums" id="kpiSelfEmployedPct">0.00%</span> Self Employed</div>
+        <div class="kpi-subline"><span class="tabular-nums" id="kpiSelfEmployedPct">0.0%</span> Self Employed</div>
         <div class="kpi-progress-track">
           <div class="kpi-progress-fill" id="kpiBarSelfEmployed" style="width: 0%;"></div>
         </div>
@@ -2299,7 +2299,7 @@
       <div class="kpi-cell kpi-cyan" id="kpiCardHigherEdu" onclick="filterByKpiCard('HIGHER_EDU_ITI_ONLY')" title="Click to filter Higher Edu / Another ITI Course Students">
         <span class="kpi-label">Higher Edu / ITI</span>
         <div class="kpi-value tabular-nums" id="kpiHigherEdu">0</div>
-        <div class="kpi-subline"><span class="tabular-nums" id="kpiHigherEduPct">0.00%</span> Higher Edu</div>
+        <div class="kpi-subline"><span class="tabular-nums" id="kpiHigherEduPct">0.0%</span> Higher Edu</div>
         <div class="kpi-progress-track">
           <div class="kpi-progress-fill" id="kpiBarHigherEdu" style="width: 0%;"></div>
         </div>
@@ -2312,7 +2312,7 @@
       <div class="kpi-cell kpi-rose" id="kpiCardUnemployed" onclick="filterByKpiCard('Unemployed')" title="Click to filter Unemployed Trainees">
         <span class="kpi-label">Unemployed Trainees</span>
         <div class="kpi-value tabular-nums" id="kpiUnemployed">0</div>
-        <div class="kpi-subline"><span class="tabular-nums" id="kpiUnemployedPct">0.00%</span> Unemployed</div>
+        <div class="kpi-subline"><span class="tabular-nums" id="kpiUnemployedPct">0.0%</span> Unemployed</div>
         <div class="kpi-progress-track">
           <div class="kpi-progress-fill" id="kpiBarUnemployed" style="width: 0%;"></div>
         </div>
@@ -4681,7 +4681,7 @@
         }
       });
 
-      const pct = (part, tot) => (tot > 0 ? ((part / tot) * 100).toFixed(2) : '0.00');
+      const pct = (part, tot) => (tot > 0 ? ((part / tot) * 100).toFixed(1) : '0.0');
 
       const rows = Array.from(tradeMap.values()).map(g => {
         const totalEngaged = g.apprentice + g.worker + g.self_with_loan + g.self_without_loan + g.higher_edu + g.another_iti;
@@ -4847,11 +4847,11 @@
       const eduTot = (gt.higher_edu || 0) + (gt.another_iti || 0);
       const unemp = gt.unemployed || 0;
 
-      const pctNum = (n) => (total > 0 ? ((n / total) * 100).toFixed(2) : '0.00');
+      const pctNum = (n) => (total > 0 ? ((n / total) * 100).toFixed(1) : '0.0');
       const pctStr = (n) => `${pctNum(n)}%`;
 
       document.getElementById('kpiTotalPass').textContent = total.toLocaleString('en-IN');
-      document.getElementById('kpiTotalPassPct').textContent = total > 0 ? '100.00%' : '0.00%';
+      document.getElementById('kpiTotalPassPct').textContent = total > 0 ? '100.0%' : '0.0%';
       document.getElementById('kpiBarTotalPass').style.width = total > 0 ? '100%' : '0%';
 
       document.getElementById('kpiTotalEngaged').textContent = engaged.toLocaleString('en-IN');
