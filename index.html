@@ -3892,8 +3892,11 @@
         try {
           const resp = await fetchWithTimeout(url, { cache: 'no-store' }, 6500);
           if (!resp.ok) continue;
+          if (url.startsWith('/api/remote-proxy') && resp.headers.get('x-remote-proxy') !== '1') {
+            continue;
+          }
           const text = await resp.text();
-          if (text && text.trim().length > 0) {
+          if (text && text.trim().length > 0 && !text.includes('linkLoaderModalOverlay')) {
             return text;
           }
         } catch (err) {
@@ -3910,7 +3913,7 @@
       // 1. Try fast local Node server proxy first (zero CORS overhead, binary-safe)
       try {
         const apiResp = await fetchWithTimeout(`/api/remote-proxy?url=${encoded}`, { cache: 'no-store' }, 8000);
-        if (apiResp.ok) {
+        if (apiResp.ok && apiResp.headers.get('x-remote-proxy') === '1') {
           const contentType = (apiResp.headers.get('content-type') || '').toLowerCase();
           const buffer = await apiResp.arrayBuffer();
           if (buffer && buffer.byteLength > 10 && !isLikelyHtmlBuffer(buffer)) {
@@ -3980,15 +3983,38 @@
 
     function isLikelyHtmlBuffer(buffer) {
       try {
-        const headBytes = new Uint8Array(buffer.slice(0, 512));
-        const headText = new TextDecoder('utf-8', { fatal: false }).decode(headBytes).trim().toLowerCase();
-        return (
-          headText.startsWith('<!doctype html') ||
-          headText.startsWith('<html') ||
-          headText.includes('<head>') ||
-          headText.includes('<body') ||
-          headText.includes('accounts.google.com/v3/signin')
-        );
+        const bytes = new Uint8Array(buffer);
+        // Binary ZIP (.xlsx) or OLE2 (.xls) magic bytes are never HTML error pages
+        if (
+          bytes.byteLength >= 4 &&
+          ((bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) ||
+            (bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0))
+        ) {
+          return false;
+        }
+        const sampleText = new TextDecoder('utf-8', { fatal: false })
+          .decode(bytes.slice(0, Math.min(bytes.byteLength, 16384)))
+          .trim()
+          .toLowerCase();
+        const looksLikeHtml =
+          sampleText.startsWith('<!doctype html') ||
+          sampleText.startsWith('<html') ||
+          sampleText.includes('<head>') ||
+          sampleText.includes('<body') ||
+          sampleText.includes('accounts.google.com/v3/signin');
+        if (!looksLikeHtml) return false;
+
+        // Allow HTML-table .xls files exported from ITI ERP portals
+        const isItiTableSpreadsheet =
+          sampleText.includes('<table') &&
+          (sampleText.includes('name of student') ||
+            sampleText.includes('student name') ||
+            sampleText.includes('name of trade') ||
+            sampleText.includes('trade name') ||
+            sampleText.includes('college name') ||
+            sampleText.includes('student status')) &&
+          !sampleText.includes('linkloadermodaloverlay');
+        return !isItiTableSpreadsheet;
       } catch (e) {
         return false;
       }

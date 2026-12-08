@@ -19,23 +19,91 @@ function decodeHtmlEntities(str: string): string {
     .trim();
 }
 
-function isLikelyHtmlBuffer(buf: Uint8Array): boolean {
-  const sampleLen = Math.min(buf.byteLength, 512);
-  const head = Buffer.from(buf.buffer, buf.byteOffset, sampleLen)
-    .toString('utf-8')
-    .trim()
-    .toLowerCase();
-  return (
-    head.startsWith('<!doctype html') ||
-    head.startsWith('<html') ||
-    head.includes('<head>') ||
-    head.includes('<body') ||
-    head.includes('google drive - quota') ||
-    head.includes('accounts.google.com/v3/signin')
-  );
+function isErrorOrConfirmHtmlBuffer(
+  buf: Uint8Array,
+  contentDisposition = '',
+): {isErrorHtml: boolean; confirmUuid?: string; confirmId?: string} {
+  // Binary ZIP (.xlsx) or OLE2 (.xls) headers are never HTML error pages
+  if (
+    buf.byteLength >= 4 &&
+    ((buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04) ||
+      (buf[0] === 0xd0 && buf[1] === 0xcf && buf[2] === 0x11 && buf[3] === 0xe0))
+  ) {
+    return {isErrorHtml: false};
+  }
+
+  const sampleLen = Math.min(buf.byteLength, 4096);
+  const sampleText = Buffer.from(buf.buffer, buf.byteOffset, sampleLen).toString('utf-8');
+  const lower = sampleText.trim().toLowerCase();
+
+  const looksLikeHtml =
+    lower.startsWith('<!doctype html') ||
+    lower.startsWith('<html') ||
+    lower.includes('<head>') ||
+    lower.includes('<body') ||
+    lower.includes('accounts.google.com') ||
+    lower.includes('drive.usercontent.google.com/download');
+
+  if (!looksLikeHtml) {
+    return {isErrorHtml: false};
+  }
+
+  // Check if this is a Google Drive large-file / virus-scan confirmation page
+  const fullHtml = Buffer.from(buf.buffer, buf.byteOffset, Math.min(buf.byteLength, 32768)).toString('utf-8');
+  const uuidMatch =
+    fullHtml.match(/name="uuid"\s+value="([^"]+)"/i) ||
+    fullHtml.match(/value="([^"]+)"\s+name="uuid"/i);
+  const idMatch =
+    fullHtml.match(/name="id"\s+value="([^"]+)"/i) ||
+    fullHtml.match(/value="([^"]+)"\s+name="id"/i);
+  if (uuidMatch && idMatch) {
+    return {
+      isErrorHtml: true,
+      confirmUuid: uuidMatch[1],
+      confirmId: idMatch[1],
+    };
+  }
+
+  // Check if it is an HTML-table .xls spreadsheet exported from the ITI ERP portal
+  const fullLower = fullHtml.toLowerCase();
+  const isItiHtmlSpreadsheet =
+    fullLower.includes('<table') &&
+    (fullLower.includes('name of student') ||
+      fullLower.includes('student name') ||
+      fullLower.includes('name of trade') ||
+      fullLower.includes('trade name') ||
+      fullLower.includes('college name') ||
+      fullLower.includes('student status') ||
+      /attachment/i.test(contentDisposition));
+
+  if (isItiHtmlSpreadsheet && !fullLower.includes('linkloadermodaloverlay')) {
+    return {isErrorHtml: false};
+  }
+
+  return {isErrorHtml: true};
 }
 
-async function fetchValidDriveCandidate(url: string, timeoutMs = 12000): Promise<Buffer | null> {
+function extractFilenameFromContentDisposition(cdHeader: string | null): string {
+  if (!cdHeader) return '';
+  const utf8Match = cdHeader.match(/filename\*=UTF-8''([^;\r\n]+)/i);
+  if (utf8Match && utf8Match[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim().replace(/^["']|["']$/g, ''));
+    } catch {
+      // fall through
+    }
+  }
+  const quotedMatch = cdHeader.match(/filename="([^"]+)"/i) || cdHeader.match(/filename=([^;\r\n]+)/i);
+  if (quotedMatch && quotedMatch[1]) {
+    return quotedMatch[1].trim().replace(/^["']|["']$/g, '');
+  }
+  return '';
+}
+
+async function fetchValidDriveCandidate(
+  url: string,
+  timeoutMs = 12000,
+): Promise<{buffer: Buffer; fileName: string} | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -45,35 +113,42 @@ async function fetchValidDriveCandidate(url: string, timeoutMs = 12000): Promise
       signal: controller.signal,
     });
     if (!resp.ok) return null;
+    const cd = resp.headers.get('content-disposition') || '';
     const arrBuf = await resp.arrayBuffer();
     if (!arrBuf || arrBuf.byteLength < 10) return null;
     const uint8 = new Uint8Array(arrBuf);
 
-    if (isLikelyHtmlBuffer(uint8)) {
-      const htmlText = Buffer.from(arrBuf).toString('utf-8');
-      const uuidMatch = htmlText.match(/name="uuid"\s+value="([^"]+)"/i);
-      const idMatch = htmlText.match(/name="id"\s+value="([^"]+)"/i);
-      if (uuidMatch && idMatch) {
+    const check = isErrorOrConfirmHtmlBuffer(uint8, cd);
+    if (check.isErrorHtml) {
+      if (check.confirmUuid && check.confirmId) {
         const confirmUrl = `https://drive.usercontent.google.com/download?id=${encodeURIComponent(
-          idMatch[1],
-        )}&export=download&confirm=t&uuid=${encodeURIComponent(uuidMatch[1])}`;
+          check.confirmId,
+        )}&export=download&confirm=t&uuid=${encodeURIComponent(check.confirmUuid)}`;
         const resp2 = await fetch(confirmUrl, {
           headers: {'User-Agent': BROWSER_UA, Accept: '*/*'},
           redirect: 'follow',
           signal: controller.signal,
         });
         if (resp2.ok) {
+          const cd2 = resp2.headers.get('content-disposition') || cd;
           const arrBuf2 = await resp2.arrayBuffer();
           const uint82 = new Uint8Array(arrBuf2);
-          if (uint82.byteLength >= 10 && !isLikelyHtmlBuffer(uint82)) {
-            return Buffer.from(arrBuf2);
+          const check2 = isErrorOrConfirmHtmlBuffer(uint82, cd2);
+          if (uint82.byteLength >= 10 && !check2.isErrorHtml) {
+            return {
+              buffer: Buffer.from(arrBuf2),
+              fileName: extractFilenameFromContentDisposition(cd2),
+            };
           }
         }
       }
       return null;
     }
 
-    return Buffer.from(arrBuf);
+    return {
+      buffer: Buffer.from(arrBuf),
+      fileName: extractFilenameFromContentDisposition(cd),
+    };
   } catch {
     return null;
   } finally {
@@ -84,13 +159,12 @@ async function fetchValidDriveCandidate(url: string, timeoutMs = 12000): Promise
 async function downloadSingleDriveFileFast(
   fileId: string,
   kind: 'sheet' | 'file' | 'unknown' = 'unknown',
-): Promise<Buffer | null> {
+): Promise<{buffer: Buffer; fileName: string} | null> {
   const directBinUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
   const fallbackBinUrl = `https://drive.google.com/uc?export=download&id=${fileId}&confirm=t`;
   const sheetXlsxUrl = `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`;
   const sheetCsvUrl = `https://docs.google.com/spreadsheets/d/${fileId}/export?format=csv`;
 
-  // Race direct file download and Google Sheets export simultaneously for instant response
   const primaryUrls =
     kind === 'sheet'
       ? [sheetXlsxUrl, directBinUrl]
@@ -99,9 +173,9 @@ async function downloadSingleDriveFileFast(
   try {
     const firstWave = await Promise.any(
       primaryUrls.map(async (u) => {
-        const buf = await fetchValidDriveCandidate(u, 10000);
-        if (!buf) throw new Error('Invalid buffer');
-        return buf;
+        const res = await fetchValidDriveCandidate(u, 10000);
+        if (!res) throw new Error('Invalid buffer');
+        return res;
       }),
     );
     if (firstWave) return firstWave;
@@ -110,8 +184,8 @@ async function downloadSingleDriveFileFast(
   }
 
   for (const fallbackUrl of [fallbackBinUrl, sheetCsvUrl]) {
-    const buf = await fetchValidDriveCandidate(fallbackUrl, 10000);
-    if (buf) return buf;
+    const res = await fetchValidDriveCandidate(fallbackUrl, 10000);
+    if (res) return res;
   }
   return null;
 }
@@ -120,6 +194,22 @@ interface DiscoveredDriveFile {
   id: string;
   name: string;
   kind: 'sheet' | 'file' | 'unknown';
+}
+
+function isSkippedNonSpreadsheetFile(name: string): boolean {
+  const lower = name.toLowerCase().trim();
+  return (
+    lower.endsWith('.pdf') ||
+    lower.endsWith('.jpg') ||
+    lower.endsWith('.jpeg') ||
+    lower.endsWith('.png') ||
+    lower.endsWith('.gif') ||
+    lower.endsWith('.zip') ||
+    lower.endsWith('.rar') ||
+    lower.endsWith('.mp4') ||
+    lower.endsWith('.docx') ||
+    lower.endsWith('.pptx')
+  );
 }
 
 async function discoverDriveFolderFilesFast(folderId: string): Promise<DiscoveredDriveFile[]> {
@@ -133,31 +223,25 @@ async function discoverDriveFolderFilesFast(folderId: string): Promise<Discovere
     });
     if (resp.ok) {
       const html = await resp.text();
-      const entryBlocks = html.split(/<div[^>]+class="[^"]*flip-entry[^"]*"/i).slice(1);
+      // Split ONLY on outer entry divs that carry id="entry-..." so child divs like flip-entry-info/title remain inside the block
+      const entryBlocks = html.split(/(?=<div[^>]+id="entry-[a-zA-Z0-9_-]{15,}")/i);
       for (const block of entryBlocks) {
         const idAttrMatch = block.match(/id="entry-([a-zA-Z0-9_-]{15,})"/i);
+        if (!idAttrMatch) continue;
+
         const hrefMatch = block.match(/<a[^>]+href="([^"]+)"/i);
         const href = hrefMatch ? decodeHtmlEntities(hrefMatch[1]) : '';
         if (/\/folders\//i.test(href)) continue;
 
         const hrefFileIdMatch = href.match(/\/(?:file|spreadsheets)\/d\/([a-zA-Z0-9_-]{15,})/i);
-        const fileId = (idAttrMatch && idAttrMatch[1]) || (hrefFileIdMatch && hrefFileIdMatch[1]) || '';
+        const fileId = idAttrMatch[1] || (hrefFileIdMatch && hrefFileIdMatch[1]) || '';
         if (!fileId || fileId === folderId) continue;
 
         const titleMatch = block.match(/<div[^>]+class="[^"]*flip-entry-title[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
         const rawTitle = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '') : '';
         const cleanTitle = decodeHtmlEntities(rawTitle) || `Drive_${fileId.slice(0, 6)}.xlsx`;
 
-        const lowerTitle = cleanTitle.toLowerCase();
-        if (
-          lowerTitle.endsWith('.pdf') ||
-          lowerTitle.endsWith('.jpg') ||
-          lowerTitle.endsWith('.jpeg') ||
-          lowerTitle.endsWith('.png') ||
-          lowerTitle.endsWith('.zip')
-        ) {
-          continue;
-        }
+        if (isSkippedNonSpreadsheetFile(cleanTitle)) continue;
 
         const kind: 'sheet' | 'file' | 'unknown' = /\/spreadsheets\/d\//i.test(href)
           ? 'sheet'
@@ -168,6 +252,25 @@ async function discoverDriveFolderFilesFast(folderId: string): Promise<Discovere
         if (!discovered.has(fileId)) {
           discovered.set(fileId, {id: fileId, name: cleanTitle, kind});
         }
+      }
+
+      // Also scan all anchor tags in embeddedfolderview in case any entry format differs
+      const anchorMatches = html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi);
+      for (const m of anchorMatches) {
+        const href = decodeHtmlEntities(m[1] || '');
+        if (/\/folders\//i.test(href)) continue;
+        const fIdMatch = href.match(/\/(file|spreadsheets)\/d\/([a-zA-Z0-9_-]{15,})/i);
+        if (!fIdMatch) continue;
+        const typeStr = fIdMatch[1].toLowerCase();
+        const fId = fIdMatch[2];
+        if (!fId || fId === folderId || discovered.has(fId)) continue;
+        const innerText = decodeHtmlEntities((m[2] || '').replace(/<[^>]+>/g, '')) || `Drive_${fId.slice(0, 6)}.xlsx`;
+        if (isSkippedNonSpreadsheetFile(innerText)) continue;
+        discovered.set(fId, {
+          id: fId,
+          name: innerText,
+          kind: typeStr === 'spreadsheets' ? 'sheet' : 'file',
+        });
       }
     }
   } catch {
@@ -192,6 +295,17 @@ async function discoverDriveFolderFilesFast(folderId: string): Promise<Discovere
               id: fId,
               name: `Drive_${fId.slice(0, 6)}.xlsx`,
               kind: typeStr === 'spreadsheets' ? 'sheet' : 'file',
+            });
+          }
+        }
+        const dataIdMatches = rawHtml.matchAll(/data-id="([a-zA-Z0-9_-]{20,})"/g);
+        for (const m of dataIdMatches) {
+          const fId = m[1];
+          if (fId && fId !== folderId && !fId.startsWith('_') && !discovered.has(fId)) {
+            discovered.set(fId, {
+              id: fId,
+              name: `Drive_${fId.slice(0, 6)}.xlsx`,
+              kind: 'unknown',
             });
           }
         }
@@ -230,12 +344,16 @@ async function handleApiMiddleware(
       const filesMeta = await discoverDriveFolderFilesFast(folderId);
       const downloadedFiles = await Promise.all(
         filesMeta.map(async (meta) => {
-          const buf = await downloadSingleDriveFileFast(meta.id, meta.kind);
-          if (!buf) return null;
+          const downloaded = await downloadSingleDriveFileFast(meta.id, meta.kind);
+          if (!downloaded) return null;
+          const resolvedName =
+            meta.name && !meta.name.startsWith('Drive_')
+              ? meta.name
+              : downloaded.fileName || meta.name;
           return {
             id: meta.id,
-            name: meta.name,
-            base64: buf.toString('base64'),
+            name: resolvedName,
+            base64: downloaded.buffer.toString('base64'),
           };
         }),
       );
@@ -243,10 +361,12 @@ async function handleApiMiddleware(
       const validFiles = downloadedFiles.filter(Boolean);
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
+      res.setHeader('X-Remote-Proxy', '1');
       res.end(
         JSON.stringify({
           ok: true,
           discoveredCount: filesMeta.length,
+          discoveredNames: filesMeta.map((m) => m.name),
           files: validFiles,
         }),
       );
@@ -270,22 +390,25 @@ async function handleApiMiddleware(
     }
 
     try {
-      const buf = await downloadSingleDriveFileFast(fileId, 'unknown');
-      if (!buf) {
+      const downloaded = await downloadSingleDriveFileFast(fileId, 'unknown');
+      if (!downloaded) {
         res.statusCode = 404;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ok: false, error: 'Could not download file'}));
         return;
       }
+      const resolvedName =
+        name && !name.startsWith('Drive_') ? name : downloaded.fileName || name;
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
+      res.setHeader('X-Remote-Proxy', '1');
       res.end(
         JSON.stringify({
           ok: true,
           file: {
             id: fileId,
-            name,
-            base64: buf.toString('base64'),
+            name: resolvedName,
+            base64: downloaded.buffer.toString('base64'),
           },
         }),
       );
@@ -311,6 +434,7 @@ async function handleApiMiddleware(
         redirect: 'follow',
       });
       res.statusCode = resp.status;
+      res.setHeader('X-Remote-Proxy', '1');
       const ct = resp.headers.get('content-type');
       if (ct) res.setHeader('Content-Type', ct);
       const arrBuf = await resp.arrayBuffer();
