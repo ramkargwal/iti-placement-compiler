@@ -297,32 +297,125 @@
     }
 
     .dropzone {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 6px;
-      background-color: var(--bg-canvas);
-      padding: 0.7rem 0.65rem;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      padding: 0.75rem 0.75rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       cursor: pointer;
-      transition: border-color 150ms ease, background-color 150ms ease;
-      min-height: 88px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+      min-height: 104px;
+    }
+
+    html[data-theme="dark"] .dropzone {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-color: #475569;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     }
 
     .dropzone:hover,
     .dropzone.drag-over {
       border-color: var(--accent-primary);
-      background-color: var(--accent-soft);
+      background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.12);
+    }
+
+    html[data-theme="dark"] .dropzone:hover,
+    html[data-theme="dark"] .dropzone.drag-over {
+      border-color: #60a5fa;
+      background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%);
     }
 
     .dropzone-title {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       color: var(--text-primary);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dropzone-title svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .dropzone-btn-grid {
+      width: 100%;
+      max-width: 216px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .dz-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.32rem;
+      height: 30px;
+      padding: 0 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+
+    .dz-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .dz-btn-datafile {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: 1px solid #1e40af;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(29, 78, 216, 0.22);
+    }
+
+    .dz-btn-datafile:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      transform: translateY(-1px);
+    }
+
+    .dz-btn-reset {
+      background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+      border: 1px solid #9d174d;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(190, 24, 93, 0.22);
+    }
+
+    .dz-btn-reset:hover {
+      background: linear-gradient(135deg, #be185d 0%, #9d174d 100%);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .dz-btn-link {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      border: 1px solid #115e59;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 118, 110, 0.2);
+    }
+
+    .dz-btn-link:hover {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+      transform: translateY(-1px);
     }
 
     /* Buttons */
@@ -390,6 +483,85 @@
     .btn-sm {
       padding: 0.28rem 0.6rem;
       font-size: 0.75rem;
+    }
+
+    /* Link Loader Modal Dialog */
+    .link-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .link-modal-overlay.hidden {
+      display: none !important;
+    }
+
+    .link-modal-card {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .link-modal-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .link-modal-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .link-modal-status {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-crisp);
+    }
+
+    .link-modal-status.hidden {
+      display: none !important;
+    }
+
+    .link-modal-status.error {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .link-modal-status.success {
+      background-color: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .link-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 0.2rem;
     }
 
     /* Uploaded Files List Table */
@@ -1988,10 +2160,63 @@
             style="display: none;"
             onchange="handleFileSelect(event)"
           />
-          <div class="dropzone-title">Drop 1 or Multiple Excel / CSV Files</div>
-          <div style="display: flex; align-items: center; justify-content: center; gap: 0.35rem; flex-wrap: nowrap;">
-            <button type="button" class="btn btn-primary btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.72rem;" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">Browse Excel / CSV</button>
-            <button type="button" class="btn btn-danger-outline btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.72rem;" onclick="event.stopPropagation(); clearAllFiles()">Reset / Clear</button>
+          <div class="dropzone-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="16" y2="17"></line>
+            </svg>
+            <span>Excel / CSV File</span>
+          </div>
+          <div class="dropzone-btn-grid">
+            <button type="button" class="dz-btn dz-btn-datafile" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Data File</span>
+            </button>
+            <button type="button" class="dz-btn dz-btn-reset" onclick="event.stopPropagation(); clearAllFiles()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Reset</span>
+            </button>
+            <button type="button" class="dz-btn dz-btn-link" onclick="openLinkLoaderModal(event)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span>Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remote Folder / File Link Loader Modal -->
+        <div id="linkLoaderModalOverlay" class="link-modal-overlay hidden no-print" onclick="closeLinkLoaderModal(event)">
+          <div class="link-modal-card" onclick="event.stopPropagation()">
+            <div class="link-modal-title">
+              <span>Load Data Files from Link</span>
+              <button type="button" class="btn btn-sm" style="padding: 0.1rem 0.45rem; font-size: 0.75rem;" onclick="closeLinkLoaderModal()">✕</button>
+            </div>
+            <div class="link-modal-desc">
+              Paste a Google Drive Folder link, Website Folder link, GitHub Folder link, or direct Excel / CSV file link below and click <strong>OK</strong>.
+            </div>
+            <input
+              type="url"
+              id="remoteDataLinkInput"
+              class="form-input"
+              placeholder="Paste Google Drive folder or website folder/file link here..."
+              onkeydown="if(event.key === 'Enter'){ event.preventDefault(); submitRemoteDataLink(); } else if(event.key === 'Escape'){ closeLinkLoaderModal(); }"
+            />
+            <div id="linkLoaderStatusBox" class="link-modal-status hidden"></div>
+            <div class="link-modal-actions">
+              <button type="button" class="btn btn-sm" onclick="closeLinkLoaderModal()">Cancel</button>
+              <button type="button" class="btn btn-primary btn-sm" id="linkLoaderOkBtn" onclick="submitRemoteDataLink()">OK</button>
+            </div>
           </div>
         </div>
 
@@ -3456,6 +3681,460 @@
         rebuildFilterOptions();
         renderUploadedFilesTable();
         applyFiltersAndRender();
+      }
+    }
+
+    const STORAGE_KEY_LAST_REMOTE_LINK = 'iti_placement_last_remote_link_v1';
+
+    function setLinkLoaderStatus(message, type = 'info') {
+      const box = document.getElementById('linkLoaderStatusBox');
+      if (!box) return;
+      if (!message) {
+        box.textContent = '';
+        box.className = 'link-modal-status hidden';
+        return;
+      }
+      box.textContent = message;
+      box.className = 'link-modal-status' + (type === 'error' ? ' error' : (type === 'success' ? ' success' : ''));
+    }
+
+    function openLinkLoaderModal(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const overlay = document.getElementById('linkLoaderModalOverlay');
+      const input = document.getElementById('remoteDataLinkInput');
+      if (!overlay || !input) return;
+      try {
+        const savedLink = localStorage.getItem(STORAGE_KEY_LAST_REMOTE_LINK) || '';
+        if (!input.value && savedLink) {
+          input.value = savedLink;
+        }
+      } catch (err) {}
+      setLinkLoaderStatus('');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 40);
+    }
+
+    function closeLinkLoaderModal(e) {
+      if (e && e.target && e.target.id && e.target.id !== 'linkLoaderModalOverlay') {
+        return;
+      }
+      const overlay = document.getElementById('linkLoaderModalOverlay');
+      if (overlay) {
+        overlay.classList.add('hidden');
+      }
+      setLinkLoaderStatus('');
+    }
+
+    function buildCorsProxyUrls(targetUrl) {
+      const encoded = encodeURIComponent(targetUrl);
+      return [
+        targetUrl,
+        `https://api.allorigins.win/raw?url=${encoded}`,
+        `https://corsproxy.io/?${encoded}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encoded}`
+      ];
+    }
+
+    async function fetchTextWithCorsFallback(targetUrl) {
+      const candidateUrls = buildCorsProxyUrls(targetUrl);
+      let lastError = null;
+      for (const url of candidateUrls) {
+        try {
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (!resp.ok) continue;
+          const text = await resp.text();
+          if (text && text.trim().length > 0) {
+            return text;
+          }
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error('Unable to fetch link content');
+    }
+
+    async function fetchBufferWithCorsFallback(targetUrl) {
+      const candidateUrls = buildCorsProxyUrls(targetUrl);
+      let lastError = null;
+      for (const url of candidateUrls) {
+        try {
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (!resp.ok) continue;
+          const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+          const buffer = await resp.arrayBuffer();
+          if (buffer && buffer.byteLength > 0) {
+            return { buffer, contentType };
+          }
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error('Unable to download file from link');
+    }
+
+    function isLikelyHtmlBuffer(buffer) {
+      try {
+        const headBytes = new Uint8Array(buffer.slice(0, 512));
+        const headText = new TextDecoder('utf-8', { fatal: false }).decode(headBytes).trim().toLowerCase();
+        return (
+          headText.startsWith('<!doctype html') ||
+          headText.startsWith('<html') ||
+          headText.includes('<head>') ||
+          headText.includes('<body')
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function tryParseBufferAsFileEntry(buffer, fallbackName) {
+      if (!buffer || buffer.byteLength < 10) return null;
+      if (isLikelyHtmlBuffer(buffer)) return null;
+      try {
+        const workbook = XLSX.read(buffer, { type: 'array', raw: false });
+        if (!workbook || !Array.isArray(workbook.SheetNames) || workbook.SheetNames.length === 0) {
+          return null;
+        }
+        const entry = parseWorkbookToFileEntry(workbook, fallbackName);
+        if (entry && entry.passRecords && entry.passRecords.length > 0) {
+          return entry;
+        }
+      } catch (err) {
+        return null;
+      }
+      return null;
+    }
+
+    function extractGoogleDriveFolderId(urlStr) {
+      const folderMatch = urlStr.match(/\/folders\/([a-zA-Z0-9_-]{15,})/);
+      if (folderMatch) return folderMatch[1];
+      const embedMatch = urlStr.match(/embeddedfolderview\?[^#]*id=([a-zA-Z0-9_-]{15,})/);
+      if (embedMatch) return embedMatch[1];
+      return null;
+    }
+
+    function extractGoogleDriveFileId(urlStr) {
+      if (extractGoogleDriveFolderId(urlStr)) return null;
+      const fileMatch = urlStr.match(/\/(?:file|spreadsheets)\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (fileMatch) return fileMatch[1];
+      const idParamMatch = urlStr.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      if (idParamMatch) return idParamMatch[1];
+      return null;
+    }
+
+    async function downloadGoogleDriveSingleFile(fileId, suggestedName) {
+      const downloadEndpoints = [
+        `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`,
+        `https://drive.google.com/uc?export=download&id=${fileId}`,
+        `https://docs.google.com/spreadsheets/d/${fileId}/export?format=csv`
+      ];
+
+      for (const endpoint of downloadEndpoints) {
+        try {
+          const { buffer } = await fetchBufferWithCorsFallback(endpoint);
+          const cleanName = suggestedName || `Drive_File_${fileId.slice(0, 6)}.xlsx`;
+          const entry = tryParseBufferAsFileEntry(buffer, cleanName);
+          if (entry) {
+            return entry;
+          }
+        } catch (err) {}
+      }
+      return null;
+    }
+
+    async function fetchFilesFromGoogleDriveFolder(folderId, onProgress) {
+      const discoveredFilesMap = new Map();
+
+      // 1. Fetch public embedded folder view HTML (#list)
+      const embedUrl = `https://drive.google.com/embeddedfolderview?id=${folderId}#list`;
+      try {
+        const html = await fetchTextWithCorsFallback(embedUrl);
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.querySelectorAll('.flip-entry').forEach(entryEl => {
+          const rawId = (entryEl.getAttribute('id') || '').replace(/^entry-/, '').trim();
+          const titleEl = entryEl.querySelector('.flip-entry-title');
+          const linkEl = entryEl.querySelector('a[href]');
+          const href = linkEl ? (linkEl.getAttribute('href') || '') : '';
+          if (/\/folders\//.test(href)) return;
+          const fileId = rawId || extractGoogleDriveFileId(href);
+          const title = (titleEl ? titleEl.textContent : '').trim() || (fileId ? `Drive_${fileId.slice(0, 6)}.xlsx` : '');
+          if (fileId && !discoveredFilesMap.has(fileId)) {
+            discoveredFilesMap.set(fileId, title);
+          }
+        });
+
+        doc.querySelectorAll('a[href]').forEach(a => {
+          const href = a.getAttribute('href') || '';
+          if (/\/folders\//.test(href)) return;
+          const fId = extractGoogleDriveFileId(href);
+          if (fId && !discoveredFilesMap.has(fId)) {
+            const label = (a.textContent || '').trim() || `Drive_${fId.slice(0, 6)}.xlsx`;
+            discoveredFilesMap.set(fId, label);
+          }
+        });
+      } catch (err) {}
+
+      // 2. Fallback: scrape main Drive folder page HTML if embedded view yielded nothing
+      if (discoveredFilesMap.size === 0) {
+        try {
+          const folderPageUrl = `https://drive.google.com/drive/folders/${folderId}`;
+          const rawHtml = await fetchTextWithCorsFallback(folderPageUrl);
+          const idMatches = rawHtml.matchAll(/\/(?:file|spreadsheets)\/d\/([a-zA-Z0-9_-]{20,})/g);
+          for (const m of idMatches) {
+            const fId = m[1];
+            if (fId && fId !== folderId && !discoveredFilesMap.has(fId)) {
+              discoveredFilesMap.set(fId, `Drive_${fId.slice(0, 6)}.xlsx`);
+            }
+          }
+        } catch (err) {}
+      }
+
+      const fileEntries = Array.from(discoveredFilesMap.entries()).filter(([, name]) => {
+        const lower = name.toLowerCase();
+        if (lower.endsWith('.pdf') || lower.endsWith('.jpg') || lower.endsWith('.png') || lower.endsWith('.zip')) {
+          return false;
+        }
+        return true;
+      });
+
+      const loadedEntries = [];
+      for (let i = 0; i < fileEntries.length; i++) {
+        const [fId, fName] = fileEntries[i];
+        if (onProgress) {
+          onProgress(`Downloading file ${i + 1} of ${fileEntries.length}: ${fName}...`);
+        }
+        const entry = await downloadGoogleDriveSingleFile(fId, fName);
+        if (entry) {
+          loadedEntries.push(entry);
+        }
+      }
+      return loadedEntries;
+    }
+
+    async function fetchFilesFromGitHubFolderUrl(urlStr, onProgress) {
+      // Match https://github.com/<owner>/<repo>/tree/<branch>/<path...> or repo root
+      const treeMatch = urlStr.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)(?:\/tree\/([^/]+)(?:\/(.*))?)?$/i);
+      if (!treeMatch) return null;
+      const owner = treeMatch[1];
+      const repo = treeMatch[2].replace(/\.git$/i, '');
+      const branch = treeMatch[3] || '';
+      const subPath = (treeMatch[4] || '').replace(/\/+$/, '');
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${subPath}${branch ? `?ref=${encodeURIComponent(branch)}` : ''}`;
+
+      const resp = await fetch(apiUrl, { cache: 'no-store' });
+      if (!resp.ok) return null;
+      const items = await resp.json();
+      const list = Array.isArray(items) ? items : [items];
+      const dataFiles = list.filter(item =>
+        item && item.type === 'file' && /\.(xlsx|xls|csv)$/i.test(item.name || '') && item.download_url
+      );
+
+      const loadedEntries = [];
+      for (let i = 0; i < dataFiles.length; i++) {
+        const item = dataFiles[i];
+        if (onProgress) {
+          onProgress(`Downloading ${i + 1} of ${dataFiles.length}: ${item.name}...`);
+        }
+        try {
+          const { buffer } = await fetchBufferWithCorsFallback(item.download_url);
+          const entry = tryParseBufferAsFileEntry(buffer, item.name);
+          if (entry) loadedEntries.push(entry);
+        } catch (err) {}
+      }
+      return loadedEntries;
+    }
+
+    async function fetchFilesFromGenericWebLink(urlStr, onProgress) {
+      // Convert github.com/.../blob/... to raw.githubusercontent.com
+      let normalizedUrl = urlStr;
+      const ghBlobMatch = urlStr.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
+      if (ghBlobMatch) {
+        normalizedUrl = `https://raw.githubusercontent.com/${ghBlobMatch[1]}/${ghBlobMatch[2]}/${ghBlobMatch[3]}/${ghBlobMatch[4]}`;
+      }
+
+      // 1. Check if it's a GitHub folder URL
+      if (/^https?:\/\/github\.com\/[^/]+\/[^/]+(\/tree\/|$)/i.test(normalizedUrl)) {
+        const ghEntries = await fetchFilesFromGitHubFolderUrl(normalizedUrl, onProgress);
+        if (ghEntries && ghEntries.length > 0) return ghEntries;
+      }
+
+      // 2. Fetch the URL and inspect whether it's a direct Excel/CSV file, a JSON manifest, or an HTML directory/folder page
+      const { buffer, contentType } = await fetchBufferWithCorsFallback(normalizedUrl);
+      const urlObj = new URL(normalizedUrl, window.location.href);
+      const pathParts = urlObj.pathname.split('/').filter(Boolean);
+      const rawLastSegment = decodeURIComponent(pathParts[pathParts.length - 1] || 'Remote_File.xlsx');
+
+      if (!isLikelyHtmlBuffer(buffer) && !contentType.includes('application/json')) {
+        const directEntry = tryParseBufferAsFileEntry(buffer, rawLastSegment);
+        if (directEntry) {
+          return [directEntry];
+        }
+      }
+
+      // Decode as text to inspect JSON or HTML directory listing
+      const textContent = new TextDecoder('utf-8', { fatal: false }).decode(buffer).trim();
+
+      // 3. Check if JSON manifest of file URLs (e.g. ["file1.xlsx", "file2.csv"] or { files: [...] })
+      if (textContent.startsWith('[') || textContent.startsWith('{')) {
+        try {
+          const parsedJson = JSON.parse(textContent);
+          const rawList = Array.isArray(parsedJson)
+            ? parsedJson
+            : (Array.isArray(parsedJson.files) ? parsedJson.files : (Array.isArray(parsedJson.items) ? parsedJson.items : []));
+          const fileUrls = rawList
+            .map(item => (typeof item === 'string' ? item : (item && (item.url || item.href || item.path || item.name))))
+            .filter(u => u && /\.(xlsx|xls|csv)(\?|#|$)/i.test(String(u)))
+            .map(u => new URL(String(u), normalizedUrl.endsWith('/') ? normalizedUrl : normalizedUrl + '/').href);
+
+          if (fileUrls.length > 0) {
+            const loaded = [];
+            for (let i = 0; i < fileUrls.length; i++) {
+              const fUrl = fileUrls[i];
+              const fName = decodeURIComponent(new URL(fUrl).pathname.split('/').pop() || `File_${i + 1}.xlsx`);
+              if (onProgress) onProgress(`Downloading ${i + 1} of ${fileUrls.length}: ${fName}...`);
+              try {
+                const { buffer: fBuf } = await fetchBufferWithCorsFallback(fUrl);
+                const entry = tryParseBufferAsFileEntry(fBuf, fName);
+                if (entry) loaded.push(entry);
+              } catch (err) {}
+            }
+            if (loaded.length > 0) return loaded;
+          }
+        } catch (err) {}
+      }
+
+      // 4. Parse HTML directory listing / webpage for links to .xlsx, .xls, .csv or Google Drive files
+      const doc = new DOMParser().parseFromString(textContent, 'text/html');
+      const baseForFolder = normalizedUrl.endsWith('/') || /\.[a-z0-9]{2,5}(\?|#|$)/i.test(normalizedUrl)
+        ? normalizedUrl
+        : normalizedUrl + '/';
+      const discoveredUrls = new Set();
+      const discoveredDriveFileIds = new Map();
+
+      doc.querySelectorAll('a[href]').forEach(a => {
+        const rawHref = (a.getAttribute('href') || '').trim();
+        if (!rawHref || rawHref.startsWith('?') || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return;
+        try {
+          const resolved = new URL(rawHref, baseForFolder).href;
+          const driveFileId = extractGoogleDriveFileId(resolved);
+          if (driveFileId) {
+            const label = (a.textContent || '').trim() || `Drive_${driveFileId.slice(0, 6)}.xlsx`;
+            discoveredDriveFileIds.set(driveFileId, label);
+          } else if (/\.(xlsx|xls|csv)(\?|#|$)/i.test(resolved)) {
+            discoveredUrls.add(resolved);
+          }
+        } catch (err) {}
+      });
+
+      const loadedEntries = [];
+      const urlList = Array.from(discoveredUrls);
+      for (let i = 0; i < urlList.length; i++) {
+        const fUrl = urlList[i];
+        const fName = decodeURIComponent(new URL(fUrl).pathname.split('/').pop() || `File_${i + 1}.xlsx`);
+        if (onProgress) {
+          onProgress(`Downloading ${i + 1} of ${urlList.length}: ${fName}...`);
+        }
+        try {
+          const { buffer: fBuf } = await fetchBufferWithCorsFallback(fUrl);
+          const entry = tryParseBufferAsFileEntry(fBuf, fName);
+          if (entry) loadedEntries.push(entry);
+        } catch (err) {}
+      }
+
+      const driveItems = Array.from(discoveredDriveFileIds.entries());
+      for (let i = 0; i < driveItems.length; i++) {
+        const [fId, fName] = driveItems[i];
+        if (onProgress) {
+          onProgress(`Downloading Drive file ${i + 1} of ${driveItems.length}: ${fName}...`);
+        }
+        const entry = await downloadGoogleDriveSingleFile(fId, fName);
+        if (entry) loadedEntries.push(entry);
+      }
+
+      return loadedEntries;
+    }
+
+    async function submitRemoteDataLink() {
+      const inputEl = document.getElementById('remoteDataLinkInput');
+      const okBtn = document.getElementById('linkLoaderOkBtn');
+      if (!inputEl) return;
+
+      const rawInput = (inputEl.value || '').trim();
+      if (!rawInput) {
+        setLinkLoaderStatus('Please paste a valid Google Drive folder or website link first.', 'error');
+        inputEl.focus();
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_LAST_REMOTE_LINK, rawInput);
+      } catch (err) {}
+
+      const links = rawInput
+        .split(/[\r\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (okBtn) okBtn.disabled = true;
+      setLinkLoaderStatus('Connecting to link and scanning for Excel / CSV files...');
+
+      try {
+        const allNewEntries = [];
+        for (const singleLink of links) {
+          const normalizedLink = /^https?:\/\//i.test(singleLink) || singleLink.startsWith('/')
+            ? singleLink
+            : 'https://' + singleLink;
+
+          const driveFolderId = extractGoogleDriveFolderId(normalizedLink);
+          const driveFileId = extractGoogleDriveFileId(normalizedLink);
+
+          if (driveFolderId) {
+            setLinkLoaderStatus('Scanning Google Drive folder for Excel / CSV files...');
+            const entries = await fetchFilesFromGoogleDriveFolder(driveFolderId, msg => setLinkLoaderStatus(msg));
+            allNewEntries.push(...entries);
+          } else if (driveFileId) {
+            setLinkLoaderStatus('Downloading file from Google Drive...');
+            const entry = await downloadGoogleDriveSingleFile(driveFileId, `Drive_${driveFileId.slice(0, 6)}.xlsx`);
+            if (entry) allNewEntries.push(entry);
+          } else {
+            setLinkLoaderStatus('Fetching data files from folder / website link...');
+            const entries = await fetchFilesFromGenericWebLink(normalizedLink, msg => setLinkLoaderStatus(msg));
+            allNewEntries.push(...entries);
+          }
+        }
+
+        if (allNewEntries.length === 0) {
+          setLinkLoaderStatus(
+            'No valid Excel/CSV data files could be read from this link. Make sure the Google Drive folder or website folder is publicly accessible ("Anyone with the link") and contains valid ITI Excel/CSV files.',
+            'error'
+          );
+          if (okBtn) okBtn.disabled = false;
+          return;
+        }
+
+        allNewEntries.forEach(entry => uploadedFiles.push(entry));
+        savePersistedAppState();
+        rebuildFilterOptions();
+        renderUploadedFilesTable();
+        applyFiltersAndRender();
+
+        const totalPass = allNewEntries.reduce((acc, e) => acc + (e.passRecords ? e.passRecords.length : 0), 0);
+        setLinkLoaderStatus(`Loaded ${allNewEntries.length} file(s) (${totalPass} PASS records) successfully!`, 'success');
+
+        setTimeout(() => {
+          if (okBtn) okBtn.disabled = false;
+          closeLinkLoaderModal();
+        }, 650);
+      } catch (err) {
+        console.error('Remote link load error:', err);
+        setLinkLoaderStatus('Could not fetch files from the provided link. Please check the URL and sharing permissions.', 'error');
+        if (okBtn) okBtn.disabled = false;
       }
     }
 
