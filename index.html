@@ -3850,14 +3850,39 @@
       setLinkLoaderStatus('');
     }
 
+    function base64ToArrayBuffer(base64Str) {
+      const cleanBase64 = String(base64Str || '').replace(/^data:[^;]+;base64,/i, '').trim();
+      const binaryString = atob(cleanBase64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+    }
+
     function buildCorsProxyUrls(targetUrl) {
       const encoded = encodeURIComponent(targetUrl);
-      return [
-        targetUrl,
-        `https://api.allorigins.win/raw?url=${encoded}`,
-        `https://corsproxy.io/?${encoded}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encoded}`
+      const isGoogleDomain = /^https?:\/\/(?:drive|docs)\.google\.com\b|^https?:\/\/drive\.usercontent\.google\.com\b/i.test(targetUrl);
+      const urls = [
+        `/api/remote-proxy?url=${encoded}`
       ];
+      // Browser CORS always blocks direct fetch to drive.google.com / docs.google.com, so skip direct fetch for Google URLs
+      if (!isGoogleDomain) {
+        urls.push(targetUrl);
+      }
+      urls.push(
+        `https://corsproxy.io/?${encoded}`,
+        `https://api.allorigins.win/raw?url=${encoded}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encoded}`
+      );
+      return urls;
     }
 
     async function fetchTextWithCorsFallback(targetUrl) {
@@ -3865,7 +3890,7 @@
       let lastError = null;
       for (const url of candidateUrls) {
         try {
-          const resp = await fetch(url, { cache: 'no-store' });
+          const resp = await fetchWithTimeout(url, { cache: 'no-store' }, 6500);
           if (!resp.ok) continue;
           const text = await resp.text();
           if (text && text.trim().length > 0) {
@@ -3879,11 +3904,67 @@
     }
 
     async function fetchBufferWithCorsFallback(targetUrl) {
-      const candidateUrls = buildCorsProxyUrls(targetUrl);
-      let lastError = null;
-      for (const url of candidateUrls) {
+      const encoded = encodeURIComponent(targetUrl);
+      const isGoogleDomain = /^https?:\/\/(?:drive|docs)\.google\.com\b|^https?:\/\/drive\.usercontent\.google\.com\b/i.test(targetUrl);
+
+      // 1. Try fast local Node server proxy first (zero CORS overhead, binary-safe)
+      try {
+        const apiResp = await fetchWithTimeout(`/api/remote-proxy?url=${encoded}`, { cache: 'no-store' }, 8000);
+        if (apiResp.ok) {
+          const contentType = (apiResp.headers.get('content-type') || '').toLowerCase();
+          const buffer = await apiResp.arrayBuffer();
+          if (buffer && buffer.byteLength > 10 && !isLikelyHtmlBuffer(buffer)) {
+            return { buffer, contentType };
+          }
+        }
+      } catch (err) {}
+
+      // 2. Direct fetch for non-Google URLs (e.g. raw.githubusercontent.com or CORS-enabled hosts)
+      if (!isGoogleDomain) {
         try {
-          const resp = await fetch(url, { cache: 'no-store' });
+          const directResp = await fetchWithTimeout(targetUrl, { cache: 'no-store' }, 6000);
+          if (directResp.ok) {
+            const contentType = (directResp.headers.get('content-type') || '').toLowerCase();
+            const buffer = await directResp.arrayBuffer();
+            if (buffer && buffer.byteLength > 0) {
+              return { buffer, contentType };
+            }
+          }
+        } catch (err) {}
+      }
+
+      // 3. Binary-safe allorigins JSON wrapper (returns base64 for binary .xlsx files without UTF-8 corruption)
+      try {
+        const aoResp = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encoded}`, { cache: 'no-store' }, 7000);
+        if (aoResp.ok) {
+          const aoJson = await aoResp.json();
+          if (aoJson && typeof aoJson.contents === 'string' && aoJson.contents.length > 0) {
+            if (/^data:[^;]+;base64,/i.test(aoJson.contents)) {
+              const buffer = base64ToArrayBuffer(aoJson.contents);
+              const contentType = (aoJson.status && aoJson.status.content_type ? aoJson.status.content_type : '').toLowerCase();
+              if (buffer && buffer.byteLength > 10) {
+                return { buffer, contentType };
+              }
+            } else {
+              const buffer = new TextEncoder().encode(aoJson.contents).buffer;
+              if (buffer && buffer.byteLength > 10) {
+                return { buffer, contentType: 'text/plain' };
+              }
+            }
+          }
+        }
+      } catch (err) {}
+
+      // 4. Additional binary proxy fallbacks
+      const fallbackProxies = [
+        `https://corsproxy.io/?${encoded}`,
+        `https://api.allorigins.win/raw?url=${encoded}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encoded}`
+      ];
+      let lastError = null;
+      for (const url of fallbackProxies) {
+        try {
+          const resp = await fetchWithTimeout(url, { cache: 'no-store' }, 6500);
           if (!resp.ok) continue;
           const contentType = (resp.headers.get('content-type') || '').toLowerCase();
           const buffer = await resp.arrayBuffer();
@@ -3905,7 +3986,8 @@
           headText.startsWith('<!doctype html') ||
           headText.startsWith('<html') ||
           headText.includes('<head>') ||
-          headText.includes('<body')
+          headText.includes('<body') ||
+          headText.includes('accounts.google.com/v3/signin')
         );
       } catch (e) {
         return false;
@@ -3921,7 +4003,7 @@
           return null;
         }
         const entry = parseWorkbookToFileEntry(workbook, fallbackName);
-        if (entry && entry.passRecords && entry.passRecords.length > 0) {
+        if (entry && ((entry.passRecords && entry.passRecords.length > 0) || entry.ignoredCount > 0)) {
           return entry;
         }
       } catch (err) {
@@ -3947,17 +4029,36 @@
       return null;
     }
 
-    async function downloadGoogleDriveSingleFile(fileId, suggestedName) {
-      const downloadEndpoints = [
-        `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`,
-        `https://drive.google.com/uc?export=download&id=${fileId}`,
-        `https://docs.google.com/spreadsheets/d/${fileId}/export?format=csv`
-      ];
+    async function downloadGoogleDriveSingleFile(fileId, suggestedName, kind = 'unknown') {
+      const cleanName = suggestedName || `Drive_File_${fileId.slice(0, 6)}.xlsx`;
+
+      // 1. Fast server-side single file downloader (races direct Drive binary and Sheets export in Node.js)
+      try {
+        const apiUrl = `/api/drive-file-download?fileId=${encodeURIComponent(fileId)}&name=${encodeURIComponent(cleanName)}`;
+        const resp = await fetchWithTimeout(apiUrl, { cache: 'no-store' }, 10000);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.ok && data.file && data.file.base64) {
+            const buffer = base64ToArrayBuffer(data.file.base64);
+            const entry = tryParseBufferAsFileEntry(buffer, data.file.name || cleanName);
+            if (entry) return entry;
+          }
+        }
+      } catch (err) {}
+
+      // 2. Client-side fallback with smart endpoint ordering (binary file download first unless explicitly a Google Sheet)
+      const directDownloadUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
+      const ucDownloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}&confirm=t`;
+      const sheetXlsxUrl = `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`;
+      const sheetCsvUrl = `https://docs.google.com/spreadsheets/d/${fileId}/export?format=csv`;
+
+      const downloadEndpoints = kind === 'sheet'
+        ? [sheetXlsxUrl, directDownloadUrl, ucDownloadUrl, sheetCsvUrl]
+        : [directDownloadUrl, ucDownloadUrl, sheetXlsxUrl, sheetCsvUrl];
 
       for (const endpoint of downloadEndpoints) {
         try {
           const { buffer } = await fetchBufferWithCorsFallback(endpoint);
-          const cleanName = suggestedName || `Drive_File_${fileId.slice(0, 6)}.xlsx`;
           const entry = tryParseBufferAsFileEntry(buffer, cleanName);
           if (entry) {
             return entry;
@@ -3968,9 +4069,37 @@
     }
 
     async function fetchFilesFromGoogleDriveFolder(folderId, onProgress) {
-      const discoveredFilesMap = new Map();
+      // 1. Instant Server-Side Parallel Batch Scan & Download (completes all files in ~0.5 - 1.5s)
+      try {
+        if (onProgress) {
+          onProgress('Fast-downloading all Excel / CSV files from Google Drive folder...');
+        }
+        const batchResp = await fetchWithTimeout(
+          `/api/drive-folder-download?folderId=${encodeURIComponent(folderId)}`,
+          { cache: 'no-store' },
+          15000
+        );
+        if (batchResp.ok) {
+          const batchData = await batchResp.json();
+          if (batchData && batchData.ok && Array.isArray(batchData.files) && batchData.files.length > 0) {
+            const parsedEntries = [];
+            for (const item of batchData.files) {
+              if (!item || !item.base64) continue;
+              const buf = base64ToArrayBuffer(item.base64);
+              const entry = tryParseBufferAsFileEntry(buf, item.name || `Drive_${item.id.slice(0, 6)}.xlsx`);
+              if (entry) {
+                parsedEntries.push(entry);
+              }
+            }
+            if (parsedEntries.length > 0) {
+              return parsedEntries;
+            }
+          }
+        }
+      } catch (err) {}
 
-      // 1. Fetch public embedded folder view HTML (#list)
+      // 2. Fallback: Client-side scan + PARALLEL file download (Promise.all)
+      const discoveredFilesMap = new Map();
       const embedUrl = `https://drive.google.com/embeddedfolderview?id=${folderId}#list`;
       try {
         const html = await fetchTextWithCorsFallback(embedUrl);
@@ -3983,8 +4112,9 @@
           if (/\/folders\//.test(href)) return;
           const fileId = rawId || extractGoogleDriveFileId(href);
           const title = (titleEl ? titleEl.textContent : '').trim() || (fileId ? `Drive_${fileId.slice(0, 6)}.xlsx` : '');
+          const kind = /\/spreadsheets\/d\//i.test(href) ? 'sheet' : 'file';
           if (fileId && !discoveredFilesMap.has(fileId)) {
-            discoveredFilesMap.set(fileId, title);
+            discoveredFilesMap.set(fileId, { name: title, kind });
           }
         });
 
@@ -3994,46 +4124,57 @@
           const fId = extractGoogleDriveFileId(href);
           if (fId && !discoveredFilesMap.has(fId)) {
             const label = (a.textContent || '').trim() || `Drive_${fId.slice(0, 6)}.xlsx`;
-            discoveredFilesMap.set(fId, label);
+            const kind = /\/spreadsheets\/d\//i.test(href) ? 'sheet' : 'file';
+            discoveredFilesMap.set(fId, { name: label, kind });
           }
         });
       } catch (err) {}
 
-      // 2. Fallback: scrape main Drive folder page HTML if embedded view yielded nothing
       if (discoveredFilesMap.size === 0) {
         try {
           const folderPageUrl = `https://drive.google.com/drive/folders/${folderId}`;
           const rawHtml = await fetchTextWithCorsFallback(folderPageUrl);
-          const idMatches = rawHtml.matchAll(/\/(?:file|spreadsheets)\/d\/([a-zA-Z0-9_-]{20,})/g);
+          const idMatches = rawHtml.matchAll(/\/(file|spreadsheets)\/d\/([a-zA-Z0-9_-]{20,})/g);
           for (const m of idMatches) {
-            const fId = m[1];
+            const typeStr = m[1];
+            const fId = m[2];
             if (fId && fId !== folderId && !discoveredFilesMap.has(fId)) {
-              discoveredFilesMap.set(fId, `Drive_${fId.slice(0, 6)}.xlsx`);
+              discoveredFilesMap.set(fId, {
+                name: `Drive_${fId.slice(0, 6)}.xlsx`,
+                kind: typeStr === 'spreadsheets' ? 'sheet' : 'file'
+              });
             }
           }
         } catch (err) {}
       }
 
-      const fileEntries = Array.from(discoveredFilesMap.entries()).filter(([, name]) => {
-        const lower = name.toLowerCase();
-        if (lower.endsWith('.pdf') || lower.endsWith('.jpg') || lower.endsWith('.png') || lower.endsWith('.zip')) {
+      const fileEntries = Array.from(discoveredFilesMap.entries()).filter(([, meta]) => {
+        const lower = (meta.name || '').toLowerCase();
+        if (lower.endsWith('.pdf') || lower.endsWith('.jpg') || lower.endsWith('.jpeg') || lower.endsWith('.png') || lower.endsWith('.zip')) {
           return false;
         }
         return true;
       });
 
-      const loadedEntries = [];
-      for (let i = 0; i < fileEntries.length; i++) {
-        const [fId, fName] = fileEntries[i];
-        if (onProgress) {
-          onProgress(`Downloading file ${i + 1} of ${fileEntries.length}: ${fName}...`);
-        }
-        const entry = await downloadGoogleDriveSingleFile(fId, fName);
-        if (entry) {
-          loadedEntries.push(entry);
-        }
+      if (fileEntries.length === 0) return [];
+
+      if (onProgress) {
+        onProgress(`Downloading ${fileEntries.length} file(s) simultaneously...`);
       }
-      return loadedEntries;
+
+      let completedCount = 0;
+      const results = await Promise.all(
+        fileEntries.map(async ([fId, meta]) => {
+          const entry = await downloadGoogleDriveSingleFile(fId, meta.name, meta.kind);
+          completedCount++;
+          if (onProgress) {
+            onProgress(`Downloaded ${completedCount} of ${fileEntries.length}: ${meta.name}`);
+          }
+          return entry;
+        })
+      );
+
+      return results.filter(Boolean);
     }
 
     async function fetchFilesFromGitHubFolderUrl(urlStr, onProgress) {
@@ -4054,19 +4195,22 @@
         item && item.type === 'file' && /\.(xlsx|xls|csv)$/i.test(item.name || '') && item.download_url
       );
 
-      const loadedEntries = [];
-      for (let i = 0; i < dataFiles.length; i++) {
-        const item = dataFiles[i];
-        if (onProgress) {
-          onProgress(`Downloading ${i + 1} of ${dataFiles.length}: ${item.name}...`);
-        }
-        try {
-          const { buffer } = await fetchBufferWithCorsFallback(item.download_url);
-          const entry = tryParseBufferAsFileEntry(buffer, item.name);
-          if (entry) loadedEntries.push(entry);
-        } catch (err) {}
+      if (dataFiles.length === 0) return [];
+      if (onProgress) {
+        onProgress(`Downloading ${dataFiles.length} file(s) simultaneously...`);
       }
-      return loadedEntries;
+
+      const results = await Promise.all(
+        dataFiles.map(async item => {
+          try {
+            const { buffer } = await fetchBufferWithCorsFallback(item.download_url);
+            return tryParseBufferAsFileEntry(buffer, item.name);
+          } catch (err) {
+            return null;
+          }
+        })
+      );
+      return results.filter(Boolean);
     }
 
     async function fetchFilesFromGenericWebLink(urlStr, onProgress) {
