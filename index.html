@@ -235,6 +235,74 @@
       transform: translateY(-1px);
     }
 
+    /* Mobile Swipe Tab Switch Toast Indicator */
+    .swipe-tab-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms ease, transform 180ms ease;
+      white-space: nowrap;
+    }
+
+    .swipe-tab-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Smooth Swipe & Tab Slide Transition Stage (Full Page Below Top Navbar) */
+    .report-swipe-viewport {
+      overflow-x: clip;
+      position: relative;
+      width: 100%;
+    }
+
+    .report-swipe-stage {
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+    }
+
+    .report-swipe-snapshot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      margin: 0 auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    @media print {
+      .report-swipe-viewport {
+        overflow: visible !important;
+      }
+      .report-swipe-stage {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+      .report-swipe-snapshot {
+        display: none !important;
+      }
+    }
+
     /* Main Workspace Container */
     .workspace-container {
       max-width: 1560px;
@@ -2911,7 +2979,8 @@
     </div>
   </header>
 
-  <main class="workspace-container" id="top">
+  <div class="report-swipe-viewport">
+  <main class="workspace-container report-swipe-stage" id="reportSwipeStage">
     <!-- 1. Multi-Session Excel / CSV Master Compiler Panel -->
     <section class="panel upload-panel no-print" aria-label="Master Data File Compiler">
       <div class="upload-grid">
@@ -3468,7 +3537,9 @@
       </div>
     </section>
   </main>
+  </div>
 
+  <div id="swipeTabToast" class="swipe-tab-toast no-print" aria-live="polite"></div>
 
   <script>
     /*************************************************************************
@@ -4061,6 +4132,7 @@
       renderUploadedFilesTable();
       applyFiltersAndRender();
       switchReportTab(activeTab);
+      initReportTabSwipeNavigation();
     });
 
     function updatePrintOrientation(orientation, skipRender = false) {
@@ -6462,14 +6534,58 @@
     /*************************************************************************
      * TAB SWITCHING & RENDERING (PDF STYLE SHEETS vs 18-COL SUMMARY vs COMBINED vs TARGETS)
      *************************************************************************/
-    function switchReportTab(tabName) {
-      activeTab = tabName;
+    const REPORT_TABS_ORDER = ['pdf_student', 'trade', 'student', 'targets', 'visual_charts'];
+    const REPORT_TAB_LABELS = {
+      pdf_student: 'Student-wise',
+      trade: 'Trade Summary',
+      student: 'Combined List',
+      targets: 'Targets',
+      visual_charts: 'Visual Charts'
+    };
+    let swipeToastTimer = null;
+    let swipeTransitionTimer = null;
 
-      document.getElementById('navPdfReportBtn').classList.toggle('active', tabName === 'pdf_student');
-      document.getElementById('navTradeReportBtn').classList.toggle('active', tabName === 'trade');
-      document.getElementById('navStudentReportBtn').classList.toggle('active', tabName === 'student');
-      document.getElementById('navTargetsReportBtn')?.classList.toggle('active', tabName === 'targets');
-      document.getElementById('navVisualChartsBtn')?.classList.toggle('active', tabName === 'visual_charts');
+    function removeSwipeOutgoingClone() {
+      const existing = document.getElementById('reportSwipeOutgoingClone');
+      if (existing) existing.remove();
+    }
+
+    function createStageVisualClone(stageEl) {
+      removeSwipeOutgoingClone();
+      if (!stageEl || !stageEl.parentElement) return null;
+
+      const clone = stageEl.cloneNode(true);
+      const srcInputs = stageEl.querySelectorAll('input, select, textarea');
+      const cloneInputs = clone.querySelectorAll('input, select, textarea');
+      for (let i = 0; i < srcInputs.length; i++) {
+        if (cloneInputs[i]) {
+          cloneInputs[i].value = srcInputs[i].value;
+          if (srcInputs[i].type === 'checkbox' || srcInputs[i].type === 'radio') {
+            cloneInputs[i].checked = srcInputs[i].checked;
+          }
+        }
+      }
+
+      clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      clone.id = 'reportSwipeOutgoingClone';
+      clone.className = 'workspace-container report-swipe-snapshot no-print';
+      clone.style.transition = 'none';
+      clone.style.transform = 'translate3d(0%, 0, 0)';
+      stageEl.parentElement.insertBefore(clone, stageEl);
+      return clone;
+    }
+
+    function syncTopNavActiveButton(highlightedTab) {
+      document.getElementById('navPdfReportBtn')?.classList.toggle('active', highlightedTab === 'pdf_student');
+      document.getElementById('navTradeReportBtn')?.classList.toggle('active', highlightedTab === 'trade');
+      document.getElementById('navStudentReportBtn')?.classList.toggle('active', highlightedTab === 'student');
+      document.getElementById('navTargetsReportBtn')?.classList.toggle('active', highlightedTab === 'targets');
+      document.getElementById('navVisualChartsBtn')?.classList.toggle('active', highlightedTab === 'visual_charts');
+    }
+
+    function applyReportTabDOMState(tabName, keepTopNavHighlightTab = null) {
+      activeTab = tabName;
+      syncTopNavActiveButton(keepTopNavHighlightTab || tabName);
 
       // Show relevant presets / target controls & column selector visibility
       const colWrap = document.getElementById('colDropdownWrapper');
@@ -6511,6 +6627,437 @@
       savePersistedAppState();
       renderColumnDropdownList();
       renderMainTable();
+    }
+
+    function cleanupSwipeStageStyles() {
+      if (swipeTransitionTimer) {
+        clearTimeout(swipeTransitionTimer);
+        swipeTransitionTimer = null;
+      }
+      removeSwipeOutgoingClone();
+      const stageEl = document.getElementById('reportSwipeStage');
+      if (stageEl) {
+        stageEl.style.transition = '';
+        stageEl.style.transform = '';
+      }
+    }
+
+    function switchReportTab(tabName, explicitSlideDirection = null) {
+      const prevTab = activeTab;
+      const prevIdx = REPORT_TABS_ORDER.indexOf(prevTab);
+      const nextIdx = REPORT_TABS_ORDER.indexOf(tabName);
+      let slideDir = explicitSlideDirection;
+      if (slideDir === null && prevTab && prevTab !== tabName && prevIdx !== -1 && nextIdx !== -1) {
+        slideDir = nextIdx > prevIdx ? 1 : -1;
+      }
+
+      const stageEl = document.getElementById('reportSwipeStage');
+      if (!slideDir || !stageEl || prevTab === tabName) {
+        cleanupSwipeStageStyles();
+        applyReportTabDOMState(tabName);
+        return;
+      }
+
+      if (swipeTransitionTimer) {
+        clearTimeout(swipeTransitionTimer);
+        swipeTransitionTimer = null;
+      }
+
+      const outgoingClone = createStageVisualClone(stageEl);
+      applyReportTabDOMState(tabName);
+
+      const enterStartPct = slideDir > 0 ? 100 : -100;
+      const exitEndPct = slideDir > 0 ? -100 : 100;
+
+      stageEl.style.transition = 'none';
+      stageEl.style.transform = `translate3d(${enterStartPct}%, 0, 0)`;
+      if (outgoingClone) {
+        outgoingClone.style.transition = 'none';
+        outgoingClone.style.transform = 'translate3d(0%, 0, 0)';
+      }
+
+      void stageEl.offsetWidth;
+
+      const transitionCss = 'transform 290ms cubic-bezier(0.22, 1, 0.36, 1)';
+      stageEl.style.transition = transitionCss;
+      stageEl.style.transform = 'translate3d(0%, 0, 0)';
+      if (outgoingClone) {
+        outgoingClone.style.transition = transitionCss;
+        outgoingClone.style.transform = `translate3d(${exitEndPct}%, 0, 0)`;
+      }
+
+      swipeTransitionTimer = setTimeout(() => {
+        cleanupSwipeStageStyles();
+      }, 305);
+    }
+
+    function showSwipeTabToast(tabName, directionArrow) {
+      const toastEl = document.getElementById('swipeTabToast');
+      if (!toastEl) return;
+      const idx = REPORT_TABS_ORDER.indexOf(tabName);
+      const label = REPORT_TAB_LABELS[tabName] || tabName;
+      const stepText = idx !== -1 ? ` (${idx + 1}/${REPORT_TABS_ORDER.length})` : '';
+      toastEl.textContent = directionArrow === 'next'
+        ? `${label}${stepText} →`
+        : `← ${label}${stepText}`;
+      toastEl.classList.add('visible');
+      if (swipeToastTimer) clearTimeout(swipeToastTimer);
+      swipeToastTimer = setTimeout(() => {
+        toastEl.classList.remove('visible');
+      }, 1200);
+    }
+
+    function switchReportTabBySwipe(directionDelta) {
+      const currentIdx = REPORT_TABS_ORDER.indexOf(activeTab);
+      const safeIdx = currentIdx === -1 ? 0 : currentIdx;
+      const totalTabs = REPORT_TABS_ORDER.length;
+      const nextIdx = (safeIdx + directionDelta + totalTabs) % totalTabs;
+      const nextTab = REPORT_TABS_ORDER[nextIdx];
+      showSwipeTabToast(nextTab, directionDelta > 0 ? 'next' : 'prev');
+      switchReportTab(nextTab, directionDelta);
+    }
+
+    function canElementScrollHorizontallyInDirection(startEl, swipeDx) {
+      if (!startEl || typeof startEl.closest !== 'function') return false;
+      if (startEl.closest('.top-navbar')) return false;
+      let el = startEl.nodeType === 1 ? startEl : startEl.parentElement;
+      while (el && el !== document.body && el !== document.documentElement) {
+        if (el.scrollWidth > el.clientWidth + 10) {
+          const style = window.getComputedStyle(el);
+          const overflowX = style ? style.overflowX : '';
+          if (overflowX === 'auto' || overflowX === 'scroll') {
+            // swipeDx < 0 means user swiped left (wants to scroll right)
+            if (swipeDx < 0 && el.scrollLeft + el.clientWidth < el.scrollWidth - 6) {
+              return true;
+            }
+            // swipeDx > 0 means user swiped right (wants to scroll left)
+            if (swipeDx > 0 && el.scrollLeft > 6) {
+              return true;
+            }
+          }
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    function initReportTabSwipeNavigation() {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchStartTime = 0;
+      let touchStartTarget = null;
+      let boundTouchTarget = null;
+      let isTrackingSwipe = false;
+      let isDraggingStage = false;
+      let gestureLockedVertical = false;
+      let dragOriginTab = null;
+      let activeDragDirection = 0; // 1 = swiping left (next tab on right), -1 = swiping right (prev tab on left)
+      let lastDragDx = 0;
+      let dragWatchdogTimer = null;
+
+      function clearDragWatchdog() {
+        if (dragWatchdogTimer) {
+          clearTimeout(dragWatchdogTimer);
+          dragWatchdogTimer = null;
+        }
+      }
+
+      function detachTargetListeners() {
+        if (boundTouchTarget) {
+          boundTouchTarget.removeEventListener('touchmove', handleTouchMove);
+          boundTouchTarget.removeEventListener('touchend', handleTouchEnd);
+          boundTouchTarget.removeEventListener('touchcancel', handleTouchCancel);
+          boundTouchTarget = null;
+        }
+      }
+
+      function armDragWatchdog() {
+        clearDragWatchdog();
+        dragWatchdogTimer = setTimeout(() => {
+          if (!isDraggingStage && !document.getElementById('reportSwipeOutgoingClone')) return;
+          isTrackingSwipe = false;
+          detachTargetListeners();
+          const screenW = Math.max(280, window.innerWidth || document.documentElement.clientWidth || 360);
+          if (Math.abs(lastDragDx) >= Math.min(85, screenW * 0.24)) {
+            commitSideBySideSwipe(lastDragDx < 0 ? 1 : -1);
+          } else {
+            cancelSideBySideDrag();
+          }
+        }, 550);
+      }
+
+      function getTargetTabForDirection(originTab, dir) {
+        const originIdx = REPORT_TABS_ORDER.indexOf(originTab);
+        const safeIdx = originIdx === -1 ? 0 : originIdx;
+        const total = REPORT_TABS_ORDER.length;
+        return REPORT_TABS_ORDER[(safeIdx + dir + total) % total];
+      }
+
+      function ensureSideBySideDragReady(dir) {
+        const stageEl = document.getElementById('reportSwipeStage');
+        if (!stageEl) return;
+
+        if (swipeTransitionTimer) {
+          clearTimeout(swipeTransitionTimer);
+          swipeTransitionTimer = null;
+        }
+
+        if (!document.getElementById('reportSwipeOutgoingClone')) {
+          createStageVisualClone(stageEl);
+        }
+
+        if (activeDragDirection !== dir) {
+          activeDragDirection = dir;
+          const targetTab = getTargetTabForDirection(dragOriginTab, dir);
+          // Keep top navbar highlight on dragOriginTab until the swipe is committed on release
+          applyReportTabDOMState(targetTab, dragOriginTab);
+        }
+      }
+
+      function cancelSideBySideDrag() {
+        clearDragWatchdog();
+        const stageEl = document.getElementById('reportSwipeStage');
+        const outgoingClone = document.getElementById('reportSwipeOutgoingClone');
+        const dir = activeDragDirection || 1;
+        const originTabToRestore = dragOriginTab;
+
+        isDraggingStage = false;
+        activeDragDirection = 0;
+        lastDragDx = 0;
+
+        if (originTabToRestore) {
+          syncTopNavActiveButton(originTabToRestore);
+        }
+
+        if (!stageEl || !outgoingClone) {
+          if (originTabToRestore && activeTab !== originTabToRestore) {
+            applyReportTabDOMState(originTabToRestore);
+          }
+          cleanupSwipeStageStyles();
+          return;
+        }
+
+        const transitionCss = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+        outgoingClone.style.transition = transitionCss;
+        outgoingClone.style.transform = 'translate3d(0%, 0, 0)';
+        stageEl.style.transition = transitionCss;
+        stageEl.style.transform = `translate3d(${dir * 100}%, 0, 0)`;
+
+        if (swipeTransitionTimer) clearTimeout(swipeTransitionTimer);
+        swipeTransitionTimer = setTimeout(() => {
+          if (originTabToRestore && activeTab !== originTabToRestore) {
+            applyReportTabDOMState(originTabToRestore);
+          }
+          cleanupSwipeStageStyles();
+        }, 230);
+      }
+
+      function commitSideBySideSwipe(dir) {
+        clearDragWatchdog();
+        const stageEl = document.getElementById('reportSwipeStage');
+        const outgoingClone = document.getElementById('reportSwipeOutgoingClone');
+        const targetTab = getTargetTabForDirection(dragOriginTab, dir);
+
+        isDraggingStage = false;
+        activeDragDirection = 0;
+        lastDragDx = 0;
+
+        syncTopNavActiveButton(targetTab);
+        showSwipeTabToast(targetTab, dir > 0 ? 'next' : 'prev');
+
+        if (!stageEl || !outgoingClone) {
+          switchReportTab(targetTab, dir);
+          return;
+        }
+
+        if (activeTab !== targetTab) {
+          applyReportTabDOMState(targetTab);
+        }
+
+        const transitionCss = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+        outgoingClone.style.transition = transitionCss;
+        outgoingClone.style.transform = `translate3d(${-dir * 100}%, 0, 0)`;
+        stageEl.style.transition = transitionCss;
+        stageEl.style.transform = 'translate3d(0%, 0, 0)';
+
+        if (swipeTransitionTimer) clearTimeout(swipeTransitionTimer);
+        swipeTransitionTimer = setTimeout(() => {
+          cleanupSwipeStageStyles();
+        }, 275);
+      }
+
+      function handleTouchMove(e) {
+        if (!isTrackingSwipe) return;
+        if (e.touches && e.touches.length > 1) {
+          if (isDraggingStage) cancelSideBySideDrag();
+          isTrackingSwipe = false;
+          detachTargetListeners();
+          return;
+        }
+        if (gestureLockedVertical || !e.touches || e.touches.length === 0) return;
+
+        const t = e.touches[0];
+        const curX = typeof t.screenX === 'number' ? t.screenX : t.clientX;
+        const curY = typeof t.screenY === 'number' ? t.screenY : t.clientY;
+        const dx = curX - touchStartX;
+        const dy = curY - touchStartY;
+
+        if (!isDraggingStage) {
+          if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+            gestureLockedVertical = true;
+            return;
+          }
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (canElementScrollHorizontallyInDirection(touchStartTarget, dx)) {
+              gestureLockedVertical = true;
+              return;
+            }
+            isDraggingStage = true;
+          }
+        }
+
+        if (isDraggingStage) {
+          if (e.cancelable) {
+            e.preventDefault();
+          }
+          lastDragDx = dx;
+          armDragWatchdog();
+
+          if (Math.abs(dx) > 1) {
+            const dir = dx < 0 ? 1 : -1;
+            ensureSideBySideDragReady(dir);
+
+            const stageEl = document.getElementById('reportSwipeStage');
+            const outgoingClone = document.getElementById('reportSwipeOutgoingClone');
+            const screenW = Math.max(280, window.innerWidth || document.documentElement.clientWidth || 360);
+            const pctShift = Math.max(-100, Math.min(100, (dx / screenW) * 100));
+
+            if (outgoingClone) {
+              outgoingClone.style.transition = 'none';
+              outgoingClone.style.transform = `translate3d(${pctShift.toFixed(2)}%, 0, 0)`;
+            }
+            if (stageEl) {
+              const incomingPct = (dir * 100) + pctShift;
+              stageEl.style.transition = 'none';
+              stageEl.style.transform = `translate3d(${incomingPct.toFixed(2)}%, 0, 0)`;
+            }
+          }
+        }
+      }
+
+      function handleTouchCancel() {
+        if (!isTrackingSwipe && !isDraggingStage) return;
+        isTrackingSwipe = false;
+        detachTargetListeners();
+        if (isDraggingStage || document.getElementById('reportSwipeOutgoingClone')) {
+          const screenW = Math.max(280, window.innerWidth || document.documentElement.clientWidth || 360);
+          if (Math.abs(lastDragDx) >= Math.min(85, screenW * 0.24)) {
+            commitSideBySideSwipe(lastDragDx < 0 ? 1 : -1);
+          } else {
+            cancelSideBySideDrag();
+          }
+        }
+      }
+
+      function handleTouchEnd(e) {
+        if (!isTrackingSwipe && !isDraggingStage) return;
+        const wasDragging = isDraggingStage;
+        isTrackingSwipe = false;
+        detachTargetListeners();
+        clearDragWatchdog();
+
+        if (isResizingColumn || !e.changedTouches || e.changedTouches.length === 0) {
+          if (wasDragging || document.getElementById('reportSwipeOutgoingClone')) {
+            cancelSideBySideDrag();
+          }
+          return;
+        }
+
+        const t = e.changedTouches[0];
+        const endX = typeof t.screenX === 'number' ? t.screenX : t.clientX;
+        const endY = typeof t.screenY === 'number' ? t.screenY : t.clientY;
+        const dx = endX - touchStartX;
+        const dy = endY - touchStartY;
+        const elapsed = Date.now() - touchStartTime;
+        const screenW = Math.max(280, window.innerWidth || document.documentElement.clientWidth || 360);
+
+        const isValidSwipe =
+          !gestureLockedVertical &&
+          ((elapsed <= 850 && Math.abs(dx) >= 42) || (wasDragging && Math.abs(dx) >= Math.min(75, screenW * 0.2))) &&
+          (wasDragging || Math.abs(dx) >= Math.abs(dy) * 1.25) &&
+          (!wasDragging ? Math.abs(dy) <= 120 : true) &&
+          !canElementScrollHorizontallyInDirection(touchStartTarget, dx);
+
+        if (!isValidSwipe) {
+          if (wasDragging || document.getElementById('reportSwipeOutgoingClone')) {
+            cancelSideBySideDrag();
+          }
+          return;
+        }
+
+        const dir = dx < 0 ? 1 : -1;
+        if (wasDragging || document.getElementById('reportSwipeOutgoingClone')) {
+          commitSideBySideSwipe(dir);
+        } else {
+          switchReportTabBySwipe(dir);
+        }
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) {
+          if (isDraggingStage || document.getElementById('reportSwipeOutgoingClone')) {
+            cancelSideBySideDrag();
+          }
+          isTrackingSwipe = false;
+          detachTargetListeners();
+          return;
+        }
+        if (isResizingColumn) {
+          isTrackingSwipe = false;
+          return;
+        }
+        const target = e.target;
+        if (target && typeof target.closest === 'function') {
+          if (
+            target.closest('input, textarea, select, .col-resize-handle') ||
+            target.closest('#linkLoaderModalOverlay:not(.hidden)') ||
+            target.closest('.col-dropdown-menu:not(.hidden)') ||
+            target.closest('.ms-dropdown-menu:not(.hidden)')
+          ) {
+            isTrackingSwipe = false;
+            return;
+          }
+        }
+        if (swipeTransitionTimer || document.getElementById('reportSwipeOutgoingClone')) {
+          cleanupSwipeStageStyles();
+        }
+        detachTargetListeners();
+        clearDragWatchdog();
+
+        const t = e.touches[0];
+        touchStartX = typeof t.screenX === 'number' ? t.screenX : t.clientX;
+        touchStartY = typeof t.screenY === 'number' ? t.screenY : t.clientY;
+        touchStartTime = Date.now();
+        touchStartTarget = target;
+        dragOriginTab = activeTab;
+        activeDragDirection = 0;
+        lastDragDx = 0;
+        isTrackingSwipe = true;
+        isDraggingStage = false;
+        gestureLockedVertical = false;
+
+        // Bind directly to the initial target element as well so DOM updates inside #reportSwipeStage never drop touchmove/touchend events
+        if (target && typeof target.addEventListener === 'function' && target !== document) {
+          boundTouchTarget = target;
+          boundTouchTarget.addEventListener('touchmove', handleTouchMove, { passive: false });
+          boundTouchTarget.addEventListener('touchend', handleTouchEnd, { passive: true });
+          boundTouchTarget.addEventListener('touchcancel', handleTouchCancel, { passive: true });
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchmove', handleTouchMove, { passive: false });
+      document.addEventListener('touchend', handleTouchEnd, { passive: true });
+      document.addEventListener('touchcancel', handleTouchCancel, { passive: true });
     }
 
     function setVisualChartsSectionFilter(sectionKey) {
