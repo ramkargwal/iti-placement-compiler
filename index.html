@@ -6544,6 +6544,8 @@
     };
     let swipeToastTimer = null;
     let swipeTransitionTimer = null;
+    let pendingCancelRestoreTab = null;
+    let lastHorizontalDragEndTime = 0;
 
     function removeSwipeOutgoingClone() {
       const existing = document.getElementById('reportSwipeOutgoingClone');
@@ -6553,6 +6555,12 @@
     function createStageVisualClone(stageEl) {
       removeSwipeOutgoingClone();
       if (!stageEl || !stageEl.parentElement) return null;
+
+      // Preserve viewport height during the side-by-side slide so vertical scroll never jumps
+      const currentHeight = stageEl.offsetHeight;
+      if (currentHeight > 0) {
+        stageEl.parentElement.style.minHeight = `${currentHeight}px`;
+      }
 
       const clone = stageEl.cloneNode(true);
       const srcInputs = stageEl.querySelectorAll('input, select, textarea');
@@ -6572,6 +6580,17 @@
       clone.style.transition = 'none';
       clone.style.transform = 'translate3d(0%, 0, 0)';
       stageEl.parentElement.insertBefore(clone, stageEl);
+
+      // Sync inner scroll offsets (e.g., files table or scrollable wrappers) on the clone
+      const srcScrollables = stageEl.querySelectorAll('.files-table-wrap, .table-scroll-wrapper, .vc-vbar-wrap');
+      const cloneScrollables = clone.querySelectorAll('.files-table-wrap, .table-scroll-wrapper, .vc-vbar-wrap');
+      for (let i = 0; i < srcScrollables.length; i++) {
+        if (cloneScrollables[i]) {
+          cloneScrollables[i].scrollTop = srcScrollables[i].scrollTop;
+          cloneScrollables[i].scrollLeft = srcScrollables[i].scrollLeft;
+        }
+      }
+
       return clone;
     }
 
@@ -6634,15 +6653,28 @@
         clearTimeout(swipeTransitionTimer);
         swipeTransitionTimer = null;
       }
+      if (pendingCancelRestoreTab) {
+        const tabToRestore = pendingCancelRestoreTab;
+        pendingCancelRestoreTab = null;
+        if (activeTab !== tabToRestore) {
+          applyReportTabDOMState(tabToRestore);
+        }
+      }
       removeSwipeOutgoingClone();
       const stageEl = document.getElementById('reportSwipeStage');
       if (stageEl) {
         stageEl.style.transition = '';
         stageEl.style.transform = '';
+        if (stageEl.parentElement) {
+          stageEl.parentElement.style.minHeight = '';
+        }
       }
     }
 
     function switchReportTab(tabName, explicitSlideDirection = null) {
+      if (pendingCancelRestoreTab) {
+        cleanupSwipeStageStyles();
+      }
       const prevTab = activeTab;
       const prevIdx = REPORT_TABS_ORDER.indexOf(prevTab);
       const nextIdx = REPORT_TABS_ORDER.indexOf(tabName);
@@ -6755,6 +6787,14 @@
       let lastDragDx = 0;
       let dragWatchdogTimer = null;
 
+      // Suppress accidental synthetic clicks (e.g. on KPI cards or charts) right after a horizontal swipe drag
+      document.addEventListener('click', (e) => {
+        if (Date.now() - lastHorizontalDragEndTime < 90) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      }, true);
+
       function clearDragWatchdog() {
         if (dragWatchdogTimer) {
           clearTimeout(dragWatchdogTimer);
@@ -6783,7 +6823,7 @@
           } else {
             cancelSideBySideDrag();
           }
-        }, 550);
+        }, 1600);
       }
 
       function getTargetTabForDirection(originTab, dir) {
@@ -6830,13 +6870,12 @@
         }
 
         if (!stageEl || !outgoingClone) {
-          if (originTabToRestore && activeTab !== originTabToRestore) {
-            applyReportTabDOMState(originTabToRestore);
-          }
+          pendingCancelRestoreTab = originTabToRestore;
           cleanupSwipeStageStyles();
           return;
         }
 
+        pendingCancelRestoreTab = originTabToRestore;
         const transitionCss = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
         outgoingClone.style.transition = transitionCss;
         outgoingClone.style.transform = 'translate3d(0%, 0, 0)';
@@ -6845,15 +6884,13 @@
 
         if (swipeTransitionTimer) clearTimeout(swipeTransitionTimer);
         swipeTransitionTimer = setTimeout(() => {
-          if (originTabToRestore && activeTab !== originTabToRestore) {
-            applyReportTabDOMState(originTabToRestore);
-          }
           cleanupSwipeStageStyles();
         }, 230);
       }
 
       function commitSideBySideSwipe(dir) {
         clearDragWatchdog();
+        pendingCancelRestoreTab = null;
         const stageEl = document.getElementById('reportSwipeStage');
         const outgoingClone = document.getElementById('reportSwipeOutgoingClone');
         const targetTab = getTargetTabForDirection(dragOriginTab, dir);
@@ -6946,7 +6983,10 @@
       }
 
       function handleTouchCancel() {
-        if (!isTrackingSwipe && !isDraggingStage) return;
+        if (!isTrackingSwipe && !isDraggingStage && !document.getElementById('reportSwipeOutgoingClone')) return;
+        if (isDraggingStage) {
+          lastHorizontalDragEndTime = Date.now();
+        }
         isTrackingSwipe = false;
         detachTargetListeners();
         if (isDraggingStage || document.getElementById('reportSwipeOutgoingClone')) {
@@ -6962,6 +7002,9 @@
       function handleTouchEnd(e) {
         if (!isTrackingSwipe && !isDraggingStage) return;
         const wasDragging = isDraggingStage;
+        if (wasDragging) {
+          lastHorizontalDragEndTime = Date.now();
+        }
         isTrackingSwipe = false;
         detachTargetListeners();
         clearDragWatchdog();
@@ -7028,7 +7071,7 @@
             return;
           }
         }
-        if (swipeTransitionTimer || document.getElementById('reportSwipeOutgoingClone')) {
+        if (swipeTransitionTimer || document.getElementById('reportSwipeOutgoingClone') || pendingCancelRestoreTab) {
           cleanupSwipeStageStyles();
         }
         detachTargetListeners();
@@ -7058,6 +7101,7 @@
       document.addEventListener('touchmove', handleTouchMove, { passive: false });
       document.addEventListener('touchend', handleTouchEnd, { passive: true });
       document.addEventListener('touchcancel', handleTouchCancel, { passive: true });
+      window.addEventListener('blur', handleTouchCancel);
     }
 
     function setVisualChartsSectionFilter(sectionKey) {
