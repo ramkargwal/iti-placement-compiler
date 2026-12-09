@@ -71,7 +71,6 @@
       --bg-surface: #ffffff;
       --bg-subtle: #f1f5f9;
       --bg-muted: #f1f5f9;
-      --bg-navy: #0f172a;
       --bg-navy-accent: #1e3a8a;
       --pdf-banner-navy: #1f4e79;
       --text-primary: #0f172a;
@@ -3925,6 +3924,7 @@
             detectedAdmYears: file.detectedAdmYears || []
           };
         });
+        invalidateCompiledRecordsCache();
 
         if (typeof parsed.jobFairTargetPct === 'number' && !isNaN(parsed.jobFairTargetPct)) {
           jobFairTargetPct = Math.max(0, Math.min(100, parsed.jobFairTargetPct));
@@ -4058,7 +4058,6 @@
       clearActivePresetHighlights();
       document.getElementById('presetStudentCalling')?.classList.add('active');
       document.getElementById('presetTradeOfficial')?.classList.add('active');
-      rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
       switchReportTab(activeTab);
@@ -4567,12 +4566,11 @@
       } else {
         uploadedFiles.push(newEntry);
       }
+      invalidateCompiledRecordsCache();
     }
 
     async function processUploadedFiles(fileList) {
       const filesArr = Array.from(fileList);
-      let totalPassLoaded = 0;
-      let totalIgnored = 0;
       const loadedNames = [];
 
       for (const file of filesArr) {
@@ -4581,8 +4579,6 @@
           const workbook = XLSX.read(buffer, { type: 'array', raw: false });
           const entry = parseWorkbookToFileEntry(workbook, file.name);
           upsertUploadedFileEntry(entry);
-          totalPassLoaded += entry.passRecords.length;
-          totalIgnored += entry.ignoredCount;
           loadedNames.push(file.name);
         } catch (err) {
           console.error('Error parsing file:', file.name, err);
@@ -4591,7 +4587,6 @@
 
       if (loadedNames.length > 0) {
         savePersistedAppState();
-        rebuildFilterOptions();
         renderUploadedFilesTable();
         applyFiltersAndRender();
       }
@@ -5257,7 +5252,6 @@
 
         allNewEntries.forEach(entry => upsertUploadedFileEntry(entry));
         savePersistedAppState();
-        rebuildFilterOptions();
         renderUploadedFilesTable();
         applyFiltersAndRender();
 
@@ -5277,14 +5271,15 @@
 
     function removeUploadedFile(fileId) {
       uploadedFiles = uploadedFiles.filter(f => f.id !== fileId);
+      invalidateCompiledRecordsCache();
       savePersistedAppState();
-      rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
     }
 
     function clearAllFiles() {
       uploadedFiles = [];
+      invalidateCompiledRecordsCache();
       STUDENT_COLUMNS = [...BASE_STUDENT_COLUMNS];
       Object.keys(selectedFilterSets).forEach(key => {
         selectedFilterSets[key].clear();
@@ -5304,7 +5299,6 @@
         targets_receiving: {}
       };
       savePersistedAppState();
-      rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
     }
@@ -5340,8 +5334,8 @@
         rec.admission_year = cleaned || rec.auto_admission_year;
         rec._searchHaystack = buildSearchHaystack(rec);
       });
+      invalidateCompiledRecordsCache();
       savePersistedAppState();
-      rebuildFilterOptions();
       renderUploadedFilesTable();
       applyFiltersAndRender();
     }
@@ -5647,7 +5641,16 @@
       });
     }
 
+    let cachedCompiledPassRecords = null;
+
+    function invalidateCompiledRecordsCache() {
+      cachedCompiledPassRecords = null;
+    }
+
     function getAllCompiledPassRecords() {
+      if (cachedCompiledPassRecords !== null) {
+        return cachedCompiledPassRecords;
+      }
       const all = [];
       uploadedFiles.forEach(f => {
         f.passRecords.forEach(r => all.push(r));
@@ -5661,7 +5664,8 @@
         return String(a.admission_year || '').localeCompare(String(b.admission_year || ''), undefined, { numeric: true });
       });
       annotateRecordsWithDataAudit(all);
-      return all;
+      cachedCompiledPassRecords = all;
+      return cachedCompiledPassRecords;
     }
 
     /*************************************************************************
@@ -6473,8 +6477,8 @@
         colWrap.style.display = (tabName === 'targets' || tabName === 'visual_charts') ? 'none' : '';
       }
       const resetWidthsBtn = document.getElementById('resetColWidthsBtn');
-      if (resetWidthsBtn && (tabName === 'targets' || tabName === 'visual_charts')) {
-        resetWidthsBtn.style.display = 'none';
+      if (resetWidthsBtn) {
+        resetWidthsBtn.style.display = (tabName === 'targets' || tabName === 'visual_charts') ? 'none' : '';
       }
       document.getElementById('tradePresetsGroup').style.display = tabName === 'trade' ? 'inline-flex' : 'none';
       document.getElementById('studentPresetsGroup').style.display = (tabName === 'pdf_student' || tabName === 'student') ? 'inline-flex' : 'none';
