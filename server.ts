@@ -249,9 +249,65 @@ async function discoverDriveFolderFilesFast(folderId: string): Promise<Discovere
           discovered.set(fileId, {id: fileId, name: cleanTitle, kind});
         }
       }
+
+      const anchorMatches = html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi);
+      for (const m of anchorMatches) {
+        const href = decodeHtmlEntities(m[1] || '');
+        if (/\/folders\//i.test(href)) continue;
+        const fIdMatch = href.match(/\/(file|spreadsheets)\/d\/([a-zA-Z0-9_-]{15,})/i);
+        if (!fIdMatch) continue;
+        const typeStr = fIdMatch[1].toLowerCase();
+        const fId = fIdMatch[2];
+        if (!fId || fId === folderId || discovered.has(fId)) continue;
+        const innerText = decodeHtmlEntities((m[2] || '').replace(/<[^>]+>/g, '')) || `Drive_${fId.slice(0, 6)}.xlsx`;
+        if (isSkippedNonSpreadsheetFile(innerText)) continue;
+        discovered.set(fId, {
+          id: fId,
+          name: innerText,
+          kind: typeStr === 'spreadsheets' ? 'sheet' : 'file',
+        });
+      }
     }
   } catch {
     // Fallback
+  }
+
+  if (discovered.size === 0) {
+    try {
+      const folderPageUrl = `https://drive.google.com/drive/folders/${encodeURIComponent(folderId)}`;
+      const resp = await fetch(folderPageUrl, {
+        headers: {'User-Agent': BROWSER_UA},
+        redirect: 'follow',
+      });
+      if (resp.ok) {
+        const rawHtml = await resp.text();
+        const matches = rawHtml.matchAll(/\/(file|spreadsheets)\/d\/([a-zA-Z0-9_-]{20,})/g);
+        for (const m of matches) {
+          const typeStr = m[1];
+          const fId = m[2];
+          if (fId && fId !== folderId && !discovered.has(fId)) {
+            discovered.set(fId, {
+              id: fId,
+              name: `Drive_${fId.slice(0, 6)}.xlsx`,
+              kind: typeStr === 'spreadsheets' ? 'sheet' : 'file',
+            });
+          }
+        }
+        const dataIdMatches = rawHtml.matchAll(/data-id="([a-zA-Z0-9_-]{20,})"/g);
+        for (const m of dataIdMatches) {
+          const fId = m[1];
+          if (fId && fId !== folderId && !fId.startsWith('_') && !discovered.has(fId)) {
+            discovered.set(fId, {
+              id: fId,
+              name: `Drive_${fId.slice(0, 6)}.xlsx`,
+              kind: 'unknown',
+            });
+          }
+        }
+      }
+    } catch {
+      // Ignore fallback errors
+    }
   }
 
   return Array.from(discovered.values());

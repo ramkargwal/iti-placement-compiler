@@ -67,26 +67,28 @@
   <style>
     :root {
       --bg-canvas: #f8fafc;
+      --bg-body: #f8fafc;
       --bg-surface: #ffffff;
       --bg-subtle: #f1f5f9;
+      --bg-muted: #f1f5f9;
       --bg-navy: #0f172a;
       --bg-navy-accent: #1e3a8a;
       --pdf-banner-navy: #1f4e79;
-      --pdf-header-blue: #2e75b6;
-      --pdf-row-alt: #edf2f8;
-      --pdf-border: #c5d3e8;
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
       --border-light: #e2e8f0;
       --border-crisp: #cbd5e1;
+      --border-color: #cbd5e1;
       --border-strong: #94a3b8;
       --accent-primary: #1d4ed8;
-      --accent-hover: #1e40af;
       --accent-soft: #eff6ff;
       --semantic-green: #15803d;
       --semantic-red: #b91c1c;
       --semantic-red-bg: #fef2f2;
+      --radius-md: 8px;
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
       --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
       --font-mono: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
     }
@@ -141,17 +143,6 @@
       position: sticky;
       top: 0.5rem;
       z-index: 40;
-    }
-
-    .brand-wordmark {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
     }
 
     .top-nav-links {
@@ -262,33 +253,6 @@
       border-radius: 10px;
       padding: 1.15rem 1.25rem;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.85rem;
-    }
-
-    .panel-title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .panel-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .panel-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
     }
 
     /* File Upload & Session Compiler Bar */
@@ -794,14 +758,14 @@
     /* Filter Bar */
     .filter-bar {
       display: grid;
-      grid-template-columns: repeat(5, minmax(130px, 1fr)) 1.5fr auto;
-      gap: 0.75rem;
+      grid-template-columns: repeat(6, minmax(118px, 1fr)) 1.3fr auto;
+      gap: 0.65rem;
       align-items: end;
     }
 
     @media (max-width: 1280px) {
       .filter-bar {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -1601,8 +1565,10 @@
     @media screen {
       html[data-theme="dark"] {
         --bg-canvas: #0b1120;
+        --bg-body: #0b1120;
         --bg-surface: #111827;
         --bg-subtle: #1e293b;
+        --bg-muted: #1e293b;
         --bg-navy: #f8fafc;
         --bg-navy-accent: #60a5fa;
         --pdf-banner-navy: #60a5fa;
@@ -1611,13 +1577,15 @@
         --text-muted: #94a3b8;
         --border-light: #1e293b;
         --border-crisp: #334155;
+        --border-color: #334155;
         --border-strong: #475569;
         --accent-primary: #3b82f6;
-        --accent-hover: #2563eb;
         --accent-soft: rgba(59, 130, 246, 0.18);
         --semantic-green: #4ade80;
         --semantic-red: #f87171;
         --semantic-red-bg: rgba(239, 68, 68, 0.16);
+        --shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.3);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
       }
 
       html[data-theme="dark"] .panel {
@@ -1755,7 +1723,6 @@
         outline-color: #f8fafc;
       }
 
-      html[data-theme="dark"] .vc-exec-card,
       html[data-theme="dark"] .vc-card {
         background: #0f172a;
         border-color: #334155;
@@ -1772,7 +1739,6 @@
       }
 
       html[data-theme="dark"] .vc-card-subtitle,
-      html[data-theme="dark"] .vc-exec-sub,
       html[data-theme="dark"] .vc-stat-lbl {
         color: #94a3b8;
       }
@@ -1785,8 +1751,6 @@
 
       html[data-theme="dark"] .vc-legend-item,
       html[data-theme="dark"] .vc-stat-box,
-      html[data-theme="dark"] .vc-mini-card,
-      html[data-theme="dark"] .vc-funnel-row,
       html[data-theme="dark"] .vc-hbar-card {
         background: #1e293b;
         border-color: #334155;
@@ -1800,11 +1764,9 @@
 
       html[data-theme="dark"] .vc-legend-name,
       html[data-theme="dark"] .vc-legend-val,
-      html[data-theme="dark"] .vc-exec-val,
       html[data-theme="dark"] .vc-stat-val,
       html[data-theme="dark"] .vc-hbar-label,
       html[data-theme="dark"] .vc-lollipop-name,
-      html[data-theme="dark"] .vc-funnel-stage,
       html[data-theme="dark"] .vc-matrix-table th,
       html[data-theme="dark"] .vc-matrix-table td {
         color: #f1f5f9;
@@ -1820,9 +1782,7 @@
       }
 
       html[data-theme="dark"] .vc-hbar-track,
-      html[data-theme="dark"] .vc-lollipop-track,
-      html[data-theme="dark"] .vc-meter-track,
-      html[data-theme="dark"] .vc-funnel-track {
+      html[data-theme="dark"] .vc-lollipop-track {
         background: #334155;
       }
 
@@ -1870,56 +1830,6 @@
       color: #1e3a8a;
     }
 
-    .vc-exec-strip {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.65rem;
-    }
-
-    .vc-exec-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-top: 3px solid #2563eb;
-      border-radius: var(--radius-md);
-      padding: 0.65rem 0.8rem;
-      box-shadow: var(--shadow-xs);
-      display: flex;
-      flex-direction: column;
-      gap: 0.18rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .vc-exec-card:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .vc-exec-lbl {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-    }
-
-    .vc-exec-val {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-    }
-
-    .vc-exec-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .vc-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1935,28 +1845,18 @@
       grid-column: span 6;
     }
 
-    .vc-col-8 {
-      grid-column: span 8;
-    }
-
     .vc-col-12 {
       grid-column: span 12;
     }
 
     @media (max-width: 1200px) {
-      .vc-exec-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .vc-col-4, .vc-col-6, .vc-col-8 {
+      .vc-col-4, .vc-col-6 {
         grid-column: span 6;
       }
     }
 
     @media (max-width: 768px) {
-      .vc-exec-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .vc-col-4, .vc-col-6, .vc-col-8, .vc-col-12 {
+      .vc-col-4, .vc-col-6, .vc-col-12 {
         grid-column: span 12;
       }
     }
@@ -2014,6 +1914,103 @@
       border: 1px solid #cbd5e1;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
+    }
+
+    .vc-card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      flex-wrap: wrap;
+    }
+
+    .vc-dl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.17rem 0.45rem;
+      border-radius: 4px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .vc-dl-btn:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .vc-dl-btn.vc-dl-pdf {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .vc-dl-btn.vc-dl-pdf:hover {
+      background: #fee2e2;
+      border-color: #dc2626;
+    }
+
+    html[data-theme="dark"] .vc-dl-btn {
+      background: rgba(37, 99, 235, 0.2);
+      color: #93c5fd;
+      border-color: #3b82f6;
+    }
+
+    html[data-theme="dark"] .vc-dl-btn.vc-dl-pdf {
+      background: rgba(220, 38, 38, 0.2);
+      color: #fca5a5;
+      border-color: #ef4444;
+    }
+
+    /* Optional Single-Line Custom Institute Header on Print & Screen Preview */
+    .custom-print-header-banner {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0f172a;
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 50%, #eff6ff 100%);
+      border: 1.5px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 0.34rem 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    html[data-theme="dark"] .custom-print-header-banner {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #3b82f6;
+    }
+
+    /* Data Audit Summary Banner */
+    .data-audit-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.48rem 0.85rem;
+      margin-bottom: 0.65rem;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    html[data-theme="dark"] .data-audit-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: #f59e0b;
+      color: #fde68a;
     }
 
     .vc-card-body {
@@ -2439,94 +2436,6 @@
       text-align: right;
     }
 
-    /* Funnel Chart */
-    .vc-funnel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }
-
-    .vc-funnel-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-      padding: 0.38rem 0.55rem;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-    }
-
-    .vc-funnel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      gap: 0.35rem;
-    }
-
-    .vc-funnel-stage {
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .vc-funnel-track {
-      height: 15px;
-      background: #e2e8f0;
-      border-radius: 4px;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .vc-funnel-bar {
-      height: 100%;
-      border-radius: 4px;
-      transition: width 0.25s ease;
-    }
-
-    /* Treemap Grid */
-    .vc-treemap-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      min-height: 110px;
-      align-content: stretch;
-    }
-
-    .vc-treemap-cell {
-      border-radius: 5px;
-      padding: 0.48rem 0.6rem;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 110px;
-      min-height: 58px;
-      cursor: pointer;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-      transition: transform 0.12s ease, filter 0.12s ease;
-    }
-
-    .vc-treemap-cell:hover {
-      transform: scale(1.015);
-      filter: brightness(1.08);
-    }
-
-    .vc-treemap-title {
-      font-size: 0.73rem;
-      font-weight: 800;
-      line-height: 1.15;
-      word-break: break-word;
-    }
-
-    .vc-treemap-meta {
-      font-size: 0.69rem;
-      font-weight: 700;
-      opacity: 0.95;
-      font-variant-numeric: tabular-nums;
-      margin-top: 0.22rem;
-    }
-
     .empty-state h3 {
       font-size: 1rem;
       font-weight: 700;
@@ -2562,7 +2471,6 @@
 
       .no-print,
       .top-navbar,
-      .status-toast,
       .upload-panel,
       .kpi-strip,
       .filter-panel,
@@ -2948,18 +2856,46 @@
         display: none !important;
       }
 
-      .vc-exec-strip {
-        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-        gap: 5pt !important;
-      }
-
       .vc-card,
-      .vc-exec-card,
       .vc-hbar-card {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         box-shadow: none !important;
         border-color: #94a3b8 !important;
+      }
+
+      .custom-print-header-banner {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1.5px solid #000000 !important;
+        border-radius: 0 !important;
+        font-size: 11pt !important;
+        font-weight: 800 !important;
+        padding: 4pt 8pt !important;
+        margin-bottom: 6pt !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+
+      body.printing-single-chart .pdf-sheets-container,
+      body.printing-single-chart #tableWrapper,
+      body.printing-single-chart #yearWiseTradeTablesContainer {
+        display: none !important;
+      }
+
+      body.printing-single-chart #visualChartsContainer {
+        display: block !important;
+      }
+
+      body.printing-single-chart .vc-card:not(.vc-single-print-target) {
+        display: none !important;
+      }
+
+      body.printing-single-chart .vc-card.vc-single-print-target {
+        grid-column: span 12 !important;
+        width: 100% !important;
+        border: 1.5px solid #1e3a8a !important;
       }
     }
   </style>
@@ -3347,6 +3283,28 @@
           </div>
         </div>
 
+        <!-- 6. Duplicate / Missing Data Checker Multi-Select -->
+        <div class="form-field">
+          <label class="form-label" for="msBtn_audit">Data Audit / Checker</label>
+          <div class="ms-dropdown-wrapper" id="msWrapper_audit">
+            <button type="button" class="ms-select-btn" id="msBtn_audit" onclick="toggleMultiSelectMenu('audit', event)">
+              <span class="ms-select-label" id="msLabel_audit">All Records (No Audit)</span>
+              <span class="ms-select-arrow">&#9662;</span>
+            </button>
+            <div class="ms-dropdown-menu hidden" id="msMenu_audit" onclick="event.stopPropagation()">
+              <div class="ms-dropdown-top">
+                <div class="ms-dropdown-actions">
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.38rem;" onclick="clearMultiSelectFilter('audit')">Show All</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.38rem;" onclick="applyAuditQuickGroup('ALL_ISSUES')">All Issues</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.38rem;" onclick="applyAuditQuickGroup('DUPLICATES_ONLY')">Duplicates</button>
+                  <button type="button" class="btn btn-sm" style="flex: 1; padding: 0.2rem 0.38rem;" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing Info</button>
+                </div>
+              </div>
+              <div class="ms-dropdown-list" id="msList_audit"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="form-field">
           <label class="form-label" for="searchInput">Live Search</label>
           <input
@@ -3426,6 +3384,16 @@
           <button type="button" class="btn toolbar-ctrl" onclick="exportCombinedWorkbookExcel()">
             Export All (.xlsx)
           </button>
+
+          <input
+            type="text"
+            id="customPrintHeaderInput"
+            class="form-input toolbar-ctrl"
+            style="width: 215px;"
+            placeholder="Optional Print Header (1-Line)..."
+            title="Optional single-line Custom Institute Header / Title on Print (Leave blank to hide)"
+            oninput="handleCustomPrintHeaderChange(this.value)"
+          />
         </div>
 
         <!-- 2. Quick Column Presets (Placed After Actions on the Same Single Line) -->
@@ -3501,6 +3469,12 @@
           </div>
         </div>
       </div>
+
+      <!-- Optional Single-Line Custom Institute Header Banner (Hidden when empty) -->
+      <div id="customPrintHeaderBanner" class="custom-print-header-banner" style="display: none;"></div>
+
+      <!-- Data Audit Active Filter Banner (Hidden when no audit filter is active) -->
+      <div id="dataAuditSummaryBar" class="data-audit-banner no-print" style="display: none;"></div>
 
       <!-- VIEW 1: EXACT PDF STYLE TRADE-WISE STUDENT REPORT (script_cf0fcbbe.pdf) -->
       <div id="pdfStyleReportContainer" class="pdf-sheets-container">
@@ -3632,8 +3606,9 @@
       { id: 'hrex_registration_date', label: 'HREX Reg. Date', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
       { id: 'student_skill_participation_state_above', label: 'Skill Participation', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'center' },
 
-      // 7. Trainee Contact Number & Source File (At the end of the table)
+      // 7. Trainee Contact Number, Data Audit & Source File (At the end of the table)
       { id: 'contact_no', label: 'Trainee Contact No.', group: '2. Haryana Dept. Portal Columns (13-Col File)', defaultChecked: true, isNumeric: true, align: 'center' },
+      { id: 'audit_issues', label: 'Data Audit / Issues', group: '1. PDF Report Default Columns (6)', defaultChecked: false, isNumeric: false, align: 'left', wrap: true },
       { id: 'source_file', label: 'Source File', group: '6. Higher Edu & Another ITI (ERP)', defaultChecked: false, isNumeric: false, align: 'left' }
     ];
 
@@ -3682,6 +3657,19 @@
       'Higher Education',
       'Another Course in ITI',
       'Unemployed'
+    ];
+
+    // Canonical Data Audit / Checker Categories
+    const CANONICAL_AUDIT_CATEGORIES = [
+      'Any Data Issue (All Flagged)',
+      'Duplicate Roll / Reg No',
+      'Duplicate Student + Trade',
+      'Duplicate Mobile No',
+      'Missing / Invalid Mobile No',
+      'Missing Roll / Reg No',
+      'Missing Org / Institute (Engaged)',
+      'Missing Salary / Stipend (Employed)',
+      'Clean Record (No Issues)'
     ];
 
     const FILTER_CONFIG = {
@@ -3739,6 +3727,17 @@
         searchId: 'msSearch_location',
         defaultLabel: 'All Locations',
         unitLabel: 'Locations'
+      },
+      audit: {
+        key: 'audit',
+        wrapperId: 'msWrapper_audit',
+        btnId: 'msBtn_audit',
+        labelId: 'msLabel_audit',
+        menuId: 'msMenu_audit',
+        listId: 'msList_audit',
+        searchId: null,
+        defaultLabel: 'All Records (No Audit Filter)',
+        unitLabel: 'Checks'
       }
     };
 
@@ -3747,7 +3746,8 @@
       admissionYear: new Set(),
       passOutYear: new Set(),
       status: new Set(),
-      location: new Set()
+      location: new Set(),
+      audit: new Set()
     };
 
     const availableFilterOptions = {
@@ -3755,7 +3755,8 @@
       admissionYear: [],
       passOutYear: [],
       status: [...CANONICAL_CAREER_STATUSES],
-      location: []
+      location: [],
+      audit: [...CANONICAL_AUDIT_CATEGORIES]
     };
 
     // Application State
@@ -3770,6 +3771,7 @@
     let targetTableMode = 'both'; // 'both' | 'targets_only' | 'receiving_only'
     let tradeTableMode = 'all'; // 'all' | 'overall_only' | 'yearwise_only'
     let visualChartsSectionFilter = 'all'; // 'all' | 'distribution' | 'trades' | 'trends' | 'insights'
+    let customPrintHeaderText = '';
     let isResizingColumn = false;
 
     // User-resized column percentage maps per view ('pdf_student' | 'trade' | 'student' | 'targets' | 'targets_receiving')
@@ -3827,6 +3829,7 @@
           jobFairTargetPct,
           targetTableMode,
           tradeTableMode,
+          customPrintHeaderText,
           selectedTradeCols: Array.from(selectedTradeCols),
           selectedStudentCols: Array.from(selectedStudentCols),
           customColumnWidthsPct
@@ -3836,6 +3839,29 @@
       } catch (err) {
         console.warn('Could not save state to localStorage:', err);
       }
+    }
+
+    function syncCustomPrintHeaderUI() {
+      const inputEl = document.getElementById('customPrintHeaderInput');
+      if (inputEl && inputEl.value !== customPrintHeaderText) {
+        inputEl.value = customPrintHeaderText;
+      }
+      const bannerEl = document.getElementById('customPrintHeaderBanner');
+      if (!bannerEl) return;
+      const trimmed = (customPrintHeaderText || '').trim();
+      if (trimmed) {
+        bannerEl.textContent = trimmed;
+        bannerEl.style.display = 'block';
+      } else {
+        bannerEl.textContent = '';
+        bannerEl.style.display = 'none';
+      }
+    }
+
+    function handleCustomPrintHeaderChange(val) {
+      customPrintHeaderText = String(val || '').replace(/[\r\n]+/g, ' ');
+      syncCustomPrintHeaderUI();
+      savePersistedAppState();
     }
 
     function restorePersistedAppState() {
@@ -3972,6 +3998,10 @@
 
         if (parsed.activeTab && ['pdf_student', 'trade', 'student', 'targets', 'visual_charts'].includes(parsed.activeTab)) {
           activeTab = parsed.activeTab;
+        }
+        if (typeof parsed.customPrintHeaderText === 'string') {
+          customPrintHeaderText = parsed.customPrintHeaderText;
+          syncCustomPrintHeaderUI();
         }
       } catch (err) {
         console.warn('Could not restore state from localStorage:', err);
@@ -5423,6 +5453,113 @@
       }
     }
 
+    function normalizeMobileForAudit(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D+/g, '');
+      if (digits.length === 12 && digits.startsWith('91')) {
+        return digits.slice(2);
+      }
+      if (digits.length === 11 && digits.startsWith('0')) {
+        return digits.slice(1);
+      }
+      return digits;
+    }
+
+    function annotateRecordsWithDataAudit(records) {
+      const rollCounts = new Map();
+      const nameTradeCounts = new Map();
+      const mobileCounts = new Map();
+
+      records.forEach(r => {
+        const rollKey = String(r.registration_no || r.enrollment_no || '').trim().toUpperCase();
+        if (rollKey && rollKey !== '-' && rollKey !== 'NA' && rollKey !== 'N/A') {
+          rollCounts.set(rollKey, (rollCounts.get(rollKey) || 0) + 1);
+        }
+
+        const sName = String(r.student_name || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        const tName = String(r.trade_name || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        const pYear = String(r.pass_out_year || '').trim();
+        if (sName) {
+          const ntKey = `${sName}||${tName}||${pYear}`;
+          nameTradeCounts.set(ntKey, (nameTradeCounts.get(ntKey) || 0) + 1);
+        }
+
+        const normMob = normalizeMobileForAudit(r.contact_no);
+        if (normMob.length === 10 && !/^(\d)\1{9}$/.test(normMob)) {
+          mobileCounts.set(normMob, (mobileCounts.get(normMob) || 0) + 1);
+        }
+      });
+
+      records.forEach(r => {
+        const cats = new Set();
+        const issueLabels = [];
+
+        const rollKey = String(r.registration_no || r.enrollment_no || '').trim().toUpperCase();
+        if (!rollKey || rollKey === '-' || rollKey === 'NA' || rollKey === 'N/A') {
+          cats.add('Missing Roll / Reg No');
+          issueLabels.push('Missing Roll/Reg No');
+        } else if ((rollCounts.get(rollKey) || 0) > 1) {
+          cats.add('Duplicate Roll / Reg No');
+          issueLabels.push(`Duplicate Roll/Reg (${rollCounts.get(rollKey)}x)`);
+        }
+
+        const sName = String(r.student_name || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        const tName = String(r.trade_name || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        const pYear = String(r.pass_out_year || '').trim();
+        if (sName) {
+          const ntKey = `${sName}||${tName}||${pYear}`;
+          if ((nameTradeCounts.get(ntKey) || 0) > 1) {
+            cats.add('Duplicate Student + Trade');
+            issueLabels.push(`Duplicate Name+Trade (${nameTradeCounts.get(ntKey)}x)`);
+          }
+        }
+
+        const normMob = normalizeMobileForAudit(r.contact_no);
+        const isValidTenDigitMob = normMob.length === 10 && /^[6-9]\d{9}$/.test(normMob) && !/^(\d)\1{9}$/.test(normMob);
+        if (!isValidTenDigitMob) {
+          cats.add('Missing / Invalid Mobile No');
+          issueLabels.push(normMob ? 'Invalid Mobile No' : 'Missing Mobile No');
+        } else if ((mobileCounts.get(normMob) || 0) > 1) {
+          cats.add('Duplicate Mobile No');
+          issueLabels.push(`Duplicate Mobile (${mobileCounts.get(normMob)}x)`);
+        }
+
+        if (r.status && r.status !== 'Unemployed') {
+          const hasOrgOrDetail = Boolean(
+            String(r.company_name || '').trim() ||
+            String(r.another_institute_name || '').trim() ||
+            String(r.iti_other_specify || '').trim() ||
+            String(r.self_employment_description || '').trim() ||
+            String(r.funding_scheme_detail || '').trim()
+          );
+          if (!hasOrgOrDetail) {
+            cats.add('Missing Org / Institute (Engaged)');
+            issueLabels.push('Missing Company/Institute');
+          }
+        }
+
+        if (
+          r.status === 'Apprentice' ||
+          r.status === 'Worker' ||
+          r.status === 'Self Employed (With loan)' ||
+          r.status === 'Self Employed (Without Loan)'
+        ) {
+          if (!r.salary_num || r.salary_num <= 0) {
+            cats.add('Missing Salary / Stipend (Employed)');
+            issueLabels.push('Missing Salary/Stipend');
+          }
+        }
+
+        if (issueLabels.length > 0) {
+          cats.add('Any Data Issue (All Flagged)');
+          r.audit_issues = issueLabels.join(' • ');
+        } else {
+          cats.add('Clean Record (No Issues)');
+          r.audit_issues = 'Clean';
+        }
+        r._auditCategories = cats;
+      });
+    }
+
     function getAllCompiledPassRecords() {
       const all = [];
       uploadedFiles.forEach(f => {
@@ -5436,6 +5573,7 @@
         if (passYrCmp !== 0) return passYrCmp;
         return String(a.admission_year || '').localeCompare(String(b.admission_year || ''), undefined, { numeric: true });
       });
+      annotateRecordsWithDataAudit(all);
       return all;
     }
 
@@ -5628,6 +5766,40 @@
       applyFiltersAndRender();
     }
 
+    function applyAuditQuickGroup(groupCode) {
+      const auditSet = selectedFilterSets.audit;
+      auditSet.clear();
+      if (groupCode === 'ALL_ISSUES') {
+        auditSet.add('Any Data Issue (All Flagged)');
+      } else if (groupCode === 'DUPLICATES_ONLY') {
+        ['Duplicate Roll / Reg No', 'Duplicate Student + Trade', 'Duplicate Mobile No'].forEach(c => auditSet.add(c));
+      } else if (groupCode === 'MISSING_ONLY') {
+        [
+          'Missing / Invalid Mobile No',
+          'Missing Roll / Reg No',
+          'Missing Org / Institute (Engaged)',
+          'Missing Salary / Stipend (Employed)'
+        ].forEach(c => auditSet.add(c));
+      } else if (groupCode === 'CLEAN_ONLY') {
+        auditSet.add('Clean Record (No Issues)');
+      }
+      if (auditSet.size > 0 && !auditSet.has('Clean Record (No Issues)')) {
+        selectedStudentCols.add('audit_issues');
+      }
+      updateMultiSelectFilterUI('audit');
+      applyFiltersAndRender();
+    }
+
+    function doesRecordMatchAuditFilter(rec, auditSet) {
+      if (!auditSet || auditSet.size === 0) return true;
+      const recCats = rec._auditCategories;
+      if (!recCats) return true;
+      for (const selectedCat of auditSet) {
+        if (recCats.has(selectedCat)) return true;
+      }
+      return false;
+    }
+
     function getRecordLocationValue(rec) {
       if (rec.district && rec.state) return `${rec.district} (${rec.state})`;
       return rec.district || rec.state || rec.company_address || '';
@@ -5650,6 +5822,9 @@
         const loc = getRecordLocationValue(rec);
         if (!selectedFilterSets.location.has(loc)) return false;
       }
+      if (excludeKey !== 'audit' && selectedFilterSets.audit.size > 0) {
+        if (!doesRecordMatchAuditFilter(rec, selectedFilterSets.audit)) return false;
+      }
       if (searchQuery && !(rec._searchHaystack || '').includes(searchQuery)) {
         return false;
       }
@@ -5662,6 +5837,7 @@
       const recordsForPassYear = all.filter(rec => doesRecordMatchOtherFilters(rec, 'passOutYear', searchQuery));
       const recordsForStatus = all.filter(rec => doesRecordMatchOtherFilters(rec, 'status', searchQuery));
       const recordsForLocation = all.filter(rec => doesRecordMatchOtherFilters(rec, 'location', searchQuery));
+      const recordsForAudit = all.filter(rec => doesRecordMatchOtherFilters(rec, 'audit', searchQuery));
 
       availableFilterOptions.trade = Array.from(
         new Set(recordsForTrade.map(r => r.trade_name).filter(Boolean))
@@ -5685,6 +5861,18 @@
       availableFilterOptions.location = Array.from(
         new Set(recordsForLocation.map(r => getRecordLocationValue(r)).filter(Boolean))
       ).sort();
+
+      if (all.length === 0) {
+        availableFilterOptions.audit = [...CANONICAL_AUDIT_CATEGORIES];
+      } else {
+        const presentAuditCats = new Set();
+        recordsForAudit.forEach(r => {
+          if (r._auditCategories) {
+            r._auditCategories.forEach(c => presentAuditCats.add(c));
+          }
+        });
+        availableFilterOptions.audit = CANONICAL_AUDIT_CATEGORIES.filter(c => presentAuditCats.has(c));
+      }
     }
 
     function rebuildFilterOptions() {
@@ -5729,6 +5917,47 @@
       applyFiltersAndRender();
     }
 
+    function renderDataAuditSummaryBar(records) {
+      const bannerEl = document.getElementById('dataAuditSummaryBar');
+      if (!bannerEl) return;
+      if (selectedFilterSets.audit.size === 0 || records.length === 0) {
+        bannerEl.style.display = 'none';
+        bannerEl.innerHTML = '';
+        return;
+      }
+
+      let dupRoll = 0, dupNameTrade = 0, dupMob = 0, missMob = 0, missRoll = 0, missOrg = 0, missSal = 0;
+      records.forEach(r => {
+        const c = r._auditCategories;
+        if (!c) return;
+        if (c.has('Duplicate Roll / Reg No')) dupRoll++;
+        if (c.has('Duplicate Student + Trade')) dupNameTrade++;
+        if (c.has('Duplicate Mobile No')) dupMob++;
+        if (c.has('Missing / Invalid Mobile No')) missMob++;
+        if (c.has('Missing Roll / Reg No')) missRoll++;
+        if (c.has('Missing Org / Institute (Engaged)')) missOrg++;
+        if (c.has('Missing Salary / Stipend (Employed)')) missSal++;
+      });
+
+      const pills = [];
+      if (dupRoll > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('DUPLICATES_ONLY')">Duplicate Roll/Reg: <strong>${dupRoll}</strong></span>`);
+      if (dupNameTrade > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('DUPLICATES_ONLY')">Duplicate Name+Trade: <strong>${dupNameTrade}</strong></span>`);
+      if (dupMob > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('DUPLICATES_ONLY')">Duplicate Mobile: <strong>${dupMob}</strong></span>`);
+      if (missMob > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing/Invalid Mobile: <strong>${missMob}</strong></span>`);
+      if (missRoll > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing Roll/Reg: <strong>${missRoll}</strong></span>`);
+      if (missOrg > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing Org/Institute: <strong>${missOrg}</strong></span>`);
+      if (missSal > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing Salary/Stipend: <strong>${missSal}</strong></span>`);
+
+      bannerEl.style.display = 'flex';
+      bannerEl.innerHTML = `
+        <span><strong>Data Audit Active (${records.length} Matching Records):</strong></span>
+        <div class="data-audit-pills">
+          ${pills.join('')}
+          <button type="button" class="preset-btn" onclick="clearMultiSelectFilter('audit')">Clear Audit Filter</button>
+        </div>
+      `;
+    }
+
     function applyFiltersAndRender() {
       // First update all dropdown menus dynamically based on the current active filter selections
       rebuildFilterOptions();
@@ -5739,9 +5968,14 @@
       const tradeSet = selectedFilterSets.trade;
       const statusSet = selectedFilterSets.status;
       const locationSet = selectedFilterSets.location;
+      const auditSet = selectedFilterSets.audit;
       const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
 
-      // 1. Base Pass-out Strength Cohort: Applies Admission Year, Pass-out Year, Trade, Location, and Search,
+      if (auditSet.size > 0 && !auditSet.has('Clean Record (No Issues)')) {
+        selectedStudentCols.add('audit_issues');
+      }
+
+      // 1. Base Pass-out Strength Cohort: Applies Admission Year, Pass-out Year, Trade, Location, Audit, and Search,
       //    but DOES NOT filter out records by Career Status so Total Pass-out Strength never changes when Career Statuses are selected.
       currentBaseStrengthStudents = all.filter(rec => {
         if (passYearSet.size > 0 && !passYearSet.has(rec.pass_out_year)) return false;
@@ -5751,6 +5985,10 @@
         if (locationSet.size > 0) {
           const recLoc = getRecordLocationValue(rec);
           if (!locationSet.has(recLoc)) return false;
+        }
+
+        if (auditSet.size > 0 && !doesRecordMatchAuditFilter(rec, auditSet)) {
+          return false;
         }
 
         if (searchQuery && !(rec._searchHaystack || '').includes(searchQuery)) {
@@ -5767,6 +6005,8 @@
       } else {
         currentFilteredStudents = currentBaseStrengthStudents.filter(rec => statusSet.has(rec.status));
       }
+
+      renderDataAuditSummaryBar(currentFilteredStudents);
 
       // Compute Trade-wise Summary and KPI totals using the full pass-out strength cohort (currentBaseStrengthStudents)
       computeTradeWiseSummary(currentBaseStrengthStudents);
@@ -8580,7 +8820,6 @@
       const salaries = [];
       let twoYearTotal = 0, twoYearEngaged = 0, twoYearJobApp = 0, twoYearSelf = 0, twoYearHigher = 0, twoYearUnemp = 0;
       let oneYearTotal = 0, oneYearEngaged = 0, oneYearJobApp = 0, oneYearSelf = 0, oneYearHigher = 0, oneYearUnemp = 0;
-      let withPhoneCount = 0, withDetailCount = 0, withSalaryCount = 0, withEnrollmentCount = 0;
 
       students.forEach(s => {
         const st = CANONICAL_CAREER_STATUSES.includes(s.status) ? s.status : 'Unemployed';
@@ -8592,13 +8831,8 @@
         const isUnemp = (st === 'Unemployed');
         const isEngaged = !isUnemp;
 
-        // Data quality checks
-        if (s.contact_no && String(s.contact_no).trim() !== '' && String(s.contact_no).trim() !== '-') withPhoneCount++;
-        if (s.smart_detail && String(s.smart_detail).trim() !== '' && String(s.smart_detail).trim() !== '-') withDetailCount++;
-        if (s.enrollment_no && String(s.enrollment_no).trim() !== '' && String(s.enrollment_no).trim() !== '-') withEnrollmentCount++;
         if (typeof s.salary_num === 'number' && s.salary_num > 0) {
           salaries.push(s.salary_num);
-          withSalaryCount++;
         }
 
         // Trade aggregation
@@ -8608,32 +8842,24 @@
             trade_name: tr,
             total: 0,
             engaged: 0,
-            jobApp: 0,
             apprentice: 0,
             wageWorker: 0,
             selfEmp: 0,
             higherEdu: 0,
-            unemp: 0,
-            salarySum: 0,
-            salaryCnt: 0
+            unemp: 0
           });
         }
         const tObj = tradeMap.get(tr);
         tObj.total++;
         if (isEngaged) tObj.engaged++;
-        if (isJobApp) tObj.jobApp++;
         if (st === 'Apprentice') tObj.apprentice++;
         if (st === 'Worker') tObj.wageWorker++;
         if (isSelf) tObj.selfEmp++;
         if (isHigher) tObj.higherEdu++;
         if (isUnemp) tObj.unemp++;
-        if (typeof s.salary_num === 'number' && s.salary_num > 0) {
-          tObj.salarySum += s.salary_num;
-          tObj.salaryCnt++;
-        }
 
         // Course duration (2-Year vs 1-Year ITI Trade)
-        const is2Yr = (typeof isTwoYearTrade === 'function') ? isTwoYearTrade(tr) : false;
+        const is2Yr = isTwoYearItiTrade(tr);
         if (is2Yr) {
           twoYearTotal++;
           if (isEngaged) twoYearEngaged++;
@@ -8653,27 +8879,22 @@
         // Pass-out year aggregation
         const pYr = (s.pass_out_year && String(s.pass_out_year).trim() !== '' && s.pass_out_year !== '-') ? String(s.pass_out_year).trim() : 'Unspecified';
         if (!passYearMap.has(pYr)) {
-          passYearMap.set(pYr, { year: pYr, total: 0, engaged: 0, jobApp: 0, selfEmp: 0, higherEdu: 0, unemp: 0 });
+          passYearMap.set(pYr, { year: pYr, total: 0, engaged: 0, jobApp: 0 });
         }
         const pyObj = passYearMap.get(pYr);
         pyObj.total++;
         if (isEngaged) pyObj.engaged++;
         if (isJobApp) pyObj.jobApp++;
-        if (isSelf) pyObj.selfEmp++;
-        if (isHigher) pyObj.higherEdu++;
-        if (isUnemp) pyObj.unemp++;
 
         // Admission year aggregation
         const aYr = (s.admission_year && String(s.admission_year).trim() !== '' && s.admission_year !== '-') ? String(s.admission_year).trim() : 'Unspecified';
         if (!admYearMap.has(aYr)) {
-          admYearMap.set(aYr, { year: aYr, total: 0, engaged: 0, jobApp: 0, selfEmp: 0, higherEdu: 0, unemp: 0 });
+          admYearMap.set(aYr, { year: aYr, total: 0, engaged: 0, jobApp: 0, unemp: 0 });
         }
         const ayObj = admYearMap.get(aYr);
         ayObj.total++;
         if (isEngaged) ayObj.engaged++;
         if (isJobApp) ayObj.jobApp++;
-        if (isSelf) ayObj.selfEmp++;
-        if (isHigher) ayObj.higherEdu++;
         if (isUnemp) ayObj.unemp++;
 
         // Top Establishment / Company / Institute aggregation
@@ -8704,9 +8925,6 @@
       const higherEduCount = higherEduOnlyCount + anotherItiCount;
 
       const tradesListByStrength = Array.from(tradeMap.values()).sort((a, b) => b.total - a.total);
-      const topEngagedTrade = [...tradesListByStrength]
-        .filter(t => t.total > 0)
-        .sort((a, b) => (b.engaged / b.total) - (a.engaged / a.total) || b.total - a.total)[0];
 
       // Active filter banner check
       const activeFilterParts = [];
@@ -9122,6 +9340,14 @@
           }).join('')
         : '';
 
+      const buildChartActions = (badgeText) => `
+        <div class="vc-card-actions">
+          <button type="button" class="vc-dl-btn no-print" onclick="downloadSingleChartPng(this)" title="Download this chart as high-resolution PNG image">PNG</button>
+          <button type="button" class="vc-dl-btn vc-dl-pdf no-print" onclick="exportSingleChartPdf(this)" title="Print / Save this individual chart as PDF">PDF</button>
+          <span class="vc-card-badge">${badgeText}</span>
+        </div>
+      `;
+
       // Render complete dashboard HTML
       container.innerHTML = `
         ${activeFilterBannerHtml}
@@ -9136,7 +9362,7 @@
                 <div class="vc-card-title">1. Career Status Donut Chart (7 Categories)</div>
                 <div class="vc-card-subtitle">Official 7 Career Categories (Click any row/slice to filter)</div>
               </div>
-              <span class="vc-card-badge">Donut Chart</span>
+              ${buildChartActions('Donut Chart')}
             </div>
             <div class="vc-card-body">
               <div class="vc-donut-layout">
@@ -9162,7 +9388,7 @@
                 <div class="vc-card-title">2. Macro Career Pathways Pie Chart</div>
                 <div class="vc-card-subtitle">4 Core Outcome Streams Share (%) — Click to Filter</div>
               </div>
-              <span class="vc-card-badge">Pie Chart</span>
+              ${buildChartActions('Pie Chart')}
             </div>
             <div class="vc-card-body">
               <div class="vc-donut-layout">
@@ -9190,7 +9416,7 @@
                 <div class="vc-card-title">3. Engagement Speedometer Gauge</div>
                 <div class="vc-card-subtitle">Institute Placement Index & Pathway Meters</div>
               </div>
-              <span class="vc-card-badge">Gauge Meter</span>
+              ${buildChartActions('Gauge Meter')}
             </div>
             <div class="vc-card-body" style="justify-content:space-between;">
               <div style="display:flex; flex-direction:column; align-items:center;">
@@ -9237,12 +9463,12 @@
                 <div class="vc-card-title">4. Trade-wise Career Composition (100% Stacked Bar Chart — All ${sortedTradesForStacked.length} Trades)</div>
                 <div class="vc-card-subtitle">Complete Trade-wise Breakdown of Apprentice, Worker, Self-Employed, Higher Edu/ITI & Unemployed (Click any trade card to filter)</div>
               </div>
-              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;" class="no-print">
-                <span style="font-size:0.68rem; font-weight:800; color:var(--text-secondary);">Sort:</span>
-                <button type="button" class="preset-btn ${visualChartsTradeSortMode === 'engagement' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('engagement')">By Engagement %</button>
-                <button type="button" class="preset-btn ${visualChartsTradeSortMode === 'strength' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('strength')">By Strength</button>
-                <button type="button" class="preset-btn ${visualChartsTradeSortMode === 'alpha' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('alpha')">A → Z</button>
-                <span class="vc-card-badge">100% Stacked Bar</span>
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <span style="font-size:0.68rem; font-weight:800; color:var(--text-secondary);" class="no-print">Sort:</span>
+                <button type="button" class="preset-btn no-print ${visualChartsTradeSortMode === 'engagement' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('engagement')">By Engagement %</button>
+                <button type="button" class="preset-btn no-print ${visualChartsTradeSortMode === 'strength' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('strength')">By Strength</button>
+                <button type="button" class="preset-btn no-print ${visualChartsTradeSortMode === 'alpha' ? 'active' : ''}" onclick="setVisualChartsTradeSortMode('alpha')">A → Z</button>
+                ${buildChartActions('100% Stacked Bar')}
               </div>
             </div>
             <div class="vc-card-body">
@@ -9270,7 +9496,7 @@
                 <span style="font-size:0.69rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#16a34a;"></span>High (≥60.0%)</span>
                 <span style="font-size:0.69rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#2563eb;"></span>Above Avg (≥${overallEngPctVal.toFixed(1)}%)</span>
                 <span style="font-size:0.69rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#0284c7;"></span>Below Avg (&lt;${overallEngPctVal.toFixed(1)}%)</span>
-                <span class="vc-card-badge">Column Chart</span>
+                ${buildChartActions('Column Chart')}
               </div>
             </div>
             <div class="vc-card-body">
@@ -9297,7 +9523,7 @@
                 <div class="vc-card-title">6. Pass-out Year Multi-Series Area & Line Trend Graph</div>
                 <div class="vc-card-subtitle">Year-over-Year Progression of Total Pass-outs, Engaged Trainees & Industry Placements</div>
               </div>
-              <span class="vc-card-badge">Area & Line Graph</span>
+              ${buildChartActions('Area & Line Graph')}
             </div>
             <div class="vc-card-body">
               <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
@@ -9329,7 +9555,7 @@
                 <div class="vc-card-title">7. Admission Session Cohort Grouped Column Chart</div>
                 <div class="vc-card-subtitle">Side-by-Side Comparison of Total Strength, Engaged & Unemployed by Admission Batch (Click batch to filter)</div>
               </div>
-              <span class="vc-card-badge">Grouped Bar Chart</span>
+              ${buildChartActions('Grouped Bar Chart')}
             </div>
             <div class="vc-card-body">
               <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
@@ -9352,7 +9578,7 @@
                 <div class="vc-card-title">8. Multi-Axis Trade Performance Spider / Radar Chart</div>
                 <div class="vc-card-subtitle">Top 5 Trades by Strength Compared Across 5 Outcome Dimensions</div>
               </div>
-              <span class="vc-card-badge">Radar / Spider Chart</span>
+              ${buildChartActions('Radar / Spider Chart')}
             </div>
             <div class="vc-card-body">
               <div class="vc-donut-layout">
@@ -9391,7 +9617,7 @@
                 <div class="vc-card-title">9. Course Duration Split (2-Year vs. 1-Year ITI Trades)</div>
                 <div class="vc-card-subtitle">Concentric Radial Ring Chart & Career Outcome Comparison by Trade Duration</div>
               </div>
-              <span class="vc-card-badge">Radial Ring Chart</span>
+              ${buildChartActions('Radial Ring Chart')}
             </div>
             <div class="vc-card-body">
               <div class="vc-donut-layout">
@@ -9461,7 +9687,7 @@
                 <div class="vc-card-title">10. Monthly Salary / Stipend Histogram</div>
                 <div class="vc-card-subtitle">Income Distribution Across ${totalWithSal} Trainees (${fmtPct(totalWithSal, total)} of Total)</div>
               </div>
-              <span class="vc-card-badge">Histogram</span>
+              ${buildChartActions('Histogram')}
             </div>
             <div class="vc-card-body">
               <div class="vc-stat-row">
@@ -9495,7 +9721,7 @@
                 <div class="vc-card-title">11. Top Recruiters & Locations Lollipop Chart</div>
                 <div class="vc-card-subtitle">Leading Establishments / Institutes & Placement Locations</div>
               </div>
-              <span class="vc-card-badge">Lollipop Chart</span>
+              ${buildChartActions('Lollipop Chart')}
             </div>
             <div class="vc-card-body">
               <div style="font-size:0.7rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Top Establishments / Institutes (% of Engaged)</div>
@@ -9515,6 +9741,124 @@
           ` : ''}
         </div>
       `;
+    }
+
+    function exportSingleChartPdf(btnEl) {
+      const cardEl = btnEl ? btnEl.closest('.vc-card') : null;
+      if (!cardEl) return;
+      document.querySelectorAll('.vc-card.vc-single-print-target').forEach(el => el.classList.remove('vc-single-print-target'));
+      cardEl.classList.add('vc-single-print-target');
+      document.body.classList.add('printing-single-chart');
+
+      const cleanupSinglePrint = () => {
+        document.body.classList.remove('printing-single-chart');
+        cardEl.classList.remove('vc-single-print-target');
+        window.removeEventListener('afterprint', cleanupSinglePrint);
+      };
+      window.addEventListener('afterprint', cleanupSinglePrint);
+      window.print();
+      setTimeout(cleanupSinglePrint, 1200);
+    }
+
+    function inlineComputedStylesForExport(sourceEl, cloneEl) {
+      const computed = window.getComputedStyle(sourceEl);
+      const propsToCopy = [
+        'display', 'flexDirection', 'justifyContent', 'alignItems', 'flexWrap', 'flex', 'gap',
+        'gridTemplateColumns', 'width', 'minWidth', 'maxWidth', 'height', 'minHeight',
+        'padding', 'margin', 'backgroundColor', 'background', 'color', 'border', 'borderTop',
+        'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'fontFamily', 'fontSize',
+        'fontWeight', 'lineHeight', 'textAlign', 'textTransform', 'letterSpacing', 'whiteSpace',
+        'overflow', 'position', 'top', 'bottom', 'left', 'right', 'boxSizing'
+      ];
+      propsToCopy.forEach(p => {
+        try {
+          cloneEl.style[p] = computed[p];
+        } catch (_) {}
+      });
+      const srcChildren = sourceEl.children;
+      const cloneChildren = cloneEl.children;
+      for (let i = 0; i < srcChildren.length; i++) {
+        if (cloneChildren[i]) {
+          inlineComputedStylesForExport(srcChildren[i], cloneChildren[i]);
+        }
+      }
+    }
+
+    function downloadSingleChartPng(btnEl) {
+      const cardEl = btnEl ? btnEl.closest('.vc-card') : null;
+      if (!cardEl) return;
+
+      const titleText = (cardEl.querySelector('.vc-card-title')?.textContent || 'iti_chart').trim();
+      const safeFileName = titleText.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'iti_chart';
+
+      const rect = cardEl.getBoundingClientRect();
+      const width = Math.max(480, Math.ceil(rect.width));
+      const extraHeaderH = (customPrintHeaderText || '').trim() ? 38 : 0;
+      const height = Math.max(240, Math.ceil(rect.height) + extraHeaderH);
+
+      const clone = cardEl.cloneNode(true);
+      inlineComputedStylesForExport(cardEl, clone);
+      clone.querySelectorAll('.no-print').forEach(el => el.remove());
+      clone.style.margin = '0';
+      clone.style.width = rect.width + 'px';
+      clone.style.boxSizing = 'border-box';
+
+      const wrapper = document.createElement('div');
+      wrapper.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+      wrapper.style.width = width + 'px';
+      wrapper.style.height = height + 'px';
+      wrapper.style.background = '#ffffff';
+      wrapper.style.fontFamily = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
+      wrapper.style.boxSizing = 'border-box';
+
+      const trimmedHeader = (customPrintHeaderText || '').trim();
+      if (trimmedHeader) {
+        const hdr = document.createElement('div');
+        hdr.textContent = trimmedHeader;
+        hdr.style.fontSize = '14px';
+        hdr.style.fontWeight = '800';
+        hdr.style.color = '#0f172a';
+        hdr.style.textAlign = 'center';
+        hdr.style.padding = '8px 12px';
+        hdr.style.borderBottom = '2px solid #1e293b';
+        hdr.style.whiteSpace = 'nowrap';
+        hdr.style.overflow = 'hidden';
+        hdr.style.textOverflow = 'ellipsis';
+        wrapper.appendChild(hdr);
+      }
+      wrapper.appendChild(clone);
+
+      const serialized = new XMLSerializer().serializeToString(wrapper);
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><foreignObject width="100%" height="100%">${serialized}</foreignObject></svg>`;
+      const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+
+      const img = new Image();
+      img.onload = () => {
+        const scale = 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0, width, height);
+        try {
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = `${safeFileName}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch (_) {
+          exportSingleChartPdf(btnEl);
+        }
+      };
+      img.onerror = () => {
+        exportSingleChartPdf(btnEl);
+      };
+      img.src = svgDataUrl;
     }
 
     function escapeHtml(str) {
