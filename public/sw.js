@@ -1,12 +1,15 @@
-const CACHE_NAME = 'iti-placement-compiler-pwa-v2';
+const CACHE_NAME = 'iti-placement-compiler-pwa-v3';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/favicon.ico',
   '/icon.svg',
+  '/favicon-16x16.png',
   '/favicon-32x32.png',
   '/apple-touch-icon.png',
   '/pwa-192x192.png',
+  '/pwa-maskable-192x192.png',
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',
   'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
