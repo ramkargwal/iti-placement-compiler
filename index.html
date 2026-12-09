@@ -8561,11 +8561,11 @@
       // 1. Exact 7 Canonical Career Status Categories matching CANONICAL_CAREER_STATUSES
       const statusConfig = [
         { key: 'Apprentice', label: 'Apprentice', color: '#2563eb' },
-        { key: 'Worker', label: 'Worker (Job / Wage)', color: '#0284c7' },
+        { key: 'Worker', label: 'Worker (Job / Wage)', color: '#16a34a' },
         { key: 'Self Employed (With loan)', label: 'Self Employed (With loan)', color: '#7c3aed' },
-        { key: 'Self Employed (Without Loan)', label: 'Self Employed (Without Loan)', color: '#9333ea' },
-        { key: 'Higher Education', label: 'Higher Education', color: '#d97706' },
-        { key: 'Another Course in ITI', label: 'Another Course in ITI', color: '#ea580c' },
+        { key: 'Self Employed (Without Loan)', label: 'Self Employed (Without Loan)', color: '#0891b2' },
+        { key: 'Higher Education', label: 'Higher Education', color: '#475569' },
+        { key: 'Another Course in ITI', label: 'Another Course in ITI', color: '#64748b' },
         { key: 'Unemployed', label: 'Unemployed', color: '#dc2626' }
       ];
       const statusCounts = {};
@@ -8776,9 +8776,9 @@
       // CHART 2: SOLID PIE CHART (4 MACRO CAREER PATHWAYS)
       // =====================================================================
       const macroPathways = [
-        { label: 'Job + Apprentice', sub: `Appr: ${appCount} + Worker: ${workerCount}`, count: jobAppCount, color: '#2563eb', groupCode: 'JOB_APPRENTICE_ONLY' },
+        { label: 'Job + Apprentice', sub: `Appr: ${appCount} + Worker: ${workerCount}`, count: jobAppCount, color: '#16a34a', groupCode: 'JOB_APPRENTICE_ONLY' },
         { label: 'Self Employed', sub: `Loan: ${selfWithLoanCount} + No Loan: ${selfWithoutLoanCount}`, count: selfEmpCount, color: '#7c3aed', groupCode: 'SELF_EMPLOYED_ONLY' },
-        { label: 'Higher Edu / ITI', sub: `Higher: ${higherEduOnlyCount} + ITI: ${anotherItiCount}`, count: higherEduCount, color: '#d97706', groupCode: 'HIGHER_EDU_ITI_ONLY' },
+        { label: 'Higher Edu / ITI', sub: `Higher: ${higherEduOnlyCount} + ITI: ${anotherItiCount}`, count: higherEduCount, color: '#475569', groupCode: 'HIGHER_EDU_ITI_ONLY' },
         { label: 'Unemployed', sub: 'Available for Job Fair', count: unempCount, color: '#dc2626', groupCode: 'Unemployed' }
       ];
       const rPie = 36;
@@ -8843,16 +8843,16 @@
             </div>
             <div class="vc-hbar-track">
               <div class="vc-hbar-seg" style="width:${pApp.toFixed(1)}%; background:#2563eb;" title="Apprentice: ${t.apprentice} (${pApp.toFixed(1)}%)">${pApp >= 8 ? pApp.toFixed(1) + '%' : ''}</div>
-              <div class="vc-hbar-seg" style="width:${pWork.toFixed(1)}%; background:#0284c7;" title="Worker (Wage Job): ${t.wageWorker} (${pWork.toFixed(1)}%)">${pWork >= 8 ? pWork.toFixed(1) + '%' : ''}</div>
+              <div class="vc-hbar-seg" style="width:${pWork.toFixed(1)}%; background:#16a34a;" title="Worker (Wage Job): ${t.wageWorker} (${pWork.toFixed(1)}%)">${pWork >= 8 ? pWork.toFixed(1) + '%' : ''}</div>
               <div class="vc-hbar-seg" style="width:${pSelf.toFixed(1)}%; background:#7c3aed;" title="Self Employed: ${t.selfEmp} (${pSelf.toFixed(1)}%)">${pSelf >= 8 ? pSelf.toFixed(1) + '%' : ''}</div>
-              <div class="vc-hbar-seg" style="width:${pHigh.toFixed(1)}%; background:#d97706;" title="Higher Edu / ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%)">${pHigh >= 8 ? pHigh.toFixed(1) + '%' : ''}</div>
+              <div class="vc-hbar-seg" style="width:${pHigh.toFixed(1)}%; background:#475569;" title="Higher Edu / ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%)">${pHigh >= 8 ? pHigh.toFixed(1) + '%' : ''}</div>
               <div class="vc-hbar-seg" style="width:${pUnemp.toFixed(1)}%; background:#dc2626;" title="Unemployed: ${t.unemp} (${pUnemp.toFixed(1)}%)">${pUnemp >= 8 ? pUnemp.toFixed(1) + '%' : ''}</div>
             </div>
             <div class="vc-hbar-subpills">
               <span style="color:#2563eb;">Appr: ${t.apprentice} (${pApp.toFixed(1)}%)</span>
-              <span style="color:#0284c7;">Worker: ${t.wageWorker} (${pWork.toFixed(1)}%)</span>
+              <span style="color:#15803d;">Worker: ${t.wageWorker} (${pWork.toFixed(1)}%)</span>
               <span style="color:#7c3aed;">Self: ${t.selfEmp} (${pSelf.toFixed(1)}%)</span>
-              <span style="color:#d97706;">Higher/ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%)</span>
+              <span style="color:#475569;">Higher/ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%)</span>
               <span style="color:#dc2626;">Unemp: ${t.unemp} (${pUnemp.toFixed(1)}%)</span>
             </div>
           </div>
@@ -9214,7 +9214,7 @@
                 </div>
                 <div class="vc-stat-box" onclick="filterByCareerStatusFromChart('Worker')" style="cursor:pointer;">
                   <div class="vc-stat-lbl">Worker</div>
-                  <div class="vc-stat-val" style="color:#0284c7;">${fmtPct(workerCount, total)}</div>
+                  <div class="vc-stat-val" style="color:#16a34a;">${fmtPct(workerCount, total)}</div>
                 </div>
                 <div class="vc-stat-box" onclick="filterByMacroGroupFromChart('SELF_EMPLOYED_ONLY')" style="cursor:pointer;">
                   <div class="vc-stat-lbl">Self Emp.</div>
@@ -9222,7 +9222,7 @@
                 </div>
                 <div class="vc-stat-box" onclick="filterByMacroGroupFromChart('HIGHER_EDU_ITI_ONLY')" style="cursor:pointer;">
                   <div class="vc-stat-lbl">Higher/ITI</div>
-                  <div class="vc-stat-val" style="color:#d97706;">${fmtPct(higherEduCount, total)}</div>
+                  <div class="vc-stat-val" style="color:#475569;">${fmtPct(higherEduCount, total)}</div>
                 </div>
               </div>
             </div>
@@ -9248,9 +9248,9 @@
             <div class="vc-card-body">
               <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.73rem; font-weight:700; padding-bottom:0.2rem; border-bottom:1px solid var(--border-color);">
                 <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#2563eb;"></span>Apprentice (${fmtPct(appCount, total)})</span>
-                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#0284c7;"></span>Worker / Wage Job (${fmtPct(workerCount, total)})</span>
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#16a34a;"></span>Worker / Wage Job (${fmtPct(workerCount, total)})</span>
                 <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#7c3aed;"></span>Self Employed (${fmtPct(selfEmpCount, total)})</span>
-                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#d97706;"></span>Higher Edu / Another ITI (${fmtPct(higherEduCount, total)})</span>
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#475569;"></span>Higher Edu / Another ITI (${fmtPct(higherEduCount, total)})</span>
                 <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed (${fmtPct(unempCount, total)})</span>
               </div>
               <div class="vc-hbar-grid-2col">
@@ -9416,9 +9416,9 @@
                       <span class="vc-legend-pct">${twoYrEngPct} Engaged</span>
                     </div>
                     <div class="vc-hbar-track" style="height:12px;">
-                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearJobApp, twoYearTotal)}%; background:#2563eb;" title="Job+Appr: ${twoYearJobApp}"></div>
+                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearJobApp, twoYearTotal)}%; background:#16a34a;" title="Job+Appr: ${twoYearJobApp}"></div>
                       <div class="vc-hbar-seg" style="width:${fmt1(twoYearSelf, twoYearTotal)}%; background:#7c3aed;" title="Self Emp: ${twoYearSelf}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearHigher, twoYearTotal)}%; background:#d97706;" title="Higher/ITI: ${twoYearHigher}"></div>
+                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearHigher, twoYearTotal)}%; background:#475569;" title="Higher/ITI: ${twoYearHigher}"></div>
                       <div class="vc-hbar-seg" style="width:${fmt1(twoYearUnemp, twoYearTotal)}%; background:#dc2626;" title="Unemployed: ${twoYearUnemp}"></div>
                     </div>
                     <div class="vc-hbar-subpills">
@@ -9435,9 +9435,9 @@
                       <span class="vc-legend-pct" style="color:#0d9488; background:rgba(13,148,136,0.12);">${oneYrEngPct} Engaged</span>
                     </div>
                     <div class="vc-hbar-track" style="height:12px;">
-                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearJobApp, oneYearTotal)}%; background:#2563eb;" title="Job+Appr: ${oneYearJobApp}"></div>
+                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearJobApp, oneYearTotal)}%; background:#16a34a;" title="Job+Appr: ${oneYearJobApp}"></div>
                       <div class="vc-hbar-seg" style="width:${fmt1(oneYearSelf, oneYearTotal)}%; background:#7c3aed;" title="Self Emp: ${oneYearSelf}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearHigher, oneYearTotal)}%; background:#d97706;" title="Higher/ITI: ${oneYearHigher}"></div>
+                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearHigher, oneYearTotal)}%; background:#475569;" title="Higher/ITI: ${oneYearHigher}"></div>
                       <div class="vc-hbar-seg" style="width:${fmt1(oneYearUnemp, oneYearTotal)}%; background:#dc2626;" title="Unemployed: ${oneYearUnemp}"></div>
                     </div>
                     <div class="vc-hbar-subpills">
