@@ -2,26 +2,26 @@
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="50%" stop-color="#1d4ed8" />
-      <stop offset="100%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#1d4ed8" />
     </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="82" y="87" width="348" height="358" rx="34" />
+    </clipPath>
   </defs>
-  <rect width="512" height="512" rx="96" fill="url(#bgGrad)" />
-  <rect x="76" y="88" width="360" height="336" rx="28" fill="#ffffff" fill-opacity="0.96" />
-  <rect x="76" y="88" width="360" height="72" rx="28" fill="#1e3a8a" />
-  <rect x="76" y="132" width="360" height="28" fill="#1e3a8a" />
-  <text x="256" y="136" font-family="Arial, sans-serif" font-size="36" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="2">ITI REPORT</text>
-  <rect x="112" y="192" width="90" height="28" rx="6" fill="#dbeafe" />
-  <rect x="216" y="192" width="90" height="28" rx="6" fill="#dbeafe" />
-  <rect x="320" y="192" width="80" height="28" rx="6" fill="#dbeafe" />
-  <rect x="112" y="236" width="90" height="24" rx="5" fill="#e2e8f0" />
-  <rect x="216" y="236" width="90" height="24" rx="5" fill="#bbf7d0" />
-  <rect x="320" y="236" width="80" height="24" rx="5" fill="#e2e8f0" />
-  <rect x="112" y="276" width="90" height="24" rx="5" fill="#e2e8f0" />
-  <rect x="216" y="276" width="90" height="24" rx="5" fill="#bbf7d0" />
-  <rect x="320" y="276" width="80" height="24" rx="5" fill="#e2e8f0" />
-  <rect x="112" y="316" width="90" height="24" rx="5" fill="#e2e8f0" />
-  <rect x="216" y="316" width="90" height="24" rx="5" fill="#fed7aa" />
-  <rect x="320" y="316" width="80" height="24" rx="5" fill="#e2e8f0" />
-  <rect x="112" y="358" width="288" height="32" rx="8" fill="#1d4ed8" />
+  <rect x="10" y="10" width="492" height="492" rx="96" fill="url(#bgGrad)" />
+  <g clip-path="url(#cardClip)">
+    <rect x="82" y="87" width="348" height="358" rx="34" fill="#ffffff" fill-opacity="0.98" />
+    <rect x="82" y="87" width="348" height="84" fill="#1e3a8a" />
+  </g>
+  <circle cx="133" cy="126" r="10" fill="#38bdf8" />
+  <circle cx="166" cy="126" r="10" fill="#4ade80" />
+  <circle cx="199" cy="126" r="10" fill="#facc15" />
+  <rect x="116" y="297" width="43" height="102" rx="9" fill="#3b82f6" />
+  <rect x="178" y="251" width="43" height="148" rx="9" fill="#0d9488" />
+  <rect x="240" y="210" width="43" height="189" rx="9" fill="#16a34a" />
+  <rect x="301" y="179" width="43" height="220" rx="9" fill="#7c3aed" />
+  <rect x="118" y="406" width="276" height="13" rx="6" fill="#1e3a8a" />
+  <circle cx="374" cy="353" r="69" fill="#ffffff" />
+  <circle cx="374" cy="353" r="57" fill="#16a34a" />
+  <path d="M 349 354 L 368 373 L 400 334" fill="none" stroke="#ffffff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
