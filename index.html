@@ -978,36 +978,38 @@
     .toolbar-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      flex-wrap: nowrap;
-      flex-shrink: 0;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      flex-shrink: 1;
     }
 
     .toolbar-ctrl {
-      height: 32px;
-      width: 142px;
-      padding: 0 0.55rem !important;
-      font-size: 0.76rem !important;
+      height: 30px;
+      width: auto;
+      padding: 0 0.52rem !important;
+      font-size: 0.74rem !important;
       font-weight: 600 !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-align: center;
+      white-space: nowrap;
       box-sizing: border-box;
     }
 
     select.toolbar-ctrl {
-      width: 158px;
+      width: auto;
+      min-width: 122px;
       text-align: left;
-      padding-right: 1.4rem !important;
+      padding-right: 1.25rem !important;
     }
 
     .preset-group {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.28rem;
       background-color: var(--bg-subtle);
-      padding: 0.22rem 0.45rem;
+      padding: 0.18rem 0.38rem;
       border-radius: 8px;
       border: 1px solid var(--border-crisp);
       flex-wrap: nowrap;
@@ -1015,10 +1017,10 @@
     }
 
     .preset-label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-secondary);
-      padding: 0 0.2rem;
+      padding: 0 0.15rem;
       white-space: nowrap;
     }
 
@@ -1026,11 +1028,11 @@
       background: #ffffff;
       border: 1px solid var(--border-crisp);
       border-radius: 6px;
-      height: 27px;
-      width: 116px;
-      padding: 0 0.4rem;
+      height: 26px;
+      width: auto;
+      padding: 0 0.48rem;
       font-family: var(--font-sans);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
@@ -1943,27 +1945,10 @@
       transform: translateY(-1px);
     }
 
-    .vc-dl-btn.vc-dl-pdf {
-      background: #fef2f2;
-      color: #b91c1c;
-      border-color: #fca5a5;
-    }
-
-    .vc-dl-btn.vc-dl-pdf:hover {
-      background: #fee2e2;
-      border-color: #dc2626;
-    }
-
     html[data-theme="dark"] .vc-dl-btn {
       background: rgba(37, 99, 235, 0.2);
       color: #93c5fd;
       border-color: #3b82f6;
-    }
-
-    html[data-theme="dark"] .vc-dl-btn.vc-dl-pdf {
-      background: rgba(220, 38, 38, 0.2);
-      color: #fca5a5;
-      border-color: #ef4444;
     }
 
     /* Optional Single-Line Custom Institute Header on Print & Screen Preview */
@@ -2877,26 +2862,6 @@
         overflow: hidden !important;
         text-overflow: ellipsis !important;
       }
-
-      body.printing-single-chart .pdf-sheets-container,
-      body.printing-single-chart #tableWrapper,
-      body.printing-single-chart #yearWiseTradeTablesContainer {
-        display: none !important;
-      }
-
-      body.printing-single-chart #visualChartsContainer {
-        display: block !important;
-      }
-
-      body.printing-single-chart .vc-card:not(.vc-single-print-target) {
-        display: none !important;
-      }
-
-      body.printing-single-chart .vc-card.vc-single-print-target {
-        grid-column: span 12 !important;
-        width: 100% !important;
-        border: 1.5px solid #1e3a8a !important;
-      }
     }
   </style>
   <!-- Dynamic Print Page Orientation Style -->
@@ -3255,9 +3220,9 @@
           </div>
         </div>
 
-        <!-- 5. Establishment Address / District Multi-Select -->
+        <!-- 5. Establishment Address Multi-Select -->
         <div class="form-field">
-          <label class="form-label" for="msBtn_location">Establishment Address / District</label>
+          <label class="form-label" for="msBtn_location">Establishment Address</label>
           <div class="ms-dropdown-wrapper" id="msWrapper_location">
             <button type="button" class="ms-select-btn" id="msBtn_location" onclick="toggleMultiSelectMenu('location', event)">
               <span class="ms-select-label" id="msLabel_location">All Locations</span>
@@ -3283,9 +3248,9 @@
           </div>
         </div>
 
-        <!-- 6. Duplicate / Missing Data Checker Multi-Select -->
+        <!-- 6. Data Audit Multi-Select -->
         <div class="form-field">
-          <label class="form-label" for="msBtn_audit">Data Audit / Checker</label>
+          <label class="form-label" for="msBtn_audit">Data Audit</label>
           <div class="ms-dropdown-wrapper" id="msWrapper_audit">
             <button type="button" class="ms-select-btn" id="msBtn_audit" onclick="toggleMultiSelectMenu('audit', event)">
               <span class="ms-select-label" id="msLabel_audit">All Records (No Audit)</span>
@@ -3359,7 +3324,6 @@
             type="button"
             class="btn toolbar-ctrl"
             id="resetColWidthsBtn"
-            style="width: 112px;"
             onclick="resetCurrentViewColumnWidths()"
             title="Reset all column widths in current view to Auto-Fit"
           >
@@ -3389,7 +3353,7 @@
             type="text"
             id="customPrintHeaderInput"
             class="form-input toolbar-ctrl"
-            style="width: 215px;"
+            style="width: 165px; text-align: left;"
             placeholder="Optional Print Header (1-Line)..."
             title="Optional single-line Custom Institute Header / Title on Print (Leave blank to hide)"
             oninput="handleCustomPrintHeaderChange(this.value)"
@@ -3808,7 +3772,7 @@
           passRecords: (file.passRecords || []).map(rec => {
             const compactRec = {};
             Object.keys(rec).forEach(k => {
-              if (k === '_searchHaystack') return;
+              if (k.startsWith('_') || k === 'audit_issues') return;
               const val = rec[k];
               if (val !== '' && val !== null && val !== undefined) {
                 compactRec[k] = val;
@@ -5382,6 +5346,58 @@
       applyFiltersAndRender();
     }
 
+    function formatCompactYearsList(yearsInput, fallbackStr = '') {
+      if (!yearsInput) return fallbackStr;
+      let rawArr = [];
+      if (yearsInput instanceof Set || Array.isArray(yearsInput)) {
+        rawArr = Array.from(yearsInput);
+      } else {
+        rawArr = String(yearsInput).split(',');
+      }
+
+      const uniqueTokens = Array.from(
+        new Set(
+          rawArr
+            .map(v => String(v ?? '').trim())
+            .filter(v => v && v !== '-')
+        )
+      ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+      if (uniqueTokens.length === 0) return fallbackStr;
+      if (uniqueTokens.length === 1) return uniqueTokens[0];
+
+      const allFourDigit = uniqueTokens.every(v => /^\d{4}$/.test(v));
+      if (!allFourDigit) {
+        return uniqueTokens.join(', ');
+      }
+
+      const nums = uniqueTokens.map(v => parseInt(v, 10));
+      const segments = [];
+      let runStart = nums[0];
+      let runEnd = nums[0];
+
+      for (let i = 1; i < nums.length; i++) {
+        if (nums[i] === runEnd + 1) {
+          runEnd = nums[i];
+        } else {
+          segments.push(
+            runEnd > runStart
+              ? `${runStart}-${String(runEnd).slice(-2)}`
+              : `${runStart}`
+          );
+          runStart = nums[i];
+          runEnd = nums[i];
+        }
+      }
+      segments.push(
+        runEnd > runStart
+          ? `${runStart}-${String(runEnd).slice(-2)}`
+          : `${runStart}`
+      );
+
+      return segments.join(', ');
+    }
+
     function renderUploadedFilesTable() {
       const tbody = document.getElementById('uploadedFilesTbody');
       const tfoot = document.getElementById('uploadedFilesTfoot');
@@ -5398,8 +5414,8 @@
       }
 
       tbody.innerHTML = uploadedFiles.map(file => {
-        const passYearsStr = file.detectedPassYears.length > 0 ? file.detectedPassYears.join(', ') : '';
-        const autoAdmPlaceholder = file.detectedAdmYears.length > 0 ? file.detectedAdmYears.join(', ') : 'Auto';
+        const passYearsStr = formatCompactYearsList(file.detectedPassYears, '');
+        const autoAdmPlaceholder = formatCompactYearsList(file.detectedAdmYears, 'Auto');
         return `
           <tr>
             <td style="font-weight: 600; color: var(--text-primary);">${escapeHtml(file.name)}</td>
@@ -5437,8 +5453,8 @@
             f.detectedPassYears.forEach(y => { if (y) allPassYears.add(y); });
           }
         });
-        const admYearsSummary = Array.from(allAdmYears).sort().join(', ');
-        const passYearsSummary = Array.from(allPassYears).sort().join(', ');
+        const admYearsSummary = formatCompactYearsList(allAdmYears, '');
+        const passYearsSummary = formatCompactYearsList(allPassYears, '');
         const filesCountLabel = `${uploadedFiles.length} ${uploadedFiles.length === 1 ? 'File' : 'Files'}`;
 
         tfoot.innerHTML = `
@@ -5453,6 +5469,9 @@
       }
     }
 
+    let availableAuditCategoryCounts = new Map();
+    let autoEnabledAuditCol = false;
+
     function normalizeMobileForAudit(rawPhone) {
       const digits = String(rawPhone || '').replace(/\D+/g, '');
       if (digits.length === 12 && digits.startsWith('91')) {
@@ -5465,14 +5484,17 @@
     }
 
     function annotateRecordsWithDataAudit(records) {
-      const rollCounts = new Map();
-      const nameTradeCounts = new Map();
-      const mobileCounts = new Map();
+      const rollGroups = new Map();
+      const nameTradeGroups = new Map();
+      const mobileGroups = new Map();
+      const filesWithRollColumn = new Set();
 
       records.forEach(r => {
         const rollKey = String(r.registration_no || r.enrollment_no || '').trim().toUpperCase();
         if (rollKey && rollKey !== '-' && rollKey !== 'NA' && rollKey !== 'N/A') {
-          rollCounts.set(rollKey, (rollCounts.get(rollKey) || 0) + 1);
+          if (r.source_file) filesWithRollColumn.add(r.source_file);
+          if (!rollGroups.has(rollKey)) rollGroups.set(rollKey, []);
+          rollGroups.get(rollKey).push(r);
         }
 
         const sName = String(r.student_name || '').trim().toUpperCase().replace(/\s+/g, ' ');
@@ -5480,26 +5502,49 @@
         const pYear = String(r.pass_out_year || '').trim();
         if (sName) {
           const ntKey = `${sName}||${tName}||${pYear}`;
-          nameTradeCounts.set(ntKey, (nameTradeCounts.get(ntKey) || 0) + 1);
+          if (!nameTradeGroups.has(ntKey)) nameTradeGroups.set(ntKey, []);
+          nameTradeGroups.get(ntKey).push(r);
         }
 
         const normMob = normalizeMobileForAudit(r.contact_no);
-        if (normMob.length === 10 && !/^(\d)\1{9}$/.test(normMob)) {
-          mobileCounts.set(normMob, (mobileCounts.get(normMob) || 0) + 1);
+        if (normMob.length === 10 && /^[6-9]\d{9}$/.test(normMob) && !/^(\d)\1{9}$/.test(normMob)) {
+          if (!mobileGroups.has(normMob)) mobileGroups.set(normMob, []);
+          mobileGroups.get(normMob).push(r);
         }
       });
 
+      const summarizeGroupNames = (groupList) => {
+        const names = groupList
+          .map(item => String(item.student_name || '').trim())
+          .filter(Boolean);
+        const unique = Array.from(new Set(names));
+        if (unique.length <= 3) return unique.join(', ');
+        return `${unique.slice(0, 3).join(', ')} +${unique.length - 3} more`;
+      };
+
       records.forEach(r => {
         const cats = new Set();
-        const issueLabels = [];
+        const issueMap = new Map();
+        const allIssuesList = [];
 
         const rollKey = String(r.registration_no || r.enrollment_no || '').trim().toUpperCase();
+        const hasRollInSourceFile = !r.source_file || filesWithRollColumn.has(r.source_file);
         if (!rollKey || rollKey === '-' || rollKey === 'NA' || rollKey === 'N/A') {
-          cats.add('Missing Roll / Reg No');
-          issueLabels.push('Missing Roll/Reg No');
-        } else if ((rollCounts.get(rollKey) || 0) > 1) {
-          cats.add('Duplicate Roll / Reg No');
-          issueLabels.push(`Duplicate Roll/Reg (${rollCounts.get(rollKey)}x)`);
+          // Only flag Missing Roll / Reg No if the source file actually contains a Roll/Registration column (e.g. 43-Col ERP file)
+          if (hasRollInSourceFile && filesWithRollColumn.size > 0) {
+            const msg = 'Missing Roll/Reg No';
+            cats.add('Missing Roll / Reg No');
+            issueMap.set('Missing Roll / Reg No', msg);
+            allIssuesList.push(msg);
+          }
+        } else {
+          const rGroup = rollGroups.get(rollKey) || [];
+          if (rGroup.length > 1) {
+            const msg = `Duplicate Roll/Reg: ${rollKey} (${rGroup.length}x — ${summarizeGroupNames(rGroup)})`;
+            cats.add('Duplicate Roll / Reg No');
+            issueMap.set('Duplicate Roll / Reg No', msg);
+            allIssuesList.push(msg);
+          }
         }
 
         const sName = String(r.student_name || '').trim().toUpperCase().replace(/\s+/g, ' ');
@@ -5507,20 +5552,31 @@
         const pYear = String(r.pass_out_year || '').trim();
         if (sName) {
           const ntKey = `${sName}||${tName}||${pYear}`;
-          if ((nameTradeCounts.get(ntKey) || 0) > 1) {
+          const ntGroup = nameTradeGroups.get(ntKey) || [];
+          if (ntGroup.length > 1) {
+            const msg = `Duplicate Name+Trade: ${r.student_name} (${ntGroup.length}x in ${r.trade_name}${pYear ? ', ' + pYear : ''})`;
             cats.add('Duplicate Student + Trade');
-            issueLabels.push(`Duplicate Name+Trade (${nameTradeCounts.get(ntKey)}x)`);
+            issueMap.set('Duplicate Student + Trade', msg);
+            allIssuesList.push(msg);
           }
         }
 
         const normMob = normalizeMobileForAudit(r.contact_no);
         const isValidTenDigitMob = normMob.length === 10 && /^[6-9]\d{9}$/.test(normMob) && !/^(\d)\1{9}$/.test(normMob);
         if (!isValidTenDigitMob) {
+          const rawContactStr = String(r.contact_no || '').trim();
+          const msg = rawContactStr ? `Invalid Mobile No (${rawContactStr})` : 'Missing Mobile No';
           cats.add('Missing / Invalid Mobile No');
-          issueLabels.push(normMob ? 'Invalid Mobile No' : 'Missing Mobile No');
-        } else if ((mobileCounts.get(normMob) || 0) > 1) {
-          cats.add('Duplicate Mobile No');
-          issueLabels.push(`Duplicate Mobile (${mobileCounts.get(normMob)}x)`);
+          issueMap.set('Missing / Invalid Mobile No', msg);
+          allIssuesList.push(msg);
+        } else {
+          const mGroup = mobileGroups.get(normMob) || [];
+          if (mGroup.length > 1) {
+            const msg = `Duplicate Mobile: ${normMob} (${mGroup.length}x — ${summarizeGroupNames(mGroup)})`;
+            cats.add('Duplicate Mobile No');
+            issueMap.set('Duplicate Mobile No', msg);
+            allIssuesList.push(msg);
+          }
         }
 
         if (r.status && r.status !== 'Unemployed') {
@@ -5532,8 +5588,10 @@
             String(r.funding_scheme_detail || '').trim()
           );
           if (!hasOrgOrDetail) {
+            const msg = `Missing Company/Institute (${r.status})`;
             cats.add('Missing Org / Institute (Engaged)');
-            issueLabels.push('Missing Company/Institute');
+            issueMap.set('Missing Org / Institute (Engaged)', msg);
+            allIssuesList.push(msg);
           }
         }
 
@@ -5544,19 +5602,48 @@
           r.status === 'Self Employed (Without Loan)'
         ) {
           if (!r.salary_num || r.salary_num <= 0) {
+            const msg = `Missing Salary/Stipend (${r.status})`;
             cats.add('Missing Salary / Stipend (Employed)');
-            issueLabels.push('Missing Salary/Stipend');
+            issueMap.set('Missing Salary / Stipend (Employed)', msg);
+            allIssuesList.push(msg);
           }
         }
 
-        if (issueLabels.length > 0) {
+        if (allIssuesList.length > 0) {
           cats.add('Any Data Issue (All Flagged)');
-          r.audit_issues = issueLabels.join(' • ');
+          r._allAuditIssuesText = allIssuesList.join(' • ');
+          r.audit_issues = r._allAuditIssuesText;
         } else {
           cats.add('Clean Record (No Issues)');
+          r._allAuditIssuesText = 'Clean';
           r.audit_issues = 'Clean';
         }
         r._auditCategories = cats;
+        r._auditIssueMap = issueMap;
+        r._normAuditMob = normMob;
+        r._normAuditRoll = rollKey;
+        r._normAuditNameTrade = `${sName}||${tName}||${pYear}`;
+      });
+    }
+
+    function syncRecordAuditIssueColumnForActiveFilter(records, auditSet) {
+      const hasSpecificSubFilter =
+        auditSet &&
+        auditSet.size > 0 &&
+        !auditSet.has('Any Data Issue (All Flagged)') &&
+        !auditSet.has('Clean Record (No Issues)');
+
+      records.forEach(r => {
+        if (!hasSpecificSubFilter || !r._auditIssueMap) {
+          r.audit_issues = r._allAuditIssuesText || 'Clean';
+          return;
+        }
+        const matchedTexts = [];
+        for (const selectedCat of auditSet) {
+          const text = r._auditIssueMap.get(selectedCat);
+          if (text) matchedTexts.push(text);
+        }
+        r.audit_issues = matchedTexts.length > 0 ? matchedTexts.join(' • ') : (r._allAuditIssuesText || 'Clean');
       });
     }
 
@@ -5650,8 +5737,18 @@
 
       const count = selectedSet.size;
       btn.classList.add('has-selection');
-      btn.title = `${count} Selected`;
-      labelEl.textContent = `${count} Selected`;
+      if (filterKey === 'admissionYear' || filterKey === 'passOutYear') {
+        const compactYrs = formatCompactYearsList(selectedSet, `${count} Selected`);
+        btn.title = compactYrs;
+        labelEl.textContent = compactYrs;
+      } else if (count === 1) {
+        const singleVal = Array.from(selectedSet)[0];
+        btn.title = singleVal;
+        labelEl.textContent = singleVal;
+      } else {
+        btn.title = `${count} Selected`;
+        labelEl.textContent = `${count} Selected`;
+      }
     }
 
     function renderMultiSelectList(filterKey) {
@@ -5694,9 +5791,12 @@
         </label>
       `;
 
-      html += filteredOpts.map((opt, idx) => {
+      html += filteredOpts.map(opt => {
         const isChecked = selectedSet.has(opt) ? 'checked' : '';
         const encodedOpt = encodeURIComponent(opt);
+        const countBadge = (filterKey === 'audit' && availableAuditCategoryCounts.has(opt))
+          ? ` <strong style="margin-left:auto; font-size:0.72rem; color:var(--accent-primary);">(${availableAuditCategoryCounts.get(opt)})</strong>`
+          : '';
         return `
           <label class="ms-check-item">
             <input
@@ -5704,7 +5804,7 @@
               ${isChecked}
               onchange="toggleMultiSelectOption('${filterKey}', decodeURIComponent('${encodedOpt}'), this.checked)"
             />
-            <span>${escapeHtml(opt)}</span>
+            <span>${escapeHtml(opt)}</span>${countBadge}
           </label>
         `;
       }).join('');
@@ -5722,11 +5822,32 @@
       const selectedSet = selectedFilterSets[filterKey];
       if (!selectedSet) return;
       if (isChecked) {
-        selectedSet.add(optionValue);
+        if (filterKey === 'audit') {
+          if (optionValue === 'Any Data Issue (All Flagged)' || optionValue === 'Clean Record (No Issues)') {
+            selectedSet.clear();
+            selectedSet.add(optionValue);
+          } else {
+            selectedSet.delete('Any Data Issue (All Flagged)');
+            selectedSet.delete('Clean Record (No Issues)');
+            selectedSet.add(optionValue);
+          }
+        } else {
+          selectedSet.add(optionValue);
+        }
       } else {
         selectedSet.delete(optionValue);
       }
       updateMultiSelectFilterUI(filterKey);
+      applyFiltersAndRender();
+    }
+
+    function selectSingleAuditCategory(categoryName) {
+      const auditSet = selectedFilterSets.audit;
+      auditSet.clear();
+      if (categoryName) {
+        auditSet.add(categoryName);
+      }
+      updateMultiSelectFilterUI('audit');
       applyFiltersAndRender();
     }
 
@@ -5772,19 +5893,31 @@
       if (groupCode === 'ALL_ISSUES') {
         auditSet.add('Any Data Issue (All Flagged)');
       } else if (groupCode === 'DUPLICATES_ONLY') {
-        ['Duplicate Roll / Reg No', 'Duplicate Student + Trade', 'Duplicate Mobile No'].forEach(c => auditSet.add(c));
+        ['Duplicate Roll / Reg No', 'Duplicate Student + Trade', 'Duplicate Mobile No'].forEach(c => {
+          if ((availableAuditCategoryCounts.get(c) || 0) > 0) auditSet.add(c);
+        });
+        if (auditSet.size === 0) {
+          ['Duplicate Roll / Reg No', 'Duplicate Student + Trade', 'Duplicate Mobile No'].forEach(c => auditSet.add(c));
+        }
       } else if (groupCode === 'MISSING_ONLY') {
         [
           'Missing / Invalid Mobile No',
           'Missing Roll / Reg No',
           'Missing Org / Institute (Engaged)',
           'Missing Salary / Stipend (Employed)'
-        ].forEach(c => auditSet.add(c));
+        ].forEach(c => {
+          if ((availableAuditCategoryCounts.get(c) || 0) > 0) auditSet.add(c);
+        });
+        if (auditSet.size === 0) {
+          [
+            'Missing / Invalid Mobile No',
+            'Missing Roll / Reg No',
+            'Missing Org / Institute (Engaged)',
+            'Missing Salary / Stipend (Employed)'
+          ].forEach(c => auditSet.add(c));
+        }
       } else if (groupCode === 'CLEAN_ONLY') {
         auditSet.add('Clean Record (No Issues)');
-      }
-      if (auditSet.size > 0 && !auditSet.has('Clean Record (No Issues)')) {
-        selectedStudentCols.add('audit_issues');
       }
       updateMultiSelectFilterUI('audit');
       applyFiltersAndRender();
@@ -5862,16 +5995,18 @@
         new Set(recordsForLocation.map(r => getRecordLocationValue(r)).filter(Boolean))
       ).sort();
 
+      availableAuditCategoryCounts = new Map();
       if (all.length === 0) {
         availableFilterOptions.audit = [...CANONICAL_AUDIT_CATEGORIES];
       } else {
-        const presentAuditCats = new Set();
         recordsForAudit.forEach(r => {
           if (r._auditCategories) {
-            r._auditCategories.forEach(c => presentAuditCats.add(c));
+            r._auditCategories.forEach(c => {
+              availableAuditCategoryCounts.set(c, (availableAuditCategoryCounts.get(c) || 0) + 1);
+            });
           }
         });
-        availableFilterOptions.audit = CANONICAL_AUDIT_CATEGORIES.filter(c => presentAuditCats.has(c));
+        availableFilterOptions.audit = CANONICAL_AUDIT_CATEGORIES.filter(c => (availableAuditCategoryCounts.get(c) || 0) > 0);
       }
     }
 
@@ -5920,39 +6055,47 @@
     function renderDataAuditSummaryBar(records) {
       const bannerEl = document.getElementById('dataAuditSummaryBar');
       if (!bannerEl) return;
-      if (selectedFilterSets.audit.size === 0 || records.length === 0) {
+      const auditSet = selectedFilterSets.audit;
+      if (auditSet.size === 0 || records.length === 0) {
         bannerEl.style.display = 'none';
         bannerEl.innerHTML = '';
         return;
       }
 
-      let dupRoll = 0, dupNameTrade = 0, dupMob = 0, missMob = 0, missRoll = 0, missOrg = 0, missSal = 0;
-      records.forEach(r => {
-        const c = r._auditCategories;
-        if (!c) return;
-        if (c.has('Duplicate Roll / Reg No')) dupRoll++;
-        if (c.has('Duplicate Student + Trade')) dupNameTrade++;
-        if (c.has('Duplicate Mobile No')) dupMob++;
-        if (c.has('Missing / Invalid Mobile No')) missMob++;
-        if (c.has('Missing Roll / Reg No')) missRoll++;
-        if (c.has('Missing Org / Institute (Engaged)')) missOrg++;
-        if (c.has('Missing Salary / Stipend (Employed)')) missSal++;
-      });
+      const showAllFlaggedCategories = auditSet.has('Any Data Issue (All Flagged)');
+      const pillDefs = [
+        { cat: 'Duplicate Roll / Reg No', label: 'Duplicate Roll/Reg' },
+        { cat: 'Duplicate Student + Trade', label: 'Duplicate Name+Trade' },
+        { cat: 'Duplicate Mobile No', label: 'Duplicate Mobile' },
+        { cat: 'Missing / Invalid Mobile No', label: 'Missing/Invalid Mobile' },
+        { cat: 'Missing Roll / Reg No', label: 'Missing Roll/Reg' },
+        { cat: 'Missing Org / Institute (Engaged)', label: 'Missing Org/Institute' },
+        { cat: 'Missing Salary / Stipend (Employed)', label: 'Missing Salary/Stipend' },
+        { cat: 'Clean Record (No Issues)', label: 'Clean Records' }
+      ];
 
       const pills = [];
-      if (dupRoll > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('DUPLICATES_ONLY')">Duplicate Roll/Reg: <strong>${dupRoll}</strong></span>`);
-      if (dupNameTrade > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('DUPLICATES_ONLY')">Duplicate Name+Trade: <strong>${dupNameTrade}</strong></span>`);
-      if (dupMob > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('DUPLICATES_ONLY')">Duplicate Mobile: <strong>${dupMob}</strong></span>`);
-      if (missMob > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing/Invalid Mobile: <strong>${missMob}</strong></span>`);
-      if (missRoll > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing Roll/Reg: <strong>${missRoll}</strong></span>`);
-      if (missOrg > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing Org/Institute: <strong>${missOrg}</strong></span>`);
-      if (missSal > 0) pills.push(`<span class="data-audit-pill" onclick="applyAuditQuickGroup('MISSING_ONLY')">Missing Salary/Stipend: <strong>${missSal}</strong></span>`);
+      pillDefs.forEach(def => {
+        if (!showAllFlaggedCategories && !auditSet.has(def.cat)) return;
+        let cnt = 0;
+        records.forEach(r => {
+          if (r._auditCategories && r._auditCategories.has(def.cat)) cnt++;
+        });
+        if (cnt > 0) {
+          const encodedCat = encodeURIComponent(def.cat);
+          const isSingleActive = auditSet.size === 1 && auditSet.has(def.cat);
+          const activeStyle = isSingleActive ? ' style="border-width:1.5px; background:#fef3c7; font-weight:800;"' : '';
+          pills.push(`<span class="data-audit-pill"${activeStyle} onclick="selectSingleAuditCategory(decodeURIComponent('${encodedCat}'))" title="Click to filter only ${escapeHtml(def.cat)}">${escapeHtml(def.label)}: <strong>${cnt}</strong></span>`);
+        }
+      });
 
+      const activeFilterTitle = auditSet.size === 1 ? Array.from(auditSet)[0] : `${auditSet.size} Audit Filters`;
       bannerEl.style.display = 'flex';
       bannerEl.innerHTML = `
-        <span><strong>Data Audit Active (${records.length} Matching Records):</strong></span>
+        <span><strong>Data Audit — ${escapeHtml(activeFilterTitle)} (${records.length} Matching Records):</strong></span>
         <div class="data-audit-pills">
           ${pills.join('')}
+          ${!showAllFlaggedCategories ? `<button type="button" class="preset-btn" onclick="applyAuditQuickGroup('ALL_ISSUES')">Show All Issues</button>` : ''}
           <button type="button" class="preset-btn" onclick="clearMultiSelectFilter('audit')">Clear Audit Filter</button>
         </div>
       `;
@@ -5971,8 +6114,17 @@
       const auditSet = selectedFilterSets.audit;
       const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
 
+      // Update each record's `audit_issues` text so it shows ONLY the issue(s) matching the active audit filter
+      syncRecordAuditIssueColumnForActiveFilter(all, auditSet);
+
       if (auditSet.size > 0 && !auditSet.has('Clean Record (No Issues)')) {
-        selectedStudentCols.add('audit_issues');
+        if (!selectedStudentCols.has('audit_issues')) {
+          selectedStudentCols.add('audit_issues');
+          autoEnabledAuditCol = true;
+        }
+      } else if (autoEnabledAuditCol) {
+        selectedStudentCols.delete('audit_issues');
+        autoEnabledAuditCol = false;
       }
 
       // 1. Base Pass-out Strength Cohort: Applies Admission Year, Pass-out Year, Trade, Location, Audit, and Search,
@@ -6001,9 +6153,29 @@
       // 2. Status-Filtered Student Records: Applies the multi-select Career Status filter on top of currentBaseStrengthStudents
       //    for the student-level tables (PDF Style Trade Pages & Combined Student List).
       if (statusSet.size === 0) {
-        currentFilteredStudents = currentBaseStrengthStudents;
+        currentFilteredStudents = [...currentBaseStrengthStudents];
       } else {
         currentFilteredStudents = currentBaseStrengthStudents.filter(rec => statusSet.has(rec.status));
+      }
+
+      // If filtering specifically by Duplicate Mobile / Duplicate Roll / Duplicate Name+Trade, group duplicate pairs together
+      if (auditSet.size === 1) {
+        const onlyAudit = Array.from(auditSet)[0];
+        if (onlyAudit === 'Duplicate Mobile No') {
+          currentFilteredStudents.sort((a, b) =>
+            String(a._normAuditMob || '').localeCompare(String(b._normAuditMob || '')) ||
+            String(a.student_name || '').localeCompare(String(b.student_name || ''))
+          );
+        } else if (onlyAudit === 'Duplicate Roll / Reg No') {
+          currentFilteredStudents.sort((a, b) =>
+            String(a._normAuditRoll || '').localeCompare(String(b._normAuditRoll || '')) ||
+            String(a.student_name || '').localeCompare(String(b.student_name || ''))
+          );
+        } else if (onlyAudit === 'Duplicate Student + Trade') {
+          currentFilteredStudents.sort((a, b) =>
+            String(a._normAuditNameTrade || '').localeCompare(String(b._normAuditNameTrade || ''))
+          );
+        }
       }
 
       renderDataAuditSummaryBar(currentFilteredStudents);
@@ -6120,8 +6292,8 @@
           max_salary_num: maxSal,
           max_salary: maxSal > 0 ? maxSal.toLocaleString('en-IN') : '-',
           salary_count: salCount,
-          pass_out_years: Array.from(g.passOutYearsSet).sort().join(', ') || '-',
-          admission_years: Array.from(g.admissionYearsSet).sort().join(', ') || '-'
+          pass_out_years: formatCompactYearsList(g.passOutYearsSet, '-'),
+          admission_years: formatCompactYearsList(g.admissionYearsSet, '-')
         };
       });
 
@@ -6153,8 +6325,8 @@
       gt.min_salary = gtMinSal > 0 ? gtMinSal.toLocaleString('en-IN') : '-';
       gt.max_salary = gtMaxSal > 0 ? gtMaxSal.toLocaleString('en-IN') : '-';
       gt.salary_count = gtSalCount;
-      gt.pass_out_years = Array.from(allPassYears).sort().join(', ') || '-';
-      gt.admission_years = Array.from(allAdmYears).sort().join(', ') || '-';
+      gt.pass_out_years = formatCompactYearsList(allPassYears, '-');
+      gt.admission_years = formatCompactYearsList(allAdmYears, '-');
 
       return {
         rows,
@@ -7698,9 +7870,7 @@
         targetData.tradeGroups.forEach(t => t.sessions.forEach(s => {
           if (s.pass_out_year && s.pass_out_year !== '-') targetPassYearsSet.add(s.pass_out_year);
         }));
-        const targetYearsList = Array.from(targetPassYearsSet).sort((a, b) =>
-          String(a).localeCompare(String(b), undefined, { numeric: true })
-        ).join(', ');
+        const targetYearsList = formatCompactYearsList(targetPassYearsSet, '');
         const targetYearsSuffix = targetYearsList ? ` (PASS-OUT YEARS: ${targetYearsList})` : '';
         const targetBannerInnerHtml = `
           <span class="banner-title">JOB FAIR INSTRUCTOR TARGETS REPORT${escapeHtml(targetYearsSuffix)}</span>
@@ -7981,9 +8151,7 @@
           if (s.trade_name) studentTradesSet.add(s.trade_name);
           if (s.pass_out_year && s.pass_out_year !== '-') studentYearsSet.add(s.pass_out_year);
         });
-        const studentYearsList = Array.from(studentYearsSet).sort((a, b) =>
-          String(a).localeCompare(String(b), undefined, { numeric: true })
-        ).join(', ');
+        const studentYearsList = formatCompactYearsList(studentYearsSet, '');
         const studentYearsSuffix = studentYearsList ? ` (PASS-OUT YEARS: ${studentYearsList})` : '';
         const activeStatusSuffix = selectedFilterSets.status.size > 0 && selectedFilterSets.status.size < CANONICAL_CAREER_STATUSES.length
           ? ` — STATUS: ${Array.from(selectedFilterSets.status).join(', ').toUpperCase()}`
@@ -8044,8 +8212,8 @@
       if (!activeCols || activeCols.length === 0) return [];
       const totalCount = studentsList.length;
       const tradesCount = new Set(studentsList.map(s => s.trade_name).filter(Boolean)).size;
-      const admYearsStr = Array.from(new Set(studentsList.map(s => s.admission_year).filter(Boolean))).sort().join(', ');
-      const passYearsStr = Array.from(new Set(studentsList.map(s => s.pass_out_year).filter(y => y && y !== '-'))).sort().join(', ');
+      const admYearsStr = formatCompactYearsList(studentsList.map(s => s.admission_year), '');
+      const passYearsStr = formatCompactYearsList(studentsList.map(s => s.pass_out_year), '');
       const engagedCount = studentsList.filter(s => s.status && s.status !== 'Unemployed').length;
       const validSalaries = studentsList.map(s => s.salary_num || 0).filter(n => n > 0);
       const avgSalary = validSalaries.length > 0
@@ -8360,9 +8528,7 @@
         targetData.tradeGroups.forEach(t => t.sessions.forEach(s => {
           if (s.pass_out_year && s.pass_out_year !== '-') targetPassYearsSet.add(s.pass_out_year);
         }));
-        const targetYearsList = Array.from(targetPassYearsSet).sort((a, b) =>
-          String(a).localeCompare(String(b), undefined, { numeric: true })
-        ).join(', ');
+        const targetYearsList = formatCompactYearsList(targetPassYearsSet, '');
         const targetYearsSuffix = targetYearsList ? ` (PASS-OUT YEARS: ${targetYearsList})` : '';
 
         const merges = [];
@@ -8609,9 +8775,7 @@
           if (s.trade_name) studentTradesSet.add(s.trade_name);
           if (s.pass_out_year && s.pass_out_year !== '-') studentYearsSet.add(s.pass_out_year);
         });
-        const studentYearsList = Array.from(studentYearsSet).sort((a, b) =>
-          String(a).localeCompare(String(b), undefined, { numeric: true })
-        ).join(', ');
+        const studentYearsList = formatCompactYearsList(studentYearsSet, '');
         const studentYearsSuffix = studentYearsList ? ` (PASS-OUT YEARS: ${studentYearsList})` : '';
 
         aoa.push([
@@ -8929,8 +9093,8 @@
       // Active filter banner check
       const activeFilterParts = [];
       if (selectedFilterSets.trade.size > 0) activeFilterParts.push(`Trade: ${Array.from(selectedFilterSets.trade).join(', ')}`);
-      if (selectedFilterSets.admissionYear.size > 0) activeFilterParts.push(`Admission Year: ${Array.from(selectedFilterSets.admissionYear).join(', ')}`);
-      if (selectedFilterSets.passOutYear.size > 0) activeFilterParts.push(`Pass-out Year: ${Array.from(selectedFilterSets.passOutYear).join(', ')}`);
+      if (selectedFilterSets.admissionYear.size > 0) activeFilterParts.push(`Admission Year: ${formatCompactYearsList(selectedFilterSets.admissionYear)}`);
+      if (selectedFilterSets.passOutYear.size > 0) activeFilterParts.push(`Pass-out Year: ${formatCompactYearsList(selectedFilterSets.passOutYear)}`);
       if (selectedFilterSets.status.size > 0) activeFilterParts.push(`Career Status: ${Array.from(selectedFilterSets.status).join(', ')}`);
       if (selectedFilterSets.location.size > 0) activeFilterParts.push(`Location: ${Array.from(selectedFilterSets.location).join(', ')}`);
       const searchVal = (document.getElementById('searchInput')?.value || '').trim();
@@ -9343,7 +9507,6 @@
       const buildChartActions = (badgeText) => `
         <div class="vc-card-actions">
           <button type="button" class="vc-dl-btn no-print" onclick="downloadSingleChartPng(this)" title="Download this chart as high-resolution PNG image">PNG</button>
-          <button type="button" class="vc-dl-btn vc-dl-pdf no-print" onclick="exportSingleChartPdf(this)" title="Print / Save this individual chart as PDF">PDF</button>
           <span class="vc-card-badge">${badgeText}</span>
         </div>
       `;
@@ -9743,38 +9906,32 @@
       `;
     }
 
-    function exportSingleChartPdf(btnEl) {
-      const cardEl = btnEl ? btnEl.closest('.vc-card') : null;
-      if (!cardEl) return;
-      document.querySelectorAll('.vc-card.vc-single-print-target').forEach(el => el.classList.remove('vc-single-print-target'));
-      cardEl.classList.add('vc-single-print-target');
-      document.body.classList.add('printing-single-chart');
-
-      const cleanupSinglePrint = () => {
-        document.body.classList.remove('printing-single-chart');
-        cardEl.classList.remove('vc-single-print-target');
-        window.removeEventListener('afterprint', cleanupSinglePrint);
-      };
-      window.addEventListener('afterprint', cleanupSinglePrint);
-      window.print();
-      setTimeout(cleanupSinglePrint, 1200);
-    }
-
     function inlineComputedStylesForExport(sourceEl, cloneEl) {
       const computed = window.getComputedStyle(sourceEl);
-      const propsToCopy = [
-        'display', 'flexDirection', 'justifyContent', 'alignItems', 'flexWrap', 'flex', 'gap',
-        'gridTemplateColumns', 'width', 'minWidth', 'maxWidth', 'height', 'minHeight',
-        'padding', 'margin', 'backgroundColor', 'background', 'color', 'border', 'borderTop',
-        'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'fontFamily', 'fontSize',
-        'fontWeight', 'lineHeight', 'textAlign', 'textTransform', 'letterSpacing', 'whiteSpace',
-        'overflow', 'position', 'top', 'bottom', 'left', 'right', 'boxSizing'
-      ];
+      const isSvgNode = sourceEl instanceof SVGElement;
+      const propsToCopy = isSvgNode
+        ? [
+            'fill', 'fillOpacity', 'stroke', 'strokeWidth', 'strokeDasharray',
+            'strokeLinecap', 'fontSize', 'fontWeight', 'textAnchor', 'opacity'
+          ]
+        : [
+            'display', 'flexDirection', 'justifyContent', 'alignItems', 'flexWrap', 'flex', 'gap',
+            'gridTemplateColumns', 'width', 'minWidth', 'maxWidth', 'height', 'minHeight',
+            'padding', 'margin', 'backgroundColor', 'background', 'color', 'border', 'borderTop',
+            'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'fontSize',
+            'fontWeight', 'lineHeight', 'textAlign', 'textTransform', 'letterSpacing', 'whiteSpace',
+            'overflow', 'position', 'top', 'bottom', 'left', 'right', 'boxSizing'
+          ];
       propsToCopy.forEach(p => {
         try {
-          cloneEl.style[p] = computed[p];
+          if (computed[p]) {
+            cloneEl.style[p] = computed[p];
+          }
         } catch (_) {}
       });
+      if (!isSvgNode) {
+        cloneEl.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      }
       const srcChildren = sourceEl.children;
       const cloneChildren = cloneEl.children;
       for (let i = 0; i < srcChildren.length; i++) {
@@ -9804,11 +9961,10 @@
       clone.style.boxSizing = 'border-box';
 
       const wrapper = document.createElement('div');
-      wrapper.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
       wrapper.style.width = width + 'px';
       wrapper.style.height = height + 'px';
       wrapper.style.background = '#ffffff';
-      wrapper.style.fontFamily = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
+      wrapper.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
       wrapper.style.boxSizing = 'border-box';
 
       const trimmedHeader = (customPrintHeaderText || '').trim();
@@ -9843,20 +9999,13 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.scale(scale, scale);
         ctx.drawImage(img, 0, 0, width, height);
-        try {
-          const pngUrl = canvas.toDataURL('image/png');
-          const a = document.createElement('a');
-          a.href = pngUrl;
-          a.download = `${safeFileName}.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        } catch (_) {
-          exportSingleChartPdf(btnEl);
-        }
-      };
-      img.onerror = () => {
-        exportSingleChartPdf(btnEl);
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = `${safeFileName}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       };
       img.src = svgDataUrl;
     }
