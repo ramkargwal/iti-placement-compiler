@@ -280,12 +280,14 @@
       overflow-x: clip;
       position: relative;
       width: 100%;
+      touch-action: pan-y pinch-zoom;
     }
 
     .report-swipe-stage {
       position: relative;
       z-index: 2;
       will-change: transform;
+      touch-action: pan-y pinch-zoom;
     }
 
     .report-swipe-snapshot {
@@ -2424,7 +2426,7 @@
 
     .vc-matrix-table th,
     .vc-matrix-table td {
-      padding: 0.28rem 0.35rem;
+      padding: 0.24rem 0.28rem;
       border: 1px solid var(--border-crisp);
       text-align: center;
     }
@@ -2433,7 +2435,7 @@
       background: var(--bg-subtle);
       font-weight: 800;
       color: var(--text-secondary);
-      font-size: 0.65rem;
+      font-size: 0.63rem;
     }
 
     .vc-matrix-table td:first-child {
@@ -6750,23 +6752,17 @@
     function canElementScrollHorizontallyInDirection(startEl, swipeDx) {
       if (!startEl || typeof startEl.closest !== 'function') return false;
       if (startEl.closest('.top-navbar')) return false;
-      let el = startEl.nodeType === 1 ? startEl : startEl.parentElement;
-      while (el && el !== document.body && el !== document.documentElement) {
-        if (el.scrollWidth > el.clientWidth + 10) {
-          const style = window.getComputedStyle(el);
-          const overflowX = style ? style.overflowX : '';
-          if (overflowX === 'auto' || overflowX === 'scroll') {
-            // swipeDx < 0 means user swiped left (wants to scroll right)
-            if (swipeDx < 0 && el.scrollLeft + el.clientWidth < el.scrollWidth - 6) {
-              return true;
-            }
-            // swipeDx > 0 means user swiped right (wants to scroll left)
-            if (swipeDx > 0 && el.scrollLeft > 6) {
-              return true;
-            }
-          }
+      // Only yield to internal horizontal table scroll when Combined List has 14+ columns selected
+      if (activeTab !== 'student' || selectedStudentCols.size <= 13) return false;
+      const tableWrap = startEl.closest('#tableWrapper');
+      if (!tableWrap) return false;
+      if (tableWrap.scrollWidth > tableWrap.clientWidth + 160) {
+        if (swipeDx < 0 && tableWrap.scrollLeft + tableWrap.clientWidth < tableWrap.scrollWidth - 8) {
+          return true;
         }
-        el = el.parentElement;
+        if (swipeDx > 0 && tableWrap.scrollLeft > 8) {
+          return true;
+        }
       }
       return false;
     }
@@ -6922,6 +6918,8 @@
       }
 
       function handleTouchMove(e) {
+        if (e && e._itiSwipeHandled) return;
+        if (e) e._itiSwipeHandled = true;
         if (!isTrackingSwipe) return;
         if (e.touches && e.touches.length > 1) {
           if (isDraggingStage) cancelSideBySideDrag();
@@ -6942,10 +6940,14 @@
             gestureLockedVertical = true;
             return;
           }
-          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          // Claim horizontal touch intent early so Mobile Chrome never triggers touchcancel
+          if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 1.15) {
             if (canElementScrollHorizontallyInDirection(touchStartTarget, dx)) {
               gestureLockedVertical = true;
               return;
+            }
+            if (e.cancelable) {
+              e.preventDefault();
             }
             isDraggingStage = true;
           }
@@ -6980,7 +6982,9 @@
         }
       }
 
-      function handleTouchCancel() {
+      function handleTouchCancel(e) {
+        if (e && e._itiSwipeHandled) return;
+        if (e) e._itiSwipeHandled = true;
         if (!isTrackingSwipe && !isDraggingStage && !document.getElementById('reportSwipeOutgoingClone')) return;
         if (isDraggingStage) {
           lastHorizontalDragEndTime = Date.now();
@@ -6989,7 +6993,7 @@
         detachTargetListeners();
         if (isDraggingStage || document.getElementById('reportSwipeOutgoingClone')) {
           const screenW = Math.max(280, window.innerWidth || document.documentElement.clientWidth || 360);
-          if (Math.abs(lastDragDx) >= Math.min(85, screenW * 0.24)) {
+          if (Math.abs(lastDragDx) >= Math.min(60, screenW * 0.18)) {
             commitSideBySideSwipe(lastDragDx < 0 ? 1 : -1);
           } else {
             cancelSideBySideDrag();
@@ -6998,6 +7002,8 @@
       }
 
       function handleTouchEnd(e) {
+        if (e && e._itiSwipeHandled) return;
+        if (e) e._itiSwipeHandled = true;
         if (!isTrackingSwipe && !isDraggingStage) return;
         const wasDragging = isDraggingStage;
         if (wasDragging) {
@@ -7024,8 +7030,8 @@
 
         const isValidSwipe =
           !gestureLockedVertical &&
-          ((elapsed <= 850 && Math.abs(dx) >= 42) || (wasDragging && Math.abs(dx) >= Math.min(75, screenW * 0.2))) &&
-          (wasDragging || Math.abs(dx) >= Math.abs(dy) * 1.25) &&
+          ((elapsed <= 850 && Math.abs(dx) >= 38) || (wasDragging && Math.abs(dx) >= Math.min(65, screenW * 0.18))) &&
+          (wasDragging || Math.abs(dx) >= Math.abs(dy) * 1.2) &&
           (!wasDragging ? Math.abs(dy) <= 120 : true) &&
           !canElementScrollHorizontallyInDirection(touchStartTarget, dx);
 
@@ -8053,16 +8059,23 @@
 
     // Ensure on-screen trade banners also shrink dynamically if the viewport/container is narrower than a long banner's text
     function autoFitTradeBannersOnScreen() {
-      const banners = document.querySelectorAll('.pdf-trade-banner');
-      banners.forEach(banner => {
-        banner.style.removeProperty('--banner-screen-size');
-        const clientW = banner.clientWidth;
-        const scrollW = banner.scrollWidth;
-        if (clientW > 0 && scrollW > clientW) {
-          const ratio = (clientW - 12) / scrollW;
-          const newRem = Math.max(0.68, Math.floor(1.02 * ratio * 100) / 100);
+      requestAnimationFrame(() => {
+        const banners = document.querySelectorAll('#pdfStyleReportContainer .pdf-trade-banner');
+        if (!banners.length) return;
+        banners.forEach(banner => banner.style.removeProperty('--banner-screen-size'));
+        const measurements = [];
+        banners.forEach(banner => {
+          const clientW = banner.clientWidth;
+          const scrollW = banner.scrollWidth;
+          if (clientW > 0 && scrollW > clientW) {
+            const ratio = (clientW - 12) / scrollW;
+            const newRem = Math.max(0.68, Math.floor(1.02 * ratio * 100) / 100);
+            measurements.push({ banner, newRem });
+          }
+        });
+        measurements.forEach(({ banner, newRem }) => {
           banner.style.setProperty('--banner-screen-size', `${newRem}rem`);
-        }
+        });
       });
     }
 
@@ -9605,6 +9618,8 @@
             apprentice: 0,
             wageWorker: 0,
             selfEmp: 0,
+            selfWithLoan: 0,
+            selfWithoutLoan: 0,
             higherEdu: 0,
             unemp: 0
           });
@@ -9616,6 +9631,8 @@
         if (st === 'Apprentice') tObj.apprentice++;
         if (st === 'Worker') tObj.wageWorker++;
         if (isSelf) tObj.selfEmp++;
+        if (st === 'Self Employed (With loan)') tObj.selfWithLoan++;
+        if (st === 'Self Employed (Without Loan)') tObj.selfWithoutLoan++;
         if (isHigher) tObj.higherEdu++;
         if (isUnemp) tObj.unemp++;
 
@@ -9955,15 +9972,14 @@
         return (b.placed - a.placed) || (bPlacedPct - aPlacedPct) || (b.total - a.total);
       });
       const top5Trades = tradesByCombinedPlacement.slice(0, 5);
-      const maxTop5Placed = Math.max(1, ...top5Trades.map(t => t.placed));
       const radarAxes = [
-        { label: 'Placement %' },
         { label: 'Apprentice %' },
-        { label: 'Worker Job %' },
-        { label: 'Self-Emp %' },
-        { label: 'Placement Index' }
+        { label: 'Worker %' },
+        { label: 'Self (With Loan) %' },
+        { label: 'Self (Without Loan) %' },
+        { label: 'Higher Study %' }
       ];
-      const rCx = 130, rCy = 110, rMax = 74;
+      const rCx = 140, rCy = 112, rMax = 68;
       const getRadarPt = (axisIdx, normVal) => {
         const angle = -Math.PI / 2 + (axisIdx * 2 * Math.PI) / 5;
         const dist = Math.max(0.06, Math.min(1, normVal)) * rMax;
@@ -9981,25 +9997,25 @@
       }).join('');
       const radarSpokesSvg = radarAxes.map((ax, i) => {
         const endPt = getRadarPt(i, 1);
-        const lblPt = getRadarPt(i, 1.24);
+        const lblPt = getRadarPt(i, 1.23);
         return `
           <line x1="${rCx}" y1="${rCy}" x2="${endPt.x.toFixed(1)}" y2="${endPt.y.toFixed(1)}" class="vc-svg-grid" stroke="#cbd5e1" stroke-width="1" />
-          <text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + 3).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e293b" font-size="9.2" font-weight="800">${ax.label}</text>
+          <text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + 3).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e293b" font-size="8.8" font-weight="800">${ax.label}</text>
         `;
       }).join('');
       const radarColors = ['#2563eb', '#16a34a', '#d97706', '#7c3aed', '#dc2626'];
       const radarPolygonsSvg = top5Trades.map((t, idx) => {
         const col = radarColors[idx % radarColors.length];
-        const placedNorm = t.total > 0 ? (t.placed / t.total) : 0;
         const appNorm = t.total > 0 ? (t.apprentice / t.total) : 0;
         const wageNorm = t.total > 0 ? (t.wageWorker / t.total) : 0;
-        const selfNorm = t.total > 0 ? (t.selfEmp / t.total) : 0;
-        const placedIndexNorm = t.placed / maxTop5Placed;
-        const norms = [placedNorm, appNorm, wageNorm, selfNorm, placedIndexNorm];
+        const selfLoanNorm = t.total > 0 ? (t.selfWithLoan / t.total) : 0;
+        const selfNoLoanNorm = t.total > 0 ? (t.selfWithoutLoan / t.total) : 0;
+        const higherStudyNorm = t.total > 0 ? (t.higherEdu / t.total) : 0;
+        const norms = [appNorm, wageNorm, selfLoanNorm, selfNoLoanNorm, higherStudyNorm];
         const coords = norms.map((nv, axisIdx) => getRadarPt(axisIdx, nv));
         const polyPts = coords.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
         const dotsSvg = coords.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3" fill="${col}" stroke="#fff" stroke-width="1" />`).join('');
-        return `<g><polygon points="${polyPts}" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="2"><title>${escapeHtml(t.trade_name)}: Placed (Appr+Worker+Self) ${t.placed}/${t.total} (${fmtPct(t.placed, t.total)}), Apprentice ${t.apprentice} (${fmtPct(t.apprentice, t.total)}), Worker ${t.wageWorker} (${fmtPct(t.wageWorker, t.total)}), Self-Emp ${t.selfEmp} (${fmtPct(t.selfEmp, t.total)})</title></polygon>${dotsSvg}</g>`;
+        return `<g><polygon points="${polyPts}" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="2"><title>${escapeHtml(t.trade_name)}: Apprentice ${fmtPct(t.apprentice, t.total)}, Worker ${fmtPct(t.wageWorker, t.total)}, Self (With Loan) ${fmtPct(t.selfWithLoan, t.total)}, Self (Without Loan) ${fmtPct(t.selfWithoutLoan, t.total)}, Higher Study ${fmtPct(t.higherEdu, t.total)}</title></polygon>${dotsSvg}</g>`;
       }).join('');
 
       const radarMatrixRowsHtml = top5Trades.map((t, idx) => {
@@ -10007,10 +10023,11 @@
         return `
           <tr onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" style="cursor:pointer;" title="Click to filter by ${escapeHtml(t.trade_name)}">
             <td><span class="vc-swatch" style="display:inline-block; background:${col}; margin-right:4px; vertical-align:middle;"></span>${escapeHtml(t.trade_name)}</td>
-            <td style="color:#16a34a; font-weight:800;">${fmtPct(t.placed, t.total)}</td>
-            <td>${fmtPct(t.apprentice, t.total)}</td>
-            <td>${fmtPct(t.wageWorker, t.total)}</td>
-            <td>${fmtPct(t.selfEmp, t.total)}</td>
+            <td style="color:#2563eb; font-weight:700;">${fmtPct(t.apprentice, t.total)}</td>
+            <td style="color:#16a34a; font-weight:700;">${fmtPct(t.wageWorker, t.total)}</td>
+            <td>${fmtPct(t.selfWithLoan, t.total)}</td>
+            <td>${fmtPct(t.selfWithoutLoan, t.total)}</td>
+            <td>${fmtPct(t.higherEdu, t.total)}</td>
           </tr>
         `;
       }).join('');
@@ -10353,8 +10370,8 @@
             </div>
             <div class="vc-card-body">
               <div class="vc-donut-layout">
-                <div class="vc-svg-box" style="flex:0 0 250px;">
-                  <svg width="260" height="215" viewBox="0 0 260 215">
+                <div class="vc-svg-box" style="flex:0 0 265px;">
+                  <svg width="280" height="220" viewBox="0 0 280 220">
                     ${radarRingsSvg}
                     ${radarSpokesSvg}
                     ${radarPolygonsSvg}
@@ -10365,10 +10382,11 @@
                     <thead>
                       <tr>
                         <th>Top 5 Trades</th>
-                        <th>Placed (A+W+S)</th>
-                        <th>Appr.</th>
-                        <th>Worker</th>
-                        <th>Self Emp.</th>
+                        <th>Appr. %</th>
+                        <th>Worker %</th>
+                        <th>Self (Loan) %</th>
+                        <th>Self (No Loan) %</th>
+                        <th>Higher Study %</th>
                       </tr>
                     </thead>
                     <tbody>
