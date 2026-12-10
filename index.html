@@ -9463,9 +9463,15 @@
      * VISUAL CHARTS & 360° ANALYTICS DASHBOARD ENGINE (12 INTERACTIVE CHARTS)
      *************************************************************************/
     let visualChartsTradeSortMode = 'engagement'; // 'engagement' | 'strength' | 'alpha'
+    let visualChartsRadarSortMode = 'placed_pct'; // 'placed_pct' | 'placed_count'
 
     function setVisualChartsTradeSortMode(mode) {
       visualChartsTradeSortMode = mode || 'engagement';
+      renderMainTable();
+    }
+
+    function setVisualChartsRadarSortMode(mode) {
+      visualChartsRadarSortMode = mode || 'placed_pct';
       renderMainTable();
     }
 
@@ -9595,6 +9601,7 @@
             trade_name: tr,
             total: 0,
             engaged: 0,
+            placed: 0,
             apprentice: 0,
             wageWorker: 0,
             selfEmp: 0,
@@ -9605,6 +9612,7 @@
         const tObj = tradeMap.get(tr);
         tObj.total++;
         if (isEngaged) tObj.engaged++;
+        if (isJobApp || isSelf) tObj.placed++;
         if (st === 'Apprentice') tObj.apprentice++;
         if (st === 'Worker') tObj.wageWorker++;
         if (isSelf) tObj.selfEmp++;
@@ -9936,16 +9944,24 @@
       }).join('');
 
       // =====================================================================
-      // CHART 8: MULTI-AXIS RADAR / SPIDER CHART (TOP 5 TRADES ACROSS 5 AXES)
+      // CHART 8: MULTI-AXIS RADAR / SPIDER CHART (TOP 5 TRADES BY COMBINED PLACEMENT: APPRENTICE + WORKER + SELF-EMPLOYED)
       // =====================================================================
-      const top5Trades = tradesListByStrength.slice(0, 5);
-      const maxTop5Total = Math.max(1, ...top5Trades.map(t => t.total));
+      const tradesByCombinedPlacement = Array.from(tradeMap.values()).sort((a, b) => {
+        const aPlacedPct = a.total > 0 ? a.placed / a.total : 0;
+        const bPlacedPct = b.total > 0 ? b.placed / b.total : 0;
+        if (visualChartsRadarSortMode === 'placed_pct') {
+          return (bPlacedPct - aPlacedPct) || (b.placed - a.placed) || (b.total - a.total);
+        }
+        return (b.placed - a.placed) || (bPlacedPct - aPlacedPct) || (b.total - a.total);
+      });
+      const top5Trades = tradesByCombinedPlacement.slice(0, 5);
+      const maxTop5Placed = Math.max(1, ...top5Trades.map(t => t.placed));
       const radarAxes = [
-        { label: 'Engagement %' },
+        { label: 'Placement %' },
         { label: 'Apprentice %' },
         { label: 'Worker Job %' },
-        { label: 'Self+Higher %' },
-        { label: 'Strength Index' }
+        { label: 'Self-Emp %' },
+        { label: 'Placement Index' }
       ];
       const rCx = 130, rCy = 110, rMax = 74;
       const getRadarPt = (axisIdx, normVal) => {
@@ -9974,16 +9990,16 @@
       const radarColors = ['#2563eb', '#16a34a', '#d97706', '#7c3aed', '#dc2626'];
       const radarPolygonsSvg = top5Trades.map((t, idx) => {
         const col = radarColors[idx % radarColors.length];
-        const engNorm = t.total > 0 ? (t.engaged / t.total) : 0;
+        const placedNorm = t.total > 0 ? (t.placed / t.total) : 0;
         const appNorm = t.total > 0 ? (t.apprentice / t.total) : 0;
         const wageNorm = t.total > 0 ? (t.wageWorker / t.total) : 0;
-        const hsNorm = t.total > 0 ? ((t.selfEmp + t.higherEdu) / t.total) : 0;
-        const shareNorm = t.total / maxTop5Total;
-        const norms = [engNorm, appNorm, wageNorm, hsNorm, shareNorm];
+        const selfNorm = t.total > 0 ? (t.selfEmp / t.total) : 0;
+        const placedIndexNorm = t.placed / maxTop5Placed;
+        const norms = [placedNorm, appNorm, wageNorm, selfNorm, placedIndexNorm];
         const coords = norms.map((nv, axisIdx) => getRadarPt(axisIdx, nv));
         const polyPts = coords.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
         const dotsSvg = coords.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3" fill="${col}" stroke="#fff" stroke-width="1" />`).join('');
-        return `<g><polygon points="${polyPts}" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="2"><title>${escapeHtml(t.trade_name)}: Engaged ${fmtPct(t.engaged, t.total)}, Apprentice ${fmtPct(t.apprentice, t.total)}, Worker ${fmtPct(t.wageWorker, t.total)}</title></polygon>${dotsSvg}</g>`;
+        return `<g><polygon points="${polyPts}" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="2"><title>${escapeHtml(t.trade_name)}: Placed (Appr+Worker+Self) ${t.placed}/${t.total} (${fmtPct(t.placed, t.total)}), Apprentice ${t.apprentice} (${fmtPct(t.apprentice, t.total)}), Worker ${t.wageWorker} (${fmtPct(t.wageWorker, t.total)}), Self-Emp ${t.selfEmp} (${fmtPct(t.selfEmp, t.total)})</title></polygon>${dotsSvg}</g>`;
       }).join('');
 
       const radarMatrixRowsHtml = top5Trades.map((t, idx) => {
@@ -9991,11 +10007,10 @@
         return `
           <tr onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" style="cursor:pointer;" title="Click to filter by ${escapeHtml(t.trade_name)}">
             <td><span class="vc-swatch" style="display:inline-block; background:${col}; margin-right:4px; vertical-align:middle;"></span>${escapeHtml(t.trade_name)}</td>
-            <td><strong>${t.total}</strong> (${fmtPct(t.total, total)})</td>
-            <td style="color:#16a34a; font-weight:800;">${fmtPct(t.engaged, t.total)}</td>
+            <td style="color:#16a34a; font-weight:800;">${fmtPct(t.placed, t.total)}</td>
             <td>${fmtPct(t.apprentice, t.total)}</td>
             <td>${fmtPct(t.wageWorker, t.total)}</td>
-            <td>${fmtPct(t.selfEmp + t.higherEdu, t.total)}</td>
+            <td>${fmtPct(t.selfEmp, t.total)}</td>
           </tr>
         `;
       }).join('');
@@ -10328,9 +10343,13 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">8. Multi-Axis Trade Performance Spider / Radar Chart</div>
-                <div class="vc-card-subtitle">Top 5 Trades by Strength Compared Across 5 Outcome Dimensions</div>
+                <div class="vc-card-subtitle">Top 5 Trades by Combined Placement (Apprentice + Worker + Self-Employed)</div>
               </div>
-              ${buildChartActions('Radar / Spider Chart')}
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <button type="button" class="preset-btn no-print ${visualChartsRadarSortMode === 'placed_count' ? 'active' : ''}" onclick="setVisualChartsRadarSortMode('placed_count')" title="Select Top 5 Trades by Total Placed Count (Apprentice + Worker + Self-Employed)">By Placed Count</button>
+                <button type="button" class="preset-btn no-print ${visualChartsRadarSortMode === 'placed_pct' ? 'active' : ''}" onclick="setVisualChartsRadarSortMode('placed_pct')" title="Select Top 5 Trades by Placement % (Apprentice + Worker + Self-Employed %)">By Placement %</button>
+                ${buildChartActions('Radar / Spider Chart')}
+              </div>
             </div>
             <div class="vc-card-body">
               <div class="vc-donut-layout">
@@ -10346,11 +10365,10 @@
                     <thead>
                       <tr>
                         <th>Top 5 Trades</th>
-                        <th>Trainees</th>
-                        <th>Engaged</th>
+                        <th>Placed (A+W+S)</th>
                         <th>Appr.</th>
                         <th>Worker</th>
-                        <th>Self/High</th>
+                        <th>Self Emp.</th>
                       </tr>
                     </thead>
                     <tbody>
