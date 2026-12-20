@@ -1944,6 +1944,94 @@
         border-color: #60a5fa;
         color: #ffffff;
       }
+
+      /* Dark mode overrides for Advanced Charts 12–19 */
+      html[data-theme="dark"] .vc-adv-scroll-box {
+        background: #131c31;
+        border-color: #334155;
+      }
+
+      html[data-theme="dark"] .vc-heatmap-table th {
+        background: #1e293b;
+        color: #cbd5e1;
+        border-color: #334155;
+      }
+
+      html[data-theme="dark"] .vc-heatmap-table td {
+        border-color: #334155;
+        color: #e2e8f0;
+      }
+
+      html[data-theme="dark"] .vc-heatmap-table td.vc-hm-zero {
+        background: #0f172a !important;
+        color: #64748b !important;
+      }
+
+      html[data-theme="dark"] .vc-heatmap-table td.vc-hm-trade-lbl {
+        background: #1e293b;
+        color: #f1f5f9;
+      }
+
+      html[data-theme="dark"] .vc-empty-chart-note {
+        background: #1e293b;
+        border-color: #334155;
+        color: #94a3b8;
+      }
+
+      html[data-theme="dark"] .vc-sunburst-legend-item {
+        background: #1e293b;
+        border-color: #334155;
+        color: #e2e8f0;
+      }
+
+      html[data-theme="dark"] .vc-sunburst-legend-item.active-filter {
+        background: rgba(37, 99, 235, 0.28);
+        border-color: #60a5fa;
+        color: #eff6ff;
+      }
+
+      html[data-theme="dark"] .vc-treemap-group-box {
+        background: #1e293b;
+        border-color: #475569;
+      }
+
+      html[data-theme="dark"] .vc-dumbbell-rail {
+        background: #475569;
+      }
+
+      html[data-theme="dark"] .vc-dumbbell-row:hover {
+        background: rgba(37, 99, 235, 0.16);
+      }
+
+      html[data-theme="dark"] .vc-dumbbell-row.active-filter {
+        background: rgba(37, 99, 235, 0.28);
+        border-color: #60a5fa;
+      }
+
+      html[data-theme="dark"] .vc-dumbbell-trade {
+        color: #f1f5f9;
+      }
+
+      html[data-theme="dark"] .vc-svg-bg-quad {
+        fill-opacity: 0.14 !important;
+      }
+
+      html[data-theme="dark"] .vc-svg-box-bg {
+        fill: #0f172a !important;
+        stroke: #475569 !important;
+      }
+
+      html[data-theme="dark"] .vc-svg-stroke-ink {
+        stroke: #f8fafc !important;
+      }
+
+      html[data-theme="dark"] .vc-hm-gradient {
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      html[data-theme="dark"] .vc-tm-hdr-text {
+        fill: #f8fafc !important;
+      }
     }
 
     /* =====================================================================
@@ -2822,6 +2910,344 @@
     .year-banner.vc-clickable-banner:hover {
       filter: brightness(1.08);
     }
+
+    /* =====================================================================
+       ADVANCED VISUAL CHARTS (CHARTS 12–19: SANKEY, BUBBLE, HEATMAP,
+       TREEMAP, BUMP, BOX-PLOT, SUNBURST, DUMBBELL)
+       ===================================================================== */
+    .vc-adv-scroll-box {
+      width: 100%;
+      overflow-x: auto;
+      background: #fafcff;
+      border: 1px solid var(--border-crisp);
+      border-radius: 6px;
+      padding: 0.45rem;
+      box-sizing: border-box;
+    }
+
+    .vc-empty-chart-note {
+      padding: 1.15rem 1rem;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+    }
+
+    /* Sankey Flow */
+    .vc-sankey-link {
+      cursor: pointer;
+      transition: fill-opacity 0.16s ease;
+    }
+
+    .vc-sankey-link:hover {
+      fill-opacity: 0.78 !important;
+    }
+
+    .vc-sankey-node {
+      cursor: pointer;
+      transition: opacity 0.14s ease, filter 0.14s ease;
+    }
+
+    .vc-sankey-node:hover {
+      filter: brightness(1.1);
+    }
+
+    .vc-sankey-node.is-static {
+      cursor: default;
+    }
+
+    .vc-sankey-node.is-static:hover {
+      filter: none;
+    }
+
+    /* Bubble Matrix */
+    .vc-bubble-circle {
+      cursor: pointer;
+      transition: fill-opacity 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .vc-bubble-circle:hover {
+      fill-opacity: 0.85 !important;
+      stroke-width: 2.8 !important;
+    }
+
+    /* Heatmap Table */
+    .vc-heatmap-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 2px;
+      font-size: 0.69rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vc-heatmap-table th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 800;
+      padding: 0.34rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-crisp);
+      text-align: center;
+      white-space: nowrap;
+      font-size: 0.65rem;
+    }
+
+    .vc-heatmap-table th.vc-hm-corner {
+      text-align: left;
+      min-width: 130px;
+    }
+
+    .vc-heatmap-table td {
+      padding: 0.3rem 0.32rem;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: 800;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      white-space: nowrap;
+    }
+
+    .vc-heatmap-table td.vc-hm-trade-lbl {
+      text-align: left;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 800;
+      max-width: 185px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .vc-heatmap-table td.vc-hm-trade-lbl:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .vc-heatmap-table td.vc-hm-cell {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .vc-heatmap-table td.vc-hm-cell:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 2px #1d4ed8;
+      position: relative;
+      z-index: 2;
+    }
+
+    .vc-heatmap-table td.vc-hm-zero {
+      background: #f8fafc;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .vc-hm-sub {
+      display: block;
+      font-size: 0.57rem;
+      font-weight: 700;
+      opacity: 0.88;
+      margin-top: 1px;
+    }
+
+    /* Treemap */
+    .vc-treemap-rect {
+      cursor: pointer;
+      transition: filter 0.14s ease, stroke-width 0.14s ease;
+    }
+
+    .vc-treemap-rect:hover {
+      filter: brightness(1.08);
+      stroke-width: 2.2 !important;
+    }
+
+    /* Bump Chart */
+    .vc-bump-line {
+      cursor: pointer;
+      transition: stroke-width 0.14s ease, opacity 0.14s ease;
+    }
+
+    .vc-bump-line:hover {
+      stroke-width: 4.2 !important;
+      opacity: 1 !important;
+    }
+
+    .vc-bump-node {
+      cursor: pointer;
+    }
+
+    /* Box-and-Whisker */
+    .vc-boxplot-group {
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .vc-boxplot-group:hover rect.vc-bp-iqr {
+      filter: brightness(1.12);
+    }
+
+    /* Sunburst */
+    .vc-sunburst-arc {
+      cursor: pointer;
+      transition: opacity 0.14s ease, filter 0.14s ease;
+    }
+
+    .vc-sunburst-arc:hover {
+      filter: brightness(1.12);
+      opacity: 0.92;
+    }
+
+    .vc-sunburst-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      font-size: 0.67rem;
+      font-weight: 700;
+    }
+
+    .vc-sunburst-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.18rem 0.42rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-crisp);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .vc-sunburst-legend-item:hover {
+      border-color: #2563eb;
+    }
+
+    .vc-sunburst-legend-item.active-filter {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+
+    /* Dumbbell YoY Gap Chart */
+    .vc-dumbbell-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+    }
+
+    .vc-dumbbell-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 1.35fr) 2.2fr 60px;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.24rem 0.35rem;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .vc-dumbbell-row:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .vc-dumbbell-row.active-filter {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .vc-dumbbell-trade {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vc-dumbbell-track {
+      position: relative;
+      height: 18px;
+      margin: 0 7px;
+      display: flex;
+      align-items: center;
+    }
+
+    .vc-dumbbell-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #cbd5e1;
+      border-radius: 2px;
+    }
+
+    .vc-dumbbell-conn {
+      position: absolute;
+      height: 4px;
+      border-radius: 2px;
+      z-index: 1;
+    }
+
+    .vc-dumbbell-dot {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: transform 0.12s ease;
+    }
+
+    .vc-dumbbell-dot:hover {
+      transform: translateX(-50%) scale(1.28);
+    }
+
+    .vc-dumbbell-delta {
+      text-align: right;
+      font-size: 0.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vc-dumbbell-axis {
+      display: grid;
+      grid-template-columns: minmax(110px, 1.35fr) 2.2fr 60px;
+      gap: 0.5rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 0.35rem;
+    }
+
+    .vc-dumbbell-axis-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vc-hm-scale-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .vc-hm-gradient {
+      display: inline-block;
+      width: 68px;
+      height: 9px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #eff6ff 0%, #93c5fd 35%, #2563eb 70%, #1e3a8a 100%);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
 
     .vc-view-students-btn {
       background: #0f766e !important;
@@ -3848,11 +4274,12 @@
 
           <div id="visualChartsPresetsGroup" class="preset-group" style="display: none;">
             <span class="preset-label">Charts View:</span>
-            <button type="button" class="preset-btn active" id="vcFilterBtn_all" onclick="setVisualChartsSectionFilter('all')">All 11 Charts</button>
+            <button type="button" class="preset-btn active" id="vcFilterBtn_all" onclick="setVisualChartsSectionFilter('all')">All 19 Charts</button>
             <button type="button" class="preset-btn" id="vcFilterBtn_distribution" onclick="setVisualChartsSectionFilter('distribution')">Pie, Donut & Gauge</button>
             <button type="button" class="preset-btn" id="vcFilterBtn_trades" onclick="setVisualChartsSectionFilter('trades')">Trade Bars & Radar</button>
             <button type="button" class="preset-btn" id="vcFilterBtn_trends" onclick="setVisualChartsSectionFilter('trends')">Year & Cohort Trends</button>
             <button type="button" class="preset-btn" id="vcFilterBtn_insights" onclick="setVisualChartsSectionFilter('insights')">Salary & Top Recruiters</button>
+            <button type="button" class="preset-btn" id="vcFilterBtn_advanced" onclick="setVisualChartsSectionFilter('advanced')">New Charts (12–19)</button>
           </div>
         </div>
       </div>
@@ -7959,7 +8386,7 @@
 
     function setVisualChartsSectionFilter(sectionKey) {
       visualChartsSectionFilter = sectionKey || 'all';
-      ['all', 'distribution', 'trades', 'trends', 'insights'].forEach(k => {
+      ['all', 'distribution', 'trades', 'trends', 'insights', 'advanced'].forEach(k => {
         const btn = document.getElementById(`vcFilterBtn_${k}`);
         if (btn) btn.classList.toggle('active', k === visualChartsSectionFilter);
       });
@@ -10363,10 +10790,15 @@
     }
 
     /*************************************************************************
-     * VISUAL CHARTS & 360° ANALYTICS DASHBOARD ENGINE (12 INTERACTIVE CHARTS)
+     * VISUAL CHARTS & 360° ANALYTICS DASHBOARD ENGINE (19 INTERACTIVE CHARTS)
      *************************************************************************/
     let visualChartsTradeSortMode = 'engagement'; // 'engagement' | 'strength' | 'alpha'
     let visualChartsRadarSortMode = 'placed_pct'; // 'placed_pct' | 'placed_count'
+    let visualChartsSankeyMode = 'trade'; // 'trade' | 'duration'
+    let visualChartsBubbleMetric = 'engagement'; // 'engagement' | 'placement'
+    let visualChartsHeatmapMode = 'year'; // 'year' | 'status' | 'location'
+    let visualChartsTreemapMode = 'status_trade'; // 'status_trade' | 'loc_company'
+    let visualChartsDumbbellMode = 'prev_latest'; // 'prev_latest' | 'first_latest'
 
     function setVisualChartsTradeSortMode(mode) {
       visualChartsTradeSortMode = mode || 'engagement';
@@ -10376,6 +10808,231 @@
     function setVisualChartsRadarSortMode(mode) {
       visualChartsRadarSortMode = mode || 'placed_pct';
       renderMainTable();
+    }
+
+    function setVisualChartsSankeyMode(mode) {
+      visualChartsSankeyMode = mode || 'trade';
+      renderMainTable();
+    }
+
+    function setVisualChartsBubbleMetric(mode) {
+      visualChartsBubbleMetric = mode || 'engagement';
+      renderMainTable();
+    }
+
+    function setVisualChartsHeatmapMode(mode) {
+      visualChartsHeatmapMode = mode || 'year';
+      renderMainTable();
+    }
+
+    function setVisualChartsTreemapMode(mode) {
+      visualChartsTreemapMode = mode || 'status_trade';
+      renderMainTable();
+    }
+
+    function setVisualChartsDumbbellMode(mode) {
+      visualChartsDumbbellMode = mode || 'prev_latest';
+      renderMainTable();
+    }
+
+    function filterByTradeAndYearFromChart(tradeName, passOutYear) {
+      const trSet = selectedFilterSets.trade;
+      const pySet = selectedFilterSets.passOutYear;
+      if (!trSet || !pySet || !tradeName || !passOutYear || passOutYear === 'Unspecified') return;
+      if (trSet.size === 1 && trSet.has(tradeName) && pySet.size === 1 && pySet.has(passOutYear)) {
+        trSet.clear();
+        pySet.clear();
+      } else {
+        trSet.clear();
+        trSet.add(tradeName);
+        pySet.clear();
+        pySet.add(passOutYear);
+      }
+      updateMultiSelectFilterUI('trade');
+      updateMultiSelectFilterUI('passOutYear');
+      applyFiltersAndRender();
+    }
+
+    function filterByTradeAndLocationFromChart(tradeName, locationName) {
+      const trSet = selectedFilterSets.trade;
+      const searchEl = document.getElementById('searchInput');
+      if (!trSet || !tradeName || !locationName) return;
+      const q = formatChartClickQueryForSearch(locationName);
+      const currentSearch = (searchEl?.value || '').trim();
+      const searchMatches = normalizeEntityMergeKey(stripOuterQuotesForDisplayKey(currentSearch)) === normalizeEntityMergeKey(locationName);
+      if (trSet.size === 1 && trSet.has(tradeName) && searchMatches) {
+        trSet.clear();
+        if (searchEl) searchEl.value = '';
+      } else {
+        trSet.clear();
+        trSet.add(tradeName);
+        if (searchEl) searchEl.value = q;
+      }
+      updateMultiSelectFilterUI('trade');
+      applyFiltersAndRender();
+    }
+
+    function filterByMacroAndLocationFromChart(statusCode, locationName) {
+      const statusSet = selectedFilterSets.status;
+      const searchEl = document.getElementById('searchInput');
+      if (!statusSet || !statusCode) return;
+      const targetStatuses = expandStatusFilterCode(statusCode);
+      const isSpecialLoc = !locationName || locationName === 'Other Locations' || locationName === 'Unspecified';
+      const q = isSpecialLoc ? '' : formatChartClickQueryForSearch(locationName);
+      const currentSearch = (searchEl?.value || '').trim();
+      const searchMatches = isSpecialLoc || normalizeEntityMergeKey(stripOuterQuotesForDisplayKey(currentSearch)) === normalizeEntityMergeKey(locationName);
+      const statusMatches = statusSet.size === targetStatuses.length && targetStatuses.every(s => statusSet.has(s));
+      if (statusMatches && searchMatches) {
+        statusSet.clear();
+        if (!isSpecialLoc && searchEl) searchEl.value = '';
+      } else {
+        statusSet.clear();
+        targetStatuses.forEach(s => statusSet.add(s));
+        if (!isSpecialLoc && searchEl) searchEl.value = q;
+      }
+      updateMultiSelectFilterUI('status');
+      applyFiltersAndRender();
+    }
+
+    function filterByTradeAndSalaryFromChart(tradeName, salaryVal) {
+      const trSet = selectedFilterSets.trade;
+      if (!trSet || !tradeName || !(salaryVal > 0)) return;
+      const key = `sal_tr_${normalizeEntityMergeKey(tradeName)}_${salaryVal}`;
+      if (trSet.size === 1 && trSet.has(tradeName) && activeSalaryFilter && activeSalaryFilter.key === key) {
+        trSet.clear();
+        activeSalaryFilter = null;
+      } else {
+        trSet.clear();
+        trSet.add(tradeName);
+        activeSalaryFilter = {
+          key,
+          label: `₹${Number(salaryVal).toLocaleString('en-IN')}`,
+          min: Number(salaryVal),
+          max: Number(salaryVal)
+        };
+      }
+      updateMultiSelectFilterUI('trade');
+      applyFiltersAndRender();
+    }
+
+    function shortChartLabel(str, maxLen = 18) {
+      const s = String(str || '').trim();
+      if (s.length <= maxLen) return s;
+      return s.slice(0, Math.max(1, maxLen - 1)).trimEnd() + '…';
+    }
+
+    function computeQuantiles(sortedArr) {
+      if (!sortedArr || sortedArr.length === 0) return null;
+      const qAt = (p) => {
+        const pos = (sortedArr.length - 1) * p;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        if (sortedArr[base + 1] !== undefined) {
+          return sortedArr[base] + rest * (sortedArr[base + 1] - sortedArr[base]);
+        }
+        return sortedArr[base];
+      };
+      const q1 = qAt(0.25);
+      const median = qAt(0.5);
+      const q3 = qAt(0.75);
+      const iqr = Math.max(0, q3 - q1);
+      const lowerFence = q1 - 1.5 * iqr;
+      const upperFence = q3 + 1.5 * iqr;
+      const inliers = sortedArr.filter(v => v >= lowerFence && v <= upperFence);
+      const outliers = sortedArr.filter(v => v < lowerFence || v > upperFence);
+      return {
+        min: sortedArr[0],
+        max: sortedArr[sortedArr.length - 1],
+        whiskerLow: inliers.length > 0 ? inliers[0] : sortedArr[0],
+        whiskerHigh: inliers.length > 0 ? inliers[inliers.length - 1] : sortedArr[sortedArr.length - 1],
+        q1,
+        median,
+        q3,
+        outliers
+      };
+    }
+
+    function describeArcDonutSlice(cx, cy, rInner, rOuter, startAngle, endAngle) {
+      const span = endAngle - startAngle;
+      if (span <= 0.0001) return '';
+      const clampedSpan = Math.min(span, Math.PI * 2 - 0.0008);
+      const eA = startAngle + clampedSpan;
+      const largeArc = clampedSpan > Math.PI ? 1 : 0;
+      const x1 = cx + rOuter * Math.cos(startAngle);
+      const y1 = cy + rOuter * Math.sin(startAngle);
+      const x2 = cx + rOuter * Math.cos(eA);
+      const y2 = cy + rOuter * Math.sin(eA);
+      const x3 = cx + rInner * Math.cos(eA);
+      const y3 = cy + rInner * Math.sin(eA);
+      const x4 = cx + rInner * Math.cos(startAngle);
+      const y4 = cy + rInner * Math.sin(startAngle);
+      return [
+        `M ${x1.toFixed(2)} ${y1.toFixed(2)}`,
+        `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,
+        `L ${x3.toFixed(2)} ${y3.toFixed(2)}`,
+        `A ${rInner} ${rInner} 0 ${largeArc} 0 ${x4.toFixed(2)} ${y4.toFixed(2)}`,
+        'Z'
+      ].join(' ');
+    }
+
+    function computeTreemapRects(items, x, y, w, h) {
+      const valid = items.filter(it => it.value > 0).sort((a, b) => b.value - a.value);
+      const out = [];
+      function sliceDice(list, rx, ry, rw, rh) {
+        if (list.length === 0 || rw <= 0 || rh <= 0) return;
+        if (list.length === 1) {
+          out.push({ ...list[0], x: rx, y: ry, w: rw, h: rh });
+          return;
+        }
+        const totalVal = list.reduce((s, i) => s + i.value, 0);
+        if (totalVal <= 0) return;
+        let half = 0;
+        let splitIdx = 1;
+        for (let i = 0; i < list.length - 1; i++) {
+          half += list[i].value;
+          if (half >= totalVal / 2) {
+            splitIdx = i + 1;
+            break;
+          }
+        }
+        const first = list.slice(0, splitIdx);
+        const second = list.slice(splitIdx);
+        const firstFrac = first.reduce((s, i) => s + i.value, 0) / totalVal;
+        if (rw >= rh) {
+          const fw = rw * firstFrac;
+          sliceDice(first, rx, ry, fw, rh);
+          sliceDice(second, rx + fw, ry, rw - fw, rh);
+        } else {
+          const fh = rh * firstFrac;
+          sliceDice(first, rx, ry, rw, fh);
+          sliceDice(second, rx, ry + fh, rw, rh - fh);
+        }
+      }
+      sliceDice(valid, x, y, w, h);
+      return out;
+    }
+
+    function getHeatmapCellColors(frac, palette = 'blue') {
+      const f = Math.max(0, Math.min(1, frac));
+      if (palette === 'emerald') {
+        if (f >= 0.75) return { bg: '#065f46', fg: '#ffffff' };
+        if (f >= 0.55) return { bg: '#059669', fg: '#ffffff' };
+        if (f >= 0.35) return { bg: '#34d399', fg: '#064e3b' };
+        if (f >= 0.15) return { bg: '#a7f3d0', fg: '#064e3b' };
+        return { bg: '#ecfdf5', fg: '#065f46' };
+      }
+      if (palette === 'purple') {
+        if (f >= 0.75) return { bg: '#4c1d95', fg: '#ffffff' };
+        if (f >= 0.5) return { bg: '#6d28d9', fg: '#ffffff' };
+        if (f >= 0.25) return { bg: '#a78bfa', fg: '#2e1065' };
+        return { bg: '#ede9fe', fg: '#4c1d95' };
+      }
+      // default 'blue'
+      if (f >= 0.75) return { bg: '#1e3a8a', fg: '#ffffff' };
+      if (f >= 0.55) return { bg: '#2563eb', fg: '#ffffff' };
+      if (f >= 0.35) return { bg: '#60a5fa', fg: '#0f172a' };
+      if (f >= 0.15) return { bg: '#bfdbfe', fg: '#1e3a8a' };
+      return { bg: '#eff6ff', fg: '#1e3a8a' };
     }
 
     function filterByCareerStatusFromChart(statusName) {
@@ -10835,6 +11492,7 @@
       const showTrades = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'trades';
       const showTrends = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'trends';
       const showInsights = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'insights';
+      const showAdvanced = visualChartsSectionFilter === 'all' || visualChartsSectionFilter === 'advanced';
 
       // =====================================================================
       // CHART 1: DONUT CHART (7 CANONICAL CAREER STATUSES)
@@ -11257,6 +11915,1052 @@
         </div>
       `;
 
+      const macroMetaMap = {
+        JOB_APPRENTICE_ONLY: { label: 'Job + Apprentice', short: 'Job+Appr', color: '#16a34a' },
+        SELF_EMPLOYED_ONLY: { label: 'Self Employed', short: 'Self Emp', color: '#7c3aed' },
+        HIGHER_EDU_ITI_ONLY: { label: 'Higher Edu / ITI', short: 'Higher/ITI', color: '#475569' },
+        Unemployed: { label: 'Unemployed', short: 'Unemp', color: '#dc2626' }
+      };
+      const getMacroKey = (st) => {
+        if (st === 'Apprentice' || st === 'Worker') return 'JOB_APPRENTICE_ONLY';
+        if (st === 'Self Employed (With loan)' || st === 'Self Employed (Without Loan)') return 'SELF_EMPLOYED_ONLY';
+        if (st === 'Higher Education' || st === 'Another Course in ITI') return 'HIGHER_EDU_ITI_ONLY';
+        return 'Unemployed';
+      };
+
+      let advancedChartsHtml = '';
+      if (showAdvanced) {
+        // Canonical top merged locations lookup for Sankey/Heatmap/Treemap
+        const topMergedLocsAll = getMergedEntityTopList(locationMap, 7);
+        const topLocKeyToLabel = new Map();
+        topMergedLocsAll.forEach(item => {
+          topLocKeyToLabel.set(normalizeEntityMergeKey(item.name), item.name);
+        });
+        const getCanonicalLocLabel = (s) => {
+          const rawLoc = (s.district || s.company_address || s.buisness_location || s.institute_location || '').trim();
+          if (!rawLoc || rawLoc === '-' || ['NA', 'N/A', 'NULL'].includes(rawLoc.toUpperCase())) return 'Unspecified';
+          const k = normalizeEntityMergeKey(rawLoc);
+          return topLocKeyToLabel.get(k) || 'Other Locations';
+        };
+        const getCanonicalCompLabel = (s) => {
+          const rawOrg = (s.company_name || s.another_institute_name || s.smart_detail || '').trim();
+          if (!rawOrg || rawOrg === '-' || ['NA', 'N/A', 'NULL'].includes(rawOrg.toUpperCase())) return '';
+          return cleanEntityDisplayText(rawOrg);
+        };
+
+        // -----------------------------------------------------------------
+        // CHART 12: SANKEY FLOW DIAGRAM (Left -> Career Stream -> Location)
+        // -----------------------------------------------------------------
+        const skTopTrades = tradesListByStrength.slice(0, 6).map(t => t.trade_name);
+        const skTopTradeSet = new Set(skTopTrades);
+        const skTopLocs = topMergedLocsAll.slice(0, 5).map(l => l.name);
+        const skTopLocSet = new Set(skTopLocs);
+
+        const leftMap = new Map();
+        const midMap = new Map();
+        const rightMap = new Map();
+        const linkLM = new Map();
+        const linkMR = new Map();
+
+        students.forEach(s => {
+          const st = CANONICAL_CAREER_STATUSES.includes(s.status) ? s.status : 'Unemployed';
+          const tr = s.trade_name || 'UNSPECIFIED TRADE';
+          const leftKey = visualChartsSankeyMode === 'duration'
+            ? (isTwoYearItiTrade(tr) ? '2-Year ITI Trades' : '1-Year ITI Trades')
+            : (skTopTradeSet.has(tr) ? tr : 'Other Trades');
+          const midKey = getMacroKey(st);
+          const rawLocLabel = getCanonicalLocLabel(s);
+          const rightKey = skTopLocSet.has(rawLocLabel)
+            ? rawLocLabel
+            : (rawLocLabel === 'Unspecified' ? 'Unspecified' : 'Other Locations');
+
+          leftMap.set(leftKey, (leftMap.get(leftKey) || 0) + 1);
+          midMap.set(midKey, (midMap.get(midKey) || 0) + 1);
+          rightMap.set(rightKey, (rightMap.get(rightKey) || 0) + 1);
+
+          const lmKey = `${leftKey}|||${midKey}`;
+          linkLM.set(lmKey, (linkLM.get(lmKey) || 0) + 1);
+
+          const mrKey = `${midKey}|||${rightKey}`;
+          linkMR.set(mrKey, (linkMR.get(mrKey) || 0) + 1);
+        });
+
+        const skW = 876, skH = 310, skPadT = 26, skPadB = 14, skGap = 8;
+        const skColW = 14;
+        const skX1 = 180, skX2 = 431, skX3 = 682;
+        const skAvailH = skH - skPadT - skPadB;
+
+        const layoutSankeyCol = (entries, xPos, colorFn) => {
+          const totalNodes = Math.max(1, entries.reduce((s, e) => s + e.value, 0));
+          const gapTotal = Math.max(0, entries.length - 1) * skGap;
+          const usableH = Math.max(32, skAvailH - gapTotal);
+          const rawHeights = entries.map(e => Math.max(5, (e.value / totalNodes) * usableH));
+          const rawSum = rawHeights.reduce((a, b) => a + b, 0);
+          const scale = rawSum > usableH && rawSum > 0 ? (usableH / rawSum) : 1;
+          const finalHeights = rawHeights.map(h => Math.max(3, h * scale));
+          const blockH = finalHeights.reduce((a, b) => a + b, 0) + gapTotal;
+          let cy = skPadT + Math.max(0, (skAvailH - blockH) / 2);
+          const posMap = new Map();
+          const nodes = entries.map((e, idx) => {
+            const h = finalHeights[idx];
+            const node = { key: e.key, label: e.label || e.key, value: e.value, x: xPos, y: cy, h, color: colorFn(e.key, idx), outY: cy, inY: cy };
+            posMap.set(e.key, node);
+            cy += h + skGap;
+            return node;
+          });
+          return { nodes, posMap };
+        };
+
+        const leftPalette = ['#2563eb', '#0284c7', '#0d9488', '#16a34a', '#7c3aed', '#d97706', '#64748b'];
+        const rightPalette = ['#0f766e', '#0369a1', '#4338ca', '#b45309', '#be123c', '#64748b', '#94a3b8'];
+
+        const leftEntries = Array.from(leftMap.entries()).map(([key, value]) => ({ key, value })).sort((a, b) => b.value - a.value);
+        const midOrder = ['JOB_APPRENTICE_ONLY', 'SELF_EMPLOYED_ONLY', 'HIGHER_EDU_ITI_ONLY', 'Unemployed'];
+        const midEntries = midOrder.filter(k => (midMap.get(k) || 0) > 0).map(k => ({ key: k, label: macroMetaMap[k].short, value: midMap.get(k) }));
+        const rightEntries = Array.from(rightMap.entries()).map(([key, value]) => ({ key, value })).sort((a, b) => {
+          if (a.key === 'Unspecified') return 1;
+          if (b.key === 'Unspecified') return -1;
+          if (a.key === 'Other Locations') return 1;
+          if (b.key === 'Other Locations') return -1;
+          return b.value - a.value;
+        });
+
+        const col1 = layoutSankeyCol(leftEntries, skX1, (k, i) => k === 'Other Trades' ? '#64748b' : (k === '2-Year ITI Trades' ? '#2563eb' : (k === '1-Year ITI Trades' ? '#0d9488' : leftPalette[i % leftPalette.length])));
+        const col2 = layoutSankeyCol(midEntries, skX2, (k) => macroMetaMap[k].color);
+        const col3 = layoutSankeyCol(rightEntries, skX3, (k, i) => k === 'Unspecified' ? '#94a3b8' : (k === 'Other Locations' ? '#64748b' : rightPalette[i % rightPalette.length]));
+
+        // Vertical collision-avoidance for middle-column pill labels
+        const col2PillPositions = col2.nodes.map(n => ({ key: n.key, y: n.y + n.h / 2 }));
+        for (let i = 1; i < col2PillPositions.length; i++) {
+          if (col2PillPositions[i].y - col2PillPositions[i - 1].y < 20) {
+            col2PillPositions[i].y = col2PillPositions[i - 1].y + 20;
+          }
+        }
+        const maxPillBottom = skH - 12;
+        if (col2PillPositions.length > 0 && col2PillPositions[col2PillPositions.length - 1].y > maxPillBottom) {
+          col2PillPositions[col2PillPositions.length - 1].y = maxPillBottom;
+          for (let i = col2PillPositions.length - 2; i >= 0; i--) {
+            if (col2PillPositions[i + 1].y - col2PillPositions[i].y < 20) {
+              col2PillPositions[i].y = Math.max(skPadT + 8, col2PillPositions[i + 1].y - 20);
+            }
+          }
+        }
+        const col2PillYMap = new Map(col2PillPositions.map(p => [p.key, p.y]));
+
+        const skLinksSvg = [];
+        // Left -> Mid ribbons
+        Array.from(linkLM.entries()).sort((a, b) => b[1] - a[1]).forEach(([pair, val]) => {
+          const [lk, mk] = pair.split('|||');
+          const n1 = col1.posMap.get(lk);
+          const n2 = col2.posMap.get(mk);
+          if (!n1 || !n2 || val <= 0) return;
+          const h1 = (val / Math.max(1, n1.value)) * n1.h;
+          const h2 = (val / Math.max(1, n2.value)) * n2.h;
+          const y1 = n1.outY; n1.outY += h1;
+          const y2 = n2.inY; n2.inY += h2;
+          const x1 = n1.x + skColW, x2 = n2.x, cx = (x1 + x2) / 2;
+          const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx.toFixed(1)} ${y1.toFixed(1)}, ${cx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x2.toFixed(1)} ${(y2 + h2).toFixed(1)} C ${cx.toFixed(1)} ${(y2 + h2).toFixed(1)}, ${cx.toFixed(1)} ${(y1 + h1).toFixed(1)}, ${x1.toFixed(1)} ${(y1 + h1).toFixed(1)} Z`;
+          const isOther = lk === 'Other Trades';
+          const clickAttr = visualChartsSankeyMode === 'duration'
+            ? `onclick="filterByDurationFromChart('${lk === '2-Year ITI Trades' ? '2yr' : '1yr'}', '${mk}')"`
+            : (!isOther ? `data-trade="${escapeHtml(lk)}" onclick="filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), '${mk}')"` : `onclick="filterByMacroGroupFromChart('${mk}')"`);
+          skLinksSvg.push(`<path class="vc-sankey-link" d="${d}" fill="${n2.color}" fill-opacity="0.30" ${clickAttr}><title>${escapeHtml(lk)} → ${escapeHtml(macroMetaMap[mk].label)}: ${val} (${fmtPct(val, total)}) — Click to filter</title></path>`);
+        });
+        // Mid -> Right ribbons (click filters BOTH career stream + location!)
+        Array.from(linkMR.entries()).sort((a, b) => b[1] - a[1]).forEach(([pair, val]) => {
+          const [mk, rk] = pair.split('|||');
+          const n1 = col2.posMap.get(mk);
+          const n2 = col3.posMap.get(rk);
+          if (!n1 || !n2 || val <= 0) return;
+          const h1 = (val / Math.max(1, n1.value)) * n1.h;
+          const h2 = (val / Math.max(1, n2.value)) * n2.h;
+          const y1 = n1.outY; n1.outY += h1;
+          const y2 = n2.inY; n2.inY += h2;
+          const x1 = n1.x + skColW, x2 = n2.x, cx = (x1 + x2) / 2;
+          const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx.toFixed(1)} ${y1.toFixed(1)}, ${cx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x2.toFixed(1)} ${(y2 + h2).toFixed(1)} C ${cx.toFixed(1)} ${(y2 + h2).toFixed(1)}, ${cx.toFixed(1)} ${(y1 + h1).toFixed(1)}, ${x1.toFixed(1)} ${(y1 + h1).toFixed(1)} Z`;
+          const isSpecialDest = rk === 'Other Locations' || rk === 'Unspecified';
+          const clickAttr = `data-loc="${escapeHtml(rk)}" onclick="filterByMacroAndLocationFromChart('${mk}', this.getAttribute('data-loc'))"`;
+          skLinksSvg.push(`<path class="vc-sankey-link" d="${d}" fill="${n1.color}" fill-opacity="0.26" ${clickAttr}><title>${escapeHtml(macroMetaMap[mk].label)} → ${escapeHtml(rk)}: ${val} (${fmtPct(val, total)}) — Click to filter${isSpecialDest ? ' stream' : ' stream + location'}</title></path>`);
+        });
+
+        const sankeyNodesSvg = [
+          ...col1.nodes.map(n => {
+            const isStatic = visualChartsSankeyMode !== 'duration' && n.key === 'Other Trades';
+            const isAct = visualChartsSankeyMode === 'trade' && selectedFilterSets.trade.size === 1 && selectedFilterSets.trade.has(n.key);
+            const clickAttr = visualChartsSankeyMode === 'duration'
+              ? `onclick="filterByDurationFromChart('${n.key === '2-Year ITI Trades' ? '2yr' : '1yr'}')"`
+              : (!isStatic ? `data-trade="${escapeHtml(n.key)}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))"` : '');
+            return `<g class="vc-sankey-node${isStatic ? ' is-static' : ''}" ${clickAttr}><rect x="${n.x}" y="${n.y.toFixed(1)}" width="${skColW}" height="${n.h.toFixed(1)}" rx="2" fill="${n.color}"${isAct ? ' class="vc-svg-stroke-ink" stroke="#0f172a" stroke-width="2"' : ''}><title>${escapeHtml(n.key)}: ${n.value} (${fmtPct(n.value, total)})${isStatic ? '' : ' — Click to filter'}</title></rect><text x="${n.x - 7}" y="${(n.y + n.h / 2 + 3.5).toFixed(1)}" text-anchor="end" class="vc-svg-text" fill="#0f172a" font-size="10" font-weight="800">${escapeHtml(shortChartLabel(n.label, 20))} (${n.value})</text></g>`;
+          }),
+          ...col2.nodes.map(n => {
+            const lblStr = `${n.label} (${n.value})`;
+            const pillW = Math.max(66, lblStr.length * 5.7 + 12);
+            const pillX = n.x + skColW / 2 - pillW / 2;
+            const pillCenterY = col2PillYMap.get(n.key) ?? (n.y + n.h / 2);
+            const pillY = pillCenterY - 8.5;
+            const targetSt = expandStatusFilterCode(n.key);
+            const isAct = targetSt.length > 0 && selectedFilterSets.status.size === targetSt.length && targetSt.every(s => selectedFilterSets.status.has(s));
+            return `<g class="vc-sankey-node" onclick="filterByMacroGroupFromChart('${n.key}')"><rect x="${n.x}" y="${n.y.toFixed(1)}" width="${skColW}" height="${n.h.toFixed(1)}" rx="2" fill="${n.color}"${isAct ? ' class="vc-svg-stroke-ink" stroke="#0f172a" stroke-width="2"' : ''}><title>${escapeHtml(macroMetaMap[n.key].label)}: ${n.value} (${fmtPct(n.value, total)}) — Click to filter</title></rect><rect class="vc-svg-box-bg" x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="${n.color}" stroke-width="${isAct ? '2.2' : '1.2'}" /><text x="${(n.x + skColW / 2).toFixed(1)}" y="${(pillY + 11.7).toFixed(1)}" text-anchor="middle" fill="#0f172a" font-size="8.8" font-weight="800" class="vc-svg-text" pointer-events="none">${escapeHtml(lblStr)}</text></g>`;
+          }),
+          ...col3.nodes.map(n => {
+            const isSpecial = n.key === 'Other Locations' || n.key === 'Unspecified';
+            const isAct = !isSpecial && activeSearchKey && activeSearchKey === normalizeEntityMergeKey(n.key);
+            const clickAttr = !isSpecial ? `data-search-query="${escapeHtml(n.key)}" onclick="searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'))"` : '';
+            return `<g class="vc-sankey-node${isSpecial ? ' is-static' : ''}" ${clickAttr}><rect x="${n.x}" y="${n.y.toFixed(1)}" width="${skColW}" height="${n.h.toFixed(1)}" rx="2" fill="${n.color}"${isAct ? ' class="vc-svg-stroke-ink" stroke="#0f172a" stroke-width="2"' : ''}><title>${escapeHtml(n.key)}: ${n.value} (${fmtPct(n.value, total)})${isSpecial ? '' : ' — Click to live search'}</title></rect><text x="${n.x + skColW + 7}" y="${(n.y + n.h / 2 + 3.5).toFixed(1)}" text-anchor="start" class="vc-svg-text" fill="#0f172a" font-size="10" font-weight="800">${escapeHtml(shortChartLabel(n.label, 20))} (${n.value})</text></g>`;
+          })
+        ].join('');
+
+        // -----------------------------------------------------------------
+        // CHART 13: QUADRANT BUBBLE MATRIX (Strength vs Engagement/Placement % vs Avg Salary)
+        // -----------------------------------------------------------------
+        const tradeSalaryAgg = new Map();
+        students.forEach(s => {
+          if (typeof s.salary_num === 'number' && s.salary_num > 0) {
+            const tr = s.trade_name || 'UNSPECIFIED TRADE';
+            if (!tradeSalaryAgg.has(tr)) tradeSalaryAgg.set(tr, []);
+            tradeSalaryAgg.get(tr).push(s.salary_num);
+          }
+        });
+        const bubbleData = tradesListByStrength.map(t => {
+          const sals = tradeSalaryAgg.get(t.trade_name) || [];
+          const avgSal = sals.length > 0 ? Math.round(sals.reduce((a, b) => a + b, 0) / sals.length) : 0;
+          const metricVal = visualChartsBubbleMetric === 'placement'
+            ? (t.total > 0 ? (t.placed / t.total) * 100 : 0)
+            : (t.total > 0 ? (t.engaged / t.total) * 100 : 0);
+          return {
+            trade_name: t.trade_name,
+            strength: t.total,
+            metricPct: metricVal,
+            avgSal,
+            salCount: sals.length,
+            is2Yr: isTwoYearItiTrade(t.trade_name)
+          };
+        });
+        const maxBubStr = Math.max(10, ...bubbleData.map(b => b.strength));
+        const maxBubSal = Math.max(1, ...bubbleData.map(b => b.avgSal));
+        const avgBubStr = bubbleData.length > 0 ? bubbleData.reduce((a, b) => a + b.strength, 0) / bubbleData.length : 1;
+        const avgBubMetric = total > 0
+          ? (visualChartsBubbleMetric === 'placement'
+              ? ((jobAppCount + selfEmpCount) / total) * 100
+              : (engagedCount / total) * 100)
+          : 50;
+
+        const bW = 556, bH = 295, bPadL = 48, bPadR = 52, bPadT = 24, bPadB = 46;
+        const bPlotW = bW - bPadL - bPadR, bPlotH = bH - bPadT - bPadB;
+        const bxMax = Math.ceil((maxBubStr * 1.12) / 5) * 5;
+        const bx = (val) => bPadL + (Math.max(0, val) / Math.max(1, bxMax)) * bPlotW;
+        const by = (pct) => bPadT + bPlotH - (Math.max(0, Math.min(100, pct)) / 100) * bPlotH;
+        const qCrossX = bx(avgBubStr);
+        const qCrossY = by(avgBubMetric);
+        const avgStrAnchor = qCrossX < bPadL + 28 ? 'start' : (qCrossX > bW - bPadR - 28 ? 'end' : 'middle');
+        const bubbleXTicksSvg = [0, 0.25, 0.5, 0.75, 1].map(f => {
+          const val = Math.round(bxMax * f);
+          const tx = bx(val);
+          return `<line x1="${tx.toFixed(1)}" y1="${bH - bPadB}" x2="${tx.toFixed(1)}" y2="${bH - bPadB + 4}" stroke="#94a3b8" stroke-width="1" /><text x="${tx.toFixed(1)}" y="${bH - bPadB + 14}" text-anchor="middle" class="vc-svg-subtext" fill="#64748b" font-size="8.6" font-weight="700">${val}</text>`;
+        }).join('');
+
+        const placedBubbleLabels = [];
+        const bubbleCirclesSvg = bubbleData.sort((a, b) => b.avgSal - a.avgSal || b.strength - a.strength).map(b => {
+          const cx = bx(b.strength);
+          const cy = by(b.metricPct);
+          const r = b.avgSal > 0 ? (7 + Math.sqrt(b.avgSal / maxBubSal) * 14) : 6.5;
+          const col = b.is2Yr ? '#2563eb' : '#0d9488';
+          const isAct = selectedFilterSets.trade.size === 1 && selectedFilterSets.trade.has(b.trade_name);
+          const salTxt = b.avgSal > 0 ? `Avg ₹${b.avgSal.toLocaleString('en-IN')} (${b.salCount} records)` : 'No salary data';
+          const dash = b.avgSal > 0 ? '' : 'stroke-dasharray="3,2"';
+          const flipBelow = (cy - r - 11) < bPadT;
+          let lblY = flipBelow ? (cy + r + 10) : (cy - r - 3);
+          const showLbl = b.strength >= avgBubStr || r >= 14.5 || isAct;
+          const lblAnchor = cx > bW - bPadR - 42 ? 'end' : (cx < bPadL + 42 ? 'start' : 'middle');
+          let drawLbl = false;
+          if (showLbl) {
+            const collides = placedBubbleLabels.some(pl => Math.abs(pl.x - cx) < 58 && Math.abs(pl.y - lblY) < 10);
+            if (collides) {
+              const altY = flipBelow ? (cy - r - 3) : (cy + r + 10);
+              const altOk = altY >= bPadT + 8 && altY <= bH - bPadB - 3 && !placedBubbleLabels.some(pl => Math.abs(pl.x - cx) < 58 && Math.abs(pl.y - altY) < 10);
+              if (altOk) { lblY = altY; drawLbl = true; }
+              else if (isAct) { drawLbl = true; }
+            } else {
+              drawLbl = true;
+            }
+            if (drawLbl) placedBubbleLabels.push({ x: cx, y: lblY });
+          }
+          return `<g>
+            <circle class="vc-bubble-circle${isAct ? ' vc-svg-stroke-ink' : ''}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${isAct ? '0.84' : (b.avgSal > 0 ? '0.42' : '0.12')}" stroke="${isAct ? '#0f172a' : col}" stroke-width="${isAct ? 2.6 : 1.6}" ${dash} data-trade="${escapeHtml(b.trade_name)}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))">
+              <title>${escapeHtml(b.trade_name)} | Strength: ${b.strength} | ${visualChartsBubbleMetric === 'placement' ? 'Placement' : 'Engagement'}: ${b.metricPct.toFixed(1)}% | ${salTxt} — Click to filter</title>
+            </circle>
+            ${drawLbl ? `<text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${lblAnchor}" class="vc-svg-text" fill="#0f172a" font-size="8.2" font-weight="800" pointer-events="none">${escapeHtml(shortChartLabel(b.trade_name, 13))}</text>` : ''}
+          </g>`;
+        }).join('');
+
+        // -----------------------------------------------------------------
+        // CHART 14: INTERACTIVE NESTED TREEMAP (Status->Trade or Location->Company)
+        // -----------------------------------------------------------------
+        const tmW = 540, tmH = 295;
+        let tmSvgBody = '';
+        let tmHasData = total > 0;
+        if (tmHasData && visualChartsTreemapMode === 'status_trade') {
+          const macroOrder = ['JOB_APPRENTICE_ONLY', 'SELF_EMPLOYED_ONLY', 'HIGHER_EDU_ITI_ONLY', 'Unemployed'];
+          const groupChildren = new Map();
+          macroOrder.forEach(m => groupChildren.set(m, new Map()));
+          students.forEach(s => {
+            const st = CANONICAL_CAREER_STATUSES.includes(s.status) ? s.status : 'Unemployed';
+            const mk = getMacroKey(st);
+            const tr = s.trade_name || 'UNSPECIFIED TRADE';
+            const cm = groupChildren.get(mk);
+            cm.set(tr, (cm.get(tr) || 0) + 1);
+          });
+          const topGroups = macroOrder
+            .map(mk => ({
+              key: mk,
+              label: macroMetaMap[mk].label,
+              color: macroMetaMap[mk].color,
+              value: Array.from(groupChildren.get(mk).values()).reduce((a, b) => a + b, 0)
+            }))
+            .filter(g => g.value > 0);
+          if (topGroups.length === 0) {
+            tmHasData = false;
+          } else {
+            const groupRects = computeTreemapRects(topGroups, 2, 2, tmW - 4, tmH - 4);
+            tmSvgBody = groupRects.map(gr => {
+              const hdrH = (gr.h >= 40 && gr.w >= 64) ? 18 : 0;
+              const hdrMaxChars = Math.max(3, Math.floor((gr.w - 16 - String(gr.value).length * 5.8 - 14) / 5.8));
+              const childArr = Array.from(groupChildren.get(gr.key).entries())
+                .map(([tr, val]) => ({ key: tr, value: val, parent: gr.key, color: gr.color }))
+                .sort((a, b) => b.value - a.value);
+              const shownChildren = childArr.slice(0, 10);
+              const remVal = childArr.slice(10).reduce((a, b) => a + b.value, 0);
+              if (remVal > 0) shownChildren.push({ key: 'Other Trades', value: remVal, parent: gr.key, color: gr.color, isOther: true });
+              const subRects = computeTreemapRects(shownChildren, gr.x + 2, gr.y + hdrH + 2, Math.max(0, gr.w - 4), Math.max(0, gr.h - hdrH - 4));
+              const subHtml = subRects.map((sr, i) => {
+                const alpha = Math.max(0.48, 0.92 - i * 0.055);
+                const showLbl = sr.w >= 50 && sr.h >= 24;
+                const showCnt = sr.w >= 52 && sr.h >= 37;
+                const maxLblChars = Math.max(3, Math.floor((sr.w - 8) / 5.6));
+                const clickAttr = sr.isOther
+                  ? `onclick="filterByMacroGroupFromChart('${gr.key}')"`
+                  : `data-trade="${escapeHtml(sr.key)}" onclick="filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), '${gr.key}')"`;
+                return `<g class="vc-treemap-rect" ${clickAttr}>
+                  <rect x="${sr.x.toFixed(1)}" y="${sr.y.toFixed(1)}" width="${Math.max(1, sr.w - 1).toFixed(1)}" height="${Math.max(1, sr.h - 1).toFixed(1)}" rx="2" fill="${sr.color}" fill-opacity="${alpha.toFixed(2)}" stroke="#ffffff" stroke-width="1">
+                    <title>${escapeHtml(gr.label)} → ${escapeHtml(sr.key)}: ${sr.value} (${fmtPct(sr.value, total)}) — Click to filter</title>
+                  </rect>
+                  ${showLbl ? `<text x="${(sr.x + 4).toFixed(1)}" y="${(sr.y + 13).toFixed(1)}" fill="#ffffff" font-size="${sr.w > 95 ? 9.5 : 8}" font-weight="800" pointer-events="none">${escapeHtml(shortChartLabel(sr.key, maxLblChars))}</text>` : ''}
+                  ${showCnt ? `<text x="${(sr.x + 4).toFixed(1)}" y="${(sr.y + 25).toFixed(1)}" fill="#f8fafc" font-size="8.2" font-weight="700" pointer-events="none">${sr.value} (${fmtPct(sr.value, total)})</text>` : ''}
+                </g>`;
+              }).join('');
+              return `<g>
+                <rect x="${gr.x.toFixed(1)}" y="${gr.y.toFixed(1)}" width="${Math.max(1, gr.w).toFixed(1)}" height="${Math.max(1, gr.h).toFixed(1)}" rx="3" fill="${gr.color}" fill-opacity="0.14" stroke="${gr.color}" stroke-width="1.2" />
+                ${hdrH > 0 ? `<rect x="${gr.x.toFixed(1)}" y="${gr.y.toFixed(1)}" width="${Math.max(1, gr.w).toFixed(1)}" height="${hdrH}" rx="2" fill="${gr.color}" fill-opacity="0.22" style="pointer-events:none;" /><text class="vc-tm-hdr-text" x="${(gr.x + 5).toFixed(1)}" y="${(gr.y + 12.8).toFixed(1)}" fill="${gr.color}" font-size="9.2" font-weight="900" style="cursor:pointer;" onclick="filterByMacroGroupFromChart('${gr.key}')">${escapeHtml(shortChartLabel(gr.label, hdrMaxChars))} (${gr.value})</text>` : ''}
+                ${subHtml}
+              </g>`;
+            }).join('');
+          }
+        } else if (tmHasData) {
+          // Location -> Company Treemap
+          const locCompMap = new Map();
+          const locPalette = ['#0f766e', '#2563eb', '#7c3aed', '#d97706', '#be123c', '#0369a1'];
+          students.forEach(s => {
+            const locLbl = getCanonicalLocLabel(s);
+            const comp = getCanonicalCompLabel(s);
+            if (locLbl === 'Unspecified' && !comp) return;
+            const grpName = locLbl === 'Unspecified' ? 'Other Locations' : locLbl;
+            if (!locCompMap.has(grpName)) locCompMap.set(grpName, new Map());
+            const cm = locCompMap.get(grpName);
+            const key = comp || '(No Company Name)';
+            incrementMergedEntityMap(cm, key);
+          });
+          const hasNamedLoc = Array.from(locCompMap.keys()).some(k => k !== 'Other Locations');
+          const locGroups = Array.from(locCompMap.entries())
+            .filter(([k]) => !hasNamedLoc || k !== 'Other Locations')
+            .map(([k, cm]) => ({
+              key: k,
+              value: Array.from(cm.values()).reduce((a, b) => a + b.count, 0),
+              cm
+            }))
+            .filter(g => g.value > 0)
+            .sort((a, b) => b.value - a.value)
+            .slice(0, 6);
+
+          if (locGroups.length === 0) {
+            tmHasData = false;
+          } else {
+            const groupRects = computeTreemapRects(locGroups.map((g, i) => ({ ...g, color: locPalette[i % locPalette.length] })), 2, 2, tmW - 4, tmH - 4);
+            tmSvgBody = groupRects.map(gr => {
+              const hdrH = (gr.h >= 38 && gr.w >= 64) ? 17 : 0;
+              const hdrMaxChars = Math.max(3, Math.floor((gr.w - 16 - String(gr.value).length * 5.8 - 14) / 5.8));
+              const topComps = getMergedEntityTopList(gr.cm, 8);
+              const subRects = computeTreemapRects(topComps.map(c => ({ key: c.name, value: c.count, variantNames: c.variantNames, color: gr.color })), gr.x + 2, gr.y + hdrH + 2, Math.max(0, gr.w - 4), Math.max(0, gr.h - hdrH - 4));
+              const subHtml = subRects.map((sr, i) => {
+                const alpha = Math.max(0.48, 0.90 - i * 0.06);
+                const showLbl = sr.w >= 50 && sr.h >= 24;
+                const showCnt = sr.w >= 52 && sr.h >= 37;
+                const maxLblChars = Math.max(3, Math.floor((sr.w - 8) / 5.6));
+                const isBlank = sr.key === '(No Company Name)';
+                const mergeHint = sr.variantNames && sr.variantNames.length > 1 ? ` (Merged: ${sr.variantNames.join(' + ')})` : '';
+                const clickAttr = !isBlank
+                  ? `data-search-query="${escapeHtml(sr.key)}" onclick="searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'))"`
+                  : `data-search-query="${escapeHtml(gr.key)}" onclick="searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'))"`;
+                return `<g class="vc-treemap-rect" ${clickAttr}>
+                  <rect x="${sr.x.toFixed(1)}" y="${sr.y.toFixed(1)}" width="${Math.max(1, sr.w - 1).toFixed(1)}" height="${Math.max(1, sr.h - 1).toFixed(1)}" rx="2" fill="${sr.color}" fill-opacity="${alpha.toFixed(2)}" stroke="#ffffff" stroke-width="1">
+                    <title>${escapeHtml(gr.key)} → ${escapeHtml(sr.key)}: ${sr.value} Trainees (${fmtPct(sr.value, gr.value)} of ${escapeHtml(gr.key)})${escapeHtml(mergeHint)} — Click to live search</title>
+                  </rect>
+                  ${showLbl ? `<text x="${(sr.x + 4).toFixed(1)}" y="${(sr.y + 13).toFixed(1)}" fill="#ffffff" font-size="8.4" font-weight="800" pointer-events="none">${escapeHtml(shortChartLabel(sr.key, maxLblChars))}</text>` : ''}
+                  ${showCnt ? `<text x="${(sr.x + 4).toFixed(1)}" y="${(sr.y + 25).toFixed(1)}" fill="#f8fafc" font-size="8" font-weight="700" pointer-events="none">${sr.value} (${fmtPct(sr.value, gr.value)})</text>` : ''}
+                </g>`;
+              }).join('');
+              return `<g>
+                <rect x="${gr.x.toFixed(1)}" y="${gr.y.toFixed(1)}" width="${Math.max(1, gr.w).toFixed(1)}" height="${Math.max(1, gr.h).toFixed(1)}" rx="3" fill="${gr.color}" fill-opacity="0.14" stroke="${gr.color}" stroke-width="1.2" />
+                ${hdrH > 0 ? `<rect x="${gr.x.toFixed(1)}" y="${gr.y.toFixed(1)}" width="${Math.max(1, gr.w).toFixed(1)}" height="${hdrH}" rx="2" fill="${gr.color}" fill-opacity="0.22" style="pointer-events:none;" /><text class="vc-tm-hdr-text" x="${(gr.x + 5).toFixed(1)}" y="${(gr.y + 12.2).toFixed(1)}" fill="${gr.color}" font-size="9" font-weight="900" style="cursor:pointer;" data-search-query="${escapeHtml(gr.key)}" onclick="searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'))">${escapeHtml(shortChartLabel(gr.key, hdrMaxChars))} (${gr.value})</text>` : ''}
+                ${subHtml}
+              </g>`;
+            }).join('');
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // CHART 15: HEATMAP MATRIX (Trade x Year | Trade x Status | Trade x Location)
+        // -----------------------------------------------------------------
+        const hmTrades = tradesListByStrength.slice(0, 14);
+        const hmPassYears = passYearsSorted.map(p => p.year).filter(y => y !== 'Unspecified');
+        const hmStatuses = statusConfig;
+        const hmLocs = topMergedLocsAll.slice(0, 7).map(l => l.name);
+        const hmGradientCss = visualChartsHeatmapMode === 'year'
+          ? 'linear-gradient(90deg, #ecfdf5 0%, #34d399 40%, #059669 75%, #065f46 100%)'
+          : (visualChartsHeatmapMode === 'location'
+              ? 'linear-gradient(90deg, #ede9fe 0%, #a78bfa 45%, #6d28d9 75%, #4c1d95 100%)'
+              : 'linear-gradient(90deg, #eff6ff 0%, #60a5fa 40%, #2563eb 75%, #1e3a8a 100%)');
+
+        let hmHeadersHtml = '';
+        let hmBodyHtml = '';
+        let hmSubtitle = '';
+
+        if (visualChartsHeatmapMode === 'year') {
+          hmSubtitle = 'Engagement % by Trade & Pass-out Year (Click any cell to filter that Trade + Year)';
+          const tyMap = new Map();
+          students.forEach(s => {
+            const tr = s.trade_name || 'UNSPECIFIED TRADE';
+            const yr = (s.pass_out_year && String(s.pass_out_year).trim() !== '' && s.pass_out_year !== '-') ? String(s.pass_out_year).trim() : 'Unspecified';
+            const key = `${tr}|||${yr}`;
+            if (!tyMap.has(key)) tyMap.set(key, { tot: 0, eng: 0 });
+            const o = tyMap.get(key);
+            o.tot++;
+            if (s.status !== 'Unemployed') o.eng++;
+          });
+          hmHeadersHtml = hmPassYears.map(y => `<th>${escapeHtml(y)}</th>`).join('');
+          hmBodyHtml = hmTrades.map(t => {
+            const safeTr = escapeHtml(t.trade_name);
+            const cells = hmPassYears.map(y => {
+              const cell = tyMap.get(`${t.trade_name}|||${y}`);
+              if (!cell || cell.tot === 0) return `<td class="vc-hm-zero">—</td>`;
+              const frac = cell.eng / cell.tot;
+              const { bg, fg } = getHeatmapCellColors(frac, 'emerald');
+              const isAct = selectedFilterSets.trade.size === 1 && selectedFilterSets.trade.has(t.trade_name) && selectedFilterSets.passOutYear.size === 1 && selectedFilterSets.passOutYear.has(y);
+              return `<td class="vc-hm-cell" style="background:${bg}; color:${fg};${isAct ? ' box-shadow:inset 0 0 0 2px #0f172a, inset 0 0 0 3.5px rgba(255,255,255,0.85);' : ''}" data-trade="${safeTr}" data-year="${escapeHtml(y)}" onclick="filterByTradeAndYearFromChart(this.getAttribute('data-trade'), this.getAttribute('data-year'))" title="${safeTr} • ${escapeHtml(y)}: ${cell.eng}/${cell.tot} Engaged (${(frac * 100).toFixed(1)}%) — Click to filter">${(frac * 100).toFixed(0)}%<span class="vc-hm-sub">${cell.eng}/${cell.tot}</span></td>`;
+            }).join('');
+            return `<tr><td class="vc-hm-trade-lbl" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" title="Click to filter ${safeTr}">${safeTr}</td>${cells}</tr>`;
+          }).join('');
+        } else if (visualChartsHeatmapMode === 'status') {
+          hmSubtitle = 'Share (%) of Each Trade Across All 7 Career Statuses (Click any cell to filter Trade + Status)';
+          const tsMap = new Map();
+          students.forEach(s => {
+            const tr = s.trade_name || 'UNSPECIFIED TRADE';
+            const st = CANONICAL_CAREER_STATUSES.includes(s.status) ? s.status : 'Unemployed';
+            const key = `${tr}|||${st}`;
+            tsMap.set(key, (tsMap.get(key) || 0) + 1);
+          });
+          const hmShortStatusLabel = (k, fallback) => {
+            if (k === 'Self Employed (With loan)') return 'Self (Loan)';
+            if (k === 'Self Employed (Without Loan)') return 'Self (No Loan)';
+            if (k === 'Higher Education') return 'Higher Edu';
+            if (k === 'Another Course in ITI') return 'Another ITI';
+            return shortChartLabel(fallback, 13);
+          };
+          hmHeadersHtml = hmStatuses.map(sc => `<th title="${escapeHtml(sc.label)}">${escapeHtml(hmShortStatusLabel(sc.key, sc.label))}</th>`).join('');
+          hmBodyHtml = hmTrades.map(t => {
+            const safeTr = escapeHtml(t.trade_name);
+            const cells = hmStatuses.map(sc => {
+              const cnt = tsMap.get(`${t.trade_name}|||${sc.key}`) || 0;
+              if (cnt === 0) return `<td class="vc-hm-zero">—</td>`;
+              const frac = cnt / Math.max(1, t.total);
+              const { bg, fg } = getHeatmapCellColors(frac, 'blue');
+              const isAct = selectedFilterSets.trade.size === 1 && selectedFilterSets.trade.has(t.trade_name) && selectedFilterSets.status.size === 1 && selectedFilterSets.status.has(sc.key);
+              return `<td class="vc-hm-cell" style="background:${bg}; color:${fg};${isAct ? ' box-shadow:inset 0 0 0 2px #0f172a, inset 0 0 0 3.5px rgba(255,255,255,0.85);' : ''}" data-trade="${safeTr}" data-status="${escapeHtml(sc.key)}" onclick="filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), this.getAttribute('data-status'))" title="${safeTr} • ${escapeHtml(sc.label)}: ${cnt} (${(frac * 100).toFixed(1)}%) — Click to filter">${(frac * 100).toFixed(0)}%<span class="vc-hm-sub">${cnt}</span></td>`;
+            }).join('');
+            return `<tr><td class="vc-hm-trade-lbl" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" title="Click to filter ${safeTr}">${safeTr}</td>${cells}</tr>`;
+          }).join('');
+        } else {
+          hmSubtitle = 'Trainee Concentration Across Top Merged Locations (Click any cell to filter Trade + Live Search Location)';
+          const tlMap = new Map();
+          let maxTlCnt = 1;
+          students.forEach(s => {
+            const tr = s.trade_name || 'UNSPECIFIED TRADE';
+            const locLbl = getCanonicalLocLabel(s);
+            if (!hmLocs.includes(locLbl)) return;
+            const key = `${tr}|||${locLbl}`;
+            const nextVal = (tlMap.get(key) || 0) + 1;
+            tlMap.set(key, nextVal);
+            if (nextVal > maxTlCnt) maxTlCnt = nextVal;
+          });
+          hmHeadersHtml = hmLocs.map(l => `<th title="${escapeHtml(l)}">${escapeHtml(shortChartLabel(l, 14))}</th>`).join('');
+          hmBodyHtml = hmTrades.map(t => {
+            const safeTr = escapeHtml(t.trade_name);
+            const cells = hmLocs.map(l => {
+              const cnt = tlMap.get(`${t.trade_name}|||${l}`) || 0;
+              if (cnt === 0) return `<td class="vc-hm-zero">—</td>`;
+              const frac = cnt / maxTlCnt;
+              const { bg, fg } = getHeatmapCellColors(frac, 'purple');
+              const shareOfTr = fmtPct(cnt, t.total);
+              const isAct = selectedFilterSets.trade.size === 1 && selectedFilterSets.trade.has(t.trade_name) && activeSearchKey === normalizeEntityMergeKey(l);
+              return `<td class="vc-hm-cell" style="background:${bg}; color:${fg};${isAct ? ' box-shadow:inset 0 0 0 2px #0f172a, inset 0 0 0 3.5px rgba(255,255,255,0.85);' : ''}" data-trade="${safeTr}" data-loc="${escapeHtml(l)}" onclick="filterByTradeAndLocationFromChart(this.getAttribute('data-trade'), this.getAttribute('data-loc'))" title="${safeTr} @ ${escapeHtml(l)}: ${cnt} Trainees (${shareOfTr} of trade) — Click to filter">${cnt}<span class="vc-hm-sub">${shareOfTr}</span></td>`;
+            }).join('');
+            return `<tr><td class="vc-hm-trade-lbl" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" title="Click to filter ${safeTr}">${safeTr}</td>${cells}</tr>`;
+          }).join('');
+        }
+
+        // -----------------------------------------------------------------
+        // CHART 16: BUMP / RANK SHIFT CHART (Trade Ranking Over Pass-out Years)
+        // -----------------------------------------------------------------
+        const bumpYears = passYearsSorted.map(p => p.year).filter(y => y !== 'Unspecified');
+        const bumpTrades = tradesListByStrength.slice(0, 8).map(t => t.trade_name);
+        const bumpColors = ['#2563eb', '#16a34a', '#d97706', '#7c3aed', '#dc2626', '#0d9488', '#db2777', '#64748b'];
+        let bumpContentHtml = '';
+
+        if (bumpYears.length < 2 || bumpTrades.length === 0) {
+          bumpContentHtml = `<div class="vc-empty-chart-note">At least <strong>2 Pass-out Years</strong> are required to display trade ranking shifts.<br/><span style="font-weight:600; font-size:0.7rem;">Currently selected: ${bumpYears.length === 1 ? escapeHtml(bumpYears[0]) : 'No valid year'}. Clear Pass-out Year filter to compare batches.</span></div>`;
+        } else {
+          const yearTradeStats = new Map();
+          students.forEach(s => {
+            const yr = (s.pass_out_year && String(s.pass_out_year).trim() !== '' && s.pass_out_year !== '-') ? String(s.pass_out_year).trim() : '';
+            const tr = s.trade_name || 'UNSPECIFIED TRADE';
+            if (!yr || !bumpTrades.includes(tr)) return;
+            const k = `${yr}|||${tr}`;
+            if (!yearTradeStats.has(k)) yearTradeStats.set(k, { tot: 0, eng: 0 });
+            const o = yearTradeStats.get(k);
+            o.tot++;
+            if (s.status !== 'Unemployed') o.eng++;
+          });
+          const rankByYear = new Map();
+          bumpYears.forEach(yr => {
+            const rows = bumpTrades.map(tr => {
+              const st = yearTradeStats.get(`${yr}|||${tr}`);
+              return st && st.tot > 0 ? { tr, pct: (st.eng / st.tot) * 100, eng: st.eng, tot: st.tot } : null;
+            }).filter(Boolean).sort((a, b) => b.pct - a.pct || b.tot - a.tot);
+            const rMap = new Map();
+            rows.forEach((r, idx) => rMap.set(r.tr, { rank: idx + 1, pct: r.pct, eng: r.eng, tot: r.tot }));
+            rankByYear.set(yr, rMap);
+          });
+
+          const bpW = 540, bpH = 290, bpPadL = 114, bpPadR = 118, bpPadT = 28, bpPadB = 28;
+          const bpPlotW = bpW - bpPadL - bpPadR, bpPlotH = bpH - bpPadT - bpPadB;
+          const maxRanks = Math.max(2, bumpTrades.length);
+          const getBpX = (i) => bpPadL + (i / Math.max(1, bumpYears.length - 1)) * bpPlotW;
+          const getBpY = (r) => bpPadT + ((r - 1) / Math.max(1, maxRanks - 1)) * bpPlotH;
+          const hasSingleTradeFilter = selectedFilterSets.trade.size === 1;
+
+          const bumpLinesSvg = [];
+          const bumpNodesSvg = [];
+          const bumpLabelsSvg = [];
+
+          bumpTrades.forEach((tr, ti) => {
+            const col = bumpColors[ti % bumpColors.length];
+            const safeTr = escapeHtml(tr);
+            const isDim = hasSingleTradeFilter && !selectedFilterSets.trade.has(tr);
+            const lineOp = isDim ? '0.18' : '0.82';
+            const pts = [];
+            bumpYears.forEach((yr, yi) => {
+              const info = rankByYear.get(yr)?.get(tr);
+              if (info) pts.push({ x: getBpX(yi), y: getBpY(info.rank), yr, ...info });
+            });
+            if (pts.length === 0) return;
+            for (let i = 0; i < pts.length - 1; i++) {
+              const a = pts[i], b = pts[i + 1];
+              const cx = (a.x + b.x) / 2;
+              bumpLinesSvg.push(`<path class="vc-bump-line" d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${cx.toFixed(1)} ${a.y.toFixed(1)}, ${cx.toFixed(1)} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${hasSingleTradeFilter && !isDim ? '3.4' : '2.4'}" stroke-opacity="${lineOp}" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))"><title>${safeTr} — Click to filter trade</title></path>`);
+            }
+            pts.forEach(p => {
+              bumpNodesSvg.push(`<g class="vc-bump-node" style="opacity:${isDim ? '0.28' : '1'};" data-trade="${safeTr}" data-year="${escapeHtml(p.yr)}" onclick="filterByTradeAndYearFromChart(this.getAttribute('data-trade'), this.getAttribute('data-year'))"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9.5" fill="${col}" stroke="#ffffff" stroke-width="1.6"><title>${safeTr} • ${escapeHtml(p.yr)}: Rank #${p.rank} (${p.pct.toFixed(1)}% Engaged, ${p.eng}/${p.tot}) — Click to filter</title></circle><text x="${p.x.toFixed(1)}" y="${(p.y + 3.2).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900" pointer-events="none">${p.rank}</text></g>`);
+            });
+            const firstPt = pts[0];
+            const lastPt = pts[pts.length - 1];
+            if (firstPt.yr === bumpYears[0]) {
+              bumpLabelsSvg.push(`<text x="${(firstPt.x - 14).toFixed(1)}" y="${(firstPt.y + 3.2).toFixed(1)}" text-anchor="end" fill="${col}" fill-opacity="${isDim ? '0.3' : '1'}" font-size="8.6" font-weight="800" style="cursor:pointer;" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))">${escapeHtml(shortChartLabel(tr, 15))}</text>`);
+            }
+            if (lastPt.yr === bumpYears[bumpYears.length - 1]) {
+              bumpLabelsSvg.push(`<text x="${(lastPt.x + 14).toFixed(1)}" y="${(lastPt.y + 3.2).toFixed(1)}" text-anchor="start" fill="${col}" fill-opacity="${isDim ? '0.3' : '1'}" font-size="8.6" font-weight="800" style="cursor:pointer;" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))">${escapeHtml(shortChartLabel(tr, 12))} (${lastPt.pct.toFixed(0)}%)</text>`);
+            }
+          });
+
+          const yearHeadersSvg = bumpYears.map((yr, yi) => {
+            const x = getBpX(yi);
+            return `<line x1="${x.toFixed(1)}" y1="${bpPadT - 4}" x2="${x.toFixed(1)}" y2="${bpH - bpPadB + 4}" class="vc-svg-grid" stroke="#e2e8f0" stroke-dasharray="3,3" /><text x="${x.toFixed(1)}" y="15" text-anchor="middle" class="vc-svg-text" fill="#0f172a" font-size="10" font-weight="800" style="cursor:pointer;" data-year="${escapeHtml(yr)}" onclick="filterByPassOutYearFromChart(this.getAttribute('data-year'))">${escapeHtml(yr)}</text>`;
+          }).join('');
+
+          bumpContentHtml = `<div class="vc-adv-scroll-box"><svg width="100%" height="${bpH}" viewBox="0 0 ${bpW} ${bpH}" preserveAspectRatio="xMidYMid meet" style="min-width:440px;">${yearHeadersSvg}${bumpLinesSvg.join('')}${bumpNodesSvg.join('')}${bumpLabelsSvg.join('')}</svg></div>`;
+        }
+
+        // -----------------------------------------------------------------
+        // CHART 17: DUMBBELL YEAR-OVER-YEAR GAP CHART
+        // -----------------------------------------------------------------
+        let dumbbellContentHtml = '';
+        let dumbbellSubtitle = 'Engagement % Change Per Trade (Click row to filter trade, dot for trade+year)';
+        if (bumpYears.length < 2) {
+          dumbbellContentHtml = `<div class="vc-empty-chart-note">At least <strong>2 Pass-out Years</strong> are required to compare Year-over-Year placement gaps.<br/><span style="font-weight:600; font-size:0.7rem;">Clear Pass-out Year filter to view batch comparisons.</span></div>`;
+        } else {
+          const latestYr = bumpYears[bumpYears.length - 1];
+          const prevYr = visualChartsDumbbellMode === 'first_latest' ? bumpYears[0] : bumpYears[bumpYears.length - 2];
+          dumbbellSubtitle = `Comparing ${prevYr} → ${latestYr} Engagement % (Click row for trade, dot for trade+year)`;
+          const dbMap = new Map();
+          students.forEach(s => {
+            const yr = (s.pass_out_year && String(s.pass_out_year).trim() !== '' && s.pass_out_year !== '-') ? String(s.pass_out_year).trim() : '';
+            if (yr !== prevYr && yr !== latestYr) return;
+            const tr = s.trade_name || 'UNSPECIFIED TRADE';
+            if (!dbMap.has(tr)) dbMap.set(tr, { tr, pTot: 0, pEng: 0, lTot: 0, lEng: 0 });
+            const o = dbMap.get(tr);
+            if (yr === prevYr) { o.pTot++; if (s.status !== 'Unemployed') o.pEng++; }
+            if (yr === latestYr) { o.lTot++; if (s.status !== 'Unemployed') o.lEng++; }
+          });
+          const dbRows = Array.from(dbMap.values())
+            .filter(o => o.pTot > 0 && o.lTot > 0)
+            .map(o => {
+              const pPct = (o.pEng / o.pTot) * 100;
+              const lPct = (o.lEng / o.lTot) * 100;
+              return { ...o, pPct, lPct, delta: lPct - pPct };
+            })
+            .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
+            .slice(0, 12);
+
+          if (dbRows.length === 0) {
+            dumbbellContentHtml = `<div class="vc-empty-chart-note">No common trades found between <strong>${escapeHtml(prevYr)}</strong> and <strong>${escapeHtml(latestYr)}</strong>.</div>`;
+          } else {
+            const rowsHtml = dbRows.map(r => {
+              const safeTr = escapeHtml(r.tr);
+              const leftPos = Math.min(r.pPct, r.lPct);
+              const connW = Math.max(0.8, Math.abs(r.lPct - r.pPct));
+              const isGain = r.delta > 0.2;
+              const isDrop = r.delta < -0.2;
+              const isFlat = Math.abs(r.delta) < 1.2;
+              const connColor = isGain ? '#16a34a' : (isDrop ? '#dc2626' : '#64748b');
+              const deltaTxt = Math.abs(r.delta) < 0.05 ? '0.0%' : (r.delta > 0 ? '+' : '') + r.delta.toFixed(1) + '%';
+              const isAct = selectedFilterSets.trade.size === 1 && selectedFilterSets.trade.has(r.tr);
+              return `<div class="vc-dumbbell-row${isAct ? ' active-filter' : ''}" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" title="${safeTr}: ${prevYr} ${r.pPct.toFixed(1)}% → ${latestYr} ${r.lPct.toFixed(1)}% (${deltaTxt})">
+                <span class="vc-dumbbell-trade">${safeTr}<span style="display:block; font-size:0.61rem; font-weight:700; color:var(--text-secondary);">${r.pPct.toFixed(0)}% → ${r.lPct.toFixed(0)}%</span></span>
+                <div class="vc-dumbbell-track">
+                  <div class="vc-dumbbell-rail"></div>
+                  <div class="vc-dumbbell-conn" style="left:${leftPos.toFixed(1)}%; width:${connW.toFixed(1)}%; background:${connColor};"></div>
+                  <span class="vc-dumbbell-dot" style="left:${r.pPct.toFixed(1)}%; ${isFlat ? 'width:15px; height:15px; z-index:2;' : ''} background:#ffffff; border:2.5px solid #64748b;" data-trade="${safeTr}" data-year="${escapeHtml(prevYr)}" onclick="event.stopPropagation(); filterByTradeAndYearFromChart(this.getAttribute('data-trade'), this.getAttribute('data-year'))" title="${safeTr} (${escapeHtml(prevYr)}): ${r.pPct.toFixed(1)}% (${r.pEng}/${r.pTot}) — Click to filter"></span>
+                  <span class="vc-dumbbell-dot" style="left:${r.lPct.toFixed(1)}%; ${isFlat ? 'width:8px; height:8px; z-index:3;' : ''} background:${connColor}; border:1.5px solid #ffffff; box-shadow:0 1px 2px rgba(0,0,0,0.28);" data-trade="${safeTr}" data-year="${escapeHtml(latestYr)}" onclick="event.stopPropagation(); filterByTradeAndYearFromChart(this.getAttribute('data-trade'), this.getAttribute('data-year'))" title="${safeTr} (${escapeHtml(latestYr)}): ${r.lPct.toFixed(1)}% (${r.lEng}/${r.lTot}) — Click to filter"></span>
+                </div>
+                <span class="vc-dumbbell-delta" style="color:${connColor};">${deltaTxt}</span>
+              </div>`;
+            }).join('');
+
+            dumbbellContentHtml = `
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size:0.7rem; font-weight:700; align-items:center;">
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:50%;border:2.5px solid #64748b;background:#fff;display:inline-block;"></span>${escapeHtml(prevYr)}</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:#16a34a;display:inline-block;"></span>${escapeHtml(latestYr)} (Gain)</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:#dc2626;display:inline-block;"></span>${escapeHtml(latestYr)} (Drop)</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:#64748b;display:inline-block;"></span>No Change</span>
+              </div>
+              <div class="vc-dumbbell-axis">
+                <span>Trade (Sorted by Gap)</span>
+                <div class="vc-dumbbell-axis-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+                <span style="text-align:right;">Change</span>
+              </div>
+              <div class="vc-dumbbell-list">${rowsHtml}</div>
+            `;
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // CHART 18: BOX-AND-WHISKER SALARY SPREAD PLOT (Trade-wise Min/Q1/Med/Q3/Max + Outliers)
+        // -----------------------------------------------------------------
+        const bpSalaryRows = Array.from(tradeSalaryAgg.entries())
+          .map(([trade_name, arr]) => {
+            const sorted = [...arr].sort((a, b) => a - b);
+            return { trade_name, count: sorted.length, stats: computeQuantiles(sorted) };
+          })
+          .filter(r => r.stats && r.count >= 1)
+          .sort((a, b) => b.stats.median - a.stats.median || b.count - a.count)
+          .slice(0, 10);
+
+        let boxplotContentHtml = '';
+        if (bpSalaryRows.length === 0) {
+          boxplotContentHtml = `<div class="vc-empty-chart-note">No positive monthly salary/stipend records found in the current filter.</div>`;
+        } else {
+          const allMinSal = Math.min(...bpSalaryRows.map(r => r.stats.min));
+          const allMaxSal = Math.max(...bpSalaryRows.map(r => r.stats.max));
+          const salDomainMin = Math.max(0, Math.floor((allMinSal * 0.9) / 1000) * 1000);
+          const salDomainMax = Math.max(salDomainMin + 5000, Math.ceil((allMaxSal * 1.05) / 1000) * 1000);
+
+          const rowH = 32;
+          const bxW = 860, bxPadL = 190, bxPadR = 96, bxPadT = 30, bxPadB = 34;
+          const bxH = bxPadT + bpSalaryRows.length * rowH + bxPadB;
+          const bxPlotW = bxW - bxPadL - bxPadR;
+          const sx = (val) => bxPadL + ((val - salDomainMin) / Math.max(1, salDomainMax - salDomainMin)) * bxPlotW;
+
+          const ticks = 6;
+          const gridSvg = Array.from({ length: ticks + 1 }, (_, i) => {
+            const v = salDomainMin + ((salDomainMax - salDomainMin) * i) / ticks;
+            const x = sx(v);
+            return `<line x1="${x.toFixed(1)}" y1="${bxPadT - 4}" x2="${x.toFixed(1)}" y2="${bxH - bxPadB}" class="vc-svg-grid" stroke="#e2e8f0" stroke-dasharray="3,3" /><text x="${x.toFixed(1)}" y="${bxH - 12}" text-anchor="middle" class="vc-svg-subtext" fill="#64748b" font-size="9.5" font-weight="700">₹${Math.round(v).toLocaleString('en-IN')}</text>`;
+          }).join('');
+
+          const medRefX = medianSalary > 0 ? sx(medianSalary) : null;
+          const medAnchor = medRefX !== null ? (medRefX < bxPadL + 75 ? 'start' : (medRefX > bxW - bxPadR - 75 ? 'end' : 'middle')) : 'middle';
+          const medLineSvg = medRefX !== null
+            ? `<line x1="${medRefX.toFixed(1)}" y1="${bxPadT - 6}" x2="${medRefX.toFixed(1)}" y2="${bxH - bxPadB}" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5,3" /><text x="${medRefX.toFixed(1)}" y="${bxPadT - 12}" text-anchor="${medAnchor}" fill="#0d9488" font-size="9" font-weight="800">Overall Median: ₹${medianSalary.toLocaleString('en-IN')}</text>`
+            : '';
+
+          const bpColors = ['#2563eb', '#0284c7', '#0d9488', '#16a34a', '#7c3aed', '#d97706', '#4338ca', '#0f766e', '#b45309', '#be123c'];
+          const rowsSvg = bpSalaryRows.map((r, idx) => {
+            const q = r.stats;
+            const cy = bxPadT + idx * rowH + rowH / 2;
+            const col = bpColors[idx % bpColors.length];
+            const safeTr = escapeHtml(r.trade_name);
+            const xWL = sx(q.whiskerLow), xWH = sx(q.whiskerHigh);
+            const xQ1 = sx(q.q1), xQ3 = sx(q.q3), xMed = sx(q.median);
+            const boxW = Math.max(4, xQ3 - xQ1);
+            const outlierDots = q.outliers.map(ov => `<circle cx="${sx(ov).toFixed(1)}" cy="${cy.toFixed(1)}" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1" style="cursor:pointer;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndSalaryFromChart(this.getAttribute('data-trade'), ${Math.round(ov)})"><title>${safeTr} Outlier: ₹${Math.round(ov).toLocaleString('en-IN')} — Click to filter</title></circle>`).join('');
+            const shapeSvg = r.count === 1
+              ? `<circle class="vc-svg-stroke-ink" cx="${xMed.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${col}" stroke="#0f172a" stroke-width="1.5"><title>${safeTr} (1 record): ₹${Math.round(q.median).toLocaleString('en-IN')} — Click to filter</title></circle>`
+              : `<line x1="${xWL.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${xWH.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${col}" stroke-width="2" />
+                 <line x1="${xWL.toFixed(1)}" y1="${(cy - 6).toFixed(1)}" x2="${xWL.toFixed(1)}" y2="${(cy + 6).toFixed(1)}" stroke="${col}" stroke-width="2" />
+                 <line x1="${xWH.toFixed(1)}" y1="${(cy - 6).toFixed(1)}" x2="${xWH.toFixed(1)}" y2="${(cy + 6).toFixed(1)}" stroke="${col}" stroke-width="2" />
+                 <rect class="vc-bp-iqr" x="${xQ1.toFixed(1)}" y="${(cy - 9).toFixed(1)}" width="${boxW.toFixed(1)}" height="18" rx="2.5" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="1.6">
+                   <title>${safeTr} (${r.count} records) | Min ₹${Math.round(q.min).toLocaleString('en-IN')} • Q1 ₹${Math.round(q.q1).toLocaleString('en-IN')} • Median ₹${Math.round(q.median).toLocaleString('en-IN')} • Q3 ₹${Math.round(q.q3).toLocaleString('en-IN')} • Max ₹${Math.round(q.max).toLocaleString('en-IN')} — Click to filter</title>
+                 </rect>
+                 <line x1="${xMed.toFixed(1)}" y1="${(cy - 10).toFixed(1)}" x2="${xMed.toFixed(1)}" y2="${(cy + 10).toFixed(1)}" stroke="#0f172a" class="vc-svg-stroke-ink" stroke-width="2.4" />`;
+            return `<g class="vc-boxplot-group" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))">
+              <text x="${bxPadL - 10}" y="${(cy + 3.5).toFixed(1)}" text-anchor="end" class="vc-svg-text" fill="#0f172a" font-size="10" font-weight="800">${escapeHtml(shortChartLabel(r.trade_name, 26))} (${r.count})</text>
+              ${shapeSvg}
+              ${outlierDots}
+              <text x="${bxW - 8}" y="${(cy + 3.2).toFixed(1)}" text-anchor="end" class="vc-svg-subtext" fill="#475569" font-size="8.9" font-weight="800">₹${Math.round(q.median).toLocaleString('en-IN')}</text>
+            </g>`;
+          }).join('');
+
+          const medColHdr = `<text x="${bxW - 8}" y="${bxPadT - 12}" text-anchor="end" class="vc-svg-subtext" fill="#64748b" font-size="8.8" font-weight="800">MEDIAN</text>`;
+          const bpLegendHtml = `<div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size:0.69rem; font-weight:700; color:var(--text-secondary); align-items:center; margin-bottom:0.25rem;">
+            <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:14px;height:9px;background:rgba(37,99,235,0.28);border:1.5px solid #2563eb;border-radius:2px;display:inline-block;"></span>Q1–Q3 Box</span>
+            <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:3px;height:11px;background:var(--text-primary);display:inline-block;border-radius:1px;"></span>Median Bar</span>
+            <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:14px;height:2px;background:#2563eb;display:inline-block;"></span>Min–Max Whiskers</span>
+            <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span>Outlier (Click to filter)</span>
+            <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:#0d9488;border:1.5px solid var(--text-primary);display:inline-block;"></span>Single Record</span>
+          </div>`;
+          boxplotContentHtml = `${bpLegendHtml}<div class="vc-adv-scroll-box"><svg width="100%" height="${bxH}" viewBox="0 0 ${bxW} ${bxH}" preserveAspectRatio="xMidYMid meet" style="min-width:580px;">${gridSvg}${medColHdr}${medLineSvg}${rowsSvg}</svg></div>`;
+        }
+
+        // -----------------------------------------------------------------
+        // CHART 19: MULTI-LEVEL SUNBURST HIERARCHY (Duration -> Trade -> Status)
+        // -----------------------------------------------------------------
+        const sbCx = 148, sbCy = 148;
+        const sbPaths = [];
+        const sbDurations = [
+          { key: '2yr', label: '2-Year ITI', color: '#2563eb', total: twoYearTotal },
+          { key: '1yr', label: '1-Year ITI', color: '#0d9488', total: oneYearTotal }
+        ].filter(d => d.total > 0);
+        const sbHasData = total > 0 && sbDurations.length > 0;
+        const sbTradeData = new Map();
+        students.forEach(s => {
+          const tr = s.trade_name || 'UNSPECIFIED TRADE';
+          const dur = isTwoYearItiTrade(tr) ? '2yr' : '1yr';
+          const st = CANONICAL_CAREER_STATUSES.includes(s.status) ? s.status : 'Unemployed';
+          const mk = getMacroKey(st);
+          const tk = `${dur}|||${tr}`;
+          if (!sbTradeData.has(tk)) sbTradeData.set(tk, { dur, trade: tr, total: 0, macro: {} });
+          const o = sbTradeData.get(tk);
+          o.total++;
+          o.macro[mk] = (o.macro[mk] || 0) + 1;
+        });
+
+        let curAngle = -Math.PI / 2;
+        const fullRad = Math.PI * 2;
+        if (sbHasData) {
+          sbDurations.forEach(d => {
+            const dSpan = (d.total / Math.max(1, total)) * fullRad;
+            const dStart = curAngle;
+            const dEnd = dStart + dSpan;
+            sbPaths.push(`<path class="vc-sunburst-arc" d="${describeArcDonutSlice(sbCx, sbCy, 36, 68, dStart, dEnd)}" fill="${d.color}" stroke="#ffffff" stroke-width="1.5" onclick="filterByDurationFromChart('${d.key}')"><title>${d.label}: ${d.total} (${fmtPct(d.total, total)}) — Click to filter</title></path>`);
+            const midA = (dStart + dEnd) / 2;
+            if (dSpan > 0.35) {
+              sbPaths.push(`<text x="${(sbCx + 52 * Math.cos(midA)).toFixed(1)}" y="${(sbCy + 52 * Math.sin(midA) + 3).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="900" pointer-events="none">${d.key === '2yr' ? '2-Yr' : '1-Yr'}</text>`);
+            }
+
+            // Ring 2: Trades inside duration (only bundle tiny <1.8% slices into Other if 2+ remain)
+            const rawTrList = Array.from(sbTradeData.values()).filter(o => o.dur === d.key).sort((a, b) => b.total - a.total);
+            const majorTrades = [];
+            const tinyTrades = [];
+            rawTrList.forEach(trObj => {
+              if (trObj.total / Math.max(1, total) >= 0.018 || majorTrades.length < 4) {
+                majorTrades.push(trObj);
+              } else {
+                tinyTrades.push(trObj);
+              }
+            });
+            if (tinyTrades.length === 1) {
+              majorTrades.push(tinyTrades[0]);
+            } else if (tinyTrades.length >= 2) {
+              const otherBucket = { dur: d.key, trade: `Other ${d.label} Trades`, isOther: true, total: 0, macro: {} };
+              tinyTrades.forEach(trObj => {
+                otherBucket.total += trObj.total;
+                Object.keys(trObj.macro).forEach(mk => {
+                  otherBucket.macro[mk] = (otherBucket.macro[mk] || 0) + trObj.macro[mk];
+                });
+              });
+              majorTrades.push(otherBucket);
+            }
+
+            let tAngle = dStart;
+            majorTrades.forEach((trObj, idx) => {
+              const tSpan = (trObj.total / Math.max(1, total)) * fullRad;
+              const tEnd = tAngle + tSpan;
+              const safeTr = escapeHtml(trObj.trade);
+              const shadeOpacity = trObj.isOther ? 0.36 : Math.max(0.48, 0.92 - (idx % 6) * 0.08);
+              const strokeW = tSpan < 0.04 ? 0 : 1;
+              const tClickAttr = trObj.isOther
+                ? `onclick="filterByDurationFromChart('${d.key}')"`
+                : `data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))"`;
+              sbPaths.push(`<path class="vc-sunburst-arc" d="${describeArcDonutSlice(sbCx, sbCy, 70, 106, tAngle, tEnd)}" fill="${d.color}" fill-opacity="${shadeOpacity.toFixed(2)}" stroke="#ffffff" stroke-width="${strokeW}" ${tClickAttr}><title>${d.label} → ${safeTr}: ${trObj.total} (${fmtPct(trObj.total, total)}) — Click to filter</title></path>`);
+
+              // Ring 3: Macro Career Statuses inside each trade
+              let sAngle = tAngle;
+              ['JOB_APPRENTICE_ONLY', 'SELF_EMPLOYED_ONLY', 'HIGHER_EDU_ITI_ONLY', 'Unemployed'].forEach(mk => {
+                const cnt = trObj.macro[mk] || 0;
+                if (cnt <= 0) return;
+                const sSpan = (cnt / Math.max(1, total)) * fullRad;
+                const sEnd = sAngle + sSpan;
+                const sStrokeW = sSpan < 0.04 ? 0 : 0.6;
+                const sClickAttr = trObj.isOther
+                  ? `onclick="filterByDurationFromChart('${d.key}', '${mk}')"`
+                  : `data-trade="${safeTr}" onclick="filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), '${mk}')"`;
+                sbPaths.push(`<path class="vc-sunburst-arc" d="${describeArcDonutSlice(sbCx, sbCy, 108, 134, sAngle, sEnd)}" fill="${macroMetaMap[mk].color}" stroke="#ffffff" stroke-width="${sStrokeW}" ${sClickAttr}><title>${safeTr} → ${macroMetaMap[mk].label}: ${cnt} (${fmtPct(cnt, trObj.total)} of slice) — Click to filter</title></path>`);
+                sAngle = sEnd;
+              });
+              tAngle = tEnd;
+            });
+            curAngle = dEnd;
+          });
+        }
+        const sbTopTradesLegendHtml = tradesListByStrength.slice(0, 6).map(t => {
+          const safeTr = escapeHtml(t.trade_name);
+          const col = isTwoYearItiTrade(t.trade_name) ? '#2563eb' : '#0d9488';
+          const isAct = selectedFilterSets.trade.size === 1 && selectedFilterSets.trade.has(t.trade_name);
+          return `<span class="vc-sunburst-legend-item${isAct ? ' active-filter' : ''}" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))"><span class="vc-swatch" style="background:${col};"></span>${escapeHtml(shortChartLabel(t.trade_name, 16))} (${t.total})</span>`;
+        }).join('');
+        const isSbMacroActive = (mk) => {
+          const tgt = expandStatusFilterCode(mk);
+          return tgt.length > 0 && selectedFilterSets.status.size === tgt.length && tgt.every(s => selectedFilterSets.status.has(s));
+        };
+        const isSb2YrAct = twoYearTotal > 0 && oneYearTotal === 0 && selectedFilterSets.trade.size > 0;
+        const isSb1YrAct = oneYearTotal > 0 && twoYearTotal === 0 && selectedFilterSets.trade.size > 0;
+
+        // Compose HTML for Charts 12–19
+        advancedChartsHtml = `
+          <!-- CHART 12: SANKEY FLOW DIAGRAM -->
+          <div class="vc-card vc-col-12">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">12. Career Flow Sankey Diagram</div>
+                <div class="vc-card-subtitle">${visualChartsSankeyMode === 'duration' ? 'Course Duration' : 'Top 6 Trades'} → Macro Career Streams → Top Placement Locations (Click any node or ribbon to filter)</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <button type="button" class="preset-btn no-print ${visualChartsSankeyMode === 'trade' ? 'active' : ''}" onclick="setVisualChartsSankeyMode('trade')">By Trade</button>
+                <button type="button" class="preset-btn no-print ${visualChartsSankeyMode === 'duration' ? 'active' : ''}" onclick="setVisualChartsSankeyMode('duration')">By Duration</button>
+                ${buildChartActions('Sankey Flow')}
+              </div>
+            </div>
+            <div class="vc-card-body">
+              ${total > 0 ? `
+              <div class="vc-adv-scroll-box">
+                <svg width="100%" height="${skH}" viewBox="0 0 ${skW} ${skH}" preserveAspectRatio="xMidYMid meet" style="min-width:640px;">
+                  <text x="${skX1}" y="14" text-anchor="end" class="vc-svg-subtext" fill="#64748b" font-size="9.5" font-weight="800">${visualChartsSankeyMode === 'duration' ? 'COURSE DURATION' : 'TOP TRADES'}</text>
+                  <text x="${skX2 + skColW / 2}" y="14" text-anchor="middle" class="vc-svg-subtext" fill="#64748b" font-size="9.5" font-weight="800">CAREER STREAM</text>
+                  <text x="${skX3 + skColW}" y="14" text-anchor="start" class="vc-svg-subtext" fill="#64748b" font-size="9.5" font-weight="800">TOP LOCATIONS</text>
+                  ${skLinksSvg.join('')}
+                  ${sankeyNodesSvg}
+                </svg>
+              </div>` : `<div class="vc-empty-chart-note">No records match the current filters to render flow pathways.</div>`}
+            </div>
+          </div>
+
+          <!-- CHART 13: QUADRANT BUBBLE MATRIX -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">13. Trade Strength vs Outcome Bubble Matrix</div>
+                <div class="vc-card-subtitle">X: Strength • Y: ${visualChartsBubbleMetric === 'placement' ? 'Placement' : 'Engagement'} % • Bubble Size: Avg Salary (Click bubble to filter)</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <button type="button" class="preset-btn no-print ${visualChartsBubbleMetric === 'engagement' ? 'active' : ''}" onclick="setVisualChartsBubbleMetric('engagement')">Engagement %</button>
+                <button type="button" class="preset-btn no-print ${visualChartsBubbleMetric === 'placement' ? 'active' : ''}" onclick="setVisualChartsBubbleMetric('placement')">Placement %</button>
+                ${buildChartActions('Bubble Plot')}
+              </div>
+            </div>
+            <div class="vc-card-body">
+              ${bubbleData.length > 0 ? `
+              <div style="display:flex; gap:0.7rem; flex-wrap:wrap; font-size:0.69rem; font-weight:700;">
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#2563eb; border-radius:50%;"></span>2-Year ITI Trade</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#0d9488; border-radius:50%;"></span>1-Year ITI Trade</span>
+                <span style="color:var(--text-secondary);">Dashed ring = No salary record</span>
+              </div>
+              <div class="vc-adv-scroll-box">
+                <svg width="100%" height="${bH}" viewBox="0 0 ${bW} ${bH}" preserveAspectRatio="xMidYMid meet" style="min-width:420px;">
+                  <rect class="vc-svg-bg-quad" x="${bPadL}" y="${bPadT}" width="${Math.max(0, qCrossX - bPadL).toFixed(1)}" height="${Math.max(0, qCrossY - bPadT).toFixed(1)}" fill="#eff6ff" fill-opacity="0.55" />
+                  <rect class="vc-svg-bg-quad" x="${qCrossX.toFixed(1)}" y="${bPadT}" width="${Math.max(0, bW - bPadR - qCrossX).toFixed(1)}" height="${Math.max(0, qCrossY - bPadT).toFixed(1)}" fill="#dcfce7" fill-opacity="0.45" />
+                  <rect class="vc-svg-bg-quad" x="${bPadL}" y="${qCrossY.toFixed(1)}" width="${Math.max(0, qCrossX - bPadL).toFixed(1)}" height="${Math.max(0, bH - bPadB - qCrossY).toFixed(1)}" fill="#f1f5f9" fill-opacity="0.55" />
+                  <rect class="vc-svg-bg-quad" x="${qCrossX.toFixed(1)}" y="${qCrossY.toFixed(1)}" width="${Math.max(0, bW - bPadR - qCrossX).toFixed(1)}" height="${Math.max(0, bH - bPadB - qCrossY).toFixed(1)}" fill="#fef3c7" fill-opacity="0.42" />
+                  <line x1="${bPadL}" y1="${bPadT}" x2="${bPadL}" y2="${bH - bPadB}" stroke="#94a3b8" stroke-width="1.2" />
+                  <line x1="${bPadL}" y1="${bH - bPadB}" x2="${bW - bPadR}" y2="${bH - bPadB}" stroke="#94a3b8" stroke-width="1.2" />
+                  <line x1="${qCrossX.toFixed(1)}" y1="${bPadT}" x2="${qCrossX.toFixed(1)}" y2="${bH - bPadB}" class="vc-svg-grid" stroke="#64748b" stroke-dasharray="4,3" />
+                  <line x1="${bPadL}" y1="${qCrossY.toFixed(1)}" x2="${bW - bPadR}" y2="${qCrossY.toFixed(1)}" class="vc-svg-grid" stroke="#64748b" stroke-dasharray="4,3" />
+                  ${[0, 25, 50, 75, 100].map(pct => `<text x="${bPadL - 6}" y="${(by(pct) + 3.5).toFixed(1)}" text-anchor="end" class="vc-svg-subtext" fill="#64748b" font-size="9" font-weight="700">${pct}%</text>`).join('')}
+                  ${bubbleXTicksSvg}
+                  <text x="${qCrossX.toFixed(1)}" y="${bPadT - 7}" text-anchor="${avgStrAnchor}" class="vc-svg-subtext" fill="#475569" font-size="7.8" font-weight="800">Avg ${Math.round(avgBubStr)}</text>
+                  <text x="${(bW - bPadR + 5).toFixed(1)}" y="${(qCrossY + 3).toFixed(1)}" text-anchor="start" class="vc-svg-subtext" fill="#475569" font-size="7.8" font-weight="800">Avg ${avgBubMetric.toFixed(1)}%</text>
+                  <text x="${bPadL + 6}" y="${bPadT + 12}" fill="#1d4ed8" font-size="8.2" font-weight="800">Small & Strong</text>
+                  <text x="${bW - bPadR - 6}" y="${bPadT + 12}" text-anchor="end" fill="#15803d" font-size="8.2" font-weight="800">Star Trades ★</text>
+                  <text x="${bPadL + 6}" y="${bH - bPadB - 6}" fill="#64748b" font-size="8.2" font-weight="800">Watchlist</text>
+                  <text x="${bW - bPadR - 6}" y="${bH - bPadB - 6}" text-anchor="end" fill="#b45309" font-size="8.2" font-weight="800">Needs Priority</text>
+                  <text x="${(bPadL + bPlotW / 2).toFixed(1)}" y="${bH - 10}" text-anchor="middle" class="vc-svg-text" fill="#334155" font-size="9.5" font-weight="800">Total PASS Trainees (Avg: ${Math.round(avgBubStr)})</text>
+                  <text x="12" y="${(bPadT + bPlotH / 2).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#334155" font-size="9.5" font-weight="800" transform="rotate(-90 12 ${(bPadT + bPlotH / 2).toFixed(1)})">${visualChartsBubbleMetric === 'placement' ? 'Placement %' : 'Engagement %'}</text>
+                  ${bubbleCirclesSvg}
+                </svg>
+              </div>` : `<div class="vc-empty-chart-note">No trade records available in the current filter.</div>`}
+            </div>
+          </div>
+
+          <!-- CHART 14: INTERACTIVE NESTED TREEMAP -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">14. Hierarchical Share Treemap</div>
+                <div class="vc-card-subtitle">${visualChartsTreemapMode === 'status_trade' ? 'Career Stream → Trade (Click any tile to filter)' : 'Top Location → Company (Click any tile to live search)'}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <button type="button" class="preset-btn no-print ${visualChartsTreemapMode === 'status_trade' ? 'active' : ''}" onclick="setVisualChartsTreemapMode('status_trade')">Status → Trade</button>
+                <button type="button" class="preset-btn no-print ${visualChartsTreemapMode === 'loc_company' ? 'active' : ''}" onclick="setVisualChartsTreemapMode('loc_company')">Loc → Company</button>
+                ${buildChartActions('Treemap')}
+              </div>
+            </div>
+            <div class="vc-card-body">
+              ${tmHasData
+                ? `<div class="vc-adv-scroll-box"><svg width="100%" height="${tmH}" viewBox="0 0 ${tmW} ${tmH}" preserveAspectRatio="xMidYMid meet" style="min-width:360px;">${tmSvgBody}</svg></div>`
+                : `<div class="vc-empty-chart-note">${visualChartsTreemapMode === 'status_trade' ? 'No trainee records match the current filters.' : 'No company/location records available in the current filter.'}</div>`
+              }
+            </div>
+          </div>
+
+          <!-- CHART 15: HEATMAP MATRIX -->
+          <div class="vc-card vc-col-12">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">15. Color Intensity Heatmap Matrix (Top ${hmTrades.length} Trades)</div>
+                <div class="vc-card-subtitle">${hmSubtitle}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <span class="vc-hm-scale-bar no-print">Low <span class="vc-hm-gradient" style="background:${hmGradientCss};"></span> High</span>
+                <button type="button" class="preset-btn no-print ${visualChartsHeatmapMode === 'year' ? 'active' : ''}" onclick="setVisualChartsHeatmapMode('year')">Trade × Year</button>
+                <button type="button" class="preset-btn no-print ${visualChartsHeatmapMode === 'status' ? 'active' : ''}" onclick="setVisualChartsHeatmapMode('status')">Trade × Status</button>
+                <button type="button" class="preset-btn no-print ${visualChartsHeatmapMode === 'location' ? 'active' : ''}" onclick="setVisualChartsHeatmapMode('location')">Trade × Location</button>
+                ${buildChartActions('Heatmap')}
+              </div>
+            </div>
+            <div class="vc-card-body">
+              ${hmHeadersHtml && hmTrades.length > 0
+                ? `<div class="vc-adv-scroll-box"><table class="vc-heatmap-table"><thead><tr><th class="vc-hm-corner">Trade</th>${hmHeadersHtml}</tr></thead><tbody>${hmBodyHtml}</tbody></table></div>`
+                : `<div class="vc-empty-chart-note">Insufficient ${escapeHtml(visualChartsHeatmapMode)} data in the current filter.</div>`
+              }
+            </div>
+          </div>
+
+          <!-- CHART 16: BUMP / RANK SHIFT CHART -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">16. Trade Ranking Shift (Bump Chart)</div>
+                <div class="vc-card-subtitle">Engagement % Rank (#1 to #8) Across Pass-out Years (Click line or dot to filter)</div>
+              </div>
+              ${buildChartActions('Bump Chart')}
+            </div>
+            <div class="vc-card-body">
+              ${bumpContentHtml}
+            </div>
+          </div>
+
+          <!-- CHART 17: DUMBBELL YEAR-OVER-YEAR GAP CHART -->
+          <div class="vc-card vc-col-6">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">17. Year-over-Year Gap Dumbbell Chart</div>
+                <div class="vc-card-subtitle">${escapeHtml(dumbbellSubtitle)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                ${bumpYears.length >= 3 ? `
+                  <button type="button" class="preset-btn no-print ${visualChartsDumbbellMode === 'prev_latest' ? 'active' : ''}" onclick="setVisualChartsDumbbellMode('prev_latest')">Prev vs Latest</button>
+                  <button type="button" class="preset-btn no-print ${visualChartsDumbbellMode === 'first_latest' ? 'active' : ''}" onclick="setVisualChartsDumbbellMode('first_latest')">First vs Latest</button>
+                ` : ''}
+                ${buildChartActions('Dumbbell Chart')}
+              </div>
+            </div>
+            <div class="vc-card-body">
+              ${dumbbellContentHtml}
+            </div>
+          </div>
+
+          <!-- CHART 18: BOX-AND-WHISKER SALARY SPREAD PLOT -->
+          <div class="vc-card vc-col-12">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">18. Trade-wise Salary Spread (Box-and-Whisker Plot)</div>
+                <div class="vc-card-subtitle">Min–Max Whiskers, Q1–Q3 Box, Median Bar, Red Outliers & Single-Record Dots (Click box or red dot to filter)</div>
+              </div>
+              ${buildChartActions('Box-and-Whisker')}
+            </div>
+            <div class="vc-card-body">
+              ${boxplotContentHtml}
+            </div>
+          </div>
+
+          <!-- CHART 19: MULTI-LEVEL SUNBURST HIERARCHY -->
+          <div class="vc-card vc-col-12">
+            <div class="vc-card-header">
+              <div class="vc-card-title-group">
+                <div class="vc-card-title">19. 3-Layer Sunburst Hierarchy (Duration → Trade → Status)</div>
+                <div class="vc-card-subtitle">Inner Ring: 2-Yr vs 1-Yr • Middle Ring: Trade • Outer Ring: Career Stream (Click any arc to filter)</div>
+              </div>
+              ${buildChartActions('Sunburst Chart')}
+            </div>
+            <div class="vc-card-body">
+              ${sbHasData ? `
+              <div style="display:flex; align-items:center; justify-content:center; gap:1.5rem; flex-wrap:wrap;">
+                <svg width="296" height="296" viewBox="0 0 296 296" style="max-width:100%;">
+                  ${sbPaths.join('')}
+                  <text x="${sbCx}" y="${sbCy - 3}" text-anchor="middle" class="vc-svg-text" fill="#0f172a" font-size="16" font-weight="900">${total}</text>
+                  <text x="${sbCx}" y="${sbCy + 11}" text-anchor="middle" class="vc-svg-subtext" fill="#64748b" font-size="8.5" font-weight="800">Trainees</text>
+                </svg>
+                <div style="flex:1 1 240px; display:flex; flex-direction:column; gap:0.55rem;">
+                  <div style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Ring 1: Course Duration</div>
+                  <div class="vc-sunburst-legend">
+                    <span class="vc-sunburst-legend-item${isSb2YrAct ? ' active-filter' : ''}" onclick="filterByDurationFromChart('2yr')"><span class="vc-swatch" style="background:#2563eb;"></span>2-Year ITI (${twoYearTotal} • ${twoYrSharePct})</span>
+                    <span class="vc-sunburst-legend-item${isSb1YrAct ? ' active-filter' : ''}" onclick="filterByDurationFromChart('1yr')"><span class="vc-swatch" style="background:#0d9488;"></span>1-Year ITI (${oneYearTotal} • ${oneYrSharePct})</span>
+                  </div>
+                  <div style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; margin-top:0.15rem;">Ring 2: Major Trades</div>
+                  <div class="vc-sunburst-legend">
+                    ${sbTopTradesLegendHtml}
+                  </div>
+                  <div style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; margin-top:0.15rem;">Ring 3: Outer Career Stream</div>
+                  <div class="vc-sunburst-legend">
+                    <span class="vc-sunburst-legend-item${isSbMacroActive('JOB_APPRENTICE_ONLY') ? ' active-filter' : ''}" onclick="filterByMacroGroupFromChart('JOB_APPRENTICE_ONLY')"><span class="vc-swatch" style="background:#16a34a;"></span>Job + Apprentice (${jobAppCount})</span>
+                    <span class="vc-sunburst-legend-item${isSbMacroActive('SELF_EMPLOYED_ONLY') ? ' active-filter' : ''}" onclick="filterByMacroGroupFromChart('SELF_EMPLOYED_ONLY')"><span class="vc-swatch" style="background:#7c3aed;"></span>Self Employed (${selfEmpCount})</span>
+                    <span class="vc-sunburst-legend-item${isSbMacroActive('HIGHER_EDU_ITI_ONLY') ? ' active-filter' : ''}" onclick="filterByMacroGroupFromChart('HIGHER_EDU_ITI_ONLY')"><span class="vc-swatch" style="background:#475569;"></span>Higher Edu / ITI (${higherEduCount})</span>
+                    <span class="vc-sunburst-legend-item${isSbMacroActive('Unemployed') ? ' active-filter' : ''}" onclick="filterByMacroGroupFromChart('Unemployed')"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed (${unempCount})</span>
+                  </div>
+                </div>
+              </div>` : `<div class="vc-empty-chart-note">No trainee records match the current filters to render the sunburst hierarchy.</div>`}
+            </div>
+          </div>
+        `;
+      }
+
       // Render complete dashboard HTML
       container.innerHTML = `
         ${activeFilterBannerHtml}
@@ -11656,6 +13360,8 @@
             </div>
           </div>
           ` : ''}
+
+          ${advancedChartsHtml}
         </div>
       `;
     }
