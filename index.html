@@ -1865,6 +1865,23 @@
         background: #334155;
       }
 
+      html[data-theme="dark"] .vc-lollipop-row:hover,
+      html[data-theme="dark"] .vc-lollipop-row:focus-visible {
+        background: rgba(37, 99, 235, 0.18);
+        border-color: #3b82f6;
+      }
+
+      html[data-theme="dark"] .vc-lollipop-row:hover .vc-lollipop-name,
+      html[data-theme="dark"] .vc-lollipop-row:focus-visible .vc-lollipop-name,
+      html[data-theme="dark"] .vc-lollipop-row.active-filter .vc-lollipop-name {
+        color: #93c5fd;
+      }
+
+      html[data-theme="dark"] .vc-lollipop-row.active-filter {
+        background: rgba(37, 99, 235, 0.22);
+        border-color: #60a5fa;
+      }
+
       html[data-theme="dark"] .vc-vbar-wrap {
         background: #131c31;
         border-color: #334155;
@@ -1880,6 +1897,52 @@
 
       html[data-theme="dark"] .vc-svg-grid {
         stroke: #334155 !important;
+      }
+
+      html[data-theme="dark"] .vc-clickable-pill:hover,
+      html[data-theme="dark"] .vc-clickable-chip:hover,
+      html[data-theme="dark"] .vc-hbar-row.vc-clickable-row:hover,
+      html[data-theme="dark"] .vc-stat-box.vc-clickable-stat:hover,
+      html[data-theme="dark"] .vc-matrix-table th.vc-clickable-th:hover,
+      html[data-theme="dark"] .vc-matrix-table td.vc-clickable-td:hover {
+        background: rgba(37, 99, 235, 0.22);
+        border-color: #60a5fa;
+      }
+
+      html[data-theme="dark"] .vc-clickable-pill.active-filter,
+      html[data-theme="dark"] .vc-clickable-chip.active-filter,
+      html[data-theme="dark"] .vc-hbar-row.vc-clickable-row.active-filter,
+      html[data-theme="dark"] .vc-stat-box.vc-clickable-stat.active-filter {
+        background: rgba(37, 99, 235, 0.28);
+        border-color: #60a5fa;
+        color: #eff6ff;
+      }
+
+      html[data-theme="dark"] .vc-vbar-lbl.vc-clickable-lbl:hover,
+      html[data-theme="dark"] .vc-vbar-lbl.vc-clickable-lbl.active-filter {
+        color: #93c5fd;
+      }
+
+      html[data-theme="dark"] .trade-click-cell:hover {
+        background: rgba(37, 99, 235, 0.22) !important;
+        color: #93c5fd !important;
+      }
+
+      html[data-theme="dark"] .search-fuzzy-chip {
+        background: #1e293b;
+        border-color: #475569;
+        color: #cbd5e1;
+      }
+
+      html[data-theme="dark"] .search-fuzzy-chip:hover {
+        border-color: #60a5fa;
+        color: #93c5fd;
+      }
+
+      html[data-theme="dark"] .search-fuzzy-chip.active {
+        background: #2563eb;
+        border-color: #60a5fa;
+        color: #ffffff;
       }
     }
 
@@ -2447,7 +2510,7 @@
     .vc-lollipop-list {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.28rem;
     }
 
     .vc-lollipop-row {
@@ -2456,6 +2519,31 @@
       align-items: center;
       gap: 0.5rem;
       font-size: 0.72rem;
+      padding: 0.22rem 0.35rem;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .vc-lollipop-row:hover,
+    .vc-lollipop-row:focus-visible {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      outline: none;
+    }
+
+    .vc-lollipop-row.active-filter {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .vc-lollipop-row:hover .vc-lollipop-name,
+    .vc-lollipop-row:focus-visible .vc-lollipop-name,
+    .vc-lollipop-row.active-filter .vc-lollipop-name {
+      color: #1d4ed8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .vc-lollipop-name {
@@ -2464,6 +2552,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: color 0.15s ease;
     }
 
     .vc-lollipop-track {
@@ -2496,6 +2585,252 @@
       font-variant-numeric: tabular-nums;
       min-width: 74px;
       text-align: right;
+    }
+
+    .filter-panel {
+      scroll-margin-top: 84px;
+    }
+
+    @keyframes searchFlashPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+        border-color: #2563eb;
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.18);
+        border-color: #2563eb;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+      }
+    }
+
+    #searchInput.search-flash-highlight {
+      animation: searchFlashPulse 0.9s ease-out;
+    }
+
+    .search-fuzzy-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.08rem 0.42rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .search-fuzzy-chip:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .search-fuzzy-chip.active {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    /* Universal Click-to-Filter Interactive Elements */
+    .vc-clickable-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .vc-clickable-pill:hover,
+    .vc-clickable-pill:focus-visible {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      outline: none;
+    }
+
+    .vc-clickable-pill.active-filter {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1e40af;
+    }
+
+    .vc-clickable-chip {
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .vc-clickable-chip:hover,
+    .vc-clickable-chip:focus-visible {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    .vc-clickable-chip.active-filter {
+      background: #dbeafe;
+      border-color: #2563eb;
+      font-weight: 800;
+    }
+
+    .vc-hbar-seg.vc-clickable-seg {
+      cursor: pointer;
+      transition: filter 0.14s ease, opacity 0.14s ease;
+    }
+
+    .vc-hbar-seg.vc-clickable-seg:hover {
+      filter: brightness(1.12);
+    }
+
+    .vc-vbar-lbl.vc-clickable-lbl {
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+
+    .vc-vbar-lbl.vc-clickable-lbl:hover,
+    .vc-vbar-lbl.vc-clickable-lbl.active-filter {
+      color: #1d4ed8;
+      text-decoration: underline;
+      font-weight: 800;
+    }
+
+    .vc-vbar-col.active-filter .vc-vbar-fill {
+      box-shadow: 0 0 0 2px #0f172a;
+    }
+
+    .vc-stat-box.vc-clickable-stat {
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .vc-stat-box.vc-clickable-stat:hover,
+    .vc-stat-box.vc-clickable-stat:focus-visible {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      outline: none;
+    }
+
+    .vc-stat-box.vc-clickable-stat.active-filter {
+      border-color: #2563eb;
+      background: #dbeafe;
+      box-shadow: inset 0 0 0 1px #2563eb;
+    }
+
+    .vc-hbar-row.vc-clickable-row {
+      cursor: pointer;
+      padding: 0.28rem 0.4rem;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .vc-hbar-row.vc-clickable-row:hover,
+    .vc-hbar-row.vc-clickable-row:focus-visible {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      outline: none;
+    }
+
+    .vc-hbar-row.vc-clickable-row.active-filter {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .vc-cohort-bar {
+      cursor: pointer;
+      transition: filter 0.14s ease, transform 0.12s ease;
+    }
+
+    .vc-cohort-bar:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .vc-cohort-batch.active-filter {
+      background: rgba(37, 99, 235, 0.08);
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1.5px #2563eb;
+      padding: 0.2rem;
+    }
+
+    .vc-matrix-table th.vc-clickable-th,
+    .vc-matrix-table td.vc-clickable-td {
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .vc-matrix-table th.vc-clickable-th:hover,
+    .vc-matrix-table td.vc-clickable-td:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .vc-radar-poly {
+      cursor: pointer;
+      transition: fill-opacity 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .vc-radar-poly:hover {
+      fill-opacity: 0.3;
+      stroke-width: 3;
+    }
+
+    .vc-duration-ring {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .vc-duration-ring:hover {
+      opacity: 0.85;
+    }
+
+    .vc-gauge-clickable {
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .vc-gauge-clickable:hover {
+      transform: scale(1.03);
+    }
+
+    .trade-click-cell {
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .trade-click-cell:hover {
+      background: #dbeafe !important;
+      color: #1e40af !important;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .year-banner.vc-clickable-banner {
+      cursor: pointer;
+    }
+
+    .year-banner.vc-clickable-banner:hover {
+      filter: brightness(1.08);
+    }
+
+    .vc-view-students-btn {
+      background: #0f766e !important;
+      color: #fff !important;
+      border-color: #115e59 !important;
+    }
+
+    .vc-view-students-btn:hover {
+      background: #115e59 !important;
     }
 
     .empty-state h3 {
@@ -3349,12 +3684,22 @@
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="searchInput">Live Search</label>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
+            <label class="form-label" for="searchInput" style="margin-bottom:0;">Live Search</label>
+            <button
+              type="button"
+              id="fuzzySearchToggleBtn"
+              class="search-fuzzy-chip"
+              aria-pressed="false"
+              onclick="toggleFuzzySearchMode()"
+              title="Off by default (exact substring matching only). Turn ON for opt-in spelling-similarity matching on words (~)."
+            >Fuzzy (~)</button>
+          </div>
           <input
             type="search"
             id="searchInput"
             class="form-input"
-            placeholder="Search Student, Trade, Establishment, Phone, Email..."
+            placeholder="Search, or AND / OR / NOT / - / &quot;phrase&quot; / ( ) / ~word"
             oninput="applyFiltersAndRender()"
           />
         </div>
@@ -3806,6 +4151,8 @@
     // Application State
     let uploadedFiles = [];
     let activeTab = 'pdf_student'; // 'pdf_student' | 'trade' | 'student' | 'targets'
+    let activeSalaryFilter = null; // { key: string, label: string, min: number, max: number } | null
+    let fuzzySearchEnabled = false;
     let selectedTradeCols = new Set(TRADE_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
     let selectedStudentCols = new Set(STUDENT_COLUMNS.filter(c => c.defaultChecked).map(c => c.id));
 
@@ -5394,14 +5741,400 @@
         rec.enrollment_no,
         rec.contact_no,
         rec.company_name,
+        rec.another_institute_name,
         rec.company_address,
+        rec.buisness_location,
+        rec.institute_location,
         rec.company_number,
         rec.company_email,
         rec.trade_name,
         rec.smart_detail,
         rec.status,
         rec.district
-      ].join(' ').toLowerCase();
+      ].filter(Boolean).join(' ').replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    // =========================================================================
+    // OFFLINE BOOLEAN & OPT-IN FUZZY LIVE SEARCH ENGINE (ZERO DEPENDENCIES)
+    // =========================================================================
+    const SEARCH_FIELD_ALIASES = {
+      company: rec => [rec.company_name, rec.another_institute_name, rec.smart_detail],
+      est: rec => [rec.company_name, rec.another_institute_name, rec.smart_detail],
+      establishment: rec => [rec.company_name, rec.another_institute_name, rec.smart_detail],
+      org: rec => [rec.company_name, rec.another_institute_name, rec.smart_detail],
+      employer: rec => [rec.company_name, rec.another_institute_name, rec.smart_detail],
+      institute: rec => [rec.company_name, rec.another_institute_name, rec.smart_detail],
+      name: rec => [rec.student_name],
+      student: rec => [rec.student_name],
+      trade: rec => [rec.trade_name],
+      branch: rec => [rec.trade_name],
+      loc: rec => [rec.district, rec.company_address, rec.buisness_location, rec.institute_location],
+      location: rec => [rec.district, rec.company_address, rec.buisness_location, rec.institute_location],
+      addr: rec => [rec.district, rec.company_address, rec.buisness_location, rec.institute_location],
+      address: rec => [rec.district, rec.company_address, rec.buisness_location, rec.institute_location],
+      district: rec => [rec.district],
+      city: rec => [rec.district, rec.company_address, rec.buisness_location, rec.institute_location],
+      status: rec => [rec.status],
+      career: rec => [rec.status],
+      phone: rec => [rec.contact_no, rec.company_number],
+      mobile: rec => [rec.contact_no, rec.company_number],
+      contact: rec => [rec.contact_no, rec.company_number],
+      tel: rec => [rec.contact_no, rec.company_number],
+      email: rec => [rec.company_email],
+      mail: rec => [rec.company_email],
+      reg: rec => [rec.registration_no],
+      registration: rec => [rec.registration_no],
+      enroll: rec => [rec.enrollment_no],
+      enrollment: rec => [rec.enrollment_no],
+      adm: rec => [rec.admission_year],
+      admission: rec => [rec.admission_year],
+      pass: rec => [rec.pass_out_year],
+      passout: rec => [rec.pass_out_year],
+      year: rec => [rec.pass_out_year, rec.admission_year],
+      salary: rec => [rec.salary_num, rec.monthly_income_plain, rec.salary_formatted],
+      income: rec => [rec.salary_num, rec.monthly_income_plain, rec.salary_formatted],
+      stipend: rec => [rec.salary_num, rec.monthly_income_plain, rec.salary_formatted]
+    };
+
+    function syncFuzzySearchToggleUI() {
+      const btn = document.getElementById('fuzzySearchToggleBtn');
+      if (!btn) return;
+      btn.classList.toggle('active', Boolean(fuzzySearchEnabled));
+      btn.setAttribute('aria-pressed', fuzzySearchEnabled ? 'true' : 'false');
+    }
+
+    function toggleFuzzySearchMode() {
+      fuzzySearchEnabled = !fuzzySearchEnabled;
+      syncFuzzySearchToggleUI();
+      applyFiltersAndRender();
+    }
+
+    function isNumericOrShortCodeTerm(term) {
+      if (!term || term.length < 3) return true;
+      if (/^\d+$/.test(term)) return true;
+      if (/^[\d\-\/+().,\s]+$/.test(term)) return true;
+      if (!/[a-z]/i.test(term)) return true;
+      if (/^[a-z]{0,2}\d{2,}$/i.test(term)) return true;
+      return false;
+    }
+
+    function getFuzzyMaxDistance(termLen) {
+      if (termLen <= 5) return 1;
+      return 2;
+    }
+
+    function damerauLevenshteinWithin(a, b, maxDist) {
+      const la = a.length;
+      const lb = b.length;
+      if (Math.abs(la - lb) > maxDist) return false;
+      if (a === b) return true;
+
+      let prevPrev = new Array(lb + 1);
+      let prev = new Array(lb + 1);
+      let curr = new Array(lb + 1);
+
+      for (let j = 0; j <= lb; j++) prev[j] = j;
+
+      for (let i = 1; i <= la; i++) {
+        curr[0] = i;
+        let rowMin = curr[0];
+        const ca = a.charCodeAt(i - 1);
+        for (let j = 1; j <= lb; j++) {
+          const cb = b.charCodeAt(j - 1);
+          const cost = ca === cb ? 0 : 1;
+          let d = Math.min(
+            prev[j] + 1,
+            curr[j - 1] + 1,
+            prev[j - 1] + cost
+          );
+          if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === cb) {
+            const trans = prevPrev[j - 2] + 1;
+            if (trans < d) d = trans;
+          }
+          curr[j] = d;
+          if (d < rowMin) rowMin = d;
+        }
+        if (rowMin > maxDist) return false;
+        const tmp = prevPrev;
+        prevPrev = prev;
+        prev = curr;
+        curr = tmp;
+      }
+      return prev[lb] <= maxDist;
+    }
+
+    function getRecordSearchWords(rec, fieldKey) {
+      if (!fieldKey) {
+        if (!rec._searchWords) {
+          const hay = rec._searchHaystack || '';
+          rec._searchWords = hay ? hay.split(/[^a-z0-9]+/).filter(w => w.length >= 2) : [];
+        }
+        return rec._searchWords;
+      }
+      const fieldText = getRecordSearchFieldText(rec, fieldKey);
+      return fieldText ? fieldText.split(/[^a-z0-9]+/).filter(w => w.length >= 2) : [];
+    }
+
+    function getRecordSearchFieldText(rec, fieldKey) {
+      if (!fieldKey) return rec._searchHaystack || '';
+      const getter = SEARCH_FIELD_ALIASES[fieldKey];
+      if (!getter) return rec._searchHaystack || '';
+      return getter(rec).filter(v => v !== null && v !== undefined && String(v).trim() !== '').join(' ').replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function tokenizeLiveSearchQuery(rawQuery) {
+      const s = String(rawQuery || '');
+      const tokens = [];
+      let i = 0;
+      const n = s.length;
+
+      while (i < n) {
+        while (i < n && /\s/.test(s[i])) i++;
+        if (i >= n) break;
+
+        const ch = s[i];
+        if (ch === '(') {
+          tokens.push({ type: 'LPAREN' });
+          i++;
+          continue;
+        }
+        if (ch === ')') {
+          tokens.push({ type: 'RPAREN' });
+          i++;
+          continue;
+        }
+
+        // Check leading negation '-' or fuzzy '~' on token
+        let negated = false;
+        let explicitFuzzy = false;
+        if (ch === '-' && i + 1 < n && !/\s/.test(s[i + 1])) {
+          negated = true;
+          i++;
+          if (s[i] === '(') {
+            tokens.push({ type: 'NOT' });
+            continue;
+          }
+        }
+        if (i < n && s[i] === '~' && i + 1 < n && !/\s/.test(s[i + 1])) {
+          explicitFuzzy = true;
+          i++;
+        }
+
+        // Quoted exact phrase
+        if (i < n && s[i] === '"') {
+          i++;
+          let phrase = '';
+          while (i < n && s[i] !== '"') {
+            phrase += s[i++];
+          }
+          if (i < n && s[i] === '"') i++;
+          const cleanPhrase = phrase.replace(/\s+/g, ' ').trim().toLowerCase();
+          if (cleanPhrase) {
+            if (negated) tokens.push({ type: 'NOT' });
+            tokens.push({ type: 'TERM', value: cleanPhrase, field: null, isPhrase: true, explicitFuzzy: false });
+          }
+          continue;
+        }
+
+        // Regular token (supports field:value, field:"phrase", field:~word)
+        let raw = '';
+        while (i < n && !/\s/.test(s[i]) && s[i] !== '(' && s[i] !== ')') {
+          if (s[i] === '"') {
+            // Support field:"quoted phrase"
+            if (raw.endsWith(':')) {
+              i++;
+              let phrase = '';
+              while (i < n && s[i] !== '"') phrase += s[i++];
+              if (i < n && s[i] === '"') i++;
+              raw += '"' + phrase;
+              break;
+            }
+            break;
+          }
+          raw += s[i++];
+        }
+
+        if (!raw) continue;
+
+        const upperRaw = raw.toUpperCase();
+        if (!negated && !explicitFuzzy && (upperRaw === 'AND' || upperRaw === 'OR' || upperRaw === 'NOT')) {
+          tokens.push({ type: upperRaw, rawLiteral: raw.toLowerCase() });
+          continue;
+        }
+
+        let field = null;
+        let value = raw;
+        let isPhrase = false;
+        const colonIdx = raw.indexOf(':');
+        if (colonIdx > 0 && colonIdx < raw.length - 1) {
+          const maybeField = raw.slice(0, colonIdx).toLowerCase();
+          if (SEARCH_FIELD_ALIASES[maybeField]) {
+            field = maybeField;
+            value = raw.slice(colonIdx + 1);
+            if (value.startsWith('~') && value.length > 1) {
+              explicitFuzzy = true;
+              value = value.slice(1);
+            }
+            if (value.startsWith('"')) {
+              isPhrase = true;
+              explicitFuzzy = false;
+              value = value.slice(1);
+            }
+          }
+        }
+
+        const cleanVal = value.replace(/\s+/g, ' ').trim().toLowerCase();
+        if (!cleanVal) continue;
+        if (negated) tokens.push({ type: 'NOT' });
+        tokens.push({ type: 'TERM', value: cleanVal, field, isPhrase, explicitFuzzy });
+      }
+
+      return tokens;
+    }
+
+    function compileLiveSearchQuery(rawQuery, fuzzyToggleOn = false) {
+      const trimmed = String(rawQuery || '').replace(/\s+/g, ' ').trim();
+      if (!trimmed) return null;
+
+      const tokens = tokenizeLiveSearchQuery(trimmed);
+      if (tokens.length === 0) return null;
+
+      // Single bare keyword (e.g. user literally typed "and", "or", "not"): treat as literal substring
+      if (tokens.length === 1 && tokens[0].rawLiteral) {
+        return { type: 'TERM', value: tokens[0].rawLiteral, field: null, isPhrase: false, useFuzzy: false, maxDist: 0 };
+      }
+
+      let pos = 0;
+      const peek = () => tokens[pos] || null;
+      const consume = () => tokens[pos++];
+
+      const buildTermNode = (tok) => {
+        const val = tok.value || tok.rawLiteral || '';
+        const allowFuzzy = !tok.isPhrase && !isNumericOrShortCodeTerm(val) && (
+          tok.explicitFuzzy || (Boolean(fuzzyToggleOn) && val.length >= 4)
+        );
+        return {
+          type: 'TERM',
+          value: val,
+          field: tok.field || null,
+          isPhrase: Boolean(tok.isPhrase),
+          useFuzzy: allowFuzzy,
+          maxDist: allowFuzzy ? getFuzzyMaxDistance(val.length) : 0
+        };
+      };
+
+      const parseOr = () => {
+        let left = parseAnd();
+        while (peek() && peek().type === 'OR') {
+          consume();
+          const right = parseAnd();
+          if (left && right) left = { type: 'OR', left, right };
+          else if (right) left = right;
+        }
+        return left;
+      };
+
+      const parseAnd = () => {
+        let left = parseUnary();
+        while (peek()) {
+          const t = peek();
+          if (t.type === 'RPAREN' || t.type === 'OR') break;
+          if (t.type === 'AND') {
+            consume();
+            const right = parseUnary();
+            if (left && right) left = { type: 'AND', left, right };
+            else if (right) left = right;
+            continue;
+          }
+          // Implicit AND for space-separated expressions
+          const right = parseUnary();
+          if (left && right) left = { type: 'AND', left, right };
+          else if (right) left = right;
+          else break;
+        }
+        return left;
+      };
+
+      const parseUnary = () => {
+        const t = peek();
+        if (!t) return null;
+        if (t.type === 'NOT') {
+          consume();
+          const inner = parseUnary();
+          return inner ? { type: 'NOT', expr: inner } : null;
+        }
+        return parsePrimary();
+      };
+
+      const parsePrimary = () => {
+        const t = peek();
+        if (!t) return null;
+        if (t.type === 'LPAREN') {
+          consume();
+          const expr = parseOr();
+          if (peek() && peek().type === 'RPAREN') consume();
+          return expr;
+        }
+        if (t.type === 'TERM') {
+          consume();
+          return buildTermNode(t);
+        }
+        if (t.type === 'RPAREN' || t.type === 'OR' || t.type === 'AND') {
+          // Gracefully skip stray operators/parens while typing
+          consume();
+          return null;
+        }
+        return null;
+      };
+
+      return parseOr();
+    }
+
+    function evaluateCompiledSearchNode(rec, node) {
+      if (!node) return true;
+      switch (node.type) {
+        case 'AND':
+          return evaluateCompiledSearchNode(rec, node.left) && evaluateCompiledSearchNode(rec, node.right);
+        case 'OR':
+          return evaluateCompiledSearchNode(rec, node.left) || evaluateCompiledSearchNode(rec, node.right);
+        case 'NOT':
+          return !evaluateCompiledSearchNode(rec, node.expr);
+        case 'TERM': {
+          const text = getRecordSearchFieldText(rec, node.field);
+          if (!text) return false;
+          if (text.includes(node.value)) return true;
+          if (!node.useFuzzy) return false;
+          const words = getRecordSearchWords(rec, node.field);
+          for (let i = 0; i < words.length; i++) {
+            const w = words[i];
+            if (!/[a-z]/.test(w)) continue;
+            if (damerauLevenshteinWithin(node.value, w, node.maxDist)) return true;
+          }
+          return false;
+        }
+        default:
+          return true;
+      }
+    }
+
+    function doesRecordMatchCompiledSearch(rec, compiledSearch) {
+      if (!compiledSearch) return true;
+      return evaluateCompiledSearchNode(rec, compiledSearch);
+    }
+
+    function stripOuterQuotesForDisplayKey(rawStr) {
+      const s = String(rawStr || '').trim();
+      if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) {
+        return s.slice(1, -1);
+      }
+      return s;
+    }
+
+    function formatChartClickQueryForSearch(queryText) {
+      const clean = String(queryText || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return '';
+      const needsQuotes = /["()~:]|(?:^|\s)-(?=\S)|(?:^|\s)(?:AND|OR|NOT)(?:\s|$)/i.test(clean);
+      return needsQuotes ? `"${clean.replace(/"/g, '')}"` : clean;
     }
 
     function updateFileAdmissionYear(fileId, newYearValue) {
@@ -6019,9 +6752,96 @@
       return false;
     }
 
+    function normalizeEntityMergeKey(rawStr) {
+      return String(rawStr || '')
+        .trim()
+        .replace(/^[\s,.;:\-\/]+|[\s,.;:\-\/]+$/g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/\s*,\s*/g, ', ')
+        .toLowerCase();
+    }
+
+    function cleanEntityDisplayText(rawStr) {
+      return String(rawStr || '')
+        .trim()
+        .replace(/^[\s,.;:\-\/]+|[\s,.;:\-\/]+$/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function scoreEntityDisplayVariant(text) {
+      if (!text) return 0;
+      const hasUpper = /[A-Z]/.test(text);
+      const hasLower = /[a-z]/.test(text);
+      // Prefer mixed-case (e.g. "Hansi", "Smart Service Center Hansi") over ALL-CAPS or all-lowercase
+      if (hasUpper && hasLower) return 3;
+      if (hasUpper && !hasLower && text.length <= 4) return 2; // Preserve short acronyms like "GDS", "ITI"
+      return 1;
+    }
+
+    function pickBestEntityDisplayVariant(variantsMap) {
+      let bestText = '';
+      let bestScore = -1;
+      let bestCount = -1;
+      variantsMap.forEach((cnt, txt) => {
+        const sc = scoreEntityDisplayVariant(txt);
+        if (sc > bestScore || (sc === bestScore && cnt > bestCount) || (sc === bestScore && cnt === bestCount && txt.length < bestText.length)) {
+          bestText = txt;
+          bestScore = sc;
+          bestCount = cnt;
+        }
+      });
+      return bestText;
+    }
+
+    function incrementMergedEntityMap(entityMap, rawStr) {
+      const cleanTxt = cleanEntityDisplayText(rawStr);
+      const key = normalizeEntityMergeKey(cleanTxt);
+      if (!key) return;
+      if (!entityMap.has(key)) {
+        entityMap.set(key, { count: 0, variants: new Map() });
+      }
+      const entry = entityMap.get(key);
+      entry.count += 1;
+      entry.variants.set(cleanTxt, (entry.variants.get(cleanTxt) || 0) + 1);
+    }
+
+    function getMergedEntityTopList(entityMap, limit) {
+      return Array.from(entityMap.values())
+        .sort((a, b) => b.count - a.count)
+        .slice(0, limit)
+        .map(entry => ({
+          name: pickBestEntityDisplayVariant(entry.variants),
+          count: entry.count,
+          variantNames: Array.from(entry.variants.keys())
+        }));
+    }
+
     function getRecordLocationValue(rec) {
-      if (rec.district && rec.state) return `${rec.district} (${rec.state})`;
-      return rec.district || rec.state || rec.company_address || '';
+      const dist = cleanEntityDisplayText(rec.district);
+      const st = cleanEntityDisplayText(rec.state);
+      if (dist && st) return `${dist} (${st})`;
+      return dist || st || cleanEntityDisplayText(rec.company_address) || '';
+    }
+
+    function getRecordLocationMergeKey(rec) {
+      return normalizeEntityMergeKey(getRecordLocationValue(rec));
+    }
+
+    function doesLocationSetMatchRecord(locationSet, rec) {
+      if (!locationSet || locationSet.size === 0) return true;
+      const recLocKey = getRecordLocationMergeKey(rec);
+      if (!recLocKey) return false;
+      for (const selLoc of locationSet) {
+        if (normalizeEntityMergeKey(selLoc) === recLocKey) return true;
+      }
+      return false;
+    }
+
+    function doesRecordMatchSalaryFilter(rec) {
+      if (!activeSalaryFilter) return true;
+      const sal = typeof rec.salary_num === 'number' ? rec.salary_num : 0;
+      if (sal <= 0) return false;
+      return sal >= activeSalaryFilter.min && sal <= activeSalaryFilter.max;
     }
 
     function doesRecordMatchOtherFilters(rec, excludeKey, searchQuery = '') {
@@ -6038,25 +6858,33 @@
         if (!selectedFilterSets.status.has(rec.status)) return false;
       }
       if (excludeKey !== 'location' && selectedFilterSets.location.size > 0) {
-        const loc = getRecordLocationValue(rec);
-        if (!selectedFilterSets.location.has(loc)) return false;
+        if (!doesLocationSetMatchRecord(selectedFilterSets.location, rec)) return false;
       }
       if (excludeKey !== 'audit' && selectedFilterSets.audit.size > 0) {
         if (!doesRecordMatchAuditFilter(rec, selectedFilterSets.audit)) return false;
       }
-      if (searchQuery && !(rec._searchHaystack || '').includes(searchQuery)) {
+      if (activeSalaryFilter && !doesRecordMatchSalaryFilter(rec)) {
         return false;
+      }
+      if (searchQuery) {
+        const compiled = typeof searchQuery === 'object' ? searchQuery : compileLiveSearchQuery(searchQuery, fuzzySearchEnabled);
+        if (compiled && !doesRecordMatchCompiledSearch(rec, compiled)) {
+          return false;
+        }
       }
       return true;
     }
 
     function computeCrossFilteredOptions(all, searchQuery = '') {
-      const recordsForTrade = all.filter(rec => doesRecordMatchOtherFilters(rec, 'trade', searchQuery));
-      const recordsForAdmYear = all.filter(rec => doesRecordMatchOtherFilters(rec, 'admissionYear', searchQuery));
-      const recordsForPassYear = all.filter(rec => doesRecordMatchOtherFilters(rec, 'passOutYear', searchQuery));
-      const recordsForStatus = all.filter(rec => doesRecordMatchOtherFilters(rec, 'status', searchQuery));
-      const recordsForLocation = all.filter(rec => doesRecordMatchOtherFilters(rec, 'location', searchQuery));
-      const recordsForAudit = all.filter(rec => doesRecordMatchOtherFilters(rec, 'audit', searchQuery));
+      const compiledSearch = searchQuery
+        ? (typeof searchQuery === 'object' ? searchQuery : compileLiveSearchQuery(searchQuery, fuzzySearchEnabled))
+        : null;
+      const recordsForTrade = all.filter(rec => doesRecordMatchOtherFilters(rec, 'trade', compiledSearch));
+      const recordsForAdmYear = all.filter(rec => doesRecordMatchOtherFilters(rec, 'admissionYear', compiledSearch));
+      const recordsForPassYear = all.filter(rec => doesRecordMatchOtherFilters(rec, 'passOutYear', compiledSearch));
+      const recordsForStatus = all.filter(rec => doesRecordMatchOtherFilters(rec, 'status', compiledSearch));
+      const recordsForLocation = all.filter(rec => doesRecordMatchOtherFilters(rec, 'location', compiledSearch));
+      const recordsForAudit = all.filter(rec => doesRecordMatchOtherFilters(rec, 'audit', compiledSearch));
 
       availableFilterOptions.trade = Array.from(
         new Set(recordsForTrade.map(r => r.trade_name).filter(Boolean))
@@ -6077,9 +6905,14 @@
         availableFilterOptions.status = CANONICAL_CAREER_STATUSES.filter(s => presentStatuses.has(s));
       }
 
-      availableFilterOptions.location = Array.from(
-        new Set(recordsForLocation.map(r => getRecordLocationValue(r)).filter(Boolean))
-      ).sort();
+      const locMergeMap = new Map();
+      recordsForLocation.forEach(r => {
+        const locVal = getRecordLocationValue(r);
+        if (locVal) incrementMergedEntityMap(locMergeMap, locVal);
+      });
+      availableFilterOptions.location = Array.from(locMergeMap.values())
+        .map(entry => pickBestEntityDisplayVariant(entry.variants))
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 
       availableAuditCategoryCounts = new Map();
       if (all.length === 0) {
@@ -6098,7 +6931,7 @@
 
     function rebuildFilterOptions() {
       const all = getAllCompiledPassRecords();
-      const searchQuery = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const searchQuery = (document.getElementById('searchInput')?.value || '').replace(/\s+/g, ' ').trim().toLowerCase();
 
       // Pass 1: Compute cross-filtered options for each dropdown based on other active selections
       computeCrossFilteredOptions(all, searchQuery);
@@ -6107,8 +6940,19 @@
       let prunedAny = false;
       Object.keys(FILTER_CONFIG).forEach(key => {
         const validSet = new Set(availableFilterOptions[key]);
+        const validLocKeyMap = key === 'location'
+          ? new Map(availableFilterOptions.location.map(opt => [normalizeEntityMergeKey(opt), opt]))
+          : null;
         Array.from(selectedFilterSets[key]).forEach(val => {
           if (!validSet.has(val)) {
+            if (validLocKeyMap) {
+              const canonicalOpt = validLocKeyMap.get(normalizeEntityMergeKey(val));
+              if (canonicalOpt) {
+                selectedFilterSets[key].delete(val);
+                selectedFilterSets[key].add(canonicalOpt);
+                return;
+              }
+            }
             selectedFilterSets[key].delete(val);
             prunedAny = true;
           }
@@ -6135,6 +6979,9 @@
         }
       });
       document.getElementById('searchInput').value = '';
+      activeSalaryFilter = null;
+      fuzzySearchEnabled = false;
+      syncFuzzySearchToggleUI();
       applyFiltersAndRender();
     }
 
@@ -6198,7 +7045,8 @@
       const statusSet = selectedFilterSets.status;
       const locationSet = selectedFilterSets.location;
       const auditSet = selectedFilterSets.audit;
-      const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      const rawSearchVal = (document.getElementById('searchInput')?.value || '').replace(/\s+/g, ' ').trim();
+      const compiledSearch = compileLiveSearchQuery(rawSearchVal, fuzzySearchEnabled);
 
       // Update each record's `audit_issues` text so it shows ONLY the issue(s) matching the active audit filter
       syncRecordAuditIssueColumnForActiveFilter(all, auditSet);
@@ -6220,16 +7068,19 @@
         if (admYearSet.size > 0 && !admYearSet.has(rec.admission_year)) return false;
         if (tradeSet.size > 0 && !tradeSet.has(rec.trade_name)) return false;
 
-        if (locationSet.size > 0) {
-          const recLoc = getRecordLocationValue(rec);
-          if (!locationSet.has(recLoc)) return false;
+        if (locationSet.size > 0 && !doesLocationSetMatchRecord(locationSet, rec)) {
+          return false;
         }
 
         if (auditSet.size > 0 && !doesRecordMatchAuditFilter(rec, auditSet)) {
           return false;
         }
 
-        if (searchQuery && !(rec._searchHaystack || '').includes(searchQuery)) {
+        if (activeSalaryFilter && !doesRecordMatchSalaryFilter(rec)) {
+          return false;
+        }
+
+        if (compiledSearch && !doesRecordMatchCompiledSearch(rec, compiledSearch)) {
           return false;
         }
 
@@ -6612,7 +7463,7 @@
       document.getElementById('navVisualChartsBtn')?.classList.toggle('active', highlightedTab === 'visual_charts');
     }
 
-    function applyReportTabDOMState(tabName, keepTopNavHighlightTab = null) {
+    function applyReportTabDOMState(tabName, keepTopNavHighlightTab = null, skipRender = false) {
       activeTab = tabName;
       syncTopNavActiveButton(keepTopNavHighlightTab || tabName);
 
@@ -6654,8 +7505,10 @@
         syncActivePresetHighlights();
       }
       savePersistedAppState();
-      renderColumnDropdownList();
-      renderMainTable();
+      if (!skipRender) {
+        renderColumnDropdownList();
+        renderMainTable();
+      }
     }
 
     function cleanupSwipeStageStyles() {
@@ -8656,7 +9509,31 @@
           </th>`;
         }).join('')}</tr>`;
 
-        const buildTradeTbodyHtml = (rowsList) => rowsList.map((row, rIdx) => {
+        const TRADE_COL_STATUS_MAP = {
+          apprentice: 'Apprentice',
+          apprentice_pct: 'Apprentice',
+          worker: 'Worker',
+          worker_pct: 'Worker',
+          self_with_loan: 'Self Employed (With loan)',
+          self_with_loan_pct: 'Self Employed (With loan)',
+          self_without_loan: 'Self Employed (Without Loan)',
+          self_without_loan_pct: 'Self Employed (Without Loan)',
+          higher_edu: 'Higher Education',
+          higher_edu_pct: 'Higher Education',
+          another_iti: 'Another Course in ITI',
+          another_iti_pct: 'Another Course in ITI',
+          unemployed: 'Unemployed',
+          unemployed_pct: 'Unemployed',
+          total_engaged: 'ENGAGED_ONLY',
+          engaged_pct: 'ENGAGED_ONLY',
+          job_apprentice: 'JOB_APPRENTICE_ONLY',
+          job_apprentice_pct: 'JOB_APPRENTICE_ONLY',
+          total: 'ALL',
+          total_pct: 'ALL'
+        };
+
+        const buildTradeTbodyHtml = (rowsList, passOutYearOverride = null) => rowsList.map((row, rIdx) => {
+          const safeYear = passOutYearOverride ? String(passOutYearOverride) : '';
           return `<tr>${activeCols.map(col => {
             const val = col.id === 'sr_no' ? (rIdx + 1) : (row[col.id] ?? '-');
             const alignClass = col.align === 'left' ? 'cell-left' : 'cell-center';
@@ -8665,17 +9542,30 @@
             const boldStyle = (col.id === 'trade_name' || col.id === 'total' || col.id === 'total_pct' || col.id === 'total_engaged')
               ? 'font-weight: 600;'
               : '';
+            const statusCode = TRADE_COL_STATUS_MAP[col.id];
+            const isTradeCell = col.id === 'trade_name' && row.trade_name;
+            if (isTradeCell) {
+              return `<td class="${alignClass} ${numClass} ${wrapClass} trade-click-cell" style="${boldStyle}" data-trade="${escapeHtml(row.trade_name)}" data-year="${escapeHtml(safeYear)}" onclick="filterFromTradeSummaryCell(this.getAttribute('data-trade'), 'ALL', this.getAttribute('data-year'))" title="Click to view students of ${escapeHtml(row.trade_name)}${safeYear ? ' (' + escapeHtml(safeYear) + ')' : ''}">${escapeHtml(String(val))}</td>`;
+            }
+            if (statusCode && row.trade_name && String(val) !== '-' && String(val) !== '0' && String(val) !== '0.0%') {
+              return `<td class="${alignClass} ${numClass} ${wrapClass} trade-click-cell" style="${boldStyle}" data-trade="${escapeHtml(row.trade_name)}" data-status="${escapeHtml(statusCode)}" data-year="${escapeHtml(safeYear)}" onclick="filterFromTradeSummaryCell(this.getAttribute('data-trade'), this.getAttribute('data-status'), this.getAttribute('data-year'))" title="Click to view ${escapeHtml(col.label)} students for ${escapeHtml(row.trade_name)}${safeYear ? ' (' + escapeHtml(safeYear) + ')' : ''}">${escapeHtml(String(val))}</td>`;
+            }
             return `<td class="${alignClass} ${numClass} ${wrapClass}" style="${boldStyle}">${escapeHtml(String(val))}</td>`;
           }).join('')}</tr>`;
         }).join('');
 
-        const buildTradeTfootHtml = (gtObj) => {
+        const buildTradeTfootHtml = (gtObj, passOutYearOverride = null) => {
           if (!gtObj) return '';
+          const safeYear = passOutYearOverride ? String(passOutYearOverride) : '';
           return `<tr>${activeCols.map(col => {
             const val = gtObj[col.id] ?? '';
             const alignClass = col.align === 'left' ? 'cell-left' : 'cell-center';
             const numClass = col.isNumeric ? 'num-col' : '';
             const extraClass = col.id === 'trade_name' ? 'trade-name-wrap' : (col.id === 'sr_no' ? 'trade-sno-col' : '');
+            const statusCode = TRADE_COL_STATUS_MAP[col.id];
+            if (statusCode && String(val) !== '' && String(val) !== '-' && String(val) !== '0' && String(val) !== '0.0%') {
+              return `<td class="${alignClass} ${numClass} ${extraClass} trade-click-cell" data-status="${escapeHtml(statusCode)}" data-year="${escapeHtml(safeYear)}" onclick="filterFromTradeSummaryCell('', this.getAttribute('data-status'), this.getAttribute('data-year'))" title="Click to view all ${escapeHtml(col.label)} students${safeYear ? ' (' + escapeHtml(safeYear) + ')' : ''}">${escapeHtml(String(val))}</td>`;
+            }
             return `<td class="${alignClass} ${numClass} ${extraClass}">${escapeHtml(String(val))}</td>`;
           }).join('')}</tr>`;
         };
@@ -8697,13 +9587,13 @@
           mainTableBanner.style.display = showOverallTable ? 'flex' : 'none';
           mainTableBanner.innerHTML = `
             <span class="banner-title">OVERALL COMPILED TRADE-WISE SUMMARY (${escapeHtml(allYearsLabel)})</span>
-            <span class="banner-meta">Trades: ${currentTradeSummaryRows.length} &nbsp;|&nbsp; Total Pass-outs: ${mainTotalPassouts}</span>
+            <span class="banner-meta">Trades: ${currentTradeSummaryRows.length} &nbsp;|&nbsp; Total Pass-outs: ${mainTotalPassouts} (Click any cell to view students)</span>
           `;
         }
 
         thead.innerHTML = sharedTheadHtml;
-        tbody.innerHTML = buildTradeTbodyHtml(currentTradeSummaryRows);
-        tfoot.innerHTML = buildTradeTfootHtml(currentTradeGrandTotal);
+        tbody.innerHTML = buildTradeTbodyHtml(currentTradeSummaryRows, null);
+        tfoot.innerHTML = buildTradeTfootHtml(currentTradeGrandTotal, null);
 
         // 2. Separate Pass-out Year-wise Trade Summary Tables
         if (yearWiseTradeContainer && showYearWiseTables && currentTradeSummaryByYear.length > 0) {
@@ -8713,19 +9603,19 @@
             const yrLabel = escapeHtml(String(yearGroup.pass_out_year));
             const yrTradesCount = yearGroup.rows.length;
             const yrTotalStudents = (yearGroup.grandTotal?.total || 0).toLocaleString('en-IN');
-            const yrTfootHtml = buildTradeTfootHtml(yearGroup.grandTotal);
+            const yrTfootHtml = buildTradeTfootHtml(yearGroup.grandTotal, yearGroup.pass_out_year);
             const firstBlockClass = (!showOverallTable && yIdx === 0) ? ' first-printed-year-block' : '';
 
             return `
               <div class="table-scroll-wrapper trade-year-table-block${firstBlockClass}">
-                <div class="trade-table-section-banner year-banner">
+                <div class="trade-table-section-banner year-banner vc-clickable-banner" data-year="${yrLabel}" onclick="filterByPassOutYearFromChart(this.getAttribute('data-year'))" title="Click to filter entire report to Pass-out Year ${yrLabel}">
                   <span class="banner-title">PASS-OUT YEAR: ${yrLabel} &mdash; TRADE-WISE PLACEMENT SUMMARY</span>
                   <span class="banner-meta">Trades: ${yrTradesCount} &nbsp;|&nbsp; Pass-out Students: ${yrTotalStudents}</span>
                 </div>
                 <table class="report-table trade-summary-table"${yearTableMinW}>
                   <colgroup>${tradeColgroupHtml}</colgroup>
                   <thead>${sharedTheadHtml}</thead>
-                  <tbody>${buildTradeTbodyHtml(yearGroup.rows)}</tbody>
+                  <tbody>${buildTradeTbodyHtml(yearGroup.rows, yearGroup.pass_out_year)}</tbody>
                   <tfoot>${yrTfootHtml}</tfoot>
                 </table>
               </div>
@@ -9564,6 +10454,216 @@
       applyFiltersAndRender();
     }
 
+    function searchFromRecruiterOrLocationChart(queryText) {
+      const formattedQuery = formatChartClickQueryForSearch(queryText);
+      if (!formattedQuery) return;
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) {
+        searchEl.value = formattedQuery;
+      }
+      cleanupSwipeStageStyles();
+      applyReportTabDOMState('student', null, true);
+      applyFiltersAndRender();
+      if (searchEl) {
+        const filterPanelEl = searchEl.closest('.filter-panel') || searchEl;
+        filterPanelEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        searchEl.classList.remove('search-flash-highlight');
+        void searchEl.offsetWidth;
+        searchEl.classList.add('search-flash-highlight');
+      }
+    }
+
+    function expandStatusFilterCode(statusCode) {
+      if (!statusCode || statusCode === 'ALL') return [];
+      const groupMap = {
+        'ENGAGED_ONLY': ['Apprentice', 'Worker', 'Self Employed (With loan)', 'Self Employed (Without Loan)', 'Higher Education', 'Another Course in ITI'],
+        'JOB_APPRENTICE_ONLY': ['Apprentice', 'Worker'],
+        'SELF_EMPLOYED_ONLY': ['Self Employed (With loan)', 'Self Employed (Without Loan)'],
+        'HIGHER_EDU_ITI_ONLY': ['Higher Education', 'Another Course in ITI'],
+        'Unemployed': ['Unemployed']
+      };
+      return groupMap[statusCode] || [statusCode];
+    }
+
+    function filterByTradeAndStatusFromChart(tradeName, statusCode) {
+      const tradeSet = selectedFilterSets.trade;
+      const statusSet = selectedFilterSets.status;
+      if (!tradeSet || !statusSet) return;
+      const targetStatuses = expandStatusFilterCode(statusCode);
+      const isTradeMatch = tradeSet.size === 1 && tradeSet.has(tradeName);
+      const isStatusMatch = targetStatuses.length === statusSet.size && targetStatuses.every(s => statusSet.has(s));
+      if (isTradeMatch && isStatusMatch) {
+        tradeSet.clear();
+        statusSet.clear();
+      } else {
+        tradeSet.clear();
+        if (tradeName) tradeSet.add(tradeName);
+        statusSet.clear();
+        targetStatuses.forEach(s => statusSet.add(s));
+      }
+      updateMultiSelectFilterUI('trade');
+      updateMultiSelectFilterUI('status');
+      applyFiltersAndRender();
+    }
+
+    function filterByPassOutYearAndStatusFromChart(yearStr, statusCode) {
+      if (!yearStr || yearStr === 'Unspecified') return;
+      const pySet = selectedFilterSets.passOutYear;
+      const statusSet = selectedFilterSets.status;
+      if (!pySet || !statusSet) return;
+      const targetStatuses = expandStatusFilterCode(statusCode);
+      const isYearMatch = pySet.size === 1 && pySet.has(yearStr);
+      const isStatusMatch = targetStatuses.length === statusSet.size && targetStatuses.every(s => statusSet.has(s));
+      if (isYearMatch && isStatusMatch) {
+        pySet.clear();
+        statusSet.clear();
+      } else {
+        pySet.clear();
+        pySet.add(yearStr);
+        statusSet.clear();
+        targetStatuses.forEach(s => statusSet.add(s));
+      }
+      updateMultiSelectFilterUI('passOutYear');
+      updateMultiSelectFilterUI('status');
+      applyFiltersAndRender();
+    }
+
+    function filterByAdmissionYearAndStatusFromChart(yearStr, statusCode) {
+      if (!yearStr || yearStr === 'Unspecified') return;
+      const aySet = selectedFilterSets.admissionYear;
+      const statusSet = selectedFilterSets.status;
+      if (!aySet || !statusSet) return;
+      const targetStatuses = expandStatusFilterCode(statusCode);
+      const isYearMatch = aySet.size === 1 && aySet.has(yearStr);
+      const isStatusMatch = targetStatuses.length === statusSet.size && targetStatuses.every(s => statusSet.has(s));
+      if (isYearMatch && isStatusMatch) {
+        aySet.clear();
+        statusSet.clear();
+      } else {
+        aySet.clear();
+        aySet.add(yearStr);
+        statusSet.clear();
+        targetStatuses.forEach(s => statusSet.add(s));
+      }
+      updateMultiSelectFilterUI('admissionYear');
+      updateMultiSelectFilterUI('status');
+      applyFiltersAndRender();
+    }
+
+    function getAllKnownTradesForDuration(durationType) {
+      const all = getAllCompiledPassRecords();
+      const set = new Set();
+      all.forEach(rec => {
+        if (!rec.trade_name) return;
+        const is2Yr = isTwoYearItiTrade(rec.trade_name);
+        if ((durationType === '2yr' && is2Yr) || (durationType === '1yr' && !is2Yr)) {
+          set.add(rec.trade_name);
+        }
+      });
+      return Array.from(set);
+    }
+
+    function filterByTradeListFromChart(tradeNamesArr, statusCode = '') {
+      const tradeSet = selectedFilterSets.trade;
+      const statusSet = selectedFilterSets.status;
+      if (!tradeSet || !statusSet) return;
+      const cleanTrades = Array.isArray(tradeNamesArr) ? tradeNamesArr.filter(Boolean) : [];
+      if (cleanTrades.length === 0) return;
+      const targetStatuses = statusCode ? expandStatusFilterCode(statusCode) : null;
+      const isTradeMatch = tradeSet.size === cleanTrades.length && cleanTrades.every(t => tradeSet.has(t));
+      const isStatusMatch = targetStatuses === null
+        ? true
+        : (statusSet.size === targetStatuses.length && targetStatuses.every(s => statusSet.has(s)));
+      if (isTradeMatch && isStatusMatch) {
+        tradeSet.clear();
+        if (targetStatuses !== null) statusSet.clear();
+      } else {
+        tradeSet.clear();
+        cleanTrades.forEach(t => tradeSet.add(t));
+        if (targetStatuses !== null) {
+          statusSet.clear();
+          targetStatuses.forEach(s => statusSet.add(s));
+        }
+      }
+      updateMultiSelectFilterUI('trade');
+      if (targetStatuses !== null) updateMultiSelectFilterUI('status');
+      applyFiltersAndRender();
+    }
+
+    function filterByDurationFromChart(durationType, statusCode = '') {
+      const trades = getAllKnownTradesForDuration(durationType);
+      filterByTradeListFromChart(trades, statusCode);
+    }
+
+    function filterByEngagementTierFromChart(tierCode, overallAvgPct) {
+      const tradeMap = new Map();
+      getAllCompiledPassRecords().forEach(rec => {
+        const tr = rec.trade_name || '';
+        if (!tr) return;
+        if (!tradeMap.has(tr)) tradeMap.set(tr, { total: 0, engaged: 0 });
+        const o = tradeMap.get(tr);
+        o.total++;
+        if (rec.status !== 'Unemployed') o.engaged++;
+      });
+      const matchedTrades = [];
+      tradeMap.forEach((v, tr) => {
+        const pct = v.total > 0 ? (v.engaged / v.total) * 100 : 0;
+        if (tierCode === 'high' && pct >= 60) matchedTrades.push(tr);
+        else if (tierCode === 'above_avg' && pct >= overallAvgPct) matchedTrades.push(tr);
+        else if (tierCode === 'below_avg' && pct < overallAvgPct) matchedTrades.push(tr);
+      });
+      filterByTradeListFromChart(matchedTrades);
+    }
+
+    function filterBySalaryRangeFromChart(key, label, minVal, maxVal) {
+      if (activeSalaryFilter && activeSalaryFilter.key === key) {
+        activeSalaryFilter = null;
+      } else {
+        activeSalaryFilter = {
+          key: String(key || ''),
+          label: String(label || ''),
+          min: Number(minVal),
+          max: Number(maxVal)
+        };
+      }
+      applyFiltersAndRender();
+    }
+
+    function filterFromTradeSummaryCell(tradeName, statusCode, passOutYear) {
+      if (tradeName) {
+        selectedFilterSets.trade.clear();
+        selectedFilterSets.trade.add(tradeName);
+      }
+      if (passOutYear && passOutYear !== 'Unspecified') {
+        selectedFilterSets.passOutYear.clear();
+        selectedFilterSets.passOutYear.add(passOutYear);
+      }
+      selectedFilterSets.status.clear();
+      if (statusCode && statusCode !== 'ALL') {
+        expandStatusFilterCode(statusCode).forEach(s => selectedFilterSets.status.add(s));
+      }
+      updateMultiSelectFilterUI('trade');
+      updateMultiSelectFilterUI('passOutYear');
+      updateMultiSelectFilterUI('status');
+      cleanupSwipeStageStyles();
+      applyReportTabDOMState('student', null, true);
+      applyFiltersAndRender();
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) {
+        (searchEl.closest('.filter-panel') || searchEl).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function jumpToCombinedStudentsList() {
+      cleanupSwipeStageStyles();
+      applyReportTabDOMState('student', null, true);
+      applyFiltersAndRender();
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) {
+        (searchEl.closest('.filter-panel') || searchEl).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function renderVisualChartsDashboard(container, students) {
       if (!container) return;
       const total = students.length;
@@ -9675,18 +10775,16 @@
         if (isJobApp) ayObj.jobApp++;
         if (isUnemp) ayObj.unemp++;
 
-        // Top Establishment / Company / Institute aggregation
+        // Top Establishment / Company / Institute aggregation (case- & punctuation-insensitive merge)
         const rawOrg = (s.company_name || s.another_institute_name || s.smart_detail || '').trim();
         if (rawOrg && rawOrg !== '-' && rawOrg.toUpperCase() !== 'NA' && rawOrg.toUpperCase() !== 'N/A' && rawOrg.toUpperCase() !== 'NULL') {
-          const normOrg = rawOrg.replace(/\s+/g, ' ');
-          companyMap.set(normOrg, (companyMap.get(normOrg) || 0) + 1);
+          incrementMergedEntityMap(companyMap, rawOrg);
         }
 
-        // Location / District aggregation
+        // Location / District aggregation (case- & punctuation-insensitive merge: e.g. Hansi + HANSI)
         const rawLoc = (s.district || s.company_address || s.buisness_location || s.institute_location || '').trim();
         if (rawLoc && rawLoc !== '-' && rawLoc.toUpperCase() !== 'NA' && rawLoc.toUpperCase() !== 'N/A' && rawLoc.toUpperCase() !== 'NULL') {
-          const normLoc = rawLoc.replace(/\s+/g, ' ');
-          locationMap.set(normLoc, (locationMap.get(normLoc) || 0) + 1);
+          incrementMergedEntityMap(locationMap, rawLoc);
         }
       });
 
@@ -9711,13 +10809,17 @@
       if (selectedFilterSets.passOutYear.size > 0) activeFilterParts.push(`Pass-out Year: ${formatCompactYearsList(selectedFilterSets.passOutYear)}`);
       if (selectedFilterSets.status.size > 0) activeFilterParts.push(`Career Status: ${Array.from(selectedFilterSets.status).join(', ')}`);
       if (selectedFilterSets.location.size > 0) activeFilterParts.push(`Location: ${Array.from(selectedFilterSets.location).join(', ')}`);
+      if (activeSalaryFilter) activeFilterParts.push(`Salary: ${activeSalaryFilter.label}`);
       const searchVal = (document.getElementById('searchInput')?.value || '').trim();
       if (searchVal) activeFilterParts.push(`Search: "${searchVal}"`);
 
       const activeFilterBannerHtml = activeFilterParts.length > 0 ? `
         <div class="vc-active-filter-bar no-print">
           <span>Active Filters (${total} of ${getAllCompiledPassRecords().length} PASS Trainees shown): ${escapeHtml(activeFilterParts.join('  •  '))}</span>
-          <button type="button" class="preset-btn" onclick="resetFilters()" style="background:#1e40af; color:#fff; border-color:#1e3a8a;">Reset All Filters</button>
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="preset-btn vc-view-students-btn" onclick="jumpToCombinedStudentsList()" title="Open Combined Student List with these exact filters">View Students (${total})</button>
+            <button type="button" class="preset-btn" onclick="resetFilters()" style="background:#1e40af; color:#fff; border-color:#1e3a8a;">Reset All Filters</button>
+          </div>
         </div>
       ` : '';
 
@@ -9830,26 +10932,27 @@
         const pHigh = Number(fmt1(t.higherEdu, t.total));
         const pUnemp = Number(fmt1(t.unemp, t.total));
         const pEng = fmt1(t.engaged, t.total);
+        const safeTr = escapeHtml(t.trade_name);
         const isTradeActive = selectedFilterSets.trade.has(t.trade_name) && selectedFilterSets.trade.size === 1;
         return `
-          <div class="vc-hbar-card ${isTradeActive ? 'active-filter' : ''}" onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" title="Click to filter by ${escapeHtml(t.trade_name)}">
+          <div class="vc-hbar-card ${isTradeActive ? 'active-filter' : ''}" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" title="Click to filter by ${safeTr} (or click any colored segment/label below)">
             <div class="vc-hbar-top">
-              <span class="vc-hbar-label">${idx + 1}. ${escapeHtml(t.trade_name)}</span>
+              <span class="vc-hbar-label">${idx + 1}. ${safeTr}</span>
               <span class="vc-hbar-meta">${t.engaged}/${t.total} Engaged (<strong style="color:#2563eb;">${pEng}%</strong>)</span>
             </div>
             <div class="vc-hbar-track">
-              <div class="vc-hbar-seg" style="width:${pApp.toFixed(1)}%; background:#2563eb;" title="Apprentice: ${t.apprentice} (${pApp.toFixed(1)}%)">${pApp >= 8 ? pApp.toFixed(1) + '%' : ''}</div>
-              <div class="vc-hbar-seg" style="width:${pWork.toFixed(1)}%; background:#16a34a;" title="Worker (Wage Job): ${t.wageWorker} (${pWork.toFixed(1)}%)">${pWork >= 8 ? pWork.toFixed(1) + '%' : ''}</div>
-              <div class="vc-hbar-seg" style="width:${pSelf.toFixed(1)}%; background:#7c3aed;" title="Self Employed: ${t.selfEmp} (${pSelf.toFixed(1)}%)">${pSelf >= 8 ? pSelf.toFixed(1) + '%' : ''}</div>
-              <div class="vc-hbar-seg" style="width:${pHigh.toFixed(1)}%; background:#475569;" title="Higher Edu / ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%)">${pHigh >= 8 ? pHigh.toFixed(1) + '%' : ''}</div>
-              <div class="vc-hbar-seg" style="width:${pUnemp.toFixed(1)}%; background:#dc2626;" title="Unemployed: ${t.unemp} (${pUnemp.toFixed(1)}%)">${pUnemp >= 8 ? pUnemp.toFixed(1) + '%' : ''}</div>
+              <div class="vc-hbar-seg vc-clickable-seg" style="width:${pApp.toFixed(1)}%; background:#2563eb;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Apprentice')" title="${safeTr} — Apprentice: ${t.apprentice} (${pApp.toFixed(1)}%) — Click to filter">${pApp >= 8 ? pApp.toFixed(1) + '%' : ''}</div>
+              <div class="vc-hbar-seg vc-clickable-seg" style="width:${pWork.toFixed(1)}%; background:#16a34a;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Worker')" title="${safeTr} — Worker: ${t.wageWorker} (${pWork.toFixed(1)}%) — Click to filter">${pWork >= 8 ? pWork.toFixed(1) + '%' : ''}</div>
+              <div class="vc-hbar-seg vc-clickable-seg" style="width:${pSelf.toFixed(1)}%; background:#7c3aed;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'SELF_EMPLOYED_ONLY')" title="${safeTr} — Self Employed: ${t.selfEmp} (${pSelf.toFixed(1)}%) — Click to filter">${pSelf >= 8 ? pSelf.toFixed(1) + '%' : ''}</div>
+              <div class="vc-hbar-seg vc-clickable-seg" style="width:${pHigh.toFixed(1)}%; background:#475569;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'HIGHER_EDU_ITI_ONLY')" title="${safeTr} — Higher Edu / ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%) — Click to filter">${pHigh >= 8 ? pHigh.toFixed(1) + '%' : ''}</div>
+              <div class="vc-hbar-seg vc-clickable-seg" style="width:${pUnemp.toFixed(1)}%; background:#dc2626;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Unemployed')" title="${safeTr} — Unemployed: ${t.unemp} (${pUnemp.toFixed(1)}%) — Click to filter">${pUnemp >= 8 ? pUnemp.toFixed(1) + '%' : ''}</div>
             </div>
             <div class="vc-hbar-subpills">
-              <span style="color:#2563eb;">Appr: ${t.apprentice} (${pApp.toFixed(1)}%)</span>
-              <span style="color:#15803d;">Worker: ${t.wageWorker} (${pWork.toFixed(1)}%)</span>
-              <span style="color:#7c3aed;">Self: ${t.selfEmp} (${pSelf.toFixed(1)}%)</span>
-              <span style="color:#475569;">Higher/ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%)</span>
-              <span style="color:#dc2626;">Unemp: ${t.unemp} (${pUnemp.toFixed(1)}%)</span>
+              <span class="vc-clickable-chip" style="color:#2563eb;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Apprentice')" title="Click to filter ${safeTr} + Apprentice">Appr: ${t.apprentice} (${pApp.toFixed(1)}%)</span>
+              <span class="vc-clickable-chip" style="color:#15803d;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Worker')" title="Click to filter ${safeTr} + Worker">Worker: ${t.wageWorker} (${pWork.toFixed(1)}%)</span>
+              <span class="vc-clickable-chip" style="color:#7c3aed;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'SELF_EMPLOYED_ONLY')" title="Click to filter ${safeTr} + Self Employed">Self: ${t.selfEmp} (${pSelf.toFixed(1)}%)</span>
+              <span class="vc-clickable-chip" style="color:#475569;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'HIGHER_EDU_ITI_ONLY')" title="Click to filter ${safeTr} + Higher Edu/ITI">Higher/ITI: ${t.higherEdu} (${pHigh.toFixed(1)}%)</span>
+              <span class="vc-clickable-chip" style="color:#dc2626;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Unemployed')" title="Click to filter ${safeTr} + Unemployed">Unemp: ${t.unemp} (${pUnemp.toFixed(1)}%)</span>
             </div>
           </div>
         `;
@@ -9863,17 +10966,21 @@
       const vbarColsHtml = tradesByEngPct.map(t => {
         const pctVal = Number(fmt1(t.engaged, t.total));
         const barColor = pctVal >= 60 ? '#16a34a' : (pctVal >= overallEngPctVal ? '#2563eb' : '#0284c7');
+        const safeTr = escapeHtml(t.trade_name);
+        const isAct = selectedFilterSets.trade.has(t.trade_name) && selectedFilterSets.trade.size === 1;
         return `
-          <div class="vc-vbar-col" onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" title="${escapeHtml(t.trade_name)}: ${t.engaged}/${t.total} Engaged (${pctVal.toFixed(1)}%) — Click to filter">
+          <div class="vc-vbar-col${isAct ? ' active-filter' : ''}" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" title="${safeTr}: ${t.engaged}/${t.total} Engaged (${pctVal.toFixed(1)}%) — Click to filter">
             <span class="vc-vbar-val">${pctVal.toFixed(1)}%</span>
             <span class="vc-vbar-subval">${t.engaged}/${t.total}</span>
             <div class="vc-vbar-fill" style="height:${Math.max(4, pctVal)}%; background:${barColor};"></div>
           </div>
         `;
       }).join('');
-      const vbarLabelsHtml = tradesByEngPct.map(t => `
-        <div class="vc-vbar-lbl" title="${escapeHtml(t.trade_name)} (${t.total} Pass-outs)">${escapeHtml(t.trade_name)}</div>
-      `).join('');
+      const vbarLabelsHtml = tradesByEngPct.map(t => {
+        const safeTr = escapeHtml(t.trade_name);
+        const isAct = selectedFilterSets.trade.has(t.trade_name) && selectedFilterSets.trade.size === 1;
+        return `<div class="vc-vbar-lbl vc-clickable-lbl${isAct ? ' active-filter' : ''}" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" title="Click to filter by ${safeTr} (${t.total} Pass-outs)">${safeTr}</div>`;
+      }).join('');
 
       // =====================================================================
       // CHART 6: PASS-OUT YEAR MULTI-SERIES SVG AREA & LINE TREND GRAPH
@@ -9937,25 +11044,27 @@
         const hUnemp = Math.max(4, (a.unemp / maxAdmTotal) * 100).toFixed(1);
         const engPct = fmtPct(a.engaged, a.total);
         const unempPct = fmtPct(a.unemp, a.total);
+        const safeYr = escapeHtml(a.year);
+        const isBatchAct = selectedFilterSets.admissionYear.size === 1 && selectedFilterSets.admissionYear.has(a.year);
         return `
-          <div onclick="filterByAdmissionYearFromChart('${escapeHtml(a.year)}')" style="flex:1 0 110px; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; cursor:pointer;" title="Click to filter by Admission Batch ${escapeHtml(a.year)}">
-            <div style="font-size:0.66rem; font-weight:800; color:#1e40af; background:rgba(37,99,235,0.1); padding:1px 6px; border-radius:4px; margin-bottom:6px;">${engPct} Engaged</div>
+          <div class="vc-cohort-batch${isBatchAct ? ' active-filter' : ''}" data-year="${safeYr}" onclick="filterByAdmissionYearFromChart(this.getAttribute('data-year'))" style="flex:1 0 110px; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; cursor:pointer;" title="Click to filter by Admission Batch ${safeYr} (or click individual bar)">
+            <div class="vc-clickable-chip" data-year="${safeYr}" onclick="event.stopPropagation(); filterByAdmissionYearAndStatusFromChart(this.getAttribute('data-year'), 'ENGAGED_ONLY')" style="font-size:0.66rem; font-weight:800; color:#1e40af; background:rgba(37,99,235,0.1); padding:1px 6px; border-radius:4px; margin-bottom:6px;" title="Click to filter Batch ${safeYr} + Engaged">${engPct} Engaged</div>
             <div style="display:flex; align-items:flex-end; gap:7px; height:165px; width:100%; justify-content:center; border-bottom:2px solid var(--border-strong); padding:16px 4px 0;">
-              <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <div class="vc-cohort-bar" data-year="${safeYr}" onclick="event.stopPropagation(); filterByAdmissionYearFromChart(this.getAttribute('data-year'))" style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;" title="Admission ${safeYr} Total Pass-outs: ${a.total} (100.0%) — Click to filter Batch">
                 <span style="font-size:0.62rem; font-weight:800; color:#2563eb; margin-bottom:2px;">${a.total}</span>
-                <div style="width:22px; height:${hTot}%; background:#3b82f6; border-radius:3px 3px 0 0;" title="Admission ${escapeHtml(a.year)} Total Pass-outs: ${a.total} (100.0%)"></div>
+                <div style="width:22px; height:${hTot}%; background:#3b82f6; border-radius:3px 3px 0 0;"></div>
               </div>
-              <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <div class="vc-cohort-bar" data-year="${safeYr}" onclick="event.stopPropagation(); filterByAdmissionYearAndStatusFromChart(this.getAttribute('data-year'), 'ENGAGED_ONLY')" style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;" title="Admission ${safeYr} Engaged: ${a.engaged} (${engPct}) — Click to filter Batch + Engaged">
                 <span style="font-size:0.62rem; font-weight:800; color:#16a34a; margin-bottom:2px;">${a.engaged}</span>
-                <div style="width:22px; height:${hEng}%; background:#16a34a; border-radius:3px 3px 0 0;" title="Admission ${escapeHtml(a.year)} Engaged: ${a.engaged} (${engPct})"></div>
+                <div style="width:22px; height:${hEng}%; background:#16a34a; border-radius:3px 3px 0 0;"></div>
               </div>
-              <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <div class="vc-cohort-bar" data-year="${safeYr}" onclick="event.stopPropagation(); filterByAdmissionYearAndStatusFromChart(this.getAttribute('data-year'), 'Unemployed')" style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;" title="Admission ${safeYr} Unemployed: ${a.unemp} (${unempPct}) — Click to filter Batch + Unemployed">
                 <span style="font-size:0.62rem; font-weight:800; color:#dc2626; margin-bottom:2px;">${a.unemp}</span>
-                <div style="width:22px; height:${hUnemp}%; background:#dc2626; border-radius:3px 3px 0 0;" title="Admission ${escapeHtml(a.year)} Unemployed: ${a.unemp} (${unempPct})"></div>
+                <div style="width:22px; height:${hUnemp}%; background:#dc2626; border-radius:3px 3px 0 0;"></div>
               </div>
             </div>
-            <div style="font-size:0.73rem; font-weight:800; color:var(--text-primary); margin-top:5px;">Batch ${escapeHtml(a.year)}</div>
-            <div style="font-size:0.65rem; font-weight:700; color:var(--text-secondary);">Job+Appr: ${fmtPct(a.jobApp, a.total)}</div>
+            <div style="font-size:0.73rem; font-weight:800; color:var(--text-primary); margin-top:5px;">Batch ${safeYr}</div>
+            <div class="vc-clickable-chip" data-year="${safeYr}" onclick="event.stopPropagation(); filterByAdmissionYearAndStatusFromChart(this.getAttribute('data-year'), 'JOB_APPRENTICE_ONLY')" style="font-size:0.65rem; font-weight:700; color:var(--text-secondary);" title="Click to filter Batch ${safeYr} + Job/Apprentice">Job+Appr: ${fmtPct(a.jobApp, a.total)}</div>
           </div>
         `;
       }).join('');
@@ -9998,14 +11107,16 @@
       const radarSpokesSvg = radarAxes.map((ax, i) => {
         const endPt = getRadarPt(i, 1);
         const lblPt = getRadarPt(i, 1.23);
+        const axisStatusCode = ['Apprentice', 'Worker', 'Self Employed (With loan)', 'Self Employed (Without Loan)', 'HIGHER_EDU_ITI_ONLY'][i];
         return `
           <line x1="${rCx}" y1="${rCy}" x2="${endPt.x.toFixed(1)}" y2="${endPt.y.toFixed(1)}" class="vc-svg-grid" stroke="#cbd5e1" stroke-width="1" />
-          <text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + 3).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e293b" font-size="8.8" font-weight="800">${ax.label}</text>
+          <text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + 3).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e293b" font-size="8.8" font-weight="800" style="cursor:pointer;" onclick="filterByMacroGroupFromChart('${axisStatusCode}')"><title>Click to filter by ${ax.label}</title>${ax.label}</text>
         `;
       }).join('');
       const radarColors = ['#2563eb', '#16a34a', '#d97706', '#7c3aed', '#dc2626'];
       const radarPolygonsSvg = top5Trades.map((t, idx) => {
         const col = radarColors[idx % radarColors.length];
+        const safeTr = escapeHtml(t.trade_name);
         const appNorm = t.total > 0 ? (t.apprentice / t.total) : 0;
         const wageNorm = t.total > 0 ? (t.wageWorker / t.total) : 0;
         const selfLoanNorm = t.total > 0 ? (t.selfWithLoan / t.total) : 0;
@@ -10015,19 +11126,20 @@
         const coords = norms.map((nv, axisIdx) => getRadarPt(axisIdx, nv));
         const polyPts = coords.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
         const dotsSvg = coords.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3" fill="${col}" stroke="#fff" stroke-width="1" />`).join('');
-        return `<g><polygon points="${polyPts}" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="2"><title>${escapeHtml(t.trade_name)}: Apprentice ${fmtPct(t.apprentice, t.total)}, Worker ${fmtPct(t.wageWorker, t.total)}, Self (With Loan) ${fmtPct(t.selfWithLoan, t.total)}, Self (Without Loan) ${fmtPct(t.selfWithoutLoan, t.total)}, Higher Study ${fmtPct(t.higherEdu, t.total)}</title></polygon>${dotsSvg}</g>`;
+        return `<g><polygon class="vc-radar-poly" data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" points="${polyPts}" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="2"><title>${safeTr}: Apprentice ${fmtPct(t.apprentice, t.total)}, Worker ${fmtPct(t.wageWorker, t.total)}, Self (With Loan) ${fmtPct(t.selfWithLoan, t.total)}, Self (Without Loan) ${fmtPct(t.selfWithoutLoan, t.total)}, Higher Study ${fmtPct(t.higherEdu, t.total)} — Click to filter</title></polygon>${dotsSvg}</g>`;
       }).join('');
 
       const radarMatrixRowsHtml = top5Trades.map((t, idx) => {
         const col = radarColors[idx % radarColors.length];
+        const safeTr = escapeHtml(t.trade_name);
         return `
-          <tr onclick="filterByTradeFromChart('${escapeHtml(t.trade_name)}')" style="cursor:pointer;" title="Click to filter by ${escapeHtml(t.trade_name)}">
-            <td><span class="vc-swatch" style="display:inline-block; background:${col}; margin-right:4px; vertical-align:middle;"></span>${escapeHtml(t.trade_name)}</td>
-            <td style="color:#2563eb; font-weight:700;">${fmtPct(t.apprentice, t.total)}</td>
-            <td style="color:#16a34a; font-weight:700;">${fmtPct(t.wageWorker, t.total)}</td>
-            <td>${fmtPct(t.selfWithLoan, t.total)}</td>
-            <td>${fmtPct(t.selfWithoutLoan, t.total)}</td>
-            <td>${fmtPct(t.higherEdu, t.total)}</td>
+          <tr data-trade="${safeTr}" onclick="filterByTradeFromChart(this.getAttribute('data-trade'))" style="cursor:pointer;" title="Click to filter by ${safeTr}">
+            <td class="vc-clickable-td"><span class="vc-swatch" style="display:inline-block; background:${col}; margin-right:4px; vertical-align:middle;"></span>${safeTr}</td>
+            <td class="vc-clickable-td" style="color:#2563eb; font-weight:700;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Apprentice')" title="Click to filter ${safeTr} + Apprentice">${fmtPct(t.apprentice, t.total)}</td>
+            <td class="vc-clickable-td" style="color:#16a34a; font-weight:700;" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Worker')" title="Click to filter ${safeTr} + Worker">${fmtPct(t.wageWorker, t.total)}</td>
+            <td class="vc-clickable-td" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Self Employed (With loan)')" title="Click to filter ${safeTr} + Self Employed (With loan)">${fmtPct(t.selfWithLoan, t.total)}</td>
+            <td class="vc-clickable-td" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'Self Employed (Without Loan)')" title="Click to filter ${safeTr} + Self Employed (Without Loan)">${fmtPct(t.selfWithoutLoan, t.total)}</td>
+            <td class="vc-clickable-td" data-trade="${safeTr}" onclick="event.stopPropagation(); filterByTradeAndStatusFromChart(this.getAttribute('data-trade'), 'HIGHER_EDU_ITI_ONLY')" title="Click to filter ${safeTr} + Higher Study / ITI">${fmtPct(t.higherEdu, t.total)}</td>
           </tr>
         `;
       }).join('');
@@ -10043,17 +11155,21 @@
       const cInner = 2 * Math.PI * 46;
       const outerLen = ((twoYearTotal > 0 ? (twoYearEngaged / twoYearTotal) : 0) * cOuter).toFixed(2);
       const innerLen = ((oneYearTotal > 0 ? (oneYearEngaged / oneYearTotal) : 0) * cInner).toFixed(2);
+      const allTwoYrTrades = getAllKnownTradesForDuration('2yr');
+      const allOneYrTrades = getAllKnownTradesForDuration('1yr');
+      const is2YrActive = allTwoYrTrades.length > 0 && selectedFilterSets.trade.size === allTwoYrTrades.length && allTwoYrTrades.every(t => selectedFilterSets.trade.has(t));
+      const is1YrActive = allOneYrTrades.length > 0 && selectedFilterSets.trade.size === allOneYrTrades.length && allOneYrTrades.every(t => selectedFilterSets.trade.has(t));
 
       // =====================================================================
       // CHART 10: MONTHLY SALARY / STIPEND BRACKET BAR HISTOGRAM
       // =====================================================================
       const salaryBuckets = [
-        { label: 'Up to ₹8,000', min: 1, max: 8000, count: 0, color: '#3b82f6' },
-        { label: '₹8,001 - ₹10,000', min: 8001, max: 10000, count: 0, color: '#0284c7' },
-        { label: '₹10,001 - ₹12,500', min: 10001, max: 12500, count: 0, color: '#0d9488' },
-        { label: '₹12,501 - ₹15,000', min: 12501, max: 15000, count: 0, color: '#16a34a' },
-        { label: '₹15,001 - ₹20,000', min: 15001, max: 20000, count: 0, color: '#7c3aed' },
-        { label: 'Above ₹20,000', min: 20001, max: Infinity, count: 0, color: '#d97706' }
+        { key: 'sal_0_8000', label: 'Up to ₹8,000', min: 1, max: 8000, count: 0, color: '#3b82f6' },
+        { key: 'sal_8001_10000', label: '₹8,001 - ₹10,000', min: 8001, max: 10000, count: 0, color: '#0284c7' },
+        { key: 'sal_10001_12500', label: '₹10,001 - ₹12,500', min: 10001, max: 12500, count: 0, color: '#0d9488' },
+        { key: 'sal_12501_15000', label: '₹12,501 - ₹15,000', min: 12501, max: 15000, count: 0, color: '#16a34a' },
+        { key: 'sal_15001_20000', label: '₹15,001 - ₹20,000', min: 15001, max: 20000, count: 0, color: '#7c3aed' },
+        { key: 'sal_20001_plus', label: 'Above ₹20,000', min: 20001, max: Infinity, count: 0, color: '#d97706' }
       ];
       salaries.forEach(sal => {
         for (const b of salaryBuckets) {
@@ -10066,8 +11182,10 @@
       const totalWithSal = salaries.length;
       const salaryHistogramHtml = salaryBuckets.map(b => {
         const pct = fmt1(b.count, totalWithSal);
+        const isSalAct = activeSalaryFilter && activeSalaryFilter.key === b.key;
+        const maxArg = b.max === Infinity ? 'Infinity' : String(b.max);
         return `
-          <div class="vc-hbar-row">
+          <div class="vc-hbar-row vc-clickable-row${isSalAct ? ' active-filter' : ''}" role="button" tabindex="0" onclick="filterBySalaryRangeFromChart('${b.key}', '${escapeHtml(b.label)}', ${b.min}, ${maxArg})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterBySalaryRangeFromChart('${b.key}', '${escapeHtml(b.label)}', ${b.min}, ${maxArg});}" title="${escapeHtml(b.label)}: ${b.count} Trainees (${pct}%) — Click to filter by this salary bracket">
             <div class="vc-hbar-top">
               <span class="vc-hbar-label" style="font-weight:700;">${b.label}</span>
               <span class="vc-hbar-meta">${b.count} (${pct}%)</span>
@@ -10082,19 +11200,23 @@
       // =====================================================================
       // CHART 11: TOP RECRUITERS / ESTABLISHMENTS & LOCATIONS LOLLIPOP
       // =====================================================================
-      const topCompanies = Array.from(companyMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      const topLocations = Array.from(locationMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      const maxCompCnt = topCompanies.length > 0 ? Math.max(1, topCompanies[0][1]) : 1;
-      const maxLocCnt = topLocations.length > 0 ? Math.max(1, topLocations[0][1]) : 1;
+      const topCompanies = getMergedEntityTopList(companyMap, 6);
+      const topLocations = getMergedEntityTopList(locationMap, 5);
+      const maxCompCnt = topCompanies.length > 0 ? Math.max(1, topCompanies[0].count) : 1;
+      const maxLocCnt = topLocations.length > 0 ? Math.max(1, topLocations[0].count) : 1;
 
+      const activeSearchKey = normalizeEntityMergeKey(stripOuterQuotesForDisplayKey(searchVal));
       const companyLollipopHtml = topCompanies.length > 0
-        ? topCompanies.map(([name, cnt], idx) => {
+        ? topCompanies.map((item, idx) => {
+            const { name, count: cnt, variantNames } = item;
             const barW = Math.max(6, (cnt / maxCompCnt) * 100).toFixed(1);
             const sharePct = fmtPct(cnt, engagedCount || total);
             const colors = ['#2563eb', '#0284c7', '#0d9488', '#16a34a', '#7c3aed', '#d97706'];
             const c = colors[idx % colors.length];
+            const isAct = activeSearchKey && activeSearchKey === normalizeEntityMergeKey(name);
+            const mergeHint = variantNames.length > 1 ? ` (Merged: ${variantNames.join(' + ')})` : '';
             return `
-              <div class="vc-lollipop-row" title="${escapeHtml(name)}: ${cnt} Trainees (${sharePct} of engaged)">
+              <div class="vc-lollipop-row${isAct ? ' active-filter' : ''}" role="button" tabindex="0" data-search-query="${escapeHtml(name)}" onclick="searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'));}" title="${escapeHtml(name)}: ${cnt} Trainees (${sharePct} of engaged)${escapeHtml(mergeHint)} — Click to live search">
                 <span class="vc-lollipop-name">${idx + 1}. ${escapeHtml(name)}</span>
                 <div class="vc-lollipop-track">
                   <div class="vc-lollipop-stem" style="width:${barW}%; background:${c};"></div>
@@ -10107,13 +11229,16 @@
         : `<div style="font-size:0.73rem; color:var(--text-muted); padding:0.3rem 0;">No specific company/institute names recorded in current filter.</div>`;
 
       const locationLollipopHtml = topLocations.length > 0
-        ? topLocations.map(([name, cnt], idx) => {
+        ? topLocations.map((item, idx) => {
+            const { name, count: cnt, variantNames } = item;
             const barW = Math.max(6, (cnt / maxLocCnt) * 100).toFixed(1);
             const sharePct = fmtPct(cnt, total);
             const colors = ['#0f766e', '#0369a1', '#4338ca', '#b45309', '#be123c'];
             const c = colors[idx % colors.length];
+            const isAct = activeSearchKey && activeSearchKey === normalizeEntityMergeKey(name);
+            const mergeHint = variantNames.length > 1 ? ` (Merged: ${variantNames.join(' + ')})` : '';
             return `
-              <div class="vc-lollipop-row" title="${escapeHtml(name)}: ${cnt} Trainees (${sharePct} of total)">
+              <div class="vc-lollipop-row${isAct ? ' active-filter' : ''}" role="button" tabindex="0" data-search-query="${escapeHtml(name)}" onclick="searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();searchFromRecruiterOrLocationChart(this.getAttribute('data-search-query'));}" title="${escapeHtml(name)}: ${cnt} Trainees (${sharePct} of total)${escapeHtml(mergeHint)} — Click to live search">
                 <span class="vc-lollipop-name">${idx + 1}. ${escapeHtml(name)}</span>
                 <div class="vc-lollipop-track">
                   <div class="vc-lollipop-stem" style="width:${barW}%; background:${c};"></div>
@@ -10186,7 +11311,11 @@
                   ${pieLegendHtml}
                   <div class="vc-stat-box" style="margin-top:0.2rem;">
                     <div class="vc-stat-lbl">Engaged vs Unemployed Ratio</div>
-                    <div class="vc-stat-val">${fmtPct(engagedCount, total)} : ${fmtPct(unempCount, total)}</div>
+                    <div class="vc-stat-val" style="display:flex; align-items:center; justify-content:center; gap:4px;">
+                      <span class="vc-clickable-chip" onclick="filterByMacroGroupFromChart('ENGAGED_ONLY')" title="Click to filter Engaged trainees">${fmtPct(engagedCount, total)}</span>
+                      <span>:</span>
+                      <span class="vc-clickable-chip" onclick="filterByMacroGroupFromChart('Unemployed')" title="Click to filter Unemployed trainees">${fmtPct(unempCount, total)}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -10198,12 +11327,12 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">3. Engagement Speedometer Gauge</div>
-                <div class="vc-card-subtitle">Institute Placement Index & Pathway Meters</div>
+                <div class="vc-card-subtitle">Institute Placement Index & Pathway Meters (Click to filter)</div>
               </div>
               ${buildChartActions('Gauge Meter')}
             </div>
             <div class="vc-card-body" style="justify-content:space-between;">
-              <div style="display:flex; flex-direction:column; align-items:center;">
+              <div class="vc-gauge-clickable" style="display:flex; flex-direction:column; align-items:center;" onclick="filterByMacroGroupFromChart('ENGAGED_ONLY')" title="Click to filter all Engaged trainees (${engagedCount} / ${total})">
                 <svg width="210" height="118" viewBox="0 0 210 118">
                   <path d="M 31 102 A 74 74 0 0 1 179 102" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round" />
                   <path d="M 31 102 A 74 74 0 0 1 179 102" fill="none" stroke="${gaugeColor}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${gaugeFillLen} 300" />
@@ -10218,19 +11347,19 @@
                 </svg>
               </div>
               <div class="vc-stat-row">
-                <div class="vc-stat-box" onclick="filterByCareerStatusFromChart('Apprentice')" style="cursor:pointer;">
+                <div class="vc-stat-box vc-clickable-stat${selectedFilterSets.status.size === 1 && selectedFilterSets.status.has('Apprentice') ? ' active-filter' : ''}" onclick="filterByCareerStatusFromChart('Apprentice')" title="Click to filter Apprentice trainees">
                   <div class="vc-stat-lbl">Apprentice</div>
                   <div class="vc-stat-val" style="color:#2563eb;">${fmtPct(appCount, total)}</div>
                 </div>
-                <div class="vc-stat-box" onclick="filterByCareerStatusFromChart('Worker')" style="cursor:pointer;">
+                <div class="vc-stat-box vc-clickable-stat${selectedFilterSets.status.size === 1 && selectedFilterSets.status.has('Worker') ? ' active-filter' : ''}" onclick="filterByCareerStatusFromChart('Worker')" title="Click to filter Worker trainees">
                   <div class="vc-stat-lbl">Worker</div>
                   <div class="vc-stat-val" style="color:#16a34a;">${fmtPct(workerCount, total)}</div>
                 </div>
-                <div class="vc-stat-box" onclick="filterByMacroGroupFromChart('SELF_EMPLOYED_ONLY')" style="cursor:pointer;">
+                <div class="vc-stat-box vc-clickable-stat" onclick="filterByMacroGroupFromChart('SELF_EMPLOYED_ONLY')" title="Click to filter Self Employed trainees">
                   <div class="vc-stat-lbl">Self Emp.</div>
                   <div class="vc-stat-val" style="color:#7c3aed;">${fmtPct(selfEmpCount, total)}</div>
                 </div>
-                <div class="vc-stat-box" onclick="filterByMacroGroupFromChart('HIGHER_EDU_ITI_ONLY')" style="cursor:pointer;">
+                <div class="vc-stat-box vc-clickable-stat" onclick="filterByMacroGroupFromChart('HIGHER_EDU_ITI_ONLY')" title="Click to filter Higher Edu / Another ITI trainees">
                   <div class="vc-stat-lbl">Higher/ITI</div>
                   <div class="vc-stat-val" style="color:#475569;">${fmtPct(higherEduCount, total)}</div>
                 </div>
@@ -10245,7 +11374,7 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">4. Trade-wise Career Composition (100% Stacked Bar Chart — All ${sortedTradesForStacked.length} Trades)</div>
-                <div class="vc-card-subtitle">Complete Trade-wise Breakdown of Apprentice, Worker, Self-Employed, Higher Edu/ITI & Unemployed (Click any trade card to filter)</div>
+                <div class="vc-card-subtitle">Complete Trade-wise Breakdown (Click any trade card, legend, colored segment, or sub-label to filter)</div>
               </div>
               <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <span style="font-size:0.68rem; font-weight:800; color:var(--text-secondary);" class="no-print">Sort:</span>
@@ -10256,12 +11385,12 @@
               </div>
             </div>
             <div class="vc-card-body">
-              <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.73rem; font-weight:700; padding-bottom:0.2rem; border-bottom:1px solid var(--border-crisp);">
-                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#2563eb;"></span>Apprentice (${fmtPct(appCount, total)})</span>
-                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#16a34a;"></span>Worker / Wage Job (${fmtPct(workerCount, total)})</span>
-                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#7c3aed;"></span>Self Employed (${fmtPct(selfEmpCount, total)})</span>
-                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#475569;"></span>Higher Edu / Another ITI (${fmtPct(higherEduCount, total)})</span>
-                <span style="display:inline-flex; align-items:center; gap:5px;"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed (${fmtPct(unempCount, total)})</span>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; font-size:0.73rem; font-weight:700; padding-bottom:0.25rem; border-bottom:1px solid var(--border-crisp);">
+                <span class="vc-clickable-pill${selectedFilterSets.status.size === 1 && selectedFilterSets.status.has('Apprentice') ? ' active-filter' : ''}" onclick="filterByCareerStatusFromChart('Apprentice')" title="Click to filter Apprentice"><span class="vc-swatch" style="background:#2563eb;"></span>Apprentice (${fmtPct(appCount, total)})</span>
+                <span class="vc-clickable-pill${selectedFilterSets.status.size === 1 && selectedFilterSets.status.has('Worker') ? ' active-filter' : ''}" onclick="filterByCareerStatusFromChart('Worker')" title="Click to filter Worker / Wage Job"><span class="vc-swatch" style="background:#16a34a;"></span>Worker / Wage Job (${fmtPct(workerCount, total)})</span>
+                <span class="vc-clickable-pill" onclick="filterByMacroGroupFromChart('SELF_EMPLOYED_ONLY')" title="Click to filter Self Employed"><span class="vc-swatch" style="background:#7c3aed;"></span>Self Employed (${fmtPct(selfEmpCount, total)})</span>
+                <span class="vc-clickable-pill" onclick="filterByMacroGroupFromChart('HIGHER_EDU_ITI_ONLY')" title="Click to filter Higher Edu / Another ITI"><span class="vc-swatch" style="background:#475569;"></span>Higher Edu / Another ITI (${fmtPct(higherEduCount, total)})</span>
+                <span class="vc-clickable-pill${selectedFilterSets.status.size === 1 && selectedFilterSets.status.has('Unemployed') ? ' active-filter' : ''}" onclick="filterByCareerStatusFromChart('Unemployed')" title="Click to filter Unemployed"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed (${fmtPct(unempCount, total)})</span>
               </div>
               <div class="vc-hbar-grid-2col">
                 ${stackedBarsHtml}
@@ -10274,12 +11403,12 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">5. Trade-wise Engagement Rate (%) Vertical Column Bar Chart</div>
-                <div class="vc-card-subtitle">All ${tradesByEngPct.length} Trades Ranked by Engagement Rate (%) with Institute Average Benchmark Line (${overallEngPctVal.toFixed(1)}%)</div>
+                <div class="vc-card-subtitle">All ${tradesByEngPct.length} Trades Ranked by Engagement Rate (%) — Click any bar, label, or tier legend to filter</div>
               </div>
-              <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                <span style="font-size:0.69rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#16a34a;"></span>High (≥60.0%)</span>
-                <span style="font-size:0.69rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#2563eb;"></span>Above Avg (≥${overallEngPctVal.toFixed(1)}%)</span>
-                <span style="font-size:0.69rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#0284c7;"></span>Below Avg (&lt;${overallEngPctVal.toFixed(1)}%)</span>
+              <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <span class="vc-clickable-pill" style="font-size:0.69rem; font-weight:700;" onclick="filterByEngagementTierFromChart('high', ${overallEngPctVal})" title="Click to filter trades with ≥60.0% Engagement"><span class="vc-swatch" style="background:#16a34a;"></span>High (≥60.0%)</span>
+                <span class="vc-clickable-pill" style="font-size:0.69rem; font-weight:700;" onclick="filterByEngagementTierFromChart('above_avg', ${overallEngPctVal})" title="Click to filter trades Above Institute Average (≥${overallEngPctVal.toFixed(1)}%)"><span class="vc-swatch" style="background:#2563eb;"></span>Above Avg (≥${overallEngPctVal.toFixed(1)}%)</span>
+                <span class="vc-clickable-pill" style="font-size:0.69rem; font-weight:700;" onclick="filterByEngagementTierFromChart('below_avg', ${overallEngPctVal})" title="Click to filter trades Below Institute Average (&lt;${overallEngPctVal.toFixed(1)}%)"><span class="vc-swatch" style="background:#0284c7;"></span>Below Avg (&lt;${overallEngPctVal.toFixed(1)}%)</span>
                 ${buildChartActions('Column Chart')}
               </div>
             </div>
@@ -10305,15 +11434,15 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">6. Pass-out Year Multi-Series Area & Line Trend Graph</div>
-                <div class="vc-card-subtitle">Year-over-Year Progression of Total Pass-outs, Engaged Trainees & Industry Placements</div>
+                <div class="vc-card-subtitle">Year-over-Year Progression (Click legend, year label, or data dot to filter)</div>
               </div>
               ${buildChartActions('Area & Line Graph')}
             </div>
             <div class="vc-card-body">
-              <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#2563eb;"></span>Total Pass-outs (100.0%)</span>
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#16a34a;"></span>Total Engaged (${fmtPct(engagedCount, total)})</span>
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#7c3aed;"></span>Job + Apprentice (${fmtPct(jobAppCount, total)})</span>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
+                <span class="vc-clickable-pill" onclick="filterByKpiCard('ALL')" title="Click to show All Pass-out Trainees"><span class="vc-swatch" style="background:#2563eb;"></span>Total Pass-outs (100.0%)</span>
+                <span class="vc-clickable-pill" onclick="filterByMacroGroupFromChart('ENGAGED_ONLY')" title="Click to filter Total Engaged Trainees"><span class="vc-swatch" style="background:#16a34a;"></span>Total Engaged (${fmtPct(engagedCount, total)})</span>
+                <span class="vc-clickable-pill" onclick="filterByMacroGroupFromChart('JOB_APPRENTICE_ONLY')" title="Click to filter Job + Apprentice Trainees"><span class="vc-swatch" style="background:#7c3aed;"></span>Job + Apprentice (${fmtPct(jobAppCount, total)})</span>
               </div>
               <div style="width:100%; overflow-x:auto;">
                 <svg width="100%" height="215" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="xMidYMid meet" style="min-width:420px;">
@@ -10323,9 +11452,9 @@
                   <polyline points="${buildPolyline(totalPts)}" fill="none" stroke="#2563eb" stroke-width="2.5" />
                   <polyline points="${buildPolyline(engPts)}" fill="none" stroke="#16a34a" stroke-width="2.5" />
                   <polyline points="${buildPolyline(jobPts)}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" />
-                  ${totalPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.5" style="cursor:pointer;" onclick="filterByPassOutYearFromChart('${escapeHtml(p.year)}')"><title>Pass-out ${escapeHtml(p.year)} Total: ${p.val} (${p.pct})</title></circle><text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e40af" font-size="9.5" font-weight="800">${p.val}</text>`).join('')}
-                  ${engPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5" style="cursor:pointer;" onclick="filterByPassOutYearFromChart('${escapeHtml(p.year)}')"><title>Pass-out ${escapeHtml(p.year)} Engaged: ${p.val} (${p.pct})</title></circle><text x="${p.x.toFixed(1)}" y="${(p.y + 13).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#15803d" font-size="9" font-weight="800">${p.val} (${p.pct})</text>`).join('')}
-                  ${jobPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="#7c3aed" stroke="#fff" stroke-width="1.2" style="cursor:pointer;" onclick="filterByPassOutYearFromChart('${escapeHtml(p.year)}')"><title>Pass-out ${escapeHtml(p.year)} Job+Apprentice: ${p.val} (${p.pct})</title></circle>`).join('')}
+                  ${totalPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.5" style="cursor:pointer;" onclick="filterByPassOutYearFromChart('${escapeHtml(p.year)}')"><title>Pass-out ${escapeHtml(p.year)} Total: ${p.val} (${p.pct}) — Click to filter year</title></circle><text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#1e40af" font-size="9.5" font-weight="800" style="cursor:pointer;" onclick="filterByPassOutYearFromChart('${escapeHtml(p.year)}')">${p.val}</text>`).join('')}
+                  ${engPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5" style="cursor:pointer;" onclick="filterByPassOutYearAndStatusFromChart('${escapeHtml(p.year)}', 'ENGAGED_ONLY')"><title>Pass-out ${escapeHtml(p.year)} Engaged: ${p.val} (${p.pct}) — Click to filter year + Engaged</title></circle><text x="${p.x.toFixed(1)}" y="${(p.y + 13).toFixed(1)}" text-anchor="middle" class="vc-svg-text" fill="#15803d" font-size="9" font-weight="800" style="cursor:pointer;" onclick="filterByPassOutYearAndStatusFromChart('${escapeHtml(p.year)}', 'ENGAGED_ONLY')">${p.val} (${p.pct})</text>`).join('')}
+                  ${jobPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="#7c3aed" stroke="#fff" stroke-width="1.2" style="cursor:pointer;" onclick="filterByPassOutYearAndStatusFromChart('${escapeHtml(p.year)}', 'JOB_APPRENTICE_ONLY')"><title>Pass-out ${escapeHtml(p.year)} Job+Apprentice: ${p.val} (${p.pct}) — Click to filter year + Job/Appr</title></circle>`).join('')}
                   ${xLabelsSvg}
                 </svg>
               </div>
@@ -10337,15 +11466,15 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">7. Admission Session Cohort Grouped Column Chart</div>
-                <div class="vc-card-subtitle">Side-by-Side Comparison of Total Strength, Engaged & Unemployed by Admission Batch (Click batch to filter)</div>
+                <div class="vc-card-subtitle">Click any batch, legend, or individual bar to filter</div>
               </div>
               ${buildChartActions('Grouped Bar Chart')}
             </div>
             <div class="vc-card-body">
-              <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#3b82f6;"></span>Total Batch Strength</span>
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#16a34a;"></span>Engaged Trainees</span>
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed Trainees</span>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; font-size:0.71rem; font-weight:700;">
+                <span class="vc-clickable-pill" onclick="filterByKpiCard('ALL')" title="Click to show All Batch Strength"><span class="vc-swatch" style="background:#3b82f6;"></span>Total Batch Strength</span>
+                <span class="vc-clickable-pill" onclick="filterByMacroGroupFromChart('ENGAGED_ONLY')" title="Click to filter Engaged Trainees"><span class="vc-swatch" style="background:#16a34a;"></span>Engaged Trainees</span>
+                <span class="vc-clickable-pill" onclick="filterByMacroGroupFromChart('Unemployed')" title="Click to filter Unemployed Trainees"><span class="vc-swatch" style="background:#dc2626;"></span>Unemployed Trainees</span>
               </div>
               <div class="vc-vbar-wrap" style="display:flex; gap:0.75rem; align-items:flex-end; overflow-x:auto; padding-top:0.5rem;">
                 ${groupedCohortHtml}
@@ -10360,7 +11489,7 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">8. Multi-Axis Trade Performance Spider / Radar Chart</div>
-                <div class="vc-card-subtitle">Top 5 Trades by Combined Placement (Apprentice + Worker + Self-Employed)</div>
+                <div class="vc-card-subtitle">Top 5 Trades by Combined Placement (Click polygon, row, cell, or axis to filter)</div>
               </div>
               <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <button type="button" class="preset-btn no-print ${visualChartsRadarSortMode === 'placed_count' ? 'active' : ''}" onclick="setVisualChartsRadarSortMode('placed_count')" title="Select Top 5 Trades by Total Placed Count (Apprentice + Worker + Self-Employed)">By Placed Count</button>
@@ -10382,11 +11511,11 @@
                     <thead>
                       <tr>
                         <th>Top 5 Trades</th>
-                        <th>Appr. %</th>
-                        <th>Worker %</th>
-                        <th>Self (Loan) %</th>
-                        <th>Self (No Loan) %</th>
-                        <th>Higher Study %</th>
+                        <th class="vc-clickable-th" onclick="filterByCareerStatusFromChart('Apprentice')" title="Click to filter all Apprentice trainees">Appr. %</th>
+                        <th class="vc-clickable-th" onclick="filterByCareerStatusFromChart('Worker')" title="Click to filter all Worker trainees">Worker %</th>
+                        <th class="vc-clickable-th" onclick="filterByCareerStatusFromChart('Self Employed (With loan)')" title="Click to filter all Self Employed (With loan)">Self (Loan) %</th>
+                        <th class="vc-clickable-th" onclick="filterByCareerStatusFromChart('Self Employed (Without Loan)')" title="Click to filter all Self Employed (Without Loan)">Self (No Loan) %</th>
+                        <th class="vc-clickable-th" onclick="filterByMacroGroupFromChart('HIGHER_EDU_ITI_ONLY')" title="Click to filter all Higher Study / ITI trainees">Higher Study %</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -10403,7 +11532,7 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">9. Course Duration Split (2-Year vs. 1-Year ITI Trades)</div>
-                <div class="vc-card-subtitle">Concentric Radial Ring Chart & Career Outcome Comparison by Trade Duration</div>
+                <div class="vc-card-subtitle">Click ring, card, segment, or sub-label to filter by duration & status</div>
               </div>
               ${buildChartActions('Radial Ring Chart')}
             </div>
@@ -10412,53 +11541,53 @@
                 <div class="vc-svg-box" style="flex:0 0 175px;">
                   <svg width="176" height="176" viewBox="0 0 180 180">
                     <circle cx="90" cy="90" r="66" fill="none" stroke="#e2e8f0" stroke-width="14" />
-                    <circle cx="90" cy="90" r="66" fill="none" stroke="#2563eb" stroke-width="14" stroke-linecap="round" stroke-dasharray="${outerLen} 500" transform="rotate(-90 90 90)">
-                      <title>2-Year ITI Trades Engagement: ${twoYrEngPct}</title>
+                    <circle class="vc-duration-ring" cx="90" cy="90" r="66" fill="none" stroke="#2563eb" stroke-width="14" stroke-linecap="round" stroke-dasharray="${outerLen} 500" transform="rotate(-90 90 90)" onclick="filterByDurationFromChart('2yr')">
+                      <title>2-Year ITI Trades Engagement: ${twoYrEngPct} — Click to filter</title>
                     </circle>
                     <circle cx="90" cy="90" r="46" fill="none" stroke="#e2e8f0" stroke-width="14" />
-                    <circle cx="90" cy="90" r="46" fill="none" stroke="#0d9488" stroke-width="14" stroke-linecap="round" stroke-dasharray="${innerLen} 400" transform="rotate(-90 90 90)">
-                      <title>1-Year ITI Trades Engagement: ${oneYrEngPct}</title>
+                    <circle class="vc-duration-ring" cx="90" cy="90" r="46" fill="none" stroke="#0d9488" stroke-width="14" stroke-linecap="round" stroke-dasharray="${innerLen} 400" transform="rotate(-90 90 90)" onclick="filterByDurationFromChart('1yr')">
+                      <title>1-Year ITI Trades Engagement: ${oneYrEngPct} — Click to filter</title>
                     </circle>
-                    <text x="90" y="84" text-anchor="middle" class="vc-svg-text" fill="#2563eb" font-size="11.5" font-weight="800">2Yr: ${twoYrEngPct}</text>
-                    <text x="90" y="101" text-anchor="middle" class="vc-svg-text" fill="#0d9488" font-size="11.5" font-weight="800">1Yr: ${oneYrEngPct}</text>
+                    <text x="90" y="84" text-anchor="middle" class="vc-svg-text" fill="#2563eb" font-size="11.5" font-weight="800" style="cursor:pointer;" onclick="filterByDurationFromChart('2yr')">2Yr: ${twoYrEngPct}</text>
+                    <text x="90" y="101" text-anchor="middle" class="vc-svg-text" fill="#0d9488" font-size="11.5" font-weight="800" style="cursor:pointer;" onclick="filterByDurationFromChart('1yr')">1Yr: ${oneYrEngPct}</text>
                   </svg>
                 </div>
                 <div class="vc-legend-list">
-                  <div class="vc-hbar-card" style="cursor:default; border-left:4px solid #2563eb;">
+                  <div class="vc-hbar-card${is2YrActive ? ' active-filter' : ''}" style="border-left:4px solid #2563eb;" onclick="filterByDurationFromChart('2yr')" title="Click to filter all 2-Year ITI Trades">
                     <div class="vc-hbar-top">
                       <span class="vc-hbar-label">2-Year ITI Trades (${twoYearTotal} • ${twoYrSharePct} Share)</span>
                       <span class="vc-legend-pct">${twoYrEngPct} Engaged</span>
                     </div>
                     <div class="vc-hbar-track" style="height:12px;">
-                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearJobApp, twoYearTotal)}%; background:#16a34a;" title="Job+Appr: ${twoYearJobApp}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearSelf, twoYearTotal)}%; background:#7c3aed;" title="Self Emp: ${twoYearSelf}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearHigher, twoYearTotal)}%; background:#475569;" title="Higher/ITI: ${twoYearHigher}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(twoYearUnemp, twoYearTotal)}%; background:#dc2626;" title="Unemployed: ${twoYearUnemp}"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(twoYearJobApp, twoYearTotal)}%; background:#16a34a;" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'JOB_APPRENTICE_ONLY')" title="2-Year Job+Appr: ${twoYearJobApp} — Click to filter"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(twoYearSelf, twoYearTotal)}%; background:#7c3aed;" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'SELF_EMPLOYED_ONLY')" title="2-Year Self Emp: ${twoYearSelf} — Click to filter"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(twoYearHigher, twoYearTotal)}%; background:#475569;" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'HIGHER_EDU_ITI_ONLY')" title="2-Year Higher/ITI: ${twoYearHigher} — Click to filter"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(twoYearUnemp, twoYearTotal)}%; background:#dc2626;" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'Unemployed')" title="2-Year Unemployed: ${twoYearUnemp} — Click to filter"></div>
                     </div>
                     <div class="vc-hbar-subpills">
-                      <span>Job+Appr: <strong>${fmtPct(twoYearJobApp, twoYearTotal)}</strong></span>
-                      <span>Self: <strong>${fmtPct(twoYearSelf, twoYearTotal)}</strong></span>
-                      <span>Higher: <strong>${fmtPct(twoYearHigher, twoYearTotal)}</strong></span>
-                      <span>Unemp: <strong>${fmtPct(twoYearUnemp, twoYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'JOB_APPRENTICE_ONLY')" title="Click to filter 2-Year + Job/Appr">Job+Appr: <strong>${fmtPct(twoYearJobApp, twoYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'SELF_EMPLOYED_ONLY')" title="Click to filter 2-Year + Self Employed">Self: <strong>${fmtPct(twoYearSelf, twoYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'HIGHER_EDU_ITI_ONLY')" title="Click to filter 2-Year + Higher Edu/ITI">Higher: <strong>${fmtPct(twoYearHigher, twoYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('2yr', 'Unemployed')" title="Click to filter 2-Year + Unemployed">Unemp: <strong>${fmtPct(twoYearUnemp, twoYearTotal)}</strong></span>
                     </div>
                   </div>
 
-                  <div class="vc-hbar-card" style="cursor:default; border-left:4px solid #0d9488;">
+                  <div class="vc-hbar-card${is1YrActive ? ' active-filter' : ''}" style="border-left:4px solid #0d9488;" onclick="filterByDurationFromChart('1yr')" title="Click to filter all 1-Year ITI Trades">
                     <div class="vc-hbar-top">
                       <span class="vc-hbar-label">1-Year ITI Trades (${oneYearTotal} • ${oneYrSharePct} Share)</span>
                       <span class="vc-legend-pct" style="color:#0d9488; background:rgba(13,148,136,0.12);">${oneYrEngPct} Engaged</span>
                     </div>
                     <div class="vc-hbar-track" style="height:12px;">
-                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearJobApp, oneYearTotal)}%; background:#16a34a;" title="Job+Appr: ${oneYearJobApp}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearSelf, oneYearTotal)}%; background:#7c3aed;" title="Self Emp: ${oneYearSelf}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearHigher, oneYearTotal)}%; background:#475569;" title="Higher/ITI: ${oneYearHigher}"></div>
-                      <div class="vc-hbar-seg" style="width:${fmt1(oneYearUnemp, oneYearTotal)}%; background:#dc2626;" title="Unemployed: ${oneYearUnemp}"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(oneYearJobApp, oneYearTotal)}%; background:#16a34a;" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'JOB_APPRENTICE_ONLY')" title="1-Year Job+Appr: ${oneYearJobApp} — Click to filter"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(oneYearSelf, oneYearTotal)}%; background:#7c3aed;" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'SELF_EMPLOYED_ONLY')" title="1-Year Self Emp: ${oneYearSelf} — Click to filter"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(oneYearHigher, oneYearTotal)}%; background:#475569;" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'HIGHER_EDU_ITI_ONLY')" title="1-Year Higher/ITI: ${oneYearHigher} — Click to filter"></div>
+                      <div class="vc-hbar-seg vc-clickable-seg" style="width:${fmt1(oneYearUnemp, oneYearTotal)}%; background:#dc2626;" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'Unemployed')" title="1-Year Unemployed: ${oneYearUnemp} — Click to filter"></div>
                     </div>
                     <div class="vc-hbar-subpills">
-                      <span>Job+Appr: <strong>${fmtPct(oneYearJobApp, oneYearTotal)}</strong></span>
-                      <span>Self: <strong>${fmtPct(oneYearSelf, oneYearTotal)}</strong></span>
-                      <span>Higher: <strong>${fmtPct(oneYearHigher, oneYearTotal)}</strong></span>
-                      <span>Unemp: <strong>${fmtPct(oneYearUnemp, oneYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'JOB_APPRENTICE_ONLY')" title="Click to filter 1-Year + Job/Appr">Job+Appr: <strong>${fmtPct(oneYearJobApp, oneYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'SELF_EMPLOYED_ONLY')" title="Click to filter 1-Year + Self Employed">Self: <strong>${fmtPct(oneYearSelf, oneYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'HIGHER_EDU_ITI_ONLY')" title="Click to filter 1-Year + Higher Edu/ITI">Higher: <strong>${fmtPct(oneYearHigher, oneYearTotal)}</strong></span>
+                      <span class="vc-clickable-chip" onclick="event.stopPropagation(); filterByDurationFromChart('1yr', 'Unemployed')" title="Click to filter 1-Year + Unemployed">Unemp: <strong>${fmtPct(oneYearUnemp, oneYearTotal)}</strong></span>
                     </div>
                   </div>
                 </div>
@@ -10473,25 +11602,25 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">10. Monthly Salary / Stipend Histogram</div>
-                <div class="vc-card-subtitle">Income Distribution Across ${totalWithSal} Trainees (${fmtPct(totalWithSal, total)} of Total)</div>
+                <div class="vc-card-subtitle">Income Distribution Across ${totalWithSal} Trainees (Click any bracket or stat to filter)</div>
               </div>
               ${buildChartActions('Histogram')}
             </div>
             <div class="vc-card-body">
               <div class="vc-stat-row">
-                <div class="vc-stat-box">
+                <div class="vc-stat-box${minSalary > 0 ? ' vc-clickable-stat' : ''}${activeSalaryFilter && activeSalaryFilter.key === 'sal_min' ? ' active-filter' : ''}" ${minSalary > 0 ? `onclick="filterBySalaryRangeFromChart('sal_min', 'Min ₹${minSalary.toLocaleString('en-IN')}', ${minSalary}, ${minSalary})" title="Click to filter trainees earning ₹${minSalary.toLocaleString('en-IN')}"` : ''}>
                   <div class="vc-stat-lbl">Minimum</div>
                   <div class="vc-stat-val">${minSalary > 0 ? '₹' + minSalary.toLocaleString('en-IN') : '-'}</div>
                 </div>
-                <div class="vc-stat-box">
+                <div class="vc-stat-box${avgSalary > 0 ? ' vc-clickable-stat' : ''}${activeSalaryFilter && activeSalaryFilter.key === 'sal_gte_avg' ? ' active-filter' : ''}" ${avgSalary > 0 ? `onclick="filterBySalaryRangeFromChart('sal_gte_avg', '≥ Avg ₹${avgSalary.toLocaleString('en-IN')}', ${avgSalary}, Infinity)" title="Click to filter trainees earning ≥ Average (₹${avgSalary.toLocaleString('en-IN')})"` : ''}>
                   <div class="vc-stat-lbl">Average</div>
                   <div class="vc-stat-val" style="color:#2563eb;">${avgSalary > 0 ? '₹' + avgSalary.toLocaleString('en-IN') : '-'}</div>
                 </div>
-                <div class="vc-stat-box">
+                <div class="vc-stat-box${medianSalary > 0 ? ' vc-clickable-stat' : ''}${activeSalaryFilter && activeSalaryFilter.key === 'sal_gte_med' ? ' active-filter' : ''}" ${medianSalary > 0 ? `onclick="filterBySalaryRangeFromChart('sal_gte_med', '≥ Median ₹${medianSalary.toLocaleString('en-IN')}', ${medianSalary}, Infinity)" title="Click to filter trainees earning ≥ Median (₹${medianSalary.toLocaleString('en-IN')})"` : ''}>
                   <div class="vc-stat-lbl">Median</div>
                   <div class="vc-stat-val" style="color:#0d9488;">${medianSalary > 0 ? '₹' + medianSalary.toLocaleString('en-IN') : '-'}</div>
                 </div>
-                <div class="vc-stat-box">
+                <div class="vc-stat-box${maxSalary > 0 ? ' vc-clickable-stat' : ''}${activeSalaryFilter && activeSalaryFilter.key === 'sal_max' ? ' active-filter' : ''}" ${maxSalary > 0 ? `onclick="filterBySalaryRangeFromChart('sal_max', 'Max ₹${maxSalary.toLocaleString('en-IN')}', ${maxSalary}, ${maxSalary})" title="Click to filter trainees earning ₹${maxSalary.toLocaleString('en-IN')}"` : ''}>
                   <div class="vc-stat-lbl">Maximum</div>
                   <div class="vc-stat-val" style="color:#16a34a;">${maxSalary > 0 ? '₹' + maxSalary.toLocaleString('en-IN') : '-'}</div>
                 </div>
@@ -10507,7 +11636,7 @@
             <div class="vc-card-header">
               <div class="vc-card-title-group">
                 <div class="vc-card-title">11. Top Recruiters & Locations Lollipop Chart</div>
-                <div class="vc-card-subtitle">Leading Establishments / Institutes & Placement Locations</div>
+                <div class="vc-card-subtitle">Leading Establishments / Institutes & Placement Locations (Click any row to live search)</div>
               </div>
               ${buildChartActions('Lollipop Chart')}
             </div>
